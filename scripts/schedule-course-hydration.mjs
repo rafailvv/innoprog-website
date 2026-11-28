@@ -52,8 +52,8 @@ const schedule = `(() => {
   // Links, summaries and form submits keep their native behavior.
   const hydrationAttribute = "data-course-hydrated";
   const replayEarlyAction = event => {
-    const button = event.target instanceof Element && event.target.closest('button[type="button"]');
-    const shell = button && button.closest(".site-shell--python-course-route");
+    const button = event.target instanceof Element && event.target.closest('button[type="button"], [role="button"][tabindex]');
+    const shell = button && button.closest("[data-paint-scheduled-shell]");
     if (!shell || shell.hasAttribute(hydrationAttribute)) return;
     event.preventDefault();
     event.stopPropagation();
@@ -82,7 +82,7 @@ const schedule = `(() => {
   });
   document.addEventListener("DOMContentLoaded", () => {
     if (started) return;
-    const hero = document.querySelector("picture[data-course-first-paint] img");
+    const hero = document.querySelector("picture[data-course-first-paint] img, img[data-course-first-paint]");
     const imageReady = typeof hero?.decode === "function" ? hero.decode().catch(() => {}) : undefined;
     Promise.all([firstContentPaint, imageReady]).then(() =>
       requestAnimationFrame(() => requestAnimationFrame(start)));
@@ -107,7 +107,7 @@ function schedulePage(html, route) {
   );
 
   const viewport = /<meta name="viewport"[^>]*>/;
-  const heroPreload = transformed.match(/<link rel="preload" as="image" type="image\/avif"[^>]*>/)?.[0];
+  const heroPreload = transformed.match(/<link rel="preload" as="image"(?=[^>]*(?:data-first-paint-preload=""|type="image\/avif"))[^>]*>/)?.[0];
   if (!deferredScripts || !viewport.test(transformed) || !heroPreload || !transformed.includes("</head>") || !transformed.includes("data-course-first-paint")) {
     throw new Error(`${route}: prerender no longer matches its hydration scheduler.`);
   }

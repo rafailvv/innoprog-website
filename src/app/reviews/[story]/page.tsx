@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { mikhailMobilePortrait } from "../mikhailHero";
 import App, { type AppInitialRoute } from "../../App";
 import {
   REVIEW_META,
@@ -53,6 +54,9 @@ export default async function ReviewPage({ params }: { params: Promise<{ story: 
 
   return (
     <>
+      {story === "mikhail" && (
+        <link rel="preload" as="image" type="image/avif" data-first-paint-preload="" imageSrcSet={mikhailMobilePortrait.srcSet} imageSizes={mikhailMobilePortrait.sizes} media="(width < 768px)" fetchPriority="high" />
+      )}
       <JsonLd data={reviewStoryJsonLd(story)} />
       <JsonLd data={webPageJsonLd({
         path,

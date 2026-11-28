@@ -17,6 +17,8 @@ import reviewAnastasiaUrl from "../imports/MainScreenDesktop/review-anastasia-hi
 import reviewMikhailUrl from "../imports/MainScreenDesktop/review-mikhail-high.webp";
 import reviewStoryKirillHeroUrl from "../imports/MainScreenDesktop/review-story-kirill-hero.webp";
 import reviewStoryCollaborationUrl from "../imports/MainScreenDesktop/review-story-collaboration.webp";
+import reviewStoryMobileBackdrop from "../imports/MainScreenDesktop/review-story-collaboration-mobile.avif";
+import { mikhailMobilePortrait } from "./reviews/mikhailHero";
 import aboutHeroUrl from "../imports/MainScreenDesktop/about-hero.opt.webp";
 import aboutSwirlUrl from "../imports/MainScreenDesktop/about-swirl.opt.webp";
 import aboutInnopolisUrl from "../imports/MainScreenDesktop/about-innopolis.opt.webp";
@@ -1514,11 +1516,29 @@ function ReviewStoryPage({
 }) {
   const story = REVIEW_STORIES[storyKey];
   const sections = getStorySections(storyKey);
+  const usesMobilePortrait = storyKey === "михаил";
   const otherStories = REVIEW_STORY_ORDER.filter((key) => key !== storyKey);
+
+  const backdrop = <img alt="" className="site-review-page__bg" fetchPriority={usesMobilePortrait ? "low" : undefined} src={reviewStoryCollaborationUrl} />;
+  const portrait = (
+    <img
+      alt={`${story.name}, ученик ИННОПРОГ`}
+      title={`${story.name}, ученик ИННОПРОГ`}
+      decoding={usesMobilePortrait ? "sync" : "async"}
+      fetchPriority="high"
+      loading="eager"
+      src={story.hero}
+    />
+  );
 
   return (
     <section className="site-review-page" aria-label={`История ${story.name}`}>
-      <img alt="" className="site-review-page__bg" src={reviewStoryCollaborationUrl} />
+      {usesMobilePortrait ? (
+        <picture className="contents">
+          <source media="(width < 768px)" type="image/avif" srcSet={reviewStoryMobileBackdrop} />
+          {backdrop}
+        </picture>
+      ) : backdrop}
       <SiteHeader isMobile={isMobile} scale={headerScale} />
 
       <div className="site-review-page__inner">
@@ -1542,7 +1562,12 @@ function ReviewStoryPage({
         </div>
 
         <div className="site-review-page__hero">
-          <img alt={`${story.name}, ученик ИННОПРОГ`} title={`${story.name}, ученик ИННОПРОГ`} decoding="async" fetchPriority="high" loading="eager" src={story.hero} />
+          {usesMobilePortrait ? (
+            <picture className="contents" data-course-first-paint="">
+              <source media="(width < 768px)" type="image/avif" {...mikhailMobilePortrait} />
+              {portrait}
+            </picture>
+          ) : portrait}
         </div>
 
         <blockquote className="site-review-page__quote">{story.heroQuote}</blockquote>
@@ -4944,14 +4969,16 @@ export default function App({
     return () => observer.disconnect();
   }, [isStandaloneRoute, isMetrikaSelectorMode, viewport.scale]);
 
+  const waitsForFirstPaint = isAdultCourseRoute || activeReviewStory === "михаил";
   const courseShellRef = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (isAdultCourseRoute) courseShellRef.current?.setAttribute("data-course-hydrated", "");
-  }, [isAdultCourseRoute]);
+    if (waitsForFirstPaint) courseShellRef.current?.setAttribute("data-course-hydrated", "");
+  }, [waitsForFirstPaint]);
 
   return (
     <main
       ref={courseShellRef}
+      data-paint-scheduled-shell={waitsForFirstPaint ? "" : undefined}
       aria-busy={!isReady || isPageTransitionLoading}
       className={[
         "site-shell",

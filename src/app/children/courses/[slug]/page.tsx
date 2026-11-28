@@ -55,12 +55,18 @@ export default async function Page({ params }: Props) {
   if (!course) notFound();
   const path = childrenCoursePath(slug);
   const artwork = `/children/school/course-icon-${course.asset}`;
+  const artworkCandidates = `${artwork}-420.webp 420w, ${artwork}-480.webp 480w, ${artwork}-800.webp 800w`;
+  const artworkSizes = "(max-width: 1100px) 240px, max(300px, 20.84vw)";
+  const waitsForFirstPaint = slug === "game-development";
   const faq = getChildrenCourseFaq(course);
   const story = course.story
     ? source.reviews[["amir", "eldar", "almaz"].indexOf(course.story)]
     : null;
   return (
-    <ChildrenShell className={styles.shell} courseNavigation>
+    <ChildrenShell className={styles.shell} courseNavigation waitsForFirstPaint={waitsForFirstPaint}>
+      {waitsForFirstPaint && (
+        <link rel="preload" as="image" data-first-paint-preload="" imageSrcSet={artworkCandidates} imageSizes={artworkSizes} media="(width < 768px)" fetchPriority="high" />
+      )}
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -153,8 +159,10 @@ export default async function Page({ params }: Props) {
               </div>
               <img
                 src={`${artwork}-800.webp`}
-                srcSet={`${artwork}-420.webp 420w, ${artwork}-480.webp 480w, ${artwork}-800.webp 800w`}
-                sizes="(max-width: 1100px) 240px, max(300px, 20.84vw)"
+                srcSet={artworkCandidates}
+                sizes={artworkSizes}
+                data-course-first-paint={waitsForFirstPaint ? "" : undefined}
+                decoding={waitsForFirstPaint ? "sync" : undefined}
                 alt={course.title}
                 width={800}
                 height={1200}
