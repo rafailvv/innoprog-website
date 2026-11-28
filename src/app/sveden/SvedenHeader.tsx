@@ -25,7 +25,7 @@ function getServerViewportSnapshot() {
   return String(MOBILE_DESIGN_WIDTH);
 }
 
-export function SvedenHeader() {
+export function SvedenHeader({ waitsForFirstPaint = false }: { waitsForFirstPaint?: boolean } = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
   const [openGroup, setOpenGroup] = useState<MenuGroup>(null);
@@ -43,6 +43,12 @@ export function SvedenHeader() {
   useEffect(() => {
     if (!isMobile) setMenuOpen(false);
   }, [isMobile]);
+
+  useEffect(() => {
+    if (waitsForFirstPaint) {
+      menuRef.current?.closest("[data-paint-scheduled-shell]")?.setAttribute("data-course-hydrated", "");
+    }
+  }, [waitsForFirstPaint]);
 
   useEffect(() => {
     if (!menuOpen) return;

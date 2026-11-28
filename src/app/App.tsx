@@ -56,7 +56,7 @@ const MainScreen = memo(dynamic(() => import("../imports/MainScreenDesktop/MainS
 const MainScreenMobile = memo(dynamic(() => import("../imports/MainScreenMobile/MainScreenMobile")));
 
 const PythonCourseDesktop = memo(dynamic(() => import("../imports/PythonCourseDesktop/PythonCourseDesktop")));
-const PythonCourseMobile = memo(dynamic(() => import("../imports/PythonCourseMobile/PythonCourseMobile")));
+const PythonCourseMobile = lazy(() => import("../imports/PythonCourseMobile/PythonCourseMobile"));
 const DataScienceCourseDesktop = memo(dynamic(() => import("../imports/DataScienceCourseDesktop/DataScienceCourseDesktop")));
 // The shell includes the scheduled mobile course styles. React.lazy avoids a second stylesheet link.
 const DataScienceCourseMobile = lazy(() => import("../imports/DataScienceCourseMobile/DataScienceCourseMobile"));

@@ -1,4 +1,5 @@
 export const scheduledCourseRoutes = [
+  "python-course",
   "data-science-course",
   "ml-engineer-course",
   "data-analyst-course",
@@ -9,4 +10,5 @@ export const scheduledCourseRoutes = [
   "unreal-engine-course",
   "reviews/mikhail",
   "children/courses/game-development",
+  "blog/produktovaya-analitika-metriki-ab-testy",
 ];

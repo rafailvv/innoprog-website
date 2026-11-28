@@ -10,6 +10,12 @@ import { ArticleCard } from "../ArticleCard";
 import { BlogTrialBanner } from "../BlogTrialBanner";
 import styles from "../blog.module.css";
 
+const productAnalyticsMobileHero = {
+  slug: "produktovaya-analitika-metriki-ab-testy",
+  srcSet: "/blog/images/product-analytics-768.avif 768w, /blog/images/product-analytics-1200.avif 1200w",
+  sizes: "calc(100vw - 32px)",
+};
+
 // Unknown slugs must reach notFound(); Next 15's static-only fallback logs NoFallbackError.
 export const dynamicParams = true;
 export function generateStaticParams() { return BLOG_ARTICLES.map((article) => ({ slug: article.slug })); }
@@ -25,7 +31,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const path = `/blog/${article.slug}`;
   const related = BLOG_ARTICLES.filter((entry) => entry.slug !== article.slug);
   const trialAfterIndex = Math.max(0, Math.floor(article.sections.length / 2) - 1);
-  return <BlogShell>
+  const mobileHero = article.slug === productAnalyticsMobileHero.slug ? productAnalyticsMobileHero : undefined;
+  const hero = (
+    <img src={article.hero.src} alt={article.hero.alt} width={article.hero.width} height={article.hero.height} fetchPriority="high" decoding="async" />
+  );
+  return <BlogShell waitsForFirstPaint={Boolean(mobileHero)}>
+    {mobileHero && (
+      <link rel="preload" as="image" type="image/avif" imageSrcSet={mobileHero.srcSet} imageSizes={mobileHero.sizes} media="(width < 768px)" fetchPriority="high" />
+    )}
     <JsonLd data={articleJsonLd(article)} />
     <JsonLd data={articleFaqJsonLd(article)} />
     <JsonLd data={webPageJsonLd({ path, name: article.title, description: article.description, primaryEntityId: `${absoluteUrl(path)}#article`, significantLinks: ["/blog", article.course.href, ...related.map((entry) => `/blog/${entry.slug}`)] })} />
@@ -38,7 +51,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <p className={styles.articleExcerpt}>{article.excerpt}</p>
         <div className={styles.byline}>Редакция ИННОПРОГ, <time dateTime={article.publishedAt}>{articleDate(article.publishedAt)}</time>, ~{readingMinutes(article)} мин чтения</div>
       </header>
-      <figure className={styles.articleHero}><img src={article.hero.src} alt={article.hero.alt} width={article.hero.width} height={article.hero.height} fetchPriority="high" decoding="async" /></figure>
+      <figure className={styles.articleHero}>
+        {mobileHero ? (
+          <picture data-course-first-paint="">
+            <source type="image/avif" media="(width < 768px)" srcSet={mobileHero.srcSet} sizes={mobileHero.sizes} />
+            {hero}
+          </picture>
+        ) : hero}
+      </figure>
       <div className={styles.articleLayout}>
         <aside className={styles.toc} aria-labelledby="article-toc-title"><div className={styles.tocInner}><h2 id="article-toc-title">В этой статье</h2><ol>{article.sections.map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol></div></aside>
         <div className={styles.prose}>
