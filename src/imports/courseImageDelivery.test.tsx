@@ -53,7 +53,8 @@ describe("course image delivery", () => {
     const prioritized = images.filter((image) => image.getAttribute("fetchPriority") === "high");
     expect(prioritized).toHaveLength(1);
     expect(prioritized[0].getAttribute("loading")).toBe("eager");
-    expect(prioritized[0].getAttribute("decoding")).toBe("async");
+    const decodeWithFirstPaint = /\/(Cpp|Frontend)CourseMobile\.tsx$/.test(path);
+    expect(prioritized[0].getAttribute("decoding")).toBe(decodeWithFirstPaint ? "sync" : "async");
     if (path.endsWith("CourseMobile.tsx")) {
       const picture = prioritized[0].closest("picture");
       const desktopFallback = picture?.querySelector('source[media="(min-width: 768px)"]');

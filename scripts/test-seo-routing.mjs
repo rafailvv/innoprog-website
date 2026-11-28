@@ -156,17 +156,18 @@ try {
         assert.doesNotMatch(meta.content, /noindex/i, route);
       }
       assert.equal(document.querySelectorAll("h1").length, 1, `${route}: exactly one heading`);
-      if (route === "/data-science-course") {
+      if (scheduledCourseRoutes.includes(route.slice(1))) {
         const stylesheets = [...document.querySelectorAll('link[rel="stylesheet"]')]
           .map((link) => new URL(link.getAttribute("href"), url).pathname);
-        assert.equal(new Set(stylesheets).size, stylesheets.length, "Data Science: duplicate initial stylesheets");
-      }
-      if (scheduledCourseRoutes.includes(route.slice(1))) {
+        assert.equal(new Set(stylesheets).size, stylesheets.length, `${route}: duplicate initial stylesheets`);
         const heroSource = document.querySelector('main picture[data-course-first-paint] source[type="image/avif"]');
-        const preload = document.querySelector('link[rel="preload"][as="image"][type="image/avif"][media="(width < 768px)"]');
+        const preload = document.head.querySelector('link[rel="preload"][as="image"][type="image/avif"][media="(width < 768px)"]');
         assert.ok(document.querySelector('main picture[data-course-first-paint] img[fetchpriority="high"]'),
           `${route}: mobile hero must be present before hydration`);
-        assert.ok(heroSource && preload, `${route}: mobile AVIF must be preloaded`);
+        assert.ok(heroSource && preload, `${route}: mobile AVIF must be preloaded in the head`);
+        const firstStylesheet = document.head.querySelector('link[rel="stylesheet"]');
+        assert.ok(preload.compareDocumentPosition(firstStylesheet) & window.Node.DOCUMENT_POSITION_FOLLOWING,
+          `${route}: mobile AVIF hint must precede stylesheets`);
         assert.equal(preload.getAttribute("imagesrcset"), heroSource.getAttribute("srcset"), route);
         assert.equal(preload.getAttribute("imagesizes"), heroSource.getAttribute("sizes"), route);
         assert.match(html, /<script[^>]*data-next-src="\/_next\/static\/chunks\//,

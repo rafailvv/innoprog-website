@@ -137,7 +137,8 @@ const analyticsBootstrap = `
   } else {
     w.addEventListener("pointerdown", start, { passive: true, capture: true });
     w.addEventListener("keydown", start, { capture: true });
-    if (d.readyState === "complete") startWhenIdle();
+    if (w.__innoprogCoursePaintPending) w.addEventListener("innoprog-course-painted", startWhenIdle, { once: true });
+    else if (d.readyState === "complete") startWhenIdle();
     else w.addEventListener("load", startWhenIdle, { once: true });
   }
 })(window, document);

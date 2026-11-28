@@ -11,6 +11,12 @@ const schedule = `(() => {
   let paintObserver;
 
   const loadScripts = () => {
+    // Webpack resolves lazy CSS by pathname, while Next's SSR links include the release ID.
+    for (const sheet of document.querySelectorAll('link[rel="stylesheet"][href^="/_next/static/css/"]')) {
+      const href = sheet.getAttribute("href");
+      const pathname = href.split("?dpl=")[0];
+      if (pathname !== href && pathname.endsWith(".css")) sheet.setAttribute("data-href", pathname);
+    }
     for (const placeholder of document.querySelectorAll(pending)) {
       const script = document.createElement("script");
       for (const {name, value} of placeholder.attributes) {
@@ -28,6 +34,10 @@ const schedule = `(() => {
     paintObserver?.disconnect();
     for (const event of events) window.removeEventListener(event, start, true);
     loadScripts();
+    if (window.__innoprogCoursePaintPending) {
+      window.__innoprogCoursePaintPending = false;
+      window.dispatchEvent(new Event("innoprog-course-painted"));
+    }
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", loadScripts, {once: true});
     }
@@ -96,11 +106,16 @@ function schedulePage(html, route) {
     "",
   );
 
-  if (!deferredScripts || !transformed.includes("</head>") || !transformed.includes("data-course-first-paint")) {
+  const viewport = /<meta name="viewport"[^>]*>/;
+  const heroPreload = transformed.match(/<link rel="preload" as="image" type="image\/avif"[^>]*>/)?.[0];
+  if (!deferredScripts || !viewport.test(transformed) || !heroPreload || !transformed.includes("</head>") || !transformed.includes("data-course-first-paint")) {
     throw new Error(`${route}: prerender no longer matches its hydration scheduler.`);
   }
 
-  return transformed.replace("</head>", `<script>${schedule}</script></head>`);
+  // Keep the page's link for hydration. The browser coalesces the identical preload.
+  return transformed.replace(viewport, tag =>
+    `${tag}${heroPreload}<script>window.__innoprogCoursePaintPending = matchMedia("(width < 768px)").matches;</script>`,
+  ).replace("</head>", `<script>${schedule}</script></head>`);
 }
 
 for (const route of scheduledCourseRoutes) {

@@ -56,20 +56,18 @@ const MainScreenMobile = memo(dynamic(() => import("../imports/MainScreenMobile/
 const PythonCourseDesktop = memo(dynamic(() => import("../imports/PythonCourseDesktop/PythonCourseDesktop")));
 const PythonCourseMobile = memo(dynamic(() => import("../imports/PythonCourseMobile/PythonCourseMobile")));
 const DataScienceCourseDesktop = memo(dynamic(() => import("../imports/DataScienceCourseDesktop/DataScienceCourseDesktop")));
-// The shell already includes the mobile course styles. Avoid a second stylesheet link from next/dynamic.
+// The shell includes the scheduled mobile course styles. React.lazy avoids a second stylesheet link.
 const DataScienceCourseMobile = lazy(() => import("../imports/DataScienceCourseMobile/DataScienceCourseMobile"));
 const FrontendCourseDesktop = memo(dynamic(() => import("../imports/FrontendCourseDesktop/FrontendCourseDesktop")));
-const FrontendCourseMobile = memo(dynamic(() => import("../imports/FrontendCourseMobile/FrontendCourseMobile")));
+const FrontendCourseMobile = lazy(() => import("../imports/FrontendCourseMobile/FrontendCourseMobile"));
 const DataAnalystCourseDesktop = memo(dynamic(() => import("../imports/DataAnalystCourseDesktop/DataAnalystCourseDesktop")));
-const DataAnalystCourseMobile = memo(dynamic(() => import("../imports/DataAnalystCourseMobile/DataAnalystCourseMobile")));
+const DataAnalystCourseMobile = lazy(() => import("../imports/DataAnalystCourseMobile/DataAnalystCourseMobile"));
 const CppCourseDesktop = memo(dynamic(() => import("../imports/CppCourseDesktop/CppCourseDesktop")));
-const CppCourseMobile = memo(dynamic(() => import("../imports/CppCourseMobile/CppCourseMobile")));
+const CppCourseMobile = lazy(() => import("../imports/CppCourseMobile/CppCourseMobile"));
 const MobileDeveloperCourseDesktop = memo(dynamic(
   () => import("../imports/MobileDeveloperCourseDesktop/MobileDeveloperCourseDesktop"),
 ));
-const MobileDeveloperCourseMobile = memo(dynamic(
-  () => import("../imports/MobileDeveloperCourseMobile/MobileDeveloperCourseMobile"),
-));
+const MobileDeveloperCourseMobile = lazy(() => import("../imports/MobileDeveloperCourseMobile/MobileDeveloperCourseMobile"));
 const UnrealEngineCourseDesktop = memo(dynamic(
   () => import("../imports/UnrealEngineCourseDesktop/UnrealEngineCourseDesktop"),
 ));
@@ -79,7 +77,7 @@ const UnrealEngineCourseMobile = memo(dynamic(
 const JavaCourseDesktop = memo(dynamic(() => import("../imports/JavaCourseDesktop/JavaCourseDesktop")));
 const JavaCourseMobile = memo(dynamic(() => import("../imports/JavaCourseMobile/JavaCourseMobile")));
 const MlEngineerCourseDesktop = memo(dynamic(() => import("../imports/MlEngineerCourseDesktop/MlEngineerCourseDesktop")));
-const MlEngineerCourseMobile = memo(dynamic(() => import("../imports/MlEngineerCourseMobile/MlEngineerCourseMobile")));
+const MlEngineerCourseMobile = lazy(() => import("../imports/MlEngineerCourseMobile/MlEngineerCourseMobile"));
 
 const DESKTOP_DESIGN = {
   width: 1440,
