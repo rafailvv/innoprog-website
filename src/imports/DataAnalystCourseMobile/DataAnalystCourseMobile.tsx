@@ -1,3 +1,4 @@
+import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
@@ -323,86 +324,22 @@ function Frame148() {
 
 function Frame237() {
   return (
-    <div className="bg-[rgba(255,255,255,0.6)] col-1 content-stretch flex flex-col h-[537px] items-end justify-between ml-0 mt-0 overflow-clip p-[24px] relative rounded-[40px] row-1 w-[350px]">
-      <div className="absolute h-[393px] left-[-160px] top-[72px] w-[616px]" data-name="Иллюстрация аналитической панели">
-        <MobileCourseHero avifSrcSet={dataAnalystMobileHeroAvifCandidates}>
-          <img loading="eager" fetchPriority="high" decoding="async"
-            alt="Панель аналитики с графиком данных"
-            className="block h-full max-w-none object-contain pointer-events-none w-full"
-            src={imgDataAnalystHero}
-            srcSet={`${imgDataAnalystHeroCompact} 658w, ${imgDataAnalystHero} 938w`}
-            sizes={dataAnalystMobileHeroSizes}
-          />
-        </MobileCourseHero>
-      </div>
-    </div>
-  );
-}
-
-function Group13() {
-  return (
-    <div className="grid-cols-[max-content] grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0">
-      <Frame237 />
-    </div>
-  );
-}
-
-function Frame45() {
-  return (
-    <div className="content-stretch flex items-center justify-center relative rounded-[32px] shrink-0">
-      <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Medium',sans-serif] font-medium leading-[0] relative shrink-0 text-[10px] text-black text-center tracking-[0.3px] uppercase whitespace-nowrap">
-        <p className="leading-[14px] mb-0"><a href="/license" className="hover:underline focus-visible:underline" style={{ color: "inherit", font: "inherit" }}>Образовательная лицензия</a></p>
-        <p className="leading-[14px]">{`министерства образования и науки `}</p>
-      </div>
-    </div>
-  );
-}
-
-function Frame46() {
-  return (
-    <div className="bg-white relative rounded-[32px] shrink-0 w-full">
-      <div className="flex flex-row items-center justify-center size-full">
-        <div className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative size-full">
-          <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[14px] text-black text-center tracking-[0.42px] w-[289px]">
-            <p className="leading-[17px] mb-0">Платформа, наставник и практика</p>
-            <p className="leading-[17px]">в одном формате ИННОПРОГ</p>
-          </div>
+    <AdultMobileCourseIntro
+      rating={<Frame269 />}
+      artwork={
+        <div className="absolute pointer-events-none h-[393px] left-[-160px] top-[42px] w-[616px]" data-name="Иллюстрация аналитической панели">
+          <MobileCourseHero avifSrcSet={dataAnalystMobileHeroAvifCandidates}>
+            <img loading="eager" fetchPriority="high" decoding="async"
+              alt="Панель аналитики с графиком данных"
+              className="block h-full max-w-none object-contain pointer-events-none w-full"
+              src={imgDataAnalystHero}
+              srcSet={`${imgDataAnalystHeroCompact} 658w, ${imgDataAnalystHero} 938w`}
+              sizes={dataAnalystMobileHeroSizes}
+            />
+          </MobileCourseHero>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function Frame2() {
-  return (
-    <div className="bg-white relative rounded-[32px] shrink-0 w-full">
-      <div className="flex flex-row items-center justify-center size-full">
-        <div className="content-stretch flex items-center justify-center px-[16px] py-[8px] relative size-full">
-          <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] flex-[1_0_0] font-['Manrope:Regular',sans-serif] font-normal leading-[0] min-w-px relative text-[14px] text-black text-center tracking-[0.42px]">
-            <p className="leading-[17px] mb-0">Индивидуальное обучение</p>
-            <p className="leading-[17px]">с наставником</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Frame286() {
-  return (
-    <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
-      <Frame46 />
-      <Frame2 />
-    </div>
-  );
-}
-
-function Frame147() {
-  return (
-    <div className="absolute content-stretch flex flex-col gap-[16px] items-center left-[16px] top-[139px] w-[318px]">
-      <Frame45 />
-      <Frame286 />
-    </div>
+      }
+    />
   );
 }
 
@@ -410,8 +347,7 @@ function Frame238() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0">
       <Frame148 />
-      <Group13 />
-      <Frame147 />
+      <Frame237 />
     </div>
   );
 }
@@ -549,12 +485,12 @@ function Frame181() {
 function Frame182() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
-      <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[0] relative shrink-0 text-[20px] text-center text-white uppercase w-[350px]">
+      <AdultCourseDetails course="dataAnalyst" compact />
+      <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[0] relative shrink-0 text-[20px] text-center text-white uppercase w-full" data-course-learning-summary>
         <p className="leading-[20px] mb-0">За 10 месяцев освоите с нуля</p>
         <p className="leading-[20px] mb-0">анализ данных</p>
         <p className="leading-[20px]">SQL, Python и BI</p>
       </div>
-      <AdultCourseDetails course="dataAnalyst" compact />
       <Frame65 />
       <Frame181 />
     </div>
@@ -738,27 +674,6 @@ function Frame269() {
     <div className="flex w-[294px] shrink-0 flex-col items-center gap-[8px]">
       <Frame219 />
       <AdultCourseAvitoLogo compact />
-    </div>
-  );
-}
-
-function Frame64() {
-  return (
-    <button className="bg-[#9c78ff] cursor-pointer relative rounded-[40px] shrink-0 w-full z-20" data-application-open type="button">
-      <span className="flex flex-row items-center justify-center size-full">
-        <span className="content-stretch flex items-center justify-center px-[24px] py-[16px] relative size-full">
-          <span className="block [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:SemiBold',sans-serif] font-semibold leading-[20px] relative shrink-0 text-[16px] text-white tracking-[0.48px] uppercase whitespace-nowrap">Открыт набор на обучение</span>
-        </span>
-      </span>
-    </button>
-  );
-}
-
-function Frame236() {
-  return (
-    <div className="-translate-x-1/2 absolute content-stretch flex flex-col gap-[16px] items-center justify-center left-1/2 top-[641px] w-[318px]">
-      <Frame269 />
-      <Frame64 />
     </div>
   );
 }
@@ -4513,7 +4428,6 @@ export default function DataAnalystCourseMobile() {
       <div className="relative">
         <Frame180 />
         <Frame183 />
-        <Frame236 />
       </div>
       <Frame213 />
     </div>

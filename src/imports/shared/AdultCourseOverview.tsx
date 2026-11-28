@@ -35,6 +35,7 @@ type CourseOverviewProps = { course: AdultCourseOverviewKey; compact?: boolean }
 export function AdultCourseDetails({ course, compact = false }: CourseOverviewProps) {
   const { name, months } = adultCourseOverviewContent[course];
   const courseDetails = [{ value: `${months} месяцев`, label: "длится программа" }, ...sharedCourseDetails];
+  const cardRadius = compact ? "rounded-[16px]" : "rounded-[32px]";
   return (
     <ul
       aria-label={`Формат курса «${name}»`}
@@ -43,7 +44,7 @@ export function AdultCourseDetails({ course, compact = false }: CourseOverviewPr
       {courseDetails.map(({ value, label }) => (
         <li
           key={label}
-          className={`rounded-[32px] bg-[#464a6a] text-white ${compact ? "px-[16px] py-[10px]" : "px-[20px] py-[16px]"}`}
+          className={`${cardRadius} bg-[#464a6a] text-white ${compact ? "px-[16px] py-[10px]" : "px-[20px] py-[16px]"}`}
         >
           <p className={compact ? "text-[16px] leading-[20px] font-bold" : "text-[20px] leading-[27px] font-bold"}>
             {value}
