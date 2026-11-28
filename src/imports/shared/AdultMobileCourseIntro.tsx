@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { adultMobileCourseArtwork, adultMobileCourseHeroSizes } from "../courseMobileHeroAssets";
+import type { CSSProperties, ReactNode } from "react";
+import { adultMobileCourseArtwork } from "../courseMobileHeroAssets";
 import { MobileCourseHero } from "./MobileCourseHero";
 import type { AdultCourseOverviewKey } from "./adultCourseOverviewContent";
 
@@ -63,7 +63,7 @@ export function AdultMobileCoursePreload({ course }: { course: AdultCourseOvervi
       as="image"
       type="image/avif"
       imageSrcSet={adultMobileCourseArtwork[course].avifSrcSet}
-      imageSizes={adultMobileCourseHeroSizes}
+      imageSizes={adultMobileCourseArtwork[course].sizes}
       media="(width < 768px)"
       fetchPriority="high"
     />
@@ -86,13 +86,14 @@ export function AdultMobileCourseIntro({ course, rating }: { course: AdultCourse
         </div>
       </div>
       <div
-        className="site-adult-mobile-course-artwork flex h-[235px] w-full shrink-0 items-center justify-center px-[20px] py-[4px]"
+        className="site-adult-mobile-course-artwork flex w-full shrink-0 items-center justify-center px-[20px] py-[4px]"
+        style={{ "--course-artwork-width": `${artwork.width}px` } as CSSProperties}
         data-adult-mobile-course-artwork
       >
         <MobileCourseHero avifSrcSet={artwork.avifSrcSet}>
           <img
             src={artwork.fallback}
-            sizes={adultMobileCourseHeroSizes}
+            sizes={artwork.sizes}
             alt={artwork.alt}
             loading="eager"
             fetchPriority="high"

@@ -2733,16 +2733,16 @@
 }
 
 .site-adult-mobile-course-artwork {
-  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.36), transparent 72%);
+  height: calc(var(--course-artwork-width) + 8px);
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.2), transparent 72%);
 }
 
 .site-adult-mobile-course-artwork img {
   display: block;
-  width: 227px;
+  width: var(--course-artwork-width);
   max-width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: saturate(0.64) contrast(0.93);
 }
 
 .site-java-hero-image-wrap img {

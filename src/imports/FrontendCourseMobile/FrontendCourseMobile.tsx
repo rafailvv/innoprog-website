@@ -606,7 +606,7 @@ function Frame281() {
 function Frame219() {
   return (
     <div className="content-stretch flex gap-[4px] items-start relative shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Medium',sans-serif] font-medium leading-[41px] relative shrink-0 text-[32px] text-black uppercase w-[47px]">4.9</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Medium',sans-serif] font-medium leading-[41px] relative shrink-0 text-[32px] text-black uppercase w-[47px]">4.8</p>
       <div className="relative shrink-0 size-[27px]">
         <div className="absolute inset-[0_2.45%_9.55%_2.45%]">
           <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 25.6785 24.4217">

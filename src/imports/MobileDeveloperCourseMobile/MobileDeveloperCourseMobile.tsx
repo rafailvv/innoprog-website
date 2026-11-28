@@ -1,7 +1,7 @@
 import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
-import { AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
+import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
 import { InlineLeadForm } from "../../app/components/InlineLeadForm";
@@ -621,7 +621,7 @@ function Frame281() {
 function Frame219() {
   return (
     <div className="content-stretch flex gap-[4px] items-start relative shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Medium',sans-serif] font-medium leading-[41px] relative shrink-0 text-[32px] text-black uppercase w-[47px]">4.9</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Medium',sans-serif] font-medium leading-[41px] relative shrink-0 text-[32px] text-black uppercase w-[47px]">4.8</p>
       <div className="relative shrink-0 size-[27px]">
         <div className="absolute inset-[0_2.45%_9.55%_2.45%]">
           <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 25.6785 24.4217">
@@ -664,8 +664,9 @@ function Frame219() {
 
 function Frame269() {
   return (
-    <div className="content-stretch flex items-start justify-center relative shrink-0 w-[294px]">
+    <div className="flex w-[294px] shrink-0 flex-col items-center gap-[8px]">
       <Frame219 />
+      <AdultCourseAvitoLogo compact />
     </div>
   );
 }
