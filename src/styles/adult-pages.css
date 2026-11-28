@@ -4151,3 +4151,9 @@
     transition: none;
   }
 }
+
+@media (width < 390px) {
+  .site-shell--mobile .site-python-course-page__content-canvas {
+    margin-inline: calc((100vw - 390px) / 2) 0;
+  }
+}
