@@ -1,7 +1,11 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-const page = new URL("../.next/server/app/data-science-course.html", import.meta.url);
-const html = await readFile(page, "utf8");
+const prerender = new URL("../.next/server/app/data-science-course.html", import.meta.url);
+const standalone = new URL("../.next/standalone/.next/server/app/data-science-course.html", import.meta.url);
+const [html, standaloneHtml] = await Promise.all([prerender, standalone].map(page => readFile(page, "utf8")));
+if (html !== standaloneHtml) {
+  throw new Error("Data Science standalone prerender differs from the Next build.");
+}
 const scriptType = "application/x-innoprog-next";
 let deferredScripts = 0;
 
@@ -81,4 +85,5 @@ const schedule = `(() => {
   }, {once: true});
 })();`;
 
-await writeFile(page, transformed.replace("</head>", `<script>${schedule}</script></head>`));
+const scheduledHtml = transformed.replace("</head>", `<script>${schedule}</script></head>`);
+await Promise.all([prerender, standalone].map(page => writeFile(page, scheduledHtml)));

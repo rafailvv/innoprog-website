@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:net";
+import { readFile } from "node:fs/promises";
 import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
 import { setTimeout as delay } from "node:timers/promises";
@@ -47,6 +48,10 @@ function readDocument(html) {
 
 try {
   if (!baseUrl) {
+    const prerender = ".next/server/app/data-science-course.html";
+    const standalone = ".next/standalone/.next/server/app/data-science-course.html";
+    assert.equal(await readFile(standalone, "utf8"), await readFile(prerender, "utf8"),
+      "Data Science: checked and shipped prerenders must match");
     const socket = createServer();
     socket.listen(0, "127.0.0.1");
     await once(socket, "listening");
