@@ -13,6 +13,7 @@ import styles from "../blog.module.css";
 const mobileHeroBySlug: Partial<Record<string, string>> = {
   "produktovaya-analitika-metriki-ab-testy": "/blog/images/product-analytics",
   "python-ili-frontend": "/blog/images/python-developer",
+  "analitik-dannyh-ili-data-scientist": "/blog/images/data-science",
 };
 const mobileHeroSizes = "calc(100vw - 32px)";
 
