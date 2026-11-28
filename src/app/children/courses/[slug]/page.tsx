@@ -57,7 +57,7 @@ export default async function Page({ params }: Props) {
   const artwork = `/children/school/course-icon-${course.asset}`;
   const artworkCandidates = `${artwork}-420.webp 420w, ${artwork}-480.webp 480w, ${artwork}-800.webp 800w`;
   const artworkSizes = "(max-width: 1100px) 240px, max(300px, 20.84vw)";
-  const waitsForFirstPaint = slug === "game-development";
+  const waitsForFirstPaint = slug === "game-development" || slug === "informatics-exams";
   const faq = getChildrenCourseFaq(course);
   const story = course.story
     ? source.reviews[["amir", "eldar", "almaz"].indexOf(course.story)]
