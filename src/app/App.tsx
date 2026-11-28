@@ -73,9 +73,7 @@ const MobileDeveloperCourseMobile = lazy(() => import("../imports/MobileDevelope
 const UnrealEngineCourseDesktop = memo(dynamic(
   () => import("../imports/UnrealEngineCourseDesktop/UnrealEngineCourseDesktop"),
 ));
-const UnrealEngineCourseMobile = memo(dynamic(
-  () => import("../imports/UnrealEngineCourseMobile/UnrealEngineCourseMobile"),
-));
+const UnrealEngineCourseMobile = lazy(() => import("../imports/UnrealEngineCourseMobile/UnrealEngineCourseMobile"));
 const JavaCourseDesktop = memo(dynamic(() => import("../imports/JavaCourseDesktop/JavaCourseDesktop")));
 const JavaCourseMobile = lazy(() => import("../imports/JavaCourseMobile/JavaCourseMobile"));
 const MlEngineerCourseDesktop = memo(dynamic(() => import("../imports/MlEngineerCourseDesktop/MlEngineerCourseDesktop")));

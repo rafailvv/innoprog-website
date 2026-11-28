@@ -6,6 +6,7 @@ export const scheduledCourseRoutes = [
   "cpp-developer-course",
   "mobile-developer-course",
   "java-developer-course",
+  "unreal-engine-course",
   "reviews/mikhail",
   "children/courses/game-development",
 ];
