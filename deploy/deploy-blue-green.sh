@@ -206,7 +206,8 @@ smoke_release_html() {
     return 1
   }
   while IFS= read -r asset; do
-    [[ -n "$asset" ]] || continue
+    # Inline scripts can reference a directory prefix rather than a static file.
+    [[ -n "$asset" && "${asset%%\?*}" != */ ]] || continue
     wait_public_header "https://innoprog.ru${asset}" '^cache-control:.*immutable' >/dev/null
     count=$((count + 1))
   done < <(
