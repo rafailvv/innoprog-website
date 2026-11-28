@@ -152,8 +152,12 @@ try {
         const stylesheets = [...document.querySelectorAll('link[rel="stylesheet"]')]
           .map((link) => new URL(link.getAttribute("href"), url).pathname);
         assert.equal(new Set(stylesheets).size, stylesheets.length, "Data Science: duplicate initial stylesheets");
-        assert.ok(document.querySelector('main img[alt="Курс Data Science в ИННОПРОГ"][fetchpriority="high"]'),
+        assert.ok(document.querySelector('main img[data-course-first-paint][fetchpriority="high"]'),
           "Data Science: mobile hero must be present before hydration");
+        assert.match(html, /<script[^>]*data-next-src="\/_next\/static\/chunks\//,
+          "Data Science: Next bootstrap is scheduled behind the first paint");
+        assert.doesNotMatch(html, /<script[^>]*\ssrc="\/_next\/static\/chunks\/[^"]+"[^>]*\sasync/,
+          "Data Science: initial HTML must not start hydration chunks");
       }
       const ids = [...document.querySelectorAll("[id]")].map(node => node.id);
       assert.equal(new Set(ids).size, ids.length, `${route}: duplicate DOM IDs`);
