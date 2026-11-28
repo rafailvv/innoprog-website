@@ -50,8 +50,9 @@ function readDocument(html) {
 try {
   if (!baseUrl) {
     for (const route of scheduledCourseRoutes) {
-      const prerender = `.next/server/app/${route}.html`;
-      const standalone = `.next/standalone/.next/server/app/${route}.html`;
+      const file = `${route || "index"}.html`;
+      const prerender = `.next/server/app/${file}`;
+      const standalone = `.next/standalone/.next/server/app/${file}`;
       assert.equal(await readFile(standalone, "utf8"), await readFile(prerender, "utf8"),
         `${route}: checked and shipped prerenders must match`);
     }
@@ -162,14 +163,14 @@ try {
         assert.equal(new Set(stylesheets).size, stylesheets.length, `${route}: duplicate initial stylesheets`);
         const hero = document.querySelector('main picture[data-course-first-paint] img, main img[data-course-first-paint]');
         const heroSource = hero?.closest("picture")?.querySelector('source[type="image/avif"]') ?? hero;
-        const preload = document.head.querySelector('link[rel="preload"][as="image"][media="(width < 768px)"]');
+        const preload = document.head.querySelector('link[rel="preload"][as="image"][media="(width < 768px)"], link[rel="preload"][as="image"][data-first-paint-preload]:not([media])');
         assert.ok(hero?.getAttribute("fetchpriority") === "high" && hero.closest("[data-paint-scheduled-shell]"),
           `${route}: mobile hero and its shell must be present before hydration`);
         assert.ok(heroSource && preload, `${route}: mobile hero must be preloaded in the head`);
         const firstStylesheet = document.head.querySelector('link[rel="stylesheet"]');
         assert.ok(preload.compareDocumentPosition(firstStylesheet) & window.Node.DOCUMENT_POSITION_FOLLOWING,
-          `${route}: mobile AVIF hint must precede stylesheets`);
-        assert.equal(preload.getAttribute("imagesrcset"), heroSource.getAttribute("srcset"), route);
+          `${route}: mobile hero hint must precede stylesheets`);
+        assert.equal(preload.getAttribute("imagesrcset") ?? preload.getAttribute("href"), heroSource.getAttribute("srcset"), route);
         assert.equal(preload.getAttribute("imagesizes"), heroSource.getAttribute("sizes"), route);
         assert.match(html, /<script[^>]*data-next-src="\/_next\/static\/chunks\//,
           `${route}: Next bootstrap is scheduled behind the first paint`);

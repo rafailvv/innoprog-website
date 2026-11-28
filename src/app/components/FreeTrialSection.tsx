@@ -20,9 +20,10 @@ const stepArt = [
 type FreeTrialSectionProps = {
   compact?: boolean;
   courseFocus?: string;
+  durationPrefix?: "до" | "за";
 };
 
-export function FreeTrialSection({ compact = false, courseFocus }: FreeTrialSectionProps) {
+export function FreeTrialSection({ compact = false, courseFocus, durationPrefix = "до" }: FreeTrialSectionProps) {
   const steps = courseFocus ? [
     { title: "Обсудим", text: "вашу цель и опыт, чтобы выбрать подходящую точку старта" },
     { title: "Разберём", text: courseFocus },
@@ -33,7 +34,7 @@ export function FreeTrialSection({ compact = false, courseFocus }: FreeTrialSect
     <section className={`${styles.section}${compact ? ` ${styles.compact}` : ""}`} aria-label="Бесплатное занятие">
       <div className={styles.heading}>
         <h2>
-          <span className={styles.duration}>до <strong>45</strong> минут</span>
+          <span className={styles.duration}>{durationPrefix} <strong>45</strong> минут</span>
           <span className={styles.title}>на бесплатном занятии</span>
         </h2>
         <p>{courseFocus

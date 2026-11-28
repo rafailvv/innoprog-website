@@ -23,7 +23,7 @@
 }
 
 .coursesLink:hover { background: #fff; }
-.mobileCoursesLink { position: absolute; top: 711px; left: 20px; z-index: 5; width: 350px; height: 56px; font-size: 20px; line-height: 24px; }
+.mobileCoursesLink { width: 100%; height: 56px; font-size: 20px; line-height: 24px; }
 .coursesLink:focus-visible, .tariffsLink:focus-visible { outline: 3px solid #464a6a; outline-offset: 3px; }
 
 .price {

@@ -1852,7 +1852,7 @@ function HomeSections({ beforeCourses }: { beforeCourses?: ReactNode }) {
       <Frame42 />
       <Frame124 />
       <Component7 />
-      <FreeTrialSection />
+      <FreeTrialSection durationPrefix="за" />
       <HomeFaqSection />
       <Frame126 />
     </div>

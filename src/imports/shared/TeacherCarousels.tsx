@@ -81,9 +81,9 @@ export function DesktopTeacherCarousel({
   );
 }
 
-function MobileTeacherCard({ teacher }: { teacher: Teacher }) {
+function MobileTeacherCard({ teacher, column, row }: { teacher: Teacher; column: number; row: number }) {
   return (
-    <article className="content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-[167px]" data-name={teacher.name}>
+    <article className="content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-[167px]" data-name={teacher.name} style={{ gridColumn: column, gridRow: row }}>
       <div className="h-[179px] relative rounded-[32px] shrink-0 w-[167px]">
         <TeacherImage teacher={teacher} />
       </div>
@@ -115,16 +115,14 @@ function getOrderedTeachers(preferredRole?: TeacherRole) {
 
 export function MobileTeacherCarousel({ preferredRole }: { preferredRole?: TeacherRole }) {
   const orderedTeachers = getOrderedTeachers(preferredRole);
-  const firstRowSize = Math.ceil(orderedTeachers.length / 2);
-  const rows = [orderedTeachers.slice(0, firstRowSize), orderedTeachers.slice(firstRowSize)];
 
   return (
-    <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-[350px] site-carousel site-mobile-teachers-carousel" data-carousel="mobile-teachers" data-carousel-loop="true">
-      {rows.map((row, index) => (
-        <div className="content-stretch flex gap-[16px] items-start relative shrink-0 w-full" key={index}>
-          {row.map((teacher) => <MobileTeacherCard key={teacher.name} teacher={teacher} />)}
-        </div>
-      ))}
+    <div className="grid auto-cols-[167px] grid-rows-[auto_auto] gap-[16px] items-start relative shrink-0 w-[350px] site-carousel site-mobile-teachers-carousel" data-carousel="mobile-teachers" data-carousel-loop="true">
+      {orderedTeachers.map((teacher, index) => {
+        const group = Math.floor(index / 4);
+        const position = index % 4;
+        return <MobileTeacherCard key={teacher.name} teacher={teacher} column={group * 2 + position % 2 + 1} row={Math.floor(position / 2) + 1} />;
+      })}
     </div>
   );
 }

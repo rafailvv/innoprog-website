@@ -323,9 +323,8 @@ function Frame148() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start relative shrink-0 text-white uppercase w-[350px]">
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:SemiBold',sans-serif] font-semibold leading-[20px] pl-[2px] relative shrink-0 text-[16px] tracking-[0.48px] w-full">Курс</p>
-      <h1 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[0] relative shrink-0 text-[40px] w-full">
-        <span className="block leading-[43px]">{`ML `}</span>
-        <span className="block leading-[43px]">Engineering</span>
+      <h1 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[43px] relative shrink-0 text-[40px] w-full break-normal">
+        ML-инженер
       </h1>
     </div>
   );

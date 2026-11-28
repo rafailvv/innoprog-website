@@ -1,4 +1,5 @@
 export const scheduledCourseRoutes = [
+  "",
   "python-course",
   "data-science-course",
   "ml-engineer-course",

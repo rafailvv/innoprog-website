@@ -119,8 +119,9 @@ function schedulePage(html, route) {
 }
 
 for (const route of scheduledCourseRoutes) {
-  const prerender = new URL(`../.next/server/app/${route}.html`, import.meta.url);
-  const standalone = new URL(`../.next/standalone/.next/server/app/${route}.html`, import.meta.url);
+  const file = `${route || "index"}.html`;
+  const prerender = new URL(`../.next/server/app/${file}`, import.meta.url);
+  const standalone = new URL(`../.next/standalone/.next/server/app/${file}`, import.meta.url);
   const pages = [prerender, standalone];
   const [html, standaloneHtml] = await Promise.all(pages.map(page => readFile(page, "utf8")));
   if (html !== standaloneHtml) {

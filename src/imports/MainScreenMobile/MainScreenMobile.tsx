@@ -2506,7 +2506,7 @@ function Frame176() {
       <Frame172 />
       <Frame175 />
       <Frame180 />
-      <FreeTrialSection compact />
+      <FreeTrialSection compact durationPrefix="за" />
       <HomeFaqSection compact />
       <Frame182 />
     </div>
@@ -2547,24 +2547,26 @@ export default function Component({ beforeCourses }: { beforeCourses?: ReactNode
         <Frame145 />
         <Frame147 />
         <div className="absolute h-[410px] left-[-57px] top-[330px] w-[490px]" data-name="IMG_2949 1">
-          <picture className="contents">
+          <picture className="contents" data-course-first-paint="">
             <source type="image/avif" srcSet={HOME_HERO_AVIF} />
             <img alt="Студент ИННОПРОГ за ноутбуком" title="Студент ИННОПРОГ за ноутбуком" decoding="async" fetchPriority="high" loading="eager" className="absolute inset-0 max-w-none object-bottom object-cover pointer-events-none size-full" src={imgImg29491} />
           </picture>
         </div>
-        <button className="-translate-x-1/2 absolute left-1/2 site-mobile-hero-start-button top-[607px]" data-name="кнопки пд" type="button" data-application-open aria-haspopup="dialog">
-          <span className="block font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] text-white whitespace-nowrap">бесплатное занятие</span>
-          <span className="bg-white content-stretch flex items-center justify-center p-[12px] relative rounded-[40px] shrink-0 size-[36px]" data-name="Frame 40/Frame 707">
-            <span className="block relative shrink-0 size-[16px]">
-              <span className="block absolute inset-[-1.98%_-4.04%_-1.98%_0]">
-                <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 16.6457 16.6327">
-                  <path d={svgPaths.p2b850d80} stroke="var(--stroke-0, #9C78FF)" />
-                </svg>
+        <div className="absolute left-[20px] top-[574px] z-[5] flex w-[350px] flex-col gap-2">
+          <button className="site-mobile-hero-start-button" data-name="кнопки пд" type="button" data-application-open aria-haspopup="dialog">
+            <span className="block font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] text-white whitespace-nowrap">бесплатное занятие</span>
+            <span className="bg-white content-stretch flex items-center justify-center p-[12px] relative rounded-[40px] shrink-0 size-[36px]" data-name="Frame 40/Frame 707">
+              <span className="block relative shrink-0 size-[16px]">
+                <span className="block absolute inset-[-1.98%_-4.04%_-1.98%_0]">
+                  <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 16.6457 16.6327">
+                    <path d={svgPaths.p2b850d80} stroke="var(--stroke-0, #9C78FF)" />
+                  </svg>
+                </span>
               </span>
             </span>
-          </span>
-        </button>
-        <HomeCoursesLink compact />
+          </button>
+          <HomeCoursesLink compact />
+        </div>
       </div>
       <HomeSections beforeCourses={beforeCourses} />
     </div>

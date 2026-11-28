@@ -1,6 +1,6 @@
 import { PassThrough } from "node:stream";
 import React from "react";
-import { renderToPipeableStream, renderToStaticMarkup } from "react-dom/server";
+import { renderToPipeableStream } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { CHILD_COURSE_LINKS, STUDENT_STORIES_LINK } from "./courseNavigation";
@@ -37,8 +37,8 @@ describe("server-rendered navigation", () => {
     expect(shell?.querySelector(".site-loader")).not.toBeNull();
     expect(shell?.firstElementChild?.classList.contains("site-loader")).toBe(true);
   });
-  it.each(["home", "tariffs", "about", "reviews"] as const)("exposes children destinations on %s before JavaScript", (page) => {
-    const d = new DOMParser().parseFromString(renderToStaticMarkup(<App initialRoute={{ page }} />), "text/html");
+  it.each(["home", "tariffs", "about", "reviews"] as const)("exposes children destinations on %s before JavaScript", async (page) => {
+    const d = new DOMParser().parseFromString(await renderReadyHtml(<App initialRoute={{ page }} />), "text/html");
     for (const href of ["/children", ...CHILD_COURSE_LINKS.map(x => x.href)]) {
       expect(d.querySelector(`a[href="${href}"]`), href).not.toBeNull();
     }

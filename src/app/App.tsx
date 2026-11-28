@@ -53,7 +53,7 @@ import { EducationLicenseLink } from "./components/EducationLicenseLink";
 import { EDUCATION_DISCLOSURE_LABEL, LEGAL_LINKS } from "./legalLinks";
 
 const MainScreen = memo(dynamic(() => import("../imports/MainScreenDesktop/MainScreenDesktop")));
-const MainScreenMobile = memo(dynamic(() => import("../imports/MainScreenMobile/MainScreenMobile")));
+const MainScreenMobile = lazy(() => import("../imports/MainScreenMobile/MainScreenMobile"));
 
 const PythonCourseDesktop = memo(dynamic(() => import("../imports/PythonCourseDesktop/PythonCourseDesktop")));
 const PythonCourseMobile = lazy(() => import("../imports/PythonCourseMobile/PythonCourseMobile"));
@@ -4967,7 +4967,7 @@ export default function App({
     return () => observer.disconnect();
   }, [isStandaloneRoute, isMetrikaSelectorMode, viewport.scale]);
 
-  const waitsForFirstPaint = isAdultCourseRoute || activeReviewStory === "михаил";
+  const waitsForFirstPaint = !isStandaloneRoute || isAdultCourseRoute || activeReviewStory === "михаил";
   const courseShellRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (waitsForFirstPaint) courseShellRef.current?.setAttribute("data-course-hydrated", "");
