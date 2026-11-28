@@ -10,11 +10,11 @@ import { ArticleCard } from "../ArticleCard";
 import { BlogTrialBanner } from "../BlogTrialBanner";
 import styles from "../blog.module.css";
 
-const productAnalyticsMobileHero = {
-  slug: "produktovaya-analitika-metriki-ab-testy",
-  srcSet: "/blog/images/product-analytics-768.avif 768w, /blog/images/product-analytics-1200.avif 1200w",
-  sizes: "calc(100vw - 32px)",
+const mobileHeroBySlug: Partial<Record<string, string>> = {
+  "produktovaya-analitika-metriki-ab-testy": "/blog/images/product-analytics",
+  "python-ili-frontend": "/blog/images/python-developer",
 };
+const mobileHeroSizes = "calc(100vw - 32px)";
 
 // Unknown slugs must reach notFound(); Next 15's static-only fallback logs NoFallbackError.
 export const dynamicParams = true;
@@ -31,13 +31,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const path = `/blog/${article.slug}`;
   const related = BLOG_ARTICLES.filter((entry) => entry.slug !== article.slug);
   const trialAfterIndex = Math.max(0, Math.floor(article.sections.length / 2) - 1);
-  const mobileHero = article.slug === productAnalyticsMobileHero.slug ? productAnalyticsMobileHero : undefined;
+  const mobileHero = mobileHeroBySlug[article.slug];
+  const mobileHeroSrcSet = mobileHero
+    ? `${mobileHero}-768.avif 768w, ${mobileHero}-1200.avif 1200w`
+    : undefined;
   const hero = (
     <img src={article.hero.src} alt={article.hero.alt} width={article.hero.width} height={article.hero.height} fetchPriority="high" decoding="async" />
   );
-  return <BlogShell waitsForFirstPaint={Boolean(mobileHero)}>
-    {mobileHero && (
-      <link rel="preload" as="image" type="image/avif" imageSrcSet={mobileHero.srcSet} imageSizes={mobileHero.sizes} media="(width < 768px)" fetchPriority="high" />
+  return <BlogShell waitsForFirstPaint={Boolean(mobileHeroSrcSet)}>
+    {mobileHeroSrcSet && (
+      <link rel="preload" as="image" type="image/avif" imageSrcSet={mobileHeroSrcSet} imageSizes={mobileHeroSizes} media="(width < 768px)" fetchPriority="high" />
     )}
     <JsonLd data={articleJsonLd(article)} />
     <JsonLd data={articleFaqJsonLd(article)} />
@@ -52,9 +55,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className={styles.byline}>Редакция ИННОПРОГ, <time dateTime={article.publishedAt}>{articleDate(article.publishedAt)}</time>, ~{readingMinutes(article)} мин чтения</div>
       </header>
       <figure className={styles.articleHero}>
-        {mobileHero ? (
+        {mobileHeroSrcSet ? (
           <picture data-course-first-paint="">
-            <source type="image/avif" media="(width < 768px)" srcSet={mobileHero.srcSet} sizes={mobileHero.sizes} />
+            <source type="image/avif" media="(width < 768px)" srcSet={mobileHeroSrcSet} sizes={mobileHeroSizes} />
             {hero}
           </picture>
         ) : hero}

@@ -12,4 +12,5 @@ export const scheduledCourseRoutes = [
   "children/courses/game-development",
   "children/courses/informatics-exams",
   "blog/produktovaya-analitika-metriki-ab-testy",
+  "blog/python-ili-frontend",
 ];
