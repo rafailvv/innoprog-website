@@ -1,4 +1,4 @@
-import { mobileDeveloperMobileHeroAvifCandidates, mobileDeveloperMobileHeroSizes } from "../../imports/courseMobileHeroAssets";
+import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { mobileDeveloperDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
 import { getCourseFaqItems } from "../../imports/courseDirectionFaqData";
@@ -32,7 +32,7 @@ export const metadata = createPageMetadata({
 export default function MobileDeveloperCourseRoute() {
   return (
     <>
-      <link rel="preload" as="image" type="image/avif" imageSrcSet={mobileDeveloperMobileHeroAvifCandidates} imageSizes={mobileDeveloperMobileHeroSizes} media="(width < 768px)" fetchPriority="high" />
+      <AdultMobileCoursePreload course="mobileDeveloper" />
       <link rel="preload" as="image" href={mobileDeveloperDesktopHero} media="(min-width: 768px)" fetchPriority="high" />
       <JsonLd data={mobileDeveloperCourseJsonLd} />
       <JsonLd data={faqPageJsonLd(courseFaqItems, "/mobile-developer-course")} />

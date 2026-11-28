@@ -4,17 +4,12 @@ import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
-import { MobileCourseHero } from "../shared/MobileCourseHero";
 import { InlineLeadForm } from "../../app/components/InlineLeadForm";
 import { CourseReviewCard } from "../shared/CourseReviewCard";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import svgPaths from "../shared/adultCourseMobileSvgPaths";
 import { CourseSkillIcon, CourseSkillList } from "../shared/CourseSkillIcon";
 import { CourseTariffCards } from "../shared/CourseTariffCards";
-import imgJavaHero from "../shared/course-heroes/java-coffee-cup.delivery.webp";
-import imgJavaHeroCompact from "../shared/course-heroes/java-coffee-cup-420h.delivery.webp";
-import heroAvif from "../shared/course-heroes/java-coffee-cup.delivery.avif";
-import heroCompactAvif from "../shared/course-heroes/java-coffee-cup-420h.delivery.avif";
 import { LazyAutoplayVideo } from "../../app/components/LazyAutoplayVideo";
 const imgImage119 = "/videos/java-mentor-hd-v1.mp4";
 import imgBenefitCard1 from "../MainScreenDesktop/benefit-card1-figma.png";
@@ -336,24 +331,7 @@ function Frame148() {
 }
 
 function Frame237() {
-  return (
-    <AdultMobileCourseIntro
-      rating={<Frame269 />}
-      artwork={
-        <div className="absolute pointer-events-none h-[393px] left-[-201px] top-[42px] w-[607px] site-java-hero-image-wrap site-java-hero-image-wrap--mobile" data-name="Иллюстрация чашки Java">
-          <MobileCourseHero avifSrcSet={`${heroCompactAvif} 649w, ${heroAvif} 925w`}>
-            <img loading="eager" fetchPriority="high" decoding="async"
-              alt="Фиолетовая чашка с паром для курса Java-разработчик"
-              className="block h-full max-w-none object-contain pointer-events-none w-full"
-              src={imgJavaHero}
-              srcSet={`${imgJavaHeroCompact} 649w, ${imgJavaHero} 925w`}
-              sizes="155.641vw"
-            />
-          </MobileCourseHero>
-        </div>
-      }
-    />
-  );
+  return <AdultMobileCourseIntro course="java" rating={<Frame269 />} />;
 }
 
 function Frame238() {
@@ -614,8 +592,10 @@ function Group11() {
 function Frame183() {
   return (
     <div className="relative mx-auto flex w-[350px] flex-col items-start gap-[40px] pt-[120px] pb-[44px]">
-      <Frame238 />
-      <Frame182 />
+      <div className="flex w-full flex-col gap-[20px]">
+        <Frame238 />
+        <Frame182 />
+      </div>
       <Group11 />
     </div>
   );

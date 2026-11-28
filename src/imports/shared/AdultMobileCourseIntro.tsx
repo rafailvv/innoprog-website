@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { adultMobileCourseArtwork, adultMobileCourseHeroSizes } from "../courseMobileHeroAssets";
+import { MobileCourseHero } from "./MobileCourseHero";
+import type { AdultCourseOverviewKey } from "./adultCourseOverviewContent";
 
 function CourseLicense() {
   return (
@@ -53,21 +56,51 @@ function EnrollmentButton() {
   );
 }
 
-export function AdultMobileCourseIntro({ artwork, rating }: { artwork: ReactNode; rating: ReactNode }) {
+export function AdultMobileCoursePreload({ course }: { course: AdultCourseOverviewKey }) {
+  return (
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imageSrcSet={adultMobileCourseArtwork[course].avifSrcSet}
+      imageSizes={adultMobileCourseHeroSizes}
+      media="(width < 768px)"
+      fetchPriority="high"
+    />
+  );
+}
+
+export function AdultMobileCourseIntro({ course, rating }: { course: AdultCourseOverviewKey; rating: ReactNode }) {
+  const artwork = adultMobileCourseArtwork[course];
+  const decodeWithFirstPaint = course === "frontend" || course === "cpp";
   return (
     <div
-      className="relative flex min-h-[537px] w-[350px] flex-col justify-between gap-[20px] overflow-clip rounded-[32px] bg-[rgba(255,255,255,0.6)] p-[16px]"
+      className="relative flex min-h-[537px] w-[350px] flex-col justify-between gap-[12px] overflow-clip rounded-[32px] bg-[rgba(255,255,255,0.6)] p-[16px]"
       data-adult-mobile-course-intro
     >
-      {artwork}
-      <div className="relative flex w-full flex-col items-center gap-[12px]">
+      <div className="flex w-full flex-col items-center gap-[12px]">
         <CourseLicense />
         <div className="flex w-full flex-col gap-[12px]" data-adult-mobile-course-pills>
           <PlatformPill />
           <MentoringPill />
         </div>
       </div>
-      <div className="relative flex w-full flex-col items-center gap-[12px]">
+      <div
+        className="site-adult-mobile-course-artwork flex h-[235px] w-full shrink-0 items-center justify-center px-[20px] py-[4px]"
+        data-adult-mobile-course-artwork
+      >
+        <MobileCourseHero avifSrcSet={artwork.avifSrcSet}>
+          <img
+            src={artwork.fallback}
+            sizes={adultMobileCourseHeroSizes}
+            alt={artwork.alt}
+            loading="eager"
+            fetchPriority="high"
+            decoding={decodeWithFirstPaint ? "sync" : "async"}
+          />
+        </MobileCourseHero>
+      </div>
+      <div className="flex w-full flex-col items-center gap-[12px]">
         {rating}
         <EnrollmentButton />
       </div>

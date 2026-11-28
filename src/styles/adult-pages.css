@@ -2732,11 +2732,16 @@
   top: 0 !important;
 }
 
-.site-java-hero-image-wrap--mobile {
-  width: 430px !important;
-  height: auto !important;
-  left: -40px !important;
-  top: 88px !important;
+.site-adult-mobile-course-artwork {
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.58), transparent 72%);
+}
+
+.site-adult-mobile-course-artwork img {
+  display: block;
+  width: 227px;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .site-java-hero-image-wrap img {

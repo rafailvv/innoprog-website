@@ -1,7 +1,6 @@
 import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
-import { MobileCourseHero } from "../shared/MobileCourseHero";
 import { FreeCoursePromo } from "../shared/FreeCoursePromo";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
@@ -11,7 +10,6 @@ import { useState, type CSSProperties } from "react";
 import svgPaths from "../shared/adultCourseMobileSvgPaths";
 import { CourseSkillList } from "../shared/CourseSkillIcon";
 import { CourseTariffCards } from "../shared/CourseTariffCards";
-import { pythonMobileHero } from "../courseMobileHeroAssets";
 import { LazyAutoplayVideo } from "../../app/components/LazyAutoplayVideo";
 const imgImage119 = "/videos/python-mentor-hd-v2.mp4";
 import imgBenefitCard1 from "../MainScreenDesktop/benefit-card1-figma.png";
@@ -310,18 +308,7 @@ function Frame148() {
 }
 
 function Frame237() {
-  return (
-    <AdultMobileCourseIntro
-      rating={<Frame269 />}
-      artwork={
-        <div className="absolute pointer-events-none h-[393px] left-[-127px] top-[42px] w-[407px]" data-name="ChatGPT Image 30 апр. 2026 г., 11_32_21_Nero_AI_Image_Upscaler_Photo_Face_Nero_AI_Background_Remover_transparent 1">
-          <MobileCourseHero>
-            <img loading="eager" fetchPriority="high" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={pythonMobileHero} />
-          </MobileCourseHero>
-        </div>
-      }
-    />
-  );
+  return <AdultMobileCourseIntro course="python" rating={<Frame269 />} />;
 }
 
 function Frame238() {
@@ -582,8 +569,10 @@ function Group11() {
 function Frame183() {
   return (
     <div className="relative mx-auto flex w-[350px] flex-col items-start gap-[40px] pt-[120px] pb-[44px]">
-      <Frame238 />
-      <Frame182 />
+      <div className="flex w-full flex-col gap-[20px]">
+        <Frame238 />
+        <Frame182 />
+      </div>
       <Group11 />
     </div>
   );

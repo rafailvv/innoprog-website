@@ -4,7 +4,6 @@ import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
-import { MobileCourseHero } from "../shared/MobileCourseHero";
 import { InlineLeadForm } from "../../app/components/InlineLeadForm";
 import { CourseReviewCard } from "../shared/CourseReviewCard";
 import { FreeCoursePromo } from "../shared/FreeCoursePromo";
@@ -12,9 +11,6 @@ import { useState, type CSSProperties, type ReactNode } from "react";
 import svgPaths from "../shared/adultCourseMobileSvgPaths";
 import { CourseSkillList } from "../shared/CourseSkillIcon";
 import { CourseTariffCards } from "../shared/CourseTariffCards";
-import imgMlEngineerHero from "../shared/course-heroes/ml-neural-network.delivery.webp";
-import imgMlEngineerHeroCompact from "../shared/course-heroes/ml-neural-network-420h.delivery.webp";
-import { mlEngineerMobileHeroAvifCandidates, mlEngineerMobileHeroSizes } from "../courseMobileHeroAssets";
 import { LazyAutoplayVideo } from "../../app/components/LazyAutoplayVideo";
 const imgImage119 = "/videos/personal-mentor-hq.mp4";
 import imgBenefitCard1 from "../MainScreenDesktop/benefit-card1-figma.png";
@@ -336,24 +332,7 @@ function Frame148() {
 }
 
 function Frame237() {
-  return (
-    <AdultMobileCourseIntro
-      rating={<Frame269 />}
-      artwork={
-        <div className="absolute pointer-events-none h-[393px] left-[-100px] top-[42px] w-[673px]" data-name="Иллюстрация нейронной сети">
-          <MobileCourseHero avifSrcSet={mlEngineerMobileHeroAvifCandidates}>
-            <img loading="eager" fetchPriority="high" decoding="async"
-              alt="Объёмная схема нейронной сети"
-              className="block brightness-[1.35] h-full hue-rotate-[8deg] max-w-none object-contain pointer-events-none saturate-[1.65] w-full"
-              src={imgMlEngineerHero}
-              srcSet={`${imgMlEngineerHeroCompact} 719w, ${imgMlEngineerHero} 1025w`}
-              sizes={mlEngineerMobileHeroSizes}
-            />
-          </MobileCourseHero>
-        </div>
-      }
-    />
-  );
+  return <AdultMobileCourseIntro course="mlEngineer" rating={<Frame269 />} />;
 }
 
 function Frame238() {
@@ -614,8 +593,10 @@ function Group11() {
 function Frame183() {
   return (
     <div className="relative mx-auto flex w-[350px] flex-col items-start gap-[40px] pt-[120px] pb-[44px]">
-      <Frame238 />
-      <Frame182 />
+      <div className="flex w-full flex-col gap-[20px]">
+        <Frame238 />
+        <Frame182 />
+      </div>
       <Group11 />
     </div>
   );

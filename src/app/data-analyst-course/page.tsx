@@ -1,4 +1,4 @@
-import { dataAnalystMobileHeroAvifCandidates, dataAnalystMobileHeroSizes } from "../../imports/courseMobileHeroAssets";
+import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { dataAnalystDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
 import { getCourseFaqItems } from "../../imports/courseDirectionFaqData";
@@ -32,7 +32,7 @@ export const metadata = createPageMetadata({
 export default function DataAnalystCourseRoute() {
   return (
     <>
-      <link rel="preload" as="image" type="image/avif" imageSrcSet={dataAnalystMobileHeroAvifCandidates} imageSizes={dataAnalystMobileHeroSizes} media="(width < 768px)" fetchPriority="high" />
+      <AdultMobileCoursePreload course="dataAnalyst" />
       <link rel="preload" as="image" href={dataAnalystDesktopHero} media="(min-width: 768px)" fetchPriority="high" />
       <JsonLd data={dataAnalystCourseJsonLd} />
       <JsonLd data={faqPageJsonLd(courseFaqItems, "/data-analyst-course")} />

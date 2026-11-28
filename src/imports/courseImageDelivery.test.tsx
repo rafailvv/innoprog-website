@@ -59,11 +59,10 @@ describe("course image delivery", () => {
       const picture = prioritized[0].closest("picture");
       const desktopFallback = picture?.querySelector('source[media="(min-width: 768px)"]');
       expect(desktopFallback?.getAttribute("srcset")).toMatch(/^data:image\/gif;base64,/);
-      if (!path.includes("Python")) {
-        const avif = picture?.querySelector('source[type="image/avif"]');
-        expect(avif?.getAttribute("srcset")).toContain(".avif ");
-        expect(avif?.getAttribute("sizes")).toBe(prioritized[0].getAttribute("sizes"));
-      }
+      const avif = picture?.querySelector('source[type="image/avif"]');
+      expect(avif?.getAttribute("srcset")).toContain(".avif ");
+      expect(avif?.getAttribute("sizes")).toBe(prioritized[0].getAttribute("sizes"));
+      expect(picture?.closest("[data-adult-mobile-course-artwork]")).not.toBeNull();
     }
 
     const projects = [...document.querySelectorAll(".site-course-project-visual img, .site-course-mobile-project-visual img")];
@@ -81,7 +80,8 @@ describe("course image delivery", () => {
       expect(image.getAttribute("fetchPriority")).not.toBe("high");
     }
     if (path.includes("DataScience")) {
-      expect(prioritized[0].getAttribute("src")).toContain("data-science-hero-2x.delivery.webp");
+      const asset = path.includes("Mobile") ? "data-science-800.webp" : "data-science-hero-2x.delivery.webp";
+      expect(prioritized[0].getAttribute("src")).toContain(asset);
     }
   });
 });

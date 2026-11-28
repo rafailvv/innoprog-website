@@ -4,16 +4,12 @@ import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
-import { MobileCourseHero } from "../shared/MobileCourseHero";
 import { InlineLeadForm } from "../../app/components/InlineLeadForm";
 import { CourseReviewCard } from "../shared/CourseReviewCard";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import svgPaths from "../shared/adultCourseMobileSvgPaths";
 import { CourseSkillIcon, CourseSkillList } from "../shared/CourseSkillIcon";
 import { CourseTariffCards } from "../shared/CourseTariffCards";
-import imgCppHero from "../shared/course-heroes/cpp-processor.delivery.webp";
-import imgCppHeroCompact from "../shared/course-heroes/cpp-processor-420h.delivery.webp";
-import { cppMobileHeroAvifCandidates, cppMobileHeroSizes } from "../courseMobileHeroAssets";
 import { LazyAutoplayVideo } from "../../app/components/LazyAutoplayVideo";
 const imgImage119 = "/videos/cpp-mentor.mp4";
 import imgBenefitCard1 from "../MainScreenDesktop/benefit-card1-figma.png";
@@ -335,24 +331,7 @@ function Frame148() {
 }
 
 function Frame237() {
-  return (
-    <AdultMobileCourseIntro
-      rating={<Frame269 />}
-      artwork={
-        <div className="absolute pointer-events-none h-[393px] left-[-109px] top-[42px] w-[597px]" data-name="Иллюстрация процессора C++">
-          <MobileCourseHero avifSrcSet={cppMobileHeroAvifCandidates}>
-            <img loading="eager" fetchPriority="high" decoding="sync"
-              alt="Процессор с символом языка программирования C++"
-              className="block h-full max-w-none object-contain pointer-events-none w-full"
-              src={imgCppHero}
-              srcSet={`${imgCppHeroCompact} 637w, ${imgCppHero} 909w`}
-              sizes={cppMobileHeroSizes}
-            />
-          </MobileCourseHero>
-        </div>
-      }
-    />
-  );
+  return <AdultMobileCourseIntro course="cpp" rating={<Frame269 />} />;
 }
 
 function Frame238() {
@@ -613,8 +592,10 @@ function Group11() {
 function Frame183() {
   return (
     <div className="relative mx-auto flex w-[350px] flex-col items-start gap-[40px] pt-[120px] pb-[44px]">
-      <Frame238 />
-      <Frame182 />
+      <div className="flex w-full flex-col gap-[20px]">
+        <Frame238 />
+        <Frame182 />
+      </div>
       <Group11 />
     </div>
   );

@@ -1,3 +1,4 @@
+import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { unrealEngineDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
 import { getCourseFaqItems } from "../../imports/courseDirectionFaqData";
@@ -31,6 +32,7 @@ export const metadata = createPageMetadata({
 export default function UnrealEngineCourseRoute() {
   return (
     <>
+      <AdultMobileCoursePreload course="unrealEngine" />
       <link rel="preload" as="image" href={unrealEngineDesktopHero} media="(min-width: 768px)" fetchPriority="high" />
       <JsonLd data={unrealEngineCourseJsonLd} />
       <JsonLd data={faqPageJsonLd(courseFaqItems, "/unreal-engine-course")} />
