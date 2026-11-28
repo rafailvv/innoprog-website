@@ -1,3 +1,4 @@
+import { cppMobileHeroAvifCandidates, cppMobileHeroSizes } from "../../imports/courseMobileHeroAssets";
 import { cppDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
 import { getCourseFaqItems } from "../../imports/courseDirectionFaqData";
@@ -31,6 +32,7 @@ export const metadata = createPageMetadata({
 export default function CppCourseRoute() {
   return (
     <>
+      <link rel="preload" as="image" type="image/avif" imageSrcSet={cppMobileHeroAvifCandidates} imageSizes={cppMobileHeroSizes} media="(width < 768px)" fetchPriority="high" />
       <link rel="preload" as="image" href={cppDesktopHero} media="(min-width: 768px)" fetchPriority="high" />
       <JsonLd data={cppCourseJsonLd} />
       <JsonLd data={faqPageJsonLd(courseFaqItems, "/cpp-developer-course")} />

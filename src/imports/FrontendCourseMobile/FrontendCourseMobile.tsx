@@ -1,3 +1,4 @@
+import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
@@ -11,8 +12,7 @@ import { CourseSkillIcon, CourseSkillList } from "../shared/CourseSkillIcon";
 import { CourseTariffCards } from "../shared/CourseTariffCards";
 import imgFrontendHero from "../shared/course-heroes/frontend-code-window.delivery.webp";
 import imgFrontendHeroCompact from "../shared/course-heroes/frontend-code-window-420h.delivery.webp";
-import heroAvif from "../shared/course-heroes/frontend-code-window.delivery.avif";
-import heroCompactAvif from "../shared/course-heroes/frontend-code-window-420h.delivery.avif";
+import { frontendMobileHeroAvifCandidates, frontendMobileHeroSizes } from "../courseMobileHeroAssets";
 import { LazyAutoplayVideo } from "../../app/components/LazyAutoplayVideo";
 const imgImage119 = "/videos/frontend-mentor-hd-v2.mp4";
 import imgBenefitCard1 from "../MainScreenDesktop/benefit-card1-figma.png";
@@ -183,10 +183,10 @@ function scrollCourseCarousel(id: string, direction: number) {
   }
 
   const isCenterAligned = carousel.dataset.carouselAlign === "center";
-  const isMobileFullBleedCarousel = carousel.classList.contains("site-course-projects-carousel")
-    || carousel.classList.contains("site-course-reviews-carousel");
-  const paddingLeft = Number.parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
-  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2 : 0;
+  const isReviewCarousel = carousel.classList.contains("site-course-reviews-carousel");
+  const paddingLeft = getCarouselStartInset(carousel);
+  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2
+    : carousel.classList.contains("site-course-projects-carousel") ? paddingLeft : 0;
   const activeIndex = items.reduce((nearestIndex, item, index) => {
     const itemAnchor = isCenterAligned
       ? item.offsetLeft + (item.offsetWidth / 2) - carousel.scrollLeft
@@ -216,7 +216,7 @@ function scrollCourseCarousel(id: string, direction: number) {
     ? item.offsetLeft - ((carousel.clientWidth - item.offsetWidth) / 2)
     : targetIndex === 0
       ? item.offsetLeft - paddingLeft
-      : item.offsetLeft - (isMobileFullBleedCarousel ? 0 : paddingLeft);
+      : item.offsetLeft - (isReviewCarousel ? 0 : paddingLeft);
 
   carousel.scrollTo({
     left: Math.max(0, Math.min(maxScrollLeft, targetLeft)),
@@ -322,13 +322,13 @@ function Frame237() {
   return (
     <div className="bg-[rgba(255,255,255,0.6)] col-1 content-stretch flex flex-col h-[537px] items-end justify-between ml-0 mt-0 overflow-clip p-[24px] relative rounded-[40px] row-1 w-[350px]">
       <div className="absolute h-[393px] left-[-172px] top-[72px] w-[551px]" data-name="Иллюстрация окна с кодом" style={{ mixBlendMode: "color-burn" }}>
-        <MobileCourseHero avifSrcSet={`${heroCompactAvif} 589w, ${heroAvif} 840w`}>
+        <MobileCourseHero avifSrcSet={frontendMobileHeroAvifCandidates}>
           <img loading="eager" fetchPriority="high" decoding="async"
             alt="Окно браузера с символом программного кода"
             className="block contrast-[1.06] h-full max-w-none object-contain pointer-events-none saturate-[1.45] w-full"
             src={imgFrontendHero}
             srcSet={`${imgFrontendHeroCompact} 589w, ${imgFrontendHero} 840w`}
-            sizes="141.282vw"
+            sizes={frontendMobileHeroSizes}
           />
         </MobileCourseHero>
       </div>

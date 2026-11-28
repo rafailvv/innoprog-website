@@ -11,3 +11,11 @@ export function getVisibleCarouselCenter(element: HTMLElement, viewportWidth: nu
     ? ((left + right) / 2 - rect.left) / getRenderedScale(element)
     : element.clientWidth / 2;
 }
+
+export function getCarouselStartInset(carousel: HTMLElement) {
+  const style = window.getComputedStyle(carousel);
+  const inset = carousel.classList.contains("site-course-projects-carousel")
+    ? style.getPropertyValue("--projects-edge-inset")
+    : style.paddingLeft;
+  return Number.parseFloat(inset) || 0;
+}

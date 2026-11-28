@@ -32,11 +32,10 @@ describe("course pages remain interactive after SEO changes", () => {
     const decks = container.querySelectorAll("[data-course-tariff-cards]");
     expect(decks).toHaveLength(1);
     const cards = [...decks[0].querySelectorAll("[data-tariff-card]")];
-    expect(cards.map((card) => card.querySelector("[data-tariff-monthly]")?.textContent?.replace(/\s+/g, " "))).toEqual([
-      "7 990 р./мес.",
-      "14 390 р./мес.",
-      "18 890 р./мес.",
-    ]);
+    const currency = name.endsWith("Mobile.tsx") ? "руб." : "р.";
+    expect(cards.map((card) => card.querySelector("[data-tariff-monthly]")?.textContent?.replace(/\s+/g, " "))).toEqual(
+      ["7 990", "14 390", "18 890"].map((price) => `${price} ${currency}/мес.`),
+    );
     cards.forEach((card, index) => {
       const interviews = [...card.querySelectorAll("li")].filter((row) => row.textContent?.includes("собеседован"));
       expect(interviews).toHaveLength(1);

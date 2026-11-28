@@ -1,3 +1,4 @@
+import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
@@ -11,8 +12,7 @@ import { CourseSkillIcon, CourseSkillList } from "../shared/CourseSkillIcon";
 import { CourseTariffCards } from "../shared/CourseTariffCards";
 import imgMobileDeveloperHero from "../shared/course-heroes/mobile-developer-phone.delivery.webp";
 import imgMobileDeveloperHeroCompact from "../shared/course-heroes/mobile-developer-phone-420h.delivery.webp";
-import heroAvif from "../shared/course-heroes/mobile-developer-phone.delivery.avif";
-import heroCompactAvif from "../shared/course-heroes/mobile-developer-phone-420h.delivery.avif";
+import { mobileDeveloperMobileHeroAvifCandidates, mobileDeveloperMobileHeroSizes } from "../courseMobileHeroAssets";
 import { LazyAutoplayVideo } from "../../app/components/LazyAutoplayVideo";
 const imgImage119 = "/videos/flutter-mentor-hd-v1.mp4";
 import imgBenefitCard1 from "../MainScreenDesktop/benefit-card1-figma.png";
@@ -198,10 +198,10 @@ function scrollCourseCarousel(id: string, direction: number) {
   }
 
   const isCenterAligned = carousel.dataset.carouselAlign === "center";
-  const isMobileFullBleedCarousel = carousel.classList.contains("site-course-projects-carousel")
-    || carousel.classList.contains("site-course-reviews-carousel");
-  const paddingLeft = Number.parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
-  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2 : 0;
+  const isReviewCarousel = carousel.classList.contains("site-course-reviews-carousel");
+  const paddingLeft = getCarouselStartInset(carousel);
+  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2
+    : carousel.classList.contains("site-course-projects-carousel") ? paddingLeft : 0;
   const activeIndex = items.reduce((nearestIndex, item, index) => {
     const itemAnchor = isCenterAligned
       ? item.offsetLeft + (item.offsetWidth / 2) - carousel.scrollLeft
@@ -231,7 +231,7 @@ function scrollCourseCarousel(id: string, direction: number) {
     ? item.offsetLeft - ((carousel.clientWidth - item.offsetWidth) / 2)
     : targetIndex === 0
       ? item.offsetLeft - paddingLeft
-      : item.offsetLeft - (isMobileFullBleedCarousel ? 0 : paddingLeft);
+      : item.offsetLeft - (isReviewCarousel ? 0 : paddingLeft);
 
   carousel.scrollTo({
     left: Math.max(0, Math.min(maxScrollLeft, targetLeft)),
@@ -337,13 +337,13 @@ function Frame237() {
   return (
     <div className="bg-[rgba(255,255,255,0.6)] col-1 content-stretch flex flex-col h-[537px] items-end justify-between ml-0 mt-0 overflow-clip p-[24px] relative rounded-[40px] row-1 w-[350px]">
       <div className="absolute h-[393px] left-[-149px] top-[72px] w-[840px]" data-name="Иллюстрация мобильного приложения">
-        <MobileCourseHero avifSrcSet={`${heroCompactAvif} 897w, ${heroAvif} 1280w`}>
+        <MobileCourseHero avifSrcSet={mobileDeveloperMobileHeroAvifCandidates}>
           <img loading="eager" fetchPriority="high" decoding="async"
             alt="Смартфон для разработки мобильных приложений"
             className="block h-full max-w-none object-contain pointer-events-none w-full"
             src={imgMobileDeveloperHero}
             srcSet={`${imgMobileDeveloperHeroCompact} 897w, ${imgMobileDeveloperHero} 1280w`}
-            sizes="215.385vw"
+            sizes={mobileDeveloperMobileHeroSizes}
           />
         </MobileCourseHero>
       </div>

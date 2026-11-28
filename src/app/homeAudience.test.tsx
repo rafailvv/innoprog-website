@@ -19,7 +19,6 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 describe("home audience section", () => {
   it.each([
-    ["desktop home page", <HomePage />],
     ["mobile home layout", <MainScreenMobile beforeCourses={<HomeAudience />} />],
   ])("shows four audience groups before the catalog in %s", (_layout, page) => {
     const document = new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
@@ -33,6 +32,12 @@ describe("home audience section", () => {
       "/free-courses", "/python-course", "/frontend-developer-course",
       "/data-analyst-course", "/data-science-course", "/ml-engineer-course", "/children",
     ]);
+  });
+
+  it("keeps the audience section hidden on the published home page", () => {
+    const document = new DOMParser().parseFromString(renderToStaticMarkup(<HomePage />), "text/html");
+    expect(document.getElementById("komu-podoydet")).toBeNull();
+    expect(document.getElementById("courses")).not.toBeNull();
   });
 
   it("keeps the canonical home page indexable and only lists it in the sitemap", async () => {

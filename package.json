@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "next build && node scripts/schedule-data-science-hydration.mjs",
+    "build": "next build && node scripts/schedule-course-hydration.mjs",
     "dev": "next dev",
     "start": "next start",
     "test:proxy": "node scripts/test-proxy-contracts.mjs",

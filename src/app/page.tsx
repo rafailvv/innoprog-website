@@ -1,5 +1,4 @@
 import App from "./App";
-import { HomeAudience } from "./components/HomeAudience";
 import { HOME_BACKGROUND_IMAGE, HOME_HERO_AVIF } from "./homeCriticalAssets";
 import {
   JsonLd,
@@ -40,7 +39,7 @@ export default function HomePage() {
         })}
       />
       <JsonLd data={breadcrumbJsonLd([{ name: "Главная", path: "/" }])} />
-      <App initialRoute={{ page: "home" }} homeBeforeCourses={<HomeAudience />} />
+      <App initialRoute={{ page: "home" }} />
     </>
   );
 }

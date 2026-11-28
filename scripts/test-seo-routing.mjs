@@ -1,3 +1,4 @@
+import { scheduledCourseRoutes } from "./scheduled-course-routes.mjs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -48,10 +49,12 @@ function readDocument(html) {
 
 try {
   if (!baseUrl) {
-    const prerender = ".next/server/app/data-science-course.html";
-    const standalone = ".next/standalone/.next/server/app/data-science-course.html";
-    assert.equal(await readFile(standalone, "utf8"), await readFile(prerender, "utf8"),
-      "Data Science: checked and shipped prerenders must match");
+    for (const route of scheduledCourseRoutes) {
+      const prerender = `.next/server/app/${route}.html`;
+      const standalone = `.next/standalone/.next/server/app/${route}.html`;
+      assert.equal(await readFile(standalone, "utf8"), await readFile(prerender, "utf8"),
+        `${route}: checked and shipped prerenders must match`);
+    }
     const socket = createServer();
     socket.listen(0, "127.0.0.1");
     await once(socket, "listening");
@@ -157,12 +160,19 @@ try {
         const stylesheets = [...document.querySelectorAll('link[rel="stylesheet"]')]
           .map((link) => new URL(link.getAttribute("href"), url).pathname);
         assert.equal(new Set(stylesheets).size, stylesheets.length, "Data Science: duplicate initial stylesheets");
-        assert.ok(document.querySelector('main img[data-course-first-paint][fetchpriority="high"]'),
-          "Data Science: mobile hero must be present before hydration");
+      }
+      if (scheduledCourseRoutes.includes(route.slice(1))) {
+        const heroSource = document.querySelector('main picture[data-course-first-paint] source[type="image/avif"]');
+        const preload = document.querySelector('link[rel="preload"][as="image"][type="image/avif"][media="(width < 768px)"]');
+        assert.ok(document.querySelector('main picture[data-course-first-paint] img[fetchpriority="high"]'),
+          `${route}: mobile hero must be present before hydration`);
+        assert.ok(heroSource && preload, `${route}: mobile AVIF must be preloaded`);
+        assert.equal(preload.getAttribute("imagesrcset"), heroSource.getAttribute("srcset"), route);
+        assert.equal(preload.getAttribute("imagesizes"), heroSource.getAttribute("sizes"), route);
         assert.match(html, /<script[^>]*data-next-src="\/_next\/static\/chunks\//,
-          "Data Science: Next bootstrap is scheduled behind the first paint");
+          `${route}: Next bootstrap is scheduled behind the first paint`);
         assert.doesNotMatch(html, /<script[^>]*\ssrc="\/_next\/static\/chunks\/[^"]+"[^>]*\sasync/,
-          "Data Science: initial HTML must not start hydration chunks");
+          `${route}: initial HTML must not start hydration chunks`);
       }
       const ids = [...document.querySelectorAll("[id]")].map(node => node.id);
       assert.equal(new Set(ids).size, ids.length, `${route}: duplicate DOM IDs`);

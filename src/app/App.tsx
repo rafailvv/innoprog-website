@@ -2,7 +2,7 @@
 import { LeadModal } from "./components/LeadModal";
 import { getLeadPayload, isLeadPayloadValid, sendLeadApplication, type LeadPayload } from "./leadApplication";
 import "../styles/adult-pages.css";
-import { getRenderedScale, getVisibleCarouselCenter } from "./canvasGeometry";
+import { getCarouselStartInset, getRenderedScale, getVisibleCarouselCenter } from "./canvasGeometry";
 
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
@@ -629,7 +629,7 @@ function scrollCarousel(id: string, direction: number) {
   }
 
   const isCenterAligned = carousel.dataset.carouselAlign === "center";
-  const paddingLeft = Number.parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
+  const paddingLeft = getCarouselStartInset(carousel);
   const activeAnchor = isCenterAligned ? getVisibleCarouselAnchor(carousel) : paddingLeft;
   const reviewsActiveIndex = carousel.dataset.carousel === "reviews"
     ? items.findIndex((item) => item.dataset.active === "true")
@@ -688,7 +688,7 @@ function scrollCarouselTo(id: string, index: number) {
     return;
   }
 
-  const paddingLeft = Number.parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
+  const paddingLeft = getCarouselStartInset(carousel);
   const isCenterAligned = carousel.dataset.carouselAlign === "center";
   const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
   const targetLeft = isCenterAligned
@@ -3852,7 +3852,7 @@ export default function App({
       const items = getCarouselItems(carousel);
       let activeIndex = 0;
       let nearestDistance = Number.POSITIVE_INFINITY;
-      const paddingLeft = Number.parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
+      const paddingLeft = getCarouselStartInset(carousel);
       const isCenterAligned = carousel.dataset.carouselAlign === "center";
       const activeAnchor = isCenterAligned ? getVisibleCarouselAnchor(carousel) : 0;
 
@@ -4946,8 +4946,14 @@ export default function App({
     return () => observer.disconnect();
   }, [isStandaloneRoute, isMetrikaSelectorMode, viewport.scale]);
 
+  const courseShellRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (isAdultCourseRoute) courseShellRef.current?.setAttribute("data-course-hydrated", "");
+  }, [isAdultCourseRoute]);
+
   return (
     <main
+      ref={courseShellRef}
       aria-busy={!isReady || isPageTransitionLoading}
       className={[
         "site-shell",

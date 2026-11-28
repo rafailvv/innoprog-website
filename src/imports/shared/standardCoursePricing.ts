@@ -1,10 +1,14 @@
 const rubleNumber = new Intl.NumberFormat("ru-RU");
 
 function monthlyTariff(price: number, originalPrice: number, discount: number) {
+  const formattedPrice = rubleNumber.format(price);
+  const formattedOriginalPrice = rubleNumber.format(originalPrice);
   return {
     price,
-    priceLabel: `${rubleNumber.format(price)} р./мес.`,
-    originalPriceLabel: `${rubleNumber.format(originalPrice)} р./мес.`,
+    priceLabel: `${formattedPrice} р./мес.`,
+    originalPriceLabel: `${formattedOriginalPrice} р./мес.`,
+    compactPriceLabel: `${formattedPrice} руб./мес.`,
+    compactOriginalPriceLabel: `${formattedOriginalPrice} руб./мес.`,
     discount,
   };
 }

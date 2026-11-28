@@ -1626,15 +1626,21 @@ button[data-name="кнопки пд"] *,
   scroll-snap-align: start;
 }
 
+.site-course-projects-carousel > :first-child {
+  margin-inline-start: var(--projects-edge-inset, 0px);
+}
+
+.site-course-projects-carousel > :last-child {
+  margin-inline-end: var(--projects-edge-inset, 0px);
+}
+
 .site-shell--python-course-route:not(.site-shell--mobile) .site-course-projects-carousel {
+  --projects-edge-inset: 80px;
   width: 1440px !important;
   max-width: none;
-  margin-left: 0;
-  margin-right: 0;
-  padding-right: 80px;
-  padding-left: 80px;
-  scroll-padding-left: 80px;
-  scroll-padding-right: 80px;
+  margin-inline: 0;
+  padding-inline: 0;
+  scroll-padding-inline: var(--projects-edge-inset);
 }
 
 .site-shell--python-course-route:not(.site-shell--mobile) .site-course-reviews-carousel {
@@ -1653,14 +1659,12 @@ button[data-name="кнопки пд"] *,
 }
 
 .site-shell--mobile .site-course-projects-carousel {
-  width: 100% !important;
+  --projects-edge-inset: 20px;
+  width: calc(100% + 2 * var(--projects-edge-inset)) !important;
   max-width: none;
-  margin-left: 0;
-  margin-right: 0;
-  padding-right: 0;
-  padding-left: 0;
-  scroll-padding-left: 0;
-  scroll-padding-right: 0;
+  margin-inline: calc(-1 * var(--projects-edge-inset));
+  padding-inline: 0;
+  scroll-padding-inline: var(--projects-edge-inset);
   overscroll-behavior: auto;
   touch-action: pan-x pan-y;
   scroll-behavior: auto;

@@ -1,3 +1,4 @@
+import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { DesktopCourseLeadSection } from "../../app/components/DesktopCourseLeadSection";
 import { FreeCoursePromo } from "../shared/FreeCoursePromo";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
@@ -115,7 +116,7 @@ function scrollCourseCarousel(id: string, direction: number) {
   }
 
   const isCenterAligned = carousel.dataset.carouselAlign === "center";
-  const paddingLeft = Number.parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
+  const paddingLeft = getCarouselStartInset(carousel);
   const activeAnchor = isCenterAligned ? carousel.clientWidth / 2 : paddingLeft;
   const activeIndex = items.reduce((nearestIndex, item, index) => {
     const itemAnchor = isCenterAligned

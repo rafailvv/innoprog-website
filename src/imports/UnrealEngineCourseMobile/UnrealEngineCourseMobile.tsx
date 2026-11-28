@@ -1,3 +1,4 @@
+import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
@@ -144,10 +145,10 @@ function scrollCourseCarousel(id: string, direction: number) {
   }
 
   const isCenterAligned = carousel.dataset.carouselAlign === "center";
-  const isMobileFullBleedCarousel = carousel.classList.contains("site-course-projects-carousel")
-    || carousel.classList.contains("site-course-reviews-carousel");
-  const paddingLeft = Number.parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
-  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2 : 0;
+  const isReviewCarousel = carousel.classList.contains("site-course-reviews-carousel");
+  const paddingLeft = getCarouselStartInset(carousel);
+  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2
+    : carousel.classList.contains("site-course-projects-carousel") ? paddingLeft : 0;
   const activeIndex = items.reduce((nearestIndex, item, index) => {
     const itemAnchor = isCenterAligned
       ? item.offsetLeft + (item.offsetWidth / 2) - carousel.scrollLeft
@@ -177,7 +178,7 @@ function scrollCourseCarousel(id: string, direction: number) {
     ? item.offsetLeft - ((carousel.clientWidth - item.offsetWidth) / 2)
     : targetIndex === 0
       ? item.offsetLeft - paddingLeft
-      : item.offsetLeft - (isMobileFullBleedCarousel ? 0 : paddingLeft);
+      : item.offsetLeft - (isReviewCarousel ? 0 : paddingLeft);
 
   carousel.scrollTo({
     left: Math.max(0, Math.min(maxScrollLeft, targetLeft)),

@@ -11,7 +11,7 @@ export function MobileCourseHero({
 }) {
   // Desktop clients replace the mobile SSR tree. Skip fetching its hero.
   return (
-    <picture className="contents">
+    <picture data-course-first-paint="" className="contents">
       <source media="(min-width: 768px)" srcSet={TRANSPARENT_PIXEL} />
       {avifSrcSet && <source type="image/avif" srcSet={avifSrcSet} sizes={children.props.sizes} />}
       {children}

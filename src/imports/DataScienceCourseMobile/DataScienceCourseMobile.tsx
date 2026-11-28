@@ -1,3 +1,4 @@
+import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
@@ -174,10 +175,10 @@ function scrollCourseCarousel(id: string, direction: number) {
   }
 
   const isCenterAligned = carousel.dataset.carouselAlign === "center";
-  const isMobileFullBleedCarousel = carousel.classList.contains("site-course-projects-carousel")
-    || carousel.classList.contains("site-course-reviews-carousel");
-  const paddingLeft = Number.parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
-  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2 : 0;
+  const isReviewCarousel = carousel.classList.contains("site-course-reviews-carousel");
+  const paddingLeft = getCarouselStartInset(carousel);
+  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2
+    : carousel.classList.contains("site-course-projects-carousel") ? paddingLeft : 0;
   const activeIndex = items.reduce((nearestIndex, item, index) => {
     const itemAnchor = isCenterAligned
       ? item.offsetLeft + (item.offsetWidth / 2) - carousel.scrollLeft
@@ -207,7 +208,7 @@ function scrollCourseCarousel(id: string, direction: number) {
     ? item.offsetLeft - ((carousel.clientWidth - item.offsetWidth) / 2)
     : targetIndex === 0
       ? item.offsetLeft - paddingLeft
-      : item.offsetLeft - (isMobileFullBleedCarousel ? 0 : paddingLeft);
+      : item.offsetLeft - (isReviewCarousel ? 0 : paddingLeft);
 
   carousel.scrollTo({
     left: Math.max(0, Math.min(maxScrollLeft, targetLeft)),
@@ -313,7 +314,7 @@ function Frame237() {
     <div className="bg-[rgba(255,255,255,0.6)] col-1 content-stretch flex flex-col h-[537px] items-end justify-between ml-0 mt-0 overflow-clip p-[24px] relative rounded-[40px] row-1 w-[350px]">
       <div className="absolute h-[393px] left-[-127px] top-[72px] w-[407px]" data-name="ChatGPT Image 30 апр. 2026 г., 11_32_21_Nero_AI_Image_Upscaler_Photo_Face_Nero_AI_Background_Remover_transparent 1">
         <MobileCourseHero avifSrcSet={dataScienceMobileHeroAvifCandidates}>
-          <img data-course-first-paint="" loading="eager" fetchPriority="high" decoding="async" alt="Курс Data Science в ИННОПРОГ" title="Курс Data Science в ИННОПРОГ" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgDataScienceHero} srcSet={`${imgDataScienceHero480} 480w, ${imgDataScienceHero840} 840w, ${imgDataScienceHero} 1680w`} sizes={dataScienceMobileHeroSizes} />
+          <img loading="eager" fetchPriority="high" decoding="async" alt="Курс Data Science в ИННОПРОГ" title="Курс Data Science в ИННОПРОГ" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgDataScienceHero} srcSet={`${imgDataScienceHero480} 480w, ${imgDataScienceHero840} 840w, ${imgDataScienceHero} 1680w`} sizes={dataScienceMobileHeroSizes} />
         </MobileCourseHero>
       </div>
     </div>

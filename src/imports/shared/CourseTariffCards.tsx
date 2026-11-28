@@ -60,12 +60,12 @@ export function CourseTariffCards({ compact = false }: { compact?: boolean }) {
           <h2 className={`${styles.heading} ${styles.trim}`}>{plan.name}</h2>
           <div className={styles.prices}>
             <div className={styles.original}>
-              <p className={styles.trim}>{plan.pricing.originalPriceLabel}</p>
+              <p className={styles.trim}>{compact ? plan.pricing.compactOriginalPriceLabel : plan.pricing.originalPriceLabel}</p>
               <span className={styles.discount}>
                 <span className={styles.trim}>-{plan.pricing.discount}%</span>
               </span>
             </div>
-            <p className={`${styles.monthly} ${styles.trim}`} data-tariff-monthly>{plan.pricing.priceLabel}</p>
+            <p className={`${styles.monthly} ${styles.trim}`} data-tariff-monthly>{compact ? plan.pricing.compactPriceLabel : plan.pricing.priceLabel}</p>
           </div>
           <ul className={styles.features}>
             <TariffFeature>
