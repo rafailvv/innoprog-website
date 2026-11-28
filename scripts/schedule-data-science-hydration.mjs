@@ -28,6 +28,7 @@ const schedule = `(() => {
   const pending = 'script[type="${scriptType}"][data-next-src]';
   let started = false;
   let timeout;
+  let paintObserver;
 
   const loadScripts = () => {
     for (const placeholder of document.querySelectorAll(pending)) {
@@ -44,6 +45,7 @@ const schedule = `(() => {
     if (started) return;
     started = true;
     clearTimeout(timeout);
+    paintObserver?.disconnect();
     for (const event of events) window.removeEventListener(event, start, true);
     loadScripts();
     if (document.readyState === "loading") {
@@ -57,12 +59,25 @@ const schedule = `(() => {
   }
   for (const event of events) window.addEventListener(event, start, {capture: true, once: true});
   timeout = setTimeout(start, 1800);
+  const firstContentPaint = new Promise(resolve => {
+    if (!window.PerformanceObserver?.supportedEntryTypes?.includes("paint") ||
+        performance.getEntriesByName("first-contentful-paint").length) {
+      resolve();
+      return;
+    }
+    paintObserver = new PerformanceObserver(list => {
+      if (!list.getEntriesByName("first-contentful-paint").length) return;
+      paintObserver.disconnect();
+      resolve();
+    });
+    paintObserver.observe({type: "paint", buffered: true});
+  });
   document.addEventListener("DOMContentLoaded", () => {
     if (started) return;
-    const afterPaint = () => requestAnimationFrame(() => requestAnimationFrame(start));
     const hero = document.querySelector("[data-course-first-paint]");
-    if (typeof hero?.decode === "function") hero.decode().then(afterPaint, afterPaint);
-    else afterPaint();
+    const imageReady = typeof hero?.decode === "function" ? hero.decode().catch(() => {}) : undefined;
+    Promise.all([firstContentPaint, imageReady]).then(() =>
+      requestAnimationFrame(() => requestAnimationFrame(start)));
   }, {once: true});
 })();`;
 
