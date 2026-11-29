@@ -70,7 +70,7 @@
   text-decoration: line-through;
   text-decoration-skip-ink: none;
   text-underline-position: from-font;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .discount {
@@ -97,7 +97,7 @@
   font-size: 40px;
   font-weight: 800;
   line-height: 40px;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .features {
@@ -207,14 +207,13 @@
   gap: 16px;
 }
 
-.compact .original p,
-.compact .monthly {
-  text-transform: none;
-}
-
 .compact .card:first-child .original p {
   font-weight: 800;
   line-height: 27px;
+}
+
+.compact .monthly {
+  font-size: clamp(32px, 11vw, 40px);
 }
 
 .compact .card:first-child .monthly {

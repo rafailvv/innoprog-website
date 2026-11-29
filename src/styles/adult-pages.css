@@ -1545,10 +1545,20 @@
   align-items: center;
   display: inline-flex;
   flex: 0 0 auto;
+  height: var(--course-skill-icon-size);
   justify-content: center;
+  width: var(--course-skill-icon-size);
+}
+
+.site-course-skill-icon > :is(img, svg) {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
 }
 
 .site-course-skill-list {
+  --course-skill-icon-size: 18px;
   align-content: flex-start;
   align-items: center;
   display: flex;
@@ -1565,32 +1575,37 @@
   box-sizing: border-box;
   display: inline-flex;
   flex: 0 0 auto;
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
   white-space: nowrap;
 }
 
 .site-course-skill-list--desktop .site-course-skill-chip {
   border-radius: 16px;
-  font-family: "Manrope", sans-serif;
-  font-size: 24px;
-  gap: 16px;
-  line-height: 30px;
-  min-height: 46px;
-  padding: 8px;
+  font-size: 19px;
+  gap: 7px;
+  line-height: 25px;
+  padding: 7px;
 }
 
 .site-course-skill-list--mobile {
-  max-width: 350px;
-  width: min(350px, calc(100vw - 52px));
+  --course-skill-icon-size: 15px;
+  gap: 5px;
+  min-width: 0;
 }
 
 .site-course-skill-list--mobile .site-course-skill-chip {
   border-radius: 999px;
-  font-family: "Manrope", sans-serif;
-  font-size: 16px;
-  gap: 8px;
+  font-size: 14px;
+  gap: 5px;
   line-height: 18px;
-  min-height: 34px;
-  padding: 6px 8px;
+  min-height: 28px;
+  padding: 4px 7px;
+}
+
+@media (width < 385px) {
+  .site-course-skill-list--mobile .site-course-skill-chip--wide-mobile {
+    display: none;
+  }
 }
 
 .site-course-tech-row > div,

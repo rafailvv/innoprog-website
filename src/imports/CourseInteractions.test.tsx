@@ -26,15 +26,27 @@ const screens: Record<string, () => Promise<{ default: ComponentType }>> = {
 afterEach(cleanup);
 
 describe("course pages remain interactive after SEO changes", () => {
-  it.each(Object.entries(screens))("preserves tariff, FAQ, programme and carousel controls in %s", async (name, load) => {
+  it.each(Object.entries(screens))("renders the résumé, tariffs, FAQ, programme and carousels in %s", async (name, load) => {
     const Screen = (await load()).default;
-    const { container } = render(<Screen />);
+    const { container, getByRole } = render(<Screen />);
+    const resume = getByRole("region", { name: "Ваше резюме после курса" });
+    expect(resume.querySelector("h2")).toHaveTextContent("Ваше резюме после курса");
+    const resumeSkills = [...resume.querySelectorAll("li")];
+    expect(resumeSkills).toHaveLength(name.endsWith("Mobile.tsx") ? 6 : 12);
+    expect(resumeSkills.slice(0, 6).some((skill) => skill.textContent?.includes("ИИ"))).toBe(true);
+    expect(resume).toHaveTextContent(/от \d{2,3} \d{3} руб\./);
+    const chips = [...resume.querySelectorAll(".site-course-skill-chip")];
+    expect(chips.length).toBeGreaterThan(8);
+    const iconKeys = chips.map((chip) => chip.querySelector("img")?.getAttribute("src")
+      ?? [...(chip.querySelector("svg")?.classList ?? [])].find((name) => name.startsWith("lucide-")));
+    expect(iconKeys).not.toContain(undefined);
+    expect(new Set(iconKeys).size).toBe(chips.length);
+
     const decks = container.querySelectorAll("[data-course-tariff-cards]");
     expect(decks).toHaveLength(1);
     const cards = [...decks[0].querySelectorAll("[data-tariff-card]")];
-    const currency = name.endsWith("Mobile.tsx") ? "руб." : "р.";
     expect(cards.map((card) => card.querySelector("[data-tariff-monthly]")?.textContent?.replace(/\s+/g, " "))).toEqual(
-      ["7 990", "14 390", "18 890"].map((price) => `${price} ${currency}/мес.`),
+      ["7 990", "14 390", "18 890"].map((price) => `${price} руб./мес.`),
     );
     cards.forEach((card, index) => {
       const interviews = [...card.querySelectorAll("li")].filter((row) => row.textContent?.includes("собеседован"));

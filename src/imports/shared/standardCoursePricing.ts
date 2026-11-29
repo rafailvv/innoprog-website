@@ -5,10 +5,8 @@ function monthlyTariff(price: number, originalPrice: number, discount: number) {
   const formattedOriginalPrice = rubleNumber.format(originalPrice);
   return {
     price,
-    priceLabel: `${formattedPrice} р./мес.`,
-    originalPriceLabel: `${formattedOriginalPrice} р./мес.`,
-    compactPriceLabel: `${formattedPrice} руб./мес.`,
-    compactOriginalPriceLabel: `${formattedOriginalPrice} руб./мес.`,
+    priceLabel: `${formattedPrice} руб./мес.`,
+    originalPriceLabel: `${formattedOriginalPrice} руб./мес.`,
     discount,
   };
 }

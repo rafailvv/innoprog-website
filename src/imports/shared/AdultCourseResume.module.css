@@ -1,0 +1,202 @@
+.resume {
+  display: grid;
+  gap: 40px;
+  width: 100%;
+  color: #000;
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
+}
+
+.heading {
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+.headingAccent,
+.role,
+.amount,
+.skills h3 {
+  color: #9c78ff;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid #000;
+  border-radius: 40px;
+}
+
+.portrait {
+  width: 194px;
+  height: 152px;
+  border-radius: 28px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.role,
+.amount {
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.role {
+  font-size: 36px;
+}
+
+.level,
+.salary {
+  font-size: 24px;
+}
+
+.profile {
+  display: grid;
+  grid-template-rows: auto auto minmax(min-content, 1fr);
+  align-self: stretch;
+  gap: 6px;
+}
+
+.level {
+  line-height: 1.2;
+}
+
+.name {
+  align-self: end;
+  margin-top: 14px;
+  font-size: 24px;
+  text-box-edge: cap alphabetic;
+  text-box-trim: trim-end;
+  text-transform: uppercase;
+}
+
+.salary {
+  text-align: right;
+}
+
+.amount {
+  margin-top: 8px;
+  font-size: 40px;
+  white-space: nowrap;
+}
+
+.skills {
+  display: grid;
+  gap: 24px;
+}
+
+.skills h3 {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.skills ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  gap: 16px 40px;
+  margin: 0;
+  padding-inline-start: 1.2em;
+  font-size: 24px;
+  line-height: 1.35;
+  list-style: disc;
+}
+
+.skills li {
+  max-inline-size: 565px;
+}
+
+.mobile {
+  gap: 24px;
+  padding-inline: 20px;
+  width: min(100%, 100vw);
+}
+
+.mobile .heading {
+  font-size: clamp(26px, 10vw, 40px);
+  text-align: center;
+}
+
+.mobile .headingEnd {
+  display: block;
+}
+
+.mobile .card {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 25px;
+}
+
+.mobile .portrait {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+}
+
+.mobile .profile {
+  grid-template-rows: none;
+  align-self: center;
+  gap: 3px;
+}
+
+.mobile .role {
+  color: inherit;
+  font-size: 18px;
+}
+
+.mobile .level,
+.mobile .name {
+  font-size: 13px;
+}
+
+.mobile .name {
+  margin-top: 0;
+  text-box-trim: none;
+}
+
+.mobile .salary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+  grid-column: 1 / -1;
+  text-align: start;
+  font-size: 13px;
+}
+
+.mobile .amount {
+  margin-top: 0;
+  color: inherit;
+  font-size: 16px;
+}
+
+.mobile .skills {
+  gap: 16px;
+}
+
+.mobile .skills h3 {
+  font-size: 20px;
+}
+
+.mobile .skills ul {
+  grid-template-columns: 1fr;
+  grid-template-rows: none;
+  grid-auto-flow: row;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.mobile .skills li {
+  max-inline-size: 316px;
+}
