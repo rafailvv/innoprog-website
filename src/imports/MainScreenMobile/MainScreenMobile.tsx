@@ -1,3 +1,4 @@
+import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
 import { PYTHON_DIRECTION_DESCRIPTION, PYTHON_DIRECTION_TITLE, PythonMobileCard } from "../shared/PythonDirectionCard";
 import { FreeCoursesBanner } from "../shared/FreeCoursesBanner";
@@ -2517,6 +2518,7 @@ function HomeSections({ beforeCourses }: { beforeCourses?: ReactNode }) {
   return (
     <div className="flex flex-col gap-[80px] items-center w-full">
       {beforeCourses}
+      <AiDevelopmentShowcase layout="mobile" />
       <Frame171 />
       <Frame196 />
       <MainScreenMobileTeachersSection />

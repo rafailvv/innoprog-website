@@ -1,3 +1,4 @@
+import { CourseAssistant, AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
@@ -2265,6 +2266,7 @@ function Frame242() {
       <Frame95 />
       <Frame94 />
       <Frame96 />
+      <CourseAssistant layout="mobile" />
     </div>
   );
 }
@@ -2274,10 +2276,10 @@ function Frame112() {
     <div className="bg-[#9c78ff] min-h-[2324px] relative rounded-[40px] shrink-0 w-full">
       <div className="overflow-clip rounded-[inherit] w-full">
         <div className="site-course-structure-mobile-stage content-stretch flex flex-col gap-[16px] items-start px-[20px] py-[32px] relative w-full">
-          <div className="site-course-structure-mobile-title [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[43px] min-w-full relative shrink-0 text-[#464a6a] text-[40px] uppercase w-[min-content]">
-            <p className="mb-0 whitespace-nowrap">Курс состоит</p>
-            <p className="whitespace-nowrap">из</p>
-          </div>
+          <h2 className="site-course-structure-mobile-title [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[43px] min-w-full relative shrink-0 text-[#464a6a] text-[40px] uppercase w-[min-content]">
+            <span className="block whitespace-nowrap">Курс состоит</span>{" "}
+            <span className="block whitespace-nowrap">из</span>
+          </h2>
           <div className="site-course-structure-mobile-arrow-slot h-[128px] mt-[-48px] relative shrink-0 w-full" aria-hidden="true">
             <img
               alt=""
@@ -3307,6 +3309,7 @@ function Frame200() {
       <Frame193 />
       <Frame285 />
       <Frame112 />
+      <AiDevelopmentShowcase layout="mobile" />
       <Frame198 />
       <Frame280 />
       <MainScreenMobileTeachersSection preferredRole="Frontend-разработчик" />

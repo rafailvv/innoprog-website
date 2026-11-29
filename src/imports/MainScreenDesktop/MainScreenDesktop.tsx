@@ -1,3 +1,4 @@
+import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
 import NearViewportImage from "../../app/components/NearViewportImage";
 import { PYTHON_DIRECTION_DESCRIPTION, PYTHON_DIRECTION_TITLE, PythonDesktopCard } from "../shared/PythonDirectionCard";
@@ -1845,6 +1846,7 @@ function HomeSections({ beforeCourses }: { beforeCourses?: ReactNode }) {
   return (
     <div className="flex flex-col gap-[148px] items-center">
       {beforeCourses}
+      <AiDevelopmentShowcase layout="desktop" />
       <Frame127 />
       <Component1 />
       <Component2 />

@@ -1,3 +1,4 @@
+import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiLearningShowcase";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
@@ -2337,6 +2338,7 @@ function Frame125() {
       <Frame107 />
       <Frame106 />
       <Frame108 />
+      <CourseAssistant layout="desktop" />
     </div>
   );
 }
@@ -2353,11 +2355,11 @@ function Component3() {
             <CourseStructureBackdrop />
           </div>
         </div>
-        <div className="site-course-structure__sticky-title [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[97px] relative shrink-0 text-[96px] text-white uppercase w-[465px]">
-          <p className="mb-0 whitespace-nowrap">Курс</p>
-          <p className="mb-0 whitespace-nowrap">состоит</p>
-          <p className="whitespace-nowrap">из</p>
-        </div>
+        <h2 className="site-course-structure__sticky-title [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[97px] relative shrink-0 text-[96px] text-white uppercase w-[465px]">
+          <span className="block whitespace-nowrap">Курс</span>{" "}
+          <span className="block whitespace-nowrap">состоит</span>{" "}
+          <span className="block whitespace-nowrap">из</span>
+        </h2>
         <div className="site-course-structure__sticky-arrow absolute h-[147px] left-[157px] top-[188px] w-[291px]" data-name="image 115">
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <img loading="lazy" decoding="async" alt="" className="absolute h-[156.46%] left-[-9.28%] max-w-none top-[-25.17%] w-[118.56%]" src={imgImage115} />
@@ -4482,6 +4484,7 @@ export default function MobileDeveloperCourseDesktop() {
       <CourseTopSurface />
       <Frame193 />
       <Component3 />
+      <AiDevelopmentShowcase layout="desktop" />
       <Frame78 />
       <Frame262 />
       <Component7 />

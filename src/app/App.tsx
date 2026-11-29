@@ -4890,6 +4890,14 @@ export default function App({
   } as CSSProperties;
 
   useEffect(() => {
+    if ((isStandaloneRoute && !isAdultCourseRoute) || !isReady || window.location.hash !== "#ai-development") return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("ai-development")?.scrollIntoView({ behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [isAdultCourseRoute, isStandaloneRoute, isReady, viewport.isMobile]);
+
+  useEffect(() => {
     if (isStandaloneRoute || !isReady || window.location.hash !== "#home-application") return;
     const section = document.getElementById("home-application");
     const canvas = homeCanvasRef.current;
