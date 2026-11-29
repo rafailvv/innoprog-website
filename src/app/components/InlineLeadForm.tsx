@@ -31,7 +31,7 @@ export function InlineLeadForm({ course = false, separateCaptchaNotice = false }
       <CallbackTimeReveal phone={phone}><CallbackTimePicker /></CallbackTimeReveal>
       {course ? <div className={styles.fields}>
         <input name="email" aria-label="Почта" autoComplete="email" type="email" placeholder="Почта" />
-        <textarea name="question" aria-label="Ваш вопрос" placeholder="Ваш вопрос" rows={3} />
+        <input name="question" aria-label="Ваш вопрос" placeholder="Ваш вопрос" type="text" />
       </div> : null}
       <div className="site-consent-group"><Consent /><Consent advertising /></div>
       <button className={`${styles.submit}${course ? " site-course-lead-submit" : ""}`} data-name="кнопки пд" type="submit" disabled aria-disabled="true"><LeadSubmitLabel /></button>

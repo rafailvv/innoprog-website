@@ -177,7 +177,7 @@ export default function LeadApplicationPage({ success = false }: { success?: boo
               <LeadPhoneField value={phone} onValueChange={setPhone} />
               <CallbackTimeReveal phone={phone}><CallbackTimePicker disabled={isSubmitting} /></CallbackTimeReveal>
               <input aria-label="Почта" autoComplete="email" inputMode="email" name="email" placeholder="Почта" type="email" />
-              <textarea aria-label="Ваш вопрос" name="question" placeholder="Ваш вопрос" />
+              <input aria-label="Ваш вопрос" name="question" placeholder="Ваш вопрос" type="text" />
             </div>
             <label className="site-application-consent">
               <input checked={isConsentChecked} onChange={(event) => setIsConsentChecked(event.target.checked)} type="checkbox" />

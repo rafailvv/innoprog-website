@@ -3040,12 +3040,6 @@
   box-shadow: inset 0 0 0 2px rgba(70, 74, 106, 0.35);
 }
 
-.site-lead-modal__textarea {
-  min-height: 126px;
-  height: auto;
-  resize: vertical;
-}
-
 .site-lead-modal__consent {
   display: flex;
   align-items: center;
@@ -3772,10 +3766,6 @@
     line-height: 22px;
   }
 
-  .site-lead-modal__textarea {
-    min-height: 72px;
-  }
-
   .site-lead-modal__consent {
     gap: 12px;
     font-size: 11px;
@@ -4093,7 +4083,6 @@
   .site-lead-modal__subtitle { font-size:18px; line-height:1.5; text-transform:none; }
   .site-lead-modal__fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
   .site-lead-modal__input { min-width:0; height:54px; padding:15px 20px; border-radius:22px; font-size:16px; line-height:24px; text-transform:none; }
-  .site-lead-modal__textarea { min-height:54px; }
   .site-lead-modal__consent { font-size:12px; line-height:1.5; gap:12px; }
   .site-lead-modal__submit { min-height:54px; padding:14px 20px; font-size:18px; line-height:24px; }
 }
@@ -4116,7 +4105,6 @@
   .site-lead-modal__form { gap:10px; }
   .site-lead-modal__title { font-size:22px; line-height:26px; }
   .site-lead-modal__subtitle { font-size:16px; line-height:22px; }
-  .site-lead-modal__textarea { min-height:60px; }
 }
 
 @media (max-width: 767px) {

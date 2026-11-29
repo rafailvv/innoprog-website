@@ -190,15 +190,14 @@
 }
 
 .site-application-fields {
-  --application-question-height: 110px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.site-application-fields > :is(input, [data-lead-phone]),
-.site-application-fields > textarea {
+.site-application-fields > :is(input, [data-lead-phone]) {
   width: 100%;
+  height: 64px;
   border: 0;
   border-radius: 22px;
   padding: 20px 24px;
@@ -210,30 +209,14 @@
   line-height: 1.3;
 }
 
-.site-application-fields > :is(input, [data-lead-phone]) {
-  height: 64px;
-}
-
-.site-application-fields > textarea {
-  height: var(--application-question-height);
-  min-height: var(--application-question-height);
-  resize: vertical;
-}
-
-.site-application-fields > textarea:placeholder-shown {
-  padding-block-start: calc((var(--application-question-height) - 1lh) / 2);
-}
-
 .site-application-fields > input::placeholder,
-.site-application-fields > [data-lead-phone] input::placeholder,
-.site-application-fields > textarea::placeholder {
+.site-application-fields > [data-lead-phone] input::placeholder {
   color: #615573;
   opacity: 1;
 }
 
 .site-application-fields > input:focus,
-.site-application-fields > [data-lead-phone]:focus-within,
-.site-application-fields > textarea:focus {
+.site-application-fields > [data-lead-phone]:focus-within {
   box-shadow: inset 0 0 0 2px #7451bb;
 }
 
@@ -422,23 +405,19 @@
   }
 
   .site-application-fields {
-    --application-question-height: calc(46px + var(--application-room) * .45);
+    --application-field-height: calc(46px + var(--application-room) * .45);
     --lead-gap: 8px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--lead-gap);
   }
 
-  .site-application-fields > :is(input, textarea, [data-lead-phone]) {
+  .site-application-fields > :is(input, [data-lead-phone]) {
     min-width: 0;
-    height: var(--application-question-height);
+    height: var(--application-field-height);
     border-radius: 16px;
     padding: 11px 14px;
     font-size: 16px;
-  }
-
-  .site-application-fields > textarea {
-    min-height: 46px;
   }
 
   .site-application-fields [data-callback-reveal] fieldset {
@@ -527,19 +506,11 @@
     font-size: 16px;
   }
 
-  .site-application-fields > :is(input, [data-lead-phone]),
-  .site-application-fields > textarea {
+  .site-application-fields > :is(input, [data-lead-phone]) {
+    height: 50px;
     border-radius: 18px;
     padding: 14px 18px;
     font-size: 16px;
-  }
-
-  .site-application-fields > :is(input, [data-lead-phone]) {
-    height: 50px;
-  }
-
-  .site-application-fields {
-    --application-question-height: 86px;
   }
 
   .site-application-consent {

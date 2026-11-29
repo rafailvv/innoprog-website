@@ -116,12 +116,13 @@ export function LeadModal({
                 placeholder="Почта"
                 type="email"
               />
-              <textarea
+              <input
                 aria-label="Ваш вопрос"
-                className="site-lead-modal__input site-lead-modal__textarea"
+                className="site-lead-modal__input"
                 defaultValue={draft.question || ""}
                 name="modal-question"
                 placeholder="Ваш вопрос"
+                type="text"
               />
             </div>
             <CallbackTimePicker defaultValue={draft.callback_window} defaultTimezone={draft.callback_timezone} disabled={pending} />
