@@ -87,6 +87,8 @@ try {
   // visit. HTML, service routes and missing paths retain their no-store policy.
   for (const [route, mime] of [
     ["/children/school/hero-mobile.webp", "image/webp"],
+    ["/children/school/hero-school-v2-720.webp", "image/webp"],
+    ["/children/school/hero-school-v2-960.webp", "image/webp"],
     ["/children/school/review-1-gallery-1.jpg", "image/jpeg"],
     ["/children/school/laptop.svg", "image/svg+xml"],
     ["/skill-icons/python.svg", "image/svg+xml"],

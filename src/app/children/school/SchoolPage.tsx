@@ -31,7 +31,9 @@ function CtaArrow() {
 }
 
 const a = data.assets;
-const heroPhoto = a["hero-mobile"];
+const heroPhoto = "/children/school/hero-school-v2-960.webp";
+const mobileHeroPhoto = "/children/school/hero-school-v2-720.webp";
+const mobileHeroMedia = "(max-width: 767px)";
 const faqItems = data.faq.map(([question, answer]) => ({ question, answer }));
 const courses = [
   {
@@ -258,15 +260,18 @@ export default function SchoolPage() {
               <span>записаться на бесплатное занятие</span>
               <CtaArrow />
             </button>
-            <link rel="preload" as="image" href={heroPhoto} fetchPriority="high" />
-            <img
-              className={styles.heroPicture}
-              src={heroPhoto}
-              alt="Ученик ИННОПРОГ занимается программированием за ноутбуком"
-              width={598}
-              height={381}
-              fetchPriority="high"
-            />
+            <link rel="preload" as="image" href={mobileHeroPhoto} media={mobileHeroMedia} fetchPriority="high" />
+            <link rel="preload" as="image" href={heroPhoto} media="(min-width: 768px)" fetchPriority="high" />
+            <picture className={styles.heroPicture}>
+              <source media={mobileHeroMedia} srcSet={mobileHeroPhoto} />
+              <img
+                src={heroPhoto}
+                alt="Ученик ИННОПРОГ занимается программированием за ноутбуком"
+                width={960}
+                height={720}
+                fetchPriority="high"
+              />
+            </picture>
           </div>
         </section>
         <section className={styles.future}>

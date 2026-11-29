@@ -37,6 +37,14 @@ describe("inline callback progressive disclosure", () => {
     const section = container.querySelector('[data-home-lead-section]')!;
     expect(section.querySelector('form[data-inline-lead-form]')).not.toBeNull();
     expect(screen.getAllByRole("checkbox")).toHaveLength(2);
+    expect(screen.getByRole("checkbox", {
+      name: "Я даю согласие на обработку персональных данных и принимаю политику конфиденциальности",
+    })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "согласие на обработку персональных данных" })).toHaveAttribute("href", "/consent");
+    expect(screen.getByRole("link", { name: "политику конфиденциальности" })).toHaveAttribute("href", "/privacy");
+    expect(screen.getByRole("checkbox", {
+      name: "Я даю согласие на получение рекламных и информационных сообщений",
+    })).not.toBeChecked();
     expect(section.querySelector('[style]')).toBeNull();
     expect(section.querySelector('[data-captcha-notice]')?.previousElementSibling?.tagName).toBe("BUTTON");
   });
