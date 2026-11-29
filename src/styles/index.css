@@ -528,6 +528,10 @@ body {
   transition: transform 180ms ease;
 }
 
+.site-main-header--desktop .site-main-header__nav-arrow {
+  color: #000000;
+}
+
 .site-main-header__nav-group:hover .site-main-header__nav-arrow,
 .site-main-header__nav-group:focus-within .site-main-header__nav-arrow {
   transform: translateY(2px) rotate(45deg);
@@ -2420,30 +2424,16 @@ button[data-name="кнопки пд"] {
     transform 180ms ease;
 }
 
-.site-shell--consent-checked .site-consent:not(.site-consent--advertising) .site-consent__box {
+.site-shell--consent-checked .site-consent .site-consent__box {
   background: #9c78ff;
   box-shadow: 0 6px 16px rgba(70, 74, 106, 0.18);
 }
 
-.site-shell--consent-checked .site-consent:not(.site-consent--advertising) .site-consent__border {
+.site-shell--consent-checked .site-consent .site-consent__border {
   border-color: #9c78ff;
 }
 
-.site-shell--consent-checked .site-consent:not(.site-consent--advertising) .site-consent__check {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.site-shell--advertising-consent-checked .site-consent--advertising .site-consent__box {
-  background: #9c78ff;
-  box-shadow: 0 6px 16px rgba(70, 74, 106, 0.18);
-}
-
-.site-shell--advertising-consent-checked .site-consent--advertising .site-consent__border {
-  border-color: #9c78ff;
-}
-
-.site-shell--advertising-consent-checked .site-consent--advertising .site-consent__check {
+.site-shell--consent-checked .site-consent .site-consent__check {
   opacity: 1;
   transform: scale(1);
 }
@@ -2476,13 +2466,13 @@ button[data-name="кнопки пд"] {
   text-underline-offset: 2px;
 }
 
-.site-shell--consent-error .site-consent:not(.site-consent--advertising) .site-consent__box {
+.site-shell--consent-error .site-consent .site-consent__box {
   background: rgba(255, 59, 48, 0.14);
   box-shadow: 0 0 0 8px rgba(255, 59, 48, 0.12);
   transform: scale(1.04);
 }
 
-.site-shell--consent-error .site-consent:not(.site-consent--advertising) .site-consent__border {
+.site-shell--consent-error .site-consent .site-consent__border {
   border-color: #ff3b30;
   border-width: 2px;
 }
@@ -3296,6 +3286,8 @@ button[data-name="кнопки пд"] {
 }
 
 .site-review-page .site-review-page__consult {
+  width: fit-content;
+  text-decoration: none;
   min-width: 430px;
   min-height: 96px;
   margin: 40px auto 0;
@@ -4110,14 +4102,6 @@ button[data-name="кнопки пд"] {
     margin-top: 32px;
     padding: 30px 24px;
     border-radius: 30px;
-    cursor: pointer;
-    transition: box-shadow 180ms ease, transform 180ms ease;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .site-review-page__free[data-active="true"] {
-    box-shadow: inset 0 0 0 2px #9c78ff, 0 16px 32px rgba(70, 74, 106, 0.16);
-    transform: translateY(-2px);
   }
 
   .site-review-page__free h2 {
@@ -4135,12 +4119,9 @@ button[data-name="кнопки пд"] {
     min-width: 0;
     min-height: 64px;
     margin-top: 22px;
+    background: rgba(70, 74, 106, 0.82);
     font-size: 24px;
     line-height: 30px;
-  }
-
-  .site-review-page .site-review-page__consult:not([data-review-consult-ready="true"]) {
-    background: rgba(70, 74, 106, 0.82);
   }
 
   .site-review-page__other {

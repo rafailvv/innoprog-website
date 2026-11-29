@@ -224,3 +224,51 @@ describe("free module application source", () => {
     expect(mock).not.toHaveBeenCalled();
   });
 });
+
+describe("application promotion in notifications", () => {
+  it.each([
+    ["standard", "lead-modal", "/python-course", "СТАРТ", 5],
+    ["course-enrollment", "lead-modal", "/python-course", "БУСТ", 10],
+    ["course-enrollment", "lead-modal", "/tariffs", "СТАРТ", 5],
+    ["story-enrollment", "lead-modal", "/reviews/kirill", "БУСТ", 10],
+    ["story-enrollment", "lead-modal", "/reviews", "СТАРТ", 5],
+    ["standard", "children-site-trial-application", "/children/courses/python", "СТАРТ", 5],
+  ])("forwards the offered promo and discount for %s via %s on %s", async (offer_variant, form_id, sourcePath, promo_code, discount_percent) => {
+    process.env.SMARTCAPTCHA_SERVER_KEY = "test-key";
+    const fetchMock = vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ status: "ok" }))
+      .mockResolvedValueOnce(Response.json({ ok: true }));
+    const { POST } = await import("./route");
+    const response = await POST(request({
+      ...validPayload,
+      offer_variant,
+      form_id,
+      source_page: `https://innoprog.ru${sourcePath}`,
+      promo_code: "ignored-client-code",
+      discount_percent: 99,
+    }));
+    expect(response.status).toBe(200);
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({ promo_code, discount_percent });
+  });
+});
+
+it("forwards the server timestamp and browser timezone independently of the callback slot", async () => {
+  process.env.SMARTCAPTCHA_SERVER_KEY = "test-key";
+  const fetchMock = vi.spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(Response.json({ status: "ok" }))
+    .mockResolvedValueOnce(Response.json({ ok: true }));
+  const { POST } = await import("./route");
+  const before = Date.now();
+  const response = await POST(request({
+    ...validPayload,
+    client_timezone: "Asia/Yekaterinburg",
+    callback_timezone: "Europe/Moscow",
+    callback_window: "16:00–18:00",
+  }));
+  expect(response.status).toBe(200);
+  const forwarded = JSON.parse(String(fetchMock.mock.calls[1][1]?.body));
+  expect(forwarded.client_timezone).toBe("Asia/Yekaterinburg");
+  expect(forwarded.question).toContain("16:00–18:00 (по Москве)");
+  expect(Date.parse(forwarded.submitted_at)).toBeGreaterThanOrEqual(before);
+  expect(Date.parse(forwarded.submitted_at)).toBeLessThanOrEqual(Date.now());
+});

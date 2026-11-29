@@ -1595,9 +1595,9 @@ function Component6() {
   return (
     <div className="content-stretch flex flex-col gap-[60px] items-center py-[80px] relative rounded-[60px] shrink-0 w-[1440px]" style={{ backgroundImage: "url('data:image/svg+xml;utf8,<svg viewBox=\\'0 0 1440 1129\\' xmlns=\\'http://www.w3.org/2000/svg\\' preserveAspectRatio=\\'none\\'><rect x=\\'0\\' y=\\'0\\' height=\\'100%\\' width=\\'100%\\' fill=\\'url(%23grad)\\' opacity=\\'1\\'/><defs><radialGradient id=\\'grad\\' gradientUnits=\\'userSpaceOnUse\\' cx=\\'0\\' cy=\\'0\\' r=\\'10\\' gradientTransform=\\'matrix(4.4087e-15 56.45 -72 3.4566e-15 720 564.5)\\'><stop stop-color=\\'rgba(156,120,255,1)\\' offset=\\'0\\'/><stop stop-color=\\'rgba(115,99,182,1)\\' offset=\\'0.5\\'/><stop stop-color=\\'rgba(94,88,145,1)\\' offset=\\'0.75\\'/><stop stop-color=\\'rgba(73,77,108,1)\\' offset=\\'1\\'/></radialGradient></defs></svg>')" }} data-name="отзывы">
       <Frame76 />
-      <button className="bg-white content-stretch flex items-center justify-center p-[28px] relative rounded-[40px] shrink-0" data-name="кнопки пд" type="button">
+      <a href="#home-application" data-home-lead-link className="bg-white content-stretch flex items-center justify-center p-[28px] relative rounded-[40px] shrink-0">
         <span className="block font-['Manrope:Regular',sans-serif] font-normal leading-[35px] relative shrink-0 text-[32px] text-black whitespace-nowrap">подобрать курс</span>
-      </button>
+      </a>
     </div>
   );
 }
@@ -1852,7 +1852,7 @@ function HomeSections({ beforeCourses }: { beforeCourses?: ReactNode }) {
       <Frame42 />
       <Frame124 />
       <Component7 />
-      <FreeTrialSection durationPrefix="за" />
+      <FreeTrialSection />
       <HomeFaqSection />
       <Frame126 />
     </div>

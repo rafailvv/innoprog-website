@@ -136,7 +136,7 @@ export function SvedenHeader({ waitsForFirstPaint = false }: { waitsForFirstPain
             <a className="site-mobile-menu__contact-nav" href={CONTACTS_LINK.href}>{CONTACTS_LINK.label}</a>
           </div>
           <MobileMenuContacts />
-          <a className="site-mobile-menu__cta" href={TRIAL_APPLICATION_HREF}>бесплатное занятие</a>
+          <a className="site-mobile-menu__cta" href={TRIAL_APPLICATION_HREF} data-site-trial aria-haspopup="dialog" onClick={() => setMenuOpen(false)}>бесплатное занятие</a>
       </nav>
     </>
   );

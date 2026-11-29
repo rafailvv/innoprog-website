@@ -1,0 +1,230 @@
+@property --application-countdown-elapsed {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #f4efff;
+  color: #252138;
+  font-family: var(--font-manrope), Arial, sans-serif;
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(72px, 9vw, 162px);
+}
+
+.header :global([data-application-open]) {
+  display: none;
+}
+
+.main {
+  flex: 1;
+  display: grid;
+  align-items: start;
+  padding: clamp(20px, 2.8vw, 54px) 5.5556vw 60px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  gap: 12px;
+  width: 100%;
+  min-height: clamp(400px, 38.2vw, 670px);
+  padding: 12px;
+  border: 1px solid #e5dbf6;
+  border-radius: 42px;
+  background: #ffffff;
+}
+
+.content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(16px, 1.65vw, 32px);
+  padding: clamp(24px, 4.4vw, 80px);
+  padding-right: clamp(20px, 3.5vw, 65px);
+}
+
+.content h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(41px, 5.6vw, 100px);
+  font-weight: 800;
+  line-height: .97;
+  letter-spacing: -.06em;
+}
+
+.description {
+  max-width: 41ch;
+  margin: 0;
+  color: #524a64;
+  font-size: clamp(16px, 1.25vw, 23px);
+  line-height: 1.53;
+  text-wrap: pretty;
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  max-width: 100%;
+  padding: 12px 20px 13px 16px;
+  border: 1px solid #e8dff6;
+  border-radius: 22px;
+  background: #f7f3ff;
+}
+
+.discount {
+  color: #413363;
+  font-size: clamp(41px, 4.1vw, 68px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+
+.offerDetails {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.offerDetails p {
+  margin: 0;
+  color: #413653;
+  font-size: clamp(14px, 1.1vw, 21px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 8px;
+  color: #564d68;
+  font-size: 13px;
+}
+
+.promo strong {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #9c78ff;
+  color: #ffffff;
+  line-height: 1.2;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  user-select: all;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.links a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  color: #4b4161;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.countdown {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #ddc5f3;
+  text-align: center;
+}
+
+.clock {
+  width: min(49%, 280px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: 50%;
+  background: conic-gradient(
+    #f0e6ff 0 var(--application-countdown-elapsed),
+    #9c78ff var(--application-countdown-elapsed) 100%
+  );
+  box-shadow: 0 8px 48px rgb(69 29 128 / 16%);
+}
+
+.clock[data-running] {
+  animation: count-down 60s linear forwards;
+}
+
+.time {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    #42345f 0 var(--application-countdown-elapsed),
+    #ffffff var(--application-countdown-elapsed) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(31px, 4.5vw, 74px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.065em;
+}
+
+@keyframes count-down {
+  to { --application-countdown-elapsed: 100%; }
+}
+
+@media (max-width: 767px) {
+  .header { min-height: 0; }
+  .main { padding: 2px 16px 28px; }
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+    border-radius: 29px;
+  }
+  .content {
+    gap: 15px;
+    padding: 24px 15px 19px;
+  }
+  .content h1 { font-size: clamp(34px, 11.4vw, 51px); }
+  .description { font-size: 15px; }
+  .offer { gap: 11px; padding: 11px 13px; border-radius: 17px; }
+  .discount { font-size: clamp(33px, 10vw, 46px); }
+  .offerDetails p { font-size: 13px; }
+  .links { font-size: 12px; gap: 8px 15px; }
+  .countdown {
+    aspect-ratio: 1.2;
+    border-radius: 21px;
+  }
+  .clock { width: 46%; }
+  .time { font-size: clamp(30px, 9.5vw, 48px); }
+}
+
+@media (forced-colors: active) {
+  .time { color: CanvasText; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock[data-running] { animation-timing-function: steps(60, end); }
+}

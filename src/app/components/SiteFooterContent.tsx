@@ -1,7 +1,7 @@
 import { ArrowDownRight } from "lucide-react";
 import { CONTACT_HOURS, CONTACT_RESPONSE_TIME } from "../contactHours";
 import { ADULT_COURSE_LINKS, CHILD_COURSE_LINKS, CONTACTS_LINK } from "../courseNavigation";
-import { FIRST_LESSON_GUIDE, PARENT_GUIDE } from "../firstLessonLinks";
+import { PARENT_GUIDE } from "../firstLessonLinks";
 import { FooterLegalDetails } from "../FooterLegalDetails";
 import { LEGAL_LINKS } from "../legalLinks";
 import { MynauiTelegram } from "../../imports/shared/ContactIcons";
@@ -19,7 +19,6 @@ const schoolLinks = [
 ];
 
 const guideLinks = [
-  { label: "Памятка к первому занятию", href: FIRST_LESSON_GUIDE },
   { label: "Руководство для родителей", href: PARENT_GUIDE },
   { label: "Руководство по платформе", href: "https://innoprog.ru/files/technical/platform-user-guide.pdf" },
 ];
@@ -69,7 +68,7 @@ export function SiteFooterContent({
           </div>
           <a href="mailto:education@innoprog.ru">Email: education@innoprog.ru</a>
           <p className={styles.hours}><strong>{CONTACT_HOURS}</strong><br />{CONTACT_RESPONSE_TIME}</p>
-          <a className={styles.trial} href={applicationHref}>
+          <a className={styles.trial} href={applicationHref} data-site-trial aria-haspopup="dialog">
             Бесплатный урок <ArrowDownRight aria-hidden="true" size={20} strokeWidth={2} />
           </a>
         </section>

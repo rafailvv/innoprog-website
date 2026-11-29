@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { LeadModal } from "../../components/LeadModal";
+import { applicationSuccessHref } from "../../applicationSuccess";
 import { YandexSmartCaptcha, type YandexSmartCaptchaHandle } from "../../components/YandexSmartCaptcha";
 import { complimentaryCourseOfferName, FREE_MODULE_FORM_ID, type ComplimentaryCourseLeadSource } from "../../complimentaryCourseLead";
 import { getLeadPayload, isLeadPayloadValid, sendLeadApplication } from "../../leadApplication";
@@ -18,9 +19,7 @@ export default function FreeModuleApplication({
 }: { source: ComplimentaryCourseLeadSource; offerUntil: number | null }) {
   const courseName = complimentaryCourseOfferName(source.module);
   const [consent, setConsent] = useState(false);
-  const [advertisingConsent, setAdvertisingConsent] = useState(false);
   const [pending, setPending] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [applicationContext, setApplicationContext] = useState<string | null>(null);
   const captcha = useRef<YandexSmartCaptchaHandle>(null);
@@ -83,14 +82,16 @@ export default function FreeModuleApplication({
       await sendLeadApplication({
         ...payload,
         personal_data_consent: true,
-        advertising_consent: advertisingConsent,
       }, token, FREE_MODULE_FORM_ID, source, applicationContext);
-      setSubmitted(true);
+      if (window.parent === window) {
+        window.location.replace(applicationSuccessHref("enrollment"));
+      } else {
+        notifyPlatform("innoprog:free-module-application-submitted");
+      }
     } catch (cause) {
       setError(cause instanceof Error && cause.message === "captcha-closed"
         ? "Проверка не завершена. Пройдите капчу и отправьте заявку ещё раз"
         : "Не удалось отправить заявку. Проверьте данные и попробуйте ещё раз");
-    } finally {
       setPending(false);
     }
   }
@@ -99,18 +100,15 @@ export default function FreeModuleApplication({
     <main className={[
       "site-shell free-module-lead",
       consent ? "site-shell--consent-checked" : "",
-      advertisingConsent ? "site-shell--advertising-consent-checked" : "",
     ].filter(Boolean).join(" ")}>
       <LeadModal
-        state={submitted ? "success" : "form"}
+        state="form"
         onClose={close}
         onHome={close}
         onSubmit={submit}
         consent={consent}
         submitDisabled={!applicationContext}
-        advertisingConsent={advertisingConsent}
         onToggleConsent={() => setConsent((checked) => !checked)}
-        onToggleAdvertisingConsent={() => setAdvertisingConsent((checked) => !checked)}
         pending={pending}
         error={error}
         subtitle={offerActive

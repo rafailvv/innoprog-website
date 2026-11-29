@@ -426,9 +426,9 @@ function Frame147() {
 
 function MobilePlatformStartButton() {
   return (
-    <button className="bg-[rgba(156,120,255,0.4)] border-[3px] border-solid border-white content-stretch cursor-pointer flex items-center justify-center p-[16px] relative rounded-[40px] shrink-0 w-full site-mobile-platform-start-button" data-name="кнопки пд" type="button">
+    <a href="#home-application" data-home-lead-link className="bg-[rgba(156,120,255,0.4)] border-[3px] border-solid border-white content-stretch cursor-pointer flex items-center justify-center p-[16px] relative rounded-[40px] shrink-0 w-full site-mobile-platform-start-button">
       <span className="block font-['Manrope:Regular',sans-serif] font-normal leading-[22px] relative shrink-0 text-[20px] text-white whitespace-nowrap">начать бесплатно</span>
-    </button>
+    </a>
   );
 }
 
@@ -1587,13 +1587,13 @@ function Frame64() {
 
 function ProblemSupportCta() {
   return (
-    <button className="bg-[#464a6a] h-[68px] relative rounded-[40px] shrink-0 w-full" data-name="кнопки пд" type="button">
+    <a href="#home-application" data-home-lead-link className="bg-[#464a6a] h-[68px] relative rounded-[40px] shrink-0 w-full">
       <span className="flex flex-row items-center justify-center size-full">
         <span className="content-stretch flex items-center justify-center px-[24px] py-[16px] relative size-full">
           <span className="block font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] text-white whitespace-nowrap">подобрать направление</span>
         </span>
       </span>
-    </button>
+    </a>
   );
 }
 
@@ -2506,7 +2506,7 @@ function Frame176() {
       <Frame172 />
       <Frame175 />
       <Frame180 />
-      <FreeTrialSection compact durationPrefix="за" />
+      <FreeTrialSection compact />
       <HomeFaqSection compact />
       <Frame182 />
     </div>

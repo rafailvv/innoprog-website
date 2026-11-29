@@ -1,3 +1,4 @@
+import { TrialApplicationTrigger } from "./components/TrialApplicationTrigger";
 import { ConversionTracking } from "./components/ConversionTracking";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
@@ -167,6 +168,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />
         {children}
+        <TrialApplicationTrigger />
         <ConversionTracking />
         <Script id="site-resize-bottom-anchor" strategy="afterInteractive">
           {`

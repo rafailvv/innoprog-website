@@ -1,4 +1,7 @@
 import { FREE_MODULE_FORM_ID, complimentaryCourseLeadLabel, parseComplimentaryCourseLead } from "../../../complimentaryCourseLead";
+import { applicationOffer } from "../../../applicationSuccess";
+import { ADULT_COURSE_LINKS } from "../../../courseNavigation";
+import { REVIEW_ROUTE_TO_KEY } from "../../../seo";
 import { NextRequest, NextResponse } from "next/server";
 import { callbackNote, isCallbackWindow, isCallbackTimezone } from "../../../callbackTime";
 
@@ -83,6 +86,7 @@ export function OPTIONS() {
 }
 
 export async function POST(req: NextRequest) {
+  const submittedAt = new Date();
   try {
     const body = await req.json().catch(() => ({}));
     if (body.callback_window !== undefined && !isCallbackWindow(body.callback_window)) {
@@ -104,16 +108,26 @@ export async function POST(req: NextRequest) {
     const question = String(body.question || "").trim();
     const sourcePage = normalizeSourcePage(body.source_page, req.headers.get("referer") || "");
     const sourcePath = new URL(sourcePage).pathname;
+    const courseEnrollment = body.offer_variant === "course-enrollment" && formId === "lead-modal"
+      && ADULT_COURSE_LINKS.some(({ href }) => href === sourcePath);
+    const storyEnrollment = body.offer_variant === "story-enrollment" && formId === "lead-modal"
+      && sourcePath.startsWith("/reviews/") && Object.hasOwn(REVIEW_ROUTE_TO_KEY, sourcePath.slice("/reviews/".length));
+    const offer = body.offer_variant === "standard" || body.offer_variant === "course-enrollment" || body.offer_variant === "story-enrollment"
+      ? applicationOffer(storyEnrollment ? "story-enrollment" : courseEnrollment ? "course-enrollment" : "enrollment")
+      : null;
     const payload = {
       name: String(body.name || "").trim(),
       phone: leadPhoneNumber(nationalLeadPhoneDigits(String(body.phone || ""))),
       email: String(body.email || "").trim(),
-      question: [question, body.callback_window ? callbackNote(body.callback_window, body.callback_timezone) : ""].filter(Boolean).join("\n"),
+      question: [question, body.callback_window ? callbackNote(body.callback_window, body.callback_timezone, submittedAt) : ""].filter(Boolean).join("\n"),
       personal_data_consent: body.personal_data_consent === true,
       advertising_consent: body.advertising_consent === true,
       source_page: sourcePage,
       site_audience: sourcePath === "/children" || sourcePath.startsWith("/children/") ? "children" : "adults",
       form_id: formId,
+      submitted_at: submittedAt.toISOString(),
+      client_timezone: isCallbackTimezone(body.client_timezone) ? body.client_timezone : undefined,
+      ...offer,
       ...(complimentaryCourse ? {
         application_source: complimentaryCourseLeadLabel(complimentaryCourse),
         application_context: applicationContext,

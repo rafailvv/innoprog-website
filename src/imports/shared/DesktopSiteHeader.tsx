@@ -155,6 +155,8 @@ export function MainScreenDesktopHeader({
         <a
           className="bg-[#464a6a] h-full relative rounded-[40px] shrink-0"
           data-application-open={applicationHref ? undefined : ""}
+          data-site-trial={applicationHref ? undefined : ""}
+          aria-haspopup={applicationHref ? undefined : "dialog"}
           data-name="кнопки пд"
           href={applicationHref ?? TRIAL_APPLICATION_HREF}
         >

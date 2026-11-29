@@ -12,7 +12,7 @@ describe("published commercial conditions", () => {
 
   it("distinguishes the introductory lesson and teacher feedback from an unlimited support promise", () => {
     const answer = courseFaqItems[2].answer.join(" ");
-    expect(answer).toContain("до 45 минут");
+    expect(answer).toContain("за 45 минут");
     expect(answer).toContain("до приобретения абонемента");
     expect(answer).toContain("48 часов в рабочие дни");
     expect(answer).toContain("бесплатное ознакомительное занятие с новым специалистом");

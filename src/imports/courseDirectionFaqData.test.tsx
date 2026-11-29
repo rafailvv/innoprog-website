@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { ComponentType } from "react";
 import { courseFaqItems } from "./courseFaqData";
 import { getCourseFaqItems, type CourseFaqDirection } from "./courseDirectionFaqData";
@@ -47,6 +47,8 @@ const screens: readonly [CourseFaqDirection, string, string, programs.CourseProg
   ["mlEngineer", "/ml-engineer-course", "MLOps", programs.mlEngineerCourseProgramModules, MlEngineerCourseMobile],
 ];
 const normalize = (text: string) => text.replace(/\s+/g, " ").trim();
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 describe("individual course FAQ integration", () => {
   it.each(screens)("renders seven consistent FAQ answers for %s (%s)", (direction, path, marker, modules, Screen) => {

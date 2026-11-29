@@ -146,7 +146,7 @@ export default async function Page({ params }: Props) {
                 </div>
                 <p>{course.lead.replace(/\.$/, "")}</p>
                 <div className={styles.heroActions}>
-                  <a className={`${school.button} ${styles.cta}`} href="#application">
+                  <a className={`${school.button} ${styles.cta}`} href="#application" data-site-trial aria-haspopup="dialog">
                     Записаться на бесплатное занятие <CourseArrow />
                   </a>
                   <a className={`${school.button} ${styles.cta} ${styles.programLink}`} href="#program">

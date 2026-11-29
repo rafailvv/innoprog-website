@@ -9,7 +9,11 @@ import {
 import { forwardRef, useImperativeHandle } from "react";
 import LeadForm from "./LeadForm";
 import * as analytics from "../../analytics";
-const { requestToken } = vi.hoisted(() => ({ requestToken: vi.fn(async () => "test-captcha-token") }));
+const { requestToken, push } = vi.hoisted(() => ({
+  requestToken: vi.fn(async () => "test-captcha-token"),
+  push: vi.fn(),
+}));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 vi.mock("../../components/YandexSmartCaptcha", () => ({
   YandexSmartCaptcha: forwardRef(function Captcha(_props, ref) {
     useImperativeHandle(ref, () => ({
@@ -20,6 +24,7 @@ vi.mock("../../components/YandexSmartCaptcha", () => ({
 }));
 afterEach(() => {
   cleanup();
+  push.mockClear();
   vi.restoreAllMocks();
   requestToken.mockReset();
   requestToken.mockResolvedValue("test-captcha-token");
@@ -45,15 +50,10 @@ describe("children lead submission", () => {
       <LeadForm course="Запись на курс «Python»" formId="children-python" />,
     );
     fill();
-    fireEvent.click(screen.getByRole("radio", { name: "16:00–18:00" }));
     const notice = screen.getByText("Форма защищена Yandex SmartCaptcha");
     expect(notice.previousElementSibling?.tagName).toBe("BUTTON");
     fireEvent.click(screen.getByRole("button", { name: "Отправить" }));
-    await waitFor(() =>
-      expect(screen.getByRole("status").textContent).toContain(
-        "Заявка отправлена",
-      ),
-    );
+    await waitFor(() => expect(push).toHaveBeenCalledExactlyOnceWith("/application/success?type=trial"));
     expect(fetch).toHaveBeenCalledOnce();
     expect(fetch.mock.calls[0][0]).toBe("/application/request");
     expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({
@@ -63,7 +63,6 @@ describe("children lead submission", () => {
       advertising_consent: false,
       captcha_token: "test-captcha-token",
       form_id: "children-python",
-      callback_window: "16:00–18:00",
     });
     expect(track).toHaveBeenCalledExactlyOnceWith("children-python");
   });
@@ -127,15 +126,21 @@ describe("children phone formatting and validation", () => {
     expect(screen.getByRole("alert").textContent).toContain(message);
     expect(fetch).not.toHaveBeenCalled();
   });
-  it("sends direction and goals without email, with separate advertising consent", async () => {
+  it("sends the inline direction, notes and callback preference", async () => {
     const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ ok: true }));
     render(<LeadForm />); fill();
     fireEvent.change(screen.getByLabelText("Направление"), { target: { value: "Создание сайтов с нуля" } });
-    fireEvent.change(screen.getByLabelText(/Пожелания или вопрос/), { target: { value: "По субботам" } });
-    fireEvent.click(screen.getByRole("checkbox", { name: /рекламные/ }));
+    fireEvent.change(screen.getByLabelText("Пожелания или вопрос"), { target: { value: "По субботам" } });
+    fireEvent.click(screen.getByRole("radio", { name: "16:00–18:00" }));
     fireEvent.submit(screen.getByRole("form"));
     await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
-    expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({ advertising_consent: true, email: "", question: "Направление: Создание сайтов с нуля\nИмя ребёнка: Александр\nВозраст ребёнка: 12\nПожелания: По субботам" });
+    expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({
+      advertising_consent: false,
+      email: "",
+      question: "Направление: Создание сайтов с нуля\nИмя ребёнка: Александр\nВозраст ребёнка: 12\nПожелания: По субботам",
+      callback_window: "16:00–18:00",
+      client_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    });
   });
 });
 
@@ -156,7 +161,7 @@ describe("captcha and duplicate submission", () => {
     fireEvent.submit(form); fireEvent.submit(form);
     expect(requestToken).toHaveBeenCalledOnce(); expect(fetch).not.toHaveBeenCalled();
     resolveToken("test-token");
-    await waitFor(() => expect(screen.getByRole("status")).toBeTruthy());
+    await waitFor(() => expect(push).toHaveBeenCalledOnce());
     expect(fetch).toHaveBeenCalledOnce();
   });
 });
@@ -169,7 +174,9 @@ describe("required personal consent controls submission", () => {
     const consent = screen.getByRole("checkbox", { name: /обработку персональных данных/ });
     expect(screen.queryByText(/необязательно/)).toBeNull();
     expect(screen.queryByLabelText("Электронная почта")).toBeNull();
-    expect((screen.getByLabelText("Пожелания или вопрос") as HTMLTextAreaElement).required).toBe(false);
+    expect(screen.getByLabelText("Направление")).toBeInTheDocument();
+    expect(screen.getByLabelText("Пожелания или вопрос")).toBeInTheDocument();
+    expect(screen.queryByText(/Отвечаем в течение|09:00 до 21:00/)).toBeNull();
     expect(button.disabled).toBe(true);
     fireEvent.click(consent);
     expect(button.disabled).toBe(false);
@@ -178,38 +185,20 @@ describe("required personal consent controls submission", () => {
     expect(requestToken).not.toHaveBeenCalled();
   });
 
-  it("does not enable submit through advertising consent alone", () => {
-    const fetch = vi.spyOn(globalThis, "fetch");
+  it("only requests personal data consent", () => {
     render(<LeadForm />);
-    const advertising = screen.getByRole("checkbox", { name: /рекламные и информационные сообщения/ });
-    expect(advertising.closest("label")?.textContent).not.toContain("необязательно");
-    fireEvent.click(advertising);
-    const button = screen.getByRole("button", { name: "Отправить" }) as HTMLButtonElement;
-    expect(button.disabled).toBe(true);
-    fireEvent.click(button);
-    expect(requestToken).not.toHaveBeenCalled();
-    expect(fetch).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole("checkbox", { name: /обработку персональных данных/ }));
-    expect(button.disabled).toBe(false);
-    fireEvent.click(advertising);
-    expect(button.disabled).toBe(false);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    expect(screen.getByRole("checkbox")).toHaveAccessibleName(/обработку персональных данных/);
   });
 });
 
 
-describe("callback visibility by form placement", () => {
-  it("shows callback choices immediately in a popup with an empty phone", () => {
-    render(<LeadForm presentation="modal" />);
-    expect(screen.getByLabelText(/Номер телефона/)).toHaveValue("");
-    expect(screen.getAllByRole("radio")).toHaveLength(6);
-  });
-  it("reveals and resets callback choices only after phone input on the page", () => {
-    render(<LeadForm />);
-    expect(screen.queryByRole("radio")).toBeNull();
-    const phone = screen.getByLabelText(/Номер телефона/);
-    fireEvent.change(phone,{target:{value:"89990000000"}});
-    expect(screen.getAllByRole("radio")).toHaveLength(6);
-    fireEvent.change(phone,{target:{value:""}});
-    expect(screen.queryByRole("radio")).toBeNull();
-  });
+it("keeps the pricing popup short after entering a phone", () => {
+  render(<LeadForm context="Рассчитать стоимость обучения" presentation="modal" />);
+  expect(screen.queryByLabelText("Направление")).toBeNull();
+  expect(screen.queryByLabelText("Пожелания или вопрос")).toBeNull();
+  expect(screen.queryByText(/Отвечаем в течение|09:00 до 21:00/)).toBeNull();
+  const phone = screen.getByLabelText(/Номер телефона/);
+  fireEvent.change(phone, { target: { value: "89990000000" } });
+  expect(screen.queryByRole("radio")).toBeNull();
 });

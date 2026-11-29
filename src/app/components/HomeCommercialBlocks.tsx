@@ -40,7 +40,6 @@ export function HomeApplicationDetails() {
     <section className={styles.application} aria-labelledby="home-application-next">
       <div className={styles.applicationTitle}>
         <h3 id="home-application-next">От заявки до учёбы</h3>
-        <p>До занятия ничего не платите и ни к чему не обязаны</p>
       </div>
       <ol className={styles.applicationSteps}>
         {applicationSteps.map((step, index) => (

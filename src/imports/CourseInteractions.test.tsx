@@ -40,9 +40,9 @@ describe("course pages remain interactive after SEO changes", () => {
       const interviews = [...card.querySelectorAll("li")].filter((row) => row.textContent?.includes("собеседован"));
       expect(interviews).toHaveLength(1);
       expect(Boolean(interviews[0].querySelector("svg"))).toBe(index === 2);
-      expect(card.querySelector('button[data-application-open]')).toHaveTextContent(
-        name.endsWith("Mobile.tsx") ? "начать обучение" : "записаться",
-      );
+      const register = card.querySelector('button[data-application-open]');
+      expect(register).toHaveAttribute("data-application-tariff", ["Базовый", "Расширенный", "Персональный"][index]);
+      expect(register).toHaveTextContent("записаться");
     });
 
     const faq = [...container.querySelectorAll<HTMLButtonElement>(".site-course-faq-trigger")];

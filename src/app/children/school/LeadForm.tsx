@@ -1,12 +1,13 @@
 "use client";
-import { CONTACT_HOURS, CONTACT_RESPONSE_TIME } from "../../contactHours";
-import { FIRST_LESSON_GUIDE } from "../../firstLessonLinks";
+import { applicationSuccessHref } from "../../applicationSuccess";
+import { postApplicationRequest } from "../../leadApplication";
+import { useRouter } from "next/navigation";
 import { LeadSubmitLabel } from "../../components/LeadSubmitLabel";
 import { LeadPhoneField } from "../../components/LeadPhoneField";
 import { isCompleteLeadPhone, leadPhoneNumber } from "../../leadPhone";
-import { CaptchaNotice } from "../../components/CaptchaNotice";
-import { CallbackTimeReveal } from "../../components/CallbackTimeReveal";
 import { CallbackTimePicker } from "../../components/CallbackTimePicker";
+import { CallbackTimeReveal } from "../../components/CallbackTimeReveal";
+import { CaptchaNotice } from "../../components/CaptchaNotice";
 import { trackApplicationSuccess } from "../../analytics";
 
 import { useId, useRef, useState, type FormEvent } from "react";
@@ -19,12 +20,13 @@ import styles from "./school.module.css";
 import formStyles from "./form.module.css";
 
 export default function LeadForm({ course, formId, context, presentation = "inline" }: { course?: string; formId?: string; context?: string; presentation?: "inline" | "modal" }) {
+  const isInline = presentation === "inline";
+  const router = useRouter();
   const id = useId();
   const captcha = useRef<YandexSmartCaptchaHandle>(null);
   const inFlight = useRef(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const [sent, setSent] = useState(false);
   const [phone, setPhone] = useState("");
   const [personalConsent, setPersonalConsent] = useState(false);
 
@@ -53,37 +55,44 @@ export default function LeadForm({ course, formId, context, presentation = "inli
       setError("Подтвердите согласие на обработку персональных данных.");
       return;
     }
-    const direction = course || String(values.get("direction") || "Помогите подобрать курс");
-    const message = String(values.get("message") || "").trim();
+    const direction = isInline && !course ? String(values.get("direction") ?? "").trim() : "";
+    const message = isInline ? String(values.get("message") ?? "").trim() : "";
     inFlight.current = true;
     setPending(true);
     setError("");
     try {
       const token = await captcha.current?.requestToken();
       if (!token) throw new Error("captcha-failed");
-      const response = await fetch("/application/request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          phone: normalizedPhone,
-          email: "",
-          question: [context, course ? direction : `Направление: ${direction}`, `Имя ребёнка: ${childName}`, `Возраст ребёнка: ${age}`, message && `Пожелания: ${message}`].filter(Boolean).join("\n"),
-          callback_window: String(values.get("callback_window") || "anytime"),
-          callback_timezone: String(values.get("callback_timezone") || "Europe/Moscow"),
-          personal_data_consent: true,
-          advertising_consent: values.get("advertising_consent") === "on",
-          captcha_token: token,
-          source_page: window.location.href,
-          form_id: formId || (course ? "children-course-application" : "children-school-application"),
-        }),
+      const response = await postApplicationRequest({
+        name,
+        phone: normalizedPhone,
+        email: "",
+        question: [
+          context,
+          course,
+          direction && `Направление: ${direction}`,
+          `Имя ребёнка: ${childName}`,
+          `Возраст ребёнка: ${age}`,
+          message && `Пожелания: ${message}`,
+        ].filter(Boolean).join("\n"),
+        callback_window: isInline ? values.get("callback_window") ?? undefined : undefined,
+        callback_timezone: isInline ? values.get("callback_timezone") ?? undefined : undefined,
+        personal_data_consent: true,
+        advertising_consent: false,
+        captcha_token: token,
+        offer_variant: "standard",
+        source_page: window.location.href,
+        form_id: formId || (course ? "children-course-application" : "children-school-application"),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error("request-failed");
       trackApplicationSuccess(formId || (course ? "children-course-application" : "children-school-application"));
-      setSent(true);
       form.reset();
       setPhone("");
+      const type = context?.startsWith("Рассчитать") ? "pricing"
+        : context?.startsWith("Подобрать") ? "course-selection"
+        : "trial";
+      router.push(applicationSuccessHref(type));
     } catch (cause) {
       setError(
         cause instanceof Error && cause.message === "captcha-script-failed"
@@ -99,17 +108,8 @@ export default function LeadForm({ course, formId, context, presentation = "inli
       setPending(false);
     }
   }
-  if (sent) return (
-    <div className={formStyles.success} role="status">
-      <span className={formStyles.successIcon} aria-hidden="true">✓</span>
-      <h3>Заявка отправлена!</h3>
-      <p>Спасибо! Мы свяжемся с вами и подберём удобное время занятия</p>
-      <a className="site-first-lesson-guide-link" href={FIRST_LESSON_GUIDE}>Памятка к первому занятию</a>
-    </div>
-  );
   return (
     <form className={formStyles.form} onSubmit={submit} aria-busy={pending} aria-label={context || "Заявка на бесплатное занятие"}>
-      <p className={formStyles.contactHours}>{CONTACT_HOURS}<br />{CONTACT_RESPONSE_TIME}</p>
       <YandexSmartCaptcha ref={captcha} />
       <div className={formStyles.fields}>
         <label className={formStyles.field}>
@@ -128,28 +128,28 @@ export default function LeadForm({ course, formId, context, presentation = "inli
           <span>Номер телефона <span aria-hidden="true">*</span></span>
           <LeadPhoneField required disabled={pending} value={phone} onValueChange={setPhone} />
         </label>
-        {presentation === "modal" ? <div className={formStyles.fullWidth}><CallbackTimePicker disabled={pending} /></div> : <CallbackTimeReveal phone={phone}><CallbackTimePicker disabled={pending} /></CallbackTimeReveal>}
-        <label className={`${formStyles.field} ${formStyles.fullWidth}`}>
-          <span>Направление</span>
-          {course ? <input name="direction" value={course.replace(/^Запись на курс\s*/, "")} readOnly /> : (
-            <select name="direction" defaultValue="Помогите подобрать курс" disabled={pending}>
-              <option>Помогите подобрать курс</option>
-              {childrenCourseNavigation.map((item) => <option key={item.href}>{item.label}</option>)}
-            </select>
-          )}
-        </label>
-        <label className={`${formStyles.field} ${formStyles.fullWidth}`}>
-          <span>Пожелания или вопрос</span>
-          <textarea name="message" rows={3} maxLength={1500} placeholder="Что интересно ребёнку? Есть ли опыт? Когда удобно заниматься?" disabled={pending} />
-        </label>
+        {isInline && (
+          <>
+            <CallbackTimeReveal phone={phone}><CallbackTimePicker disabled={pending} /></CallbackTimeReveal>
+            <label className={`${formStyles.field} ${formStyles.fullWidth}`}>
+              <span>Направление</span>
+              {course ? <input name="direction" value={course.replace(/^Запись на курс\s*/, "")} readOnly /> : (
+                <select name="direction" defaultValue="Помогите подобрать курс" disabled={pending}>
+                  <option>Помогите подобрать курс</option>
+                  {childrenCourseNavigation.map((item) => <option key={item.href}>{item.label}</option>)}
+                </select>
+              )}
+            </label>
+            <label className={`${formStyles.field} ${formStyles.fullWidth}`}>
+              <span>Пожелания или вопрос</span>
+              <textarea name="message" rows={3} maxLength={1500} placeholder="Что интересно ребёнку? Есть ли опыт? Когда удобно заниматься?" disabled={pending} />
+            </label>
+          </>
+        )}
       </div>
       <label className={formStyles.consent}>
         <input type="checkbox" name="consent" required checked={personalConsent} onChange={(event) => setPersonalConsent(event.target.checked)} disabled={pending} />
         <span>Я даю <a href="/consent" target="_blank" rel="noreferrer">согласие на обработку персональных данных</a> и принимаю <a href="/privacy" target="_blank" rel="noreferrer">политику конфиденциальности</a></span>
-      </label>
-      <label className={formStyles.consent}>
-        <input type="checkbox" name="advertising_consent" disabled={pending} />
-        <span>Я согласен(на) получать <a href="/advertising-consent" target="_blank" rel="noreferrer">рекламные и информационные сообщения</a></span>
       </label>
       {error ? <p id={`${id}-error`} role="alert" className={formStyles.error}>{error}{" "}<a href="https://t.me/innoprog_admin" target="_blank" rel="noreferrer">Написать в Telegram</a></p> : null}
       <button className={`${styles.button} ${formStyles.submit}`} type="submit" aria-busy={pending} disabled={pending || !personalConsent} aria-describedby={error ? `${id}-error` : undefined}><LeadSubmitLabel label="Отправить" pending={pending} /></button>

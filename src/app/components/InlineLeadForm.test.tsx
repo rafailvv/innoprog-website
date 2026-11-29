@@ -5,7 +5,7 @@ import { HomeLeadSection } from "./HomeLeadSection";
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 describe("inline callback progressive disclosure", () => {
-  it.each([false,true])("reveals the picker after a complete phone and clears it when the phone is removed (course=%s)", (course) => {
+  it.each([false, true])("reveals the picker after a complete phone and clears it when the phone is removed (course=%s)", (course) => {
     const { container } = render(<InlineLeadForm course={course} />);
     const phone = screen.getByRole("textbox", { name:"Номер телефона" });
     expect(screen.queryByRole("radio")).toBeNull();
@@ -23,7 +23,7 @@ describe("inline callback progressive disclosure", () => {
     expect(screen.getByRole("radio",{name:"Любое время"})).toBeChecked();
   });
   it("resets the phone and callback alongside native form fields after confirmed submission", () => {
-    const { container } = render(<InlineLeadForm course />);
+    const { container } = render(<InlineLeadForm />);
     fireEvent.change(screen.getByRole("textbox",{name:"Ваше имя"}),{target:{value:"Тест"}});
     fireEvent.change(screen.getByRole("textbox",{name:"Номер телефона"}),{target:{value:"89990000000"}});
     fireEvent.click(screen.getByRole("radio",{name:"16:00–18:00"}));
@@ -36,6 +36,7 @@ describe("inline callback progressive disclosure", () => {
     const { container } = render(<HomeLeadSection />);
     const section = container.querySelector('[data-home-lead-section]')!;
     expect(section.querySelector('form[data-inline-lead-form]')).not.toBeNull();
+    expect(screen.getAllByRole("checkbox")).toHaveLength(2);
     expect(section.querySelector('[style]')).toBeNull();
     expect(section.querySelector('[data-captcha-notice]')?.previousElementSibling?.tagName).toBe("BUTTON");
   });

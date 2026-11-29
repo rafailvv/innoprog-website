@@ -4,25 +4,21 @@ import { LeadPhoneField } from "../components/LeadPhoneField";
 import { isCompleteLeadPhone, leadPhoneNumber } from "../leadPhone";
 import { CaptchaNotice } from "../components/CaptchaNotice";
 import { CONTACT_HOURS, CONTACT_RESPONSE_TIME } from "../contactHours";
-import { FIRST_LESSON_GUIDE } from "../firstLessonLinks";
-import { CallbackTimeReveal } from "../components/CallbackTimeReveal";
-import { CallbackTimePicker } from "../components/CallbackTimePicker";
 import { trackApplicationSuccess } from "../analytics";
+import { applicationSuccessHref } from "../applicationSuccess";
+import { postApplicationRequest } from "../leadApplication";
 import { ADULT_COURSE_LINKS } from "../courseNavigation";
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useRef, useState } from "react";
 import { YandexSmartCaptcha, type YandexSmartCaptchaHandle } from "../components/YandexSmartCaptcha";
 
-const APPLICATION_REQUEST_URL = "/application/request";
 
 type LeadPayload = {
   name: string;
   phone: string;
   email: string;
   question: string;
-  callback_window: string;
-  callback_timezone: string;
   personal_data_consent: boolean;
   advertising_consent: boolean;
 };
@@ -46,15 +42,12 @@ function getApplicationSourcePage(): string {
 }
 
 async function sendApplication(payload: LeadPayload, captchaToken: string): Promise<void> {
-  const response = await fetch(APPLICATION_REQUEST_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      ...payload,
-      captcha_token: captchaToken,
-      source_page: getApplicationSourcePage(),
-      form_id: "standalone-application",
-    }),
+  const response = await postApplicationRequest({
+    ...payload,
+    captcha_token: captchaToken,
+    source_page: getApplicationSourcePage(),
+    form_id: "standalone-application",
+    offer_variant: "standard",
   });
   const result = await response.json().catch(() => ({ error: null }));
 
@@ -73,34 +66,13 @@ const BENEFITS = [
   "Рекомендации по старту в IT-профессии",
 ];
 
-export default function LeadApplicationPage({ success = false }: { success?: boolean }) {
+export default function LeadApplicationPage() {
   const router = useRouter();
   const smartCaptchaRef = useRef<YandexSmartCaptchaHandle>(null);
   const [phone, setPhone] = useState("");
   const [isConsentChecked, setIsConsentChecked] = useState(false);
-  const [isAdvertisingConsentChecked, setIsAdvertisingConsentChecked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
-
-  const [submitted, setSubmitted] = useState(false);
-
-  if (success || submitted) {
-    return (
-      <main className="site-application-page site-application-page--success">
-        <section className="site-application-card site-application-card--success" aria-labelledby="application-success-title">
-          <a className="site-application-back" href="/">← главная</a>
-          <img className="site-application-logo" src="/logo_white_and_black.svg" alt="ИННОПРОГ Education" />
-          <div className="site-application-success" role="status">
-            <h1 id="application-success-title">Заявка успешно отправлена!</h1>
-            <p>Спасибо, что доверяете нам</p>
-            <p>Администратор ИННОПРОГ свяжется с вами в ближайшее время и поможет подобрать подходящий формат обучения</p>
-            <a className="site-first-lesson-guide-link" href={FIRST_LESSON_GUIDE}>Памятка к первому занятию</a>
-            <a className="site-application-submit" href="/">на главную</a>
-          </div>
-        </section>
-      </main>
-    );
-  }
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -117,10 +89,8 @@ export default function LeadApplicationPage({ success = false }: { success?: boo
       phone: leadPhoneNumber(String(formData.get("phone") || "")),
       email: String(formData.get("email") || "").trim(),
       question: String(formData.get("question") || "").trim(),
-      callback_window: String(formData.get("callback_window") || "anytime"),
-      callback_timezone: String(formData.get("callback_timezone") || "Europe/Moscow"),
       personal_data_consent: true,
-      advertising_consent: isAdvertisingConsentChecked,
+      advertising_consent: false,
     };
 
     if (!isValidLead(payload)) {
@@ -134,15 +104,14 @@ export default function LeadApplicationPage({ success = false }: { success?: boo
       const captchaToken = await smartCaptchaRef.current?.requestToken();
       if (!captchaToken) throw new Error("captcha-failed");
       await sendApplication(payload, captchaToken);
-      setSubmitted(true);
-      router.push("/application/success");
+      const type = new URLSearchParams(window.location.search).get("type") === "course-selection" ? "course-selection" : "trial";
+      router.replace(applicationSuccessHref(type));
     } catch (submitError) {
       setError(
         submitError instanceof Error && submitError.message === "captcha-closed"
           ? "Проверка не завершена. Пройдите капчу и отправьте заявку ещё раз"
           : "Не удалось отправить заявку. Проверьте данные и попробуйте еще раз",
       );
-    } finally {
       setIsSubmitting(false);
     }
   };
@@ -175,7 +144,6 @@ export default function LeadApplicationPage({ success = false }: { success?: boo
             <div className="site-application-fields">
               <input aria-label="Ваше имя" autoComplete="name" name="name" placeholder="Ваше имя" type="text" />
               <LeadPhoneField value={phone} onValueChange={setPhone} />
-              <CallbackTimeReveal phone={phone}><CallbackTimePicker disabled={isSubmitting} /></CallbackTimeReveal>
               <input aria-label="Почта" autoComplete="email" inputMode="email" name="email" placeholder="Почта" type="email" />
               <input aria-label="Ваш вопрос" name="question" placeholder="Ваш вопрос" type="text" />
             </div>
@@ -183,12 +151,6 @@ export default function LeadApplicationPage({ success = false }: { success?: boo
               <input checked={isConsentChecked} onChange={(event) => setIsConsentChecked(event.target.checked)} type="checkbox" />
               <span>
                 Я даю <a href="/consent" rel="noopener noreferrer" target="_blank">согласие на обработку персональных данных</a>
-              </span>
-            </label>
-            <label className="site-application-consent">
-              <input checked={isAdvertisingConsentChecked} onChange={(event) => setIsAdvertisingConsentChecked(event.target.checked)} type="checkbox" />
-              <span>
-                Я согласен(на) получать <a href="/advertising-consent" rel="noopener noreferrer" target="_blank">рекламные и информационные сообщения</a>
               </span>
             </label>
             {error ? <p className="site-application-error" role="alert">{error}</p> : null}

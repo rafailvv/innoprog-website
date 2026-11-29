@@ -62,11 +62,11 @@ describe("published blog contracts", () => {
     expect(ctaIndex).toBeGreaterThan(trialIndex);
     expect(html).toContain('href="/application?type=trial"');
     expect(html).toContain("Бесплатное занятие");
-    expect(html).toContain("до 45 минут");
+    expect(html).toContain("за 45 минут");
     expect(html).not.toContain("·");
     expect(html).toContain("Начните с бесплатного занятия");
     expect(html).toContain("записаться на занятие");
-    expect(html).toContain('href="/application"');
+    expect(html).toContain('href="/application?type=course-selection"');
   });
   it.each(BLOG_ARTICLES)("renders the compact trial banner in the middle of article $slug", async (article) => {
     const html = renderToStaticMarkup(await ArticlePage({ params: Promise.resolve({ slug: article.slug }) }));
@@ -85,7 +85,7 @@ describe("published blog contracts", () => {
     expect(html).toContain('id="article-related"');
     expect(html).toContain('href="/application?type=trial"');
     expect(html).toContain("Бесплатное занятие");
-    expect(html).toContain("до 45 минут");
+    expect(html).toContain("за 45 минут");
     expect(html).not.toContain("·");
     expect(html).toContain("Начните с бесплатного занятия");
   });

@@ -121,7 +121,7 @@ export default function StoryPage({ index }: { index: number }) {
                 Познакомимся, выберем интересное направление и начнём создавать
               </p>
             </div>
-            <Link className={school.button} href="/children#tariff">
+            <Link className={school.button} href="/children#tariff" data-site-trial aria-haspopup="dialog">
               <span>Записаться на бесплатное занятие</span>
               <span className={styles.ctaArrow} aria-hidden="true">↗</span>
             </Link>

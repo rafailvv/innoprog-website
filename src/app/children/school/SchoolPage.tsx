@@ -32,11 +32,8 @@ function CtaArrow() {
 }
 
 const a = data.assets;
+const heroPhoto = a["hero-mobile"];
 const faqItems = data.faq.map(([question, answer]) => ({ question, answer }));
-const heroImage = "/children/school/hero-illustration-transparent";
-const heroAvif = `${heroImage}-480.avif 480w, ${heroImage}-672.avif 672w, ${heroImage}-768.avif 768w, ${heroImage}-1080.avif 1080w, ${heroImage}-1440.avif 1440w`;
-const heroWebp = `${heroImage}-480.webp 480w, ${heroImage}-768.webp 768w, ${heroImage}-1080.webp 1080w, ${heroImage}.webp 1440w`;
-const heroSizes = "(max-width: 767px) calc(100vw - 40px), (max-width: 1100px) 49vw, 47vw";
 const courses = [
   {
     id: "python",
@@ -205,6 +202,7 @@ export default function SchoolPage() {
     track.scrollBy({ left: direction * step, behavior: "smooth" });
   };
   const handleHeader = (event: MouseEvent<HTMLElement>) => {
+    if (event.defaultPrevented) return;
     const target = event.target as HTMLElement;
     if (target.closest("[data-mobile-menu-toggle]")) setMenuOpen(true);
     const link = target.closest<HTMLAnchorElement>("a");
@@ -260,25 +258,20 @@ export default function SchoolPage() {
             <button
               className={`${styles.button} ${styles.heroCta}`}
               type="button"
-              onClick={() => openApplication("Запись на бесплатное занятие")}
+              data-site-trial aria-haspopup="dialog"
             >
               <span>записаться на бесплатное занятие</span>
               <CtaArrow />
             </button>
-            <link rel="preload" as="image" type="image/avif" media="(max-width: 767px)" imageSrcSet={heroAvif} imageSizes={heroSizes} fetchPriority="high" />
-            <link rel="preload" as="image" media="(min-width: 768px)" imageSrcSet={heroWebp} imageSizes={heroSizes} fetchPriority="high" />
-            <picture className={styles.heroPicture}>
-              <source type="image/avif" media="(max-width: 767px)" srcSet={heroAvif} sizes={heroSizes} />
-              <img
-                src={`${heroImage}.webp`}
-                srcSet={heroWebp}
-                sizes={heroSizes}
-                alt="Ребёнок за ноутбуком. Вокруг него робот, ракета и плашки о проектах, алгоритмах, достижениях и сертификате"
-                width={1440}
-                height={884}
-                fetchPriority="high"
-              />
-            </picture>
+            <link rel="preload" as="image" href={heroPhoto} fetchPriority="high" />
+            <img
+              className={styles.heroPicture}
+              src={heroPhoto}
+              alt="Ученик ИННОПРОГ занимается программированием за ноутбуком"
+              width={598}
+              height={381}
+              fetchPriority="high"
+            />
           </div>
         </section>
         <section className={styles.future}>
@@ -389,9 +382,11 @@ export default function SchoolPage() {
                 <button
                   type="button"
                   className={`${styles.button} ${styles.detailLink} ${styles.courseAdviceButton}`}
-                  onClick={() => openApplication("Запись на бесплатное занятие")}
+                  data-site-trial
+                  data-application-purpose="course-selection"
+                  aria-haspopup="dialog"
                 >
-                  записаться
+                  подобрать курс
                   <CtaArrow />
                 </button>
               </article>
@@ -641,7 +636,7 @@ export default function SchoolPage() {
             </ul>
             <button
               className={styles.button}
-              onClick={() => openApplication("Запись на пробное занятие")}
+              data-site-trial aria-haspopup="dialog"
             >
               Записаться на пробное занятие
             </button>

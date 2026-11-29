@@ -132,7 +132,7 @@ export default function ContactsPage() {
 
             <section className={styles.trial} aria-labelledby="contact-trial">
               <h2 id="contact-trial">Начните с бесплатного занятия</h2>
-              <a href="/application">
+              <a href="/application" data-site-trial aria-haspopup="dialog">
                 <span>записаться на бесплатное занятие</span>
                 <span aria-hidden="true" className={styles.trialArrow}>
                   <svg fill="none" viewBox="0 0 29.4591 29.4564">

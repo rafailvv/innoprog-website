@@ -1,34 +1,19 @@
-
-
 .site-application-page {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 24px;
   background: #464a6a;
 }
 
 .site-application-card {
   position: relative;
-  width: min(1280px, 100%);
-  overflow: hidden;
-  padding: 48px 64px 64px;
-  border-radius: 40px;
-  background: #9c78ff;
-  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.26);
-}
-
-.site-application-page:not(.site-application-page--success) {
-  padding: 0;
-}
-
-.site-application-card:not(.site-application-card--success) {
   width: 100%;
   min-height: 100dvh;
-  border-radius: 0;
-  box-shadow: none;
+  overflow: hidden;
+  padding: 48px 64px 64px;
+  background: #9c78ff;
 }
 
 .site-application-card::before {
@@ -46,8 +31,7 @@
 .site-application-topline,
 .site-application-layout,
 .site-application-logo,
-.site-application-form,
-.site-application-success {
+.site-application-form {
   position: relative;
   z-index: 1;
 }
@@ -104,8 +88,7 @@
 }
 
 .site-application-intro h1,
-.site-application-form h2,
-.site-application-success h1 {
+.site-application-form h2 {
   margin: 0;
   color: #ffffff;
   font-family: "Raleway", sans-serif;
@@ -301,62 +284,23 @@
   opacity: 0.56;
 }
 
-.site-application-page--success {
-  padding: 24px;
-}
-
-.site-application-card--success {
-  max-width: 956px;
-}
-
-.site-application-card--success .site-application-logo {
-  width: min(472px, 72%);
-  margin: 0 auto 56px;
-}
-
-.site-application-success {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  color: #ffffff;
-  font-family: var(--font-manrope), Arial, sans-serif;
-  font-size: 24px;
-  line-height: 1.4;
-  text-align: center;
-}
-
-.site-application-success h1 {
-  font-size: 42px;
-}
-
-.site-application-success p {
-  max-width: 720px;
-  margin: 0;
-}
-
-.site-application-success .site-application-submit {
-  width: min(440px, 100%);
-  margin-top: 16px;
-}
-
 @media (min-width: 901px) {
-  .site-application-page:not(.site-application-page--success) {
+  .site-application-page {
     --application-room: clamp(0px, (100dvh - 720px) * .18, 26px);
   }
 
-  .site-application-card:not(.site-application-card--success) {
+  .site-application-card {
     display: flex;
     flex-direction: column;
     padding-block: calc(20px + var(--application-room) * .4) calc(22px + var(--application-room) * .4);
     padding-inline: max(clamp(24px, 4vw, 56px), calc((100% - 1288px) / 2));
   }
 
-  .site-application-card:not(.site-application-card--success) .site-application-topline {
+  .site-application-card .site-application-topline {
     margin-bottom: calc(16px + var(--application-room) * .3);
   }
 
-  .site-application-card:not(.site-application-card--success) :is(.site-application-back, .site-application-crumb) {
+  .site-application-card :is(.site-application-back, .site-application-crumb) {
     font-size: 16px;
     line-height: 20px;
   }
@@ -473,8 +417,7 @@
     gap: 18px;
   }
 
-  .site-application-logo,
-  .site-application-card--success .site-application-logo {
+  .site-application-logo {
     width: 220px;
     margin-bottom: 4px;
   }
@@ -520,17 +463,5 @@
   .site-application-submit {
     min-height: 50px;
     font-size: 16px;
-  }
-
-  .site-application-page--success {
-    padding: 16px;
-  }
-
-  .site-application-success {
-    font-size: 18px;
-  }
-
-  .site-application-success h1 {
-    font-size: 28px;
   }
 }

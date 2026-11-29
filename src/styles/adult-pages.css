@@ -3051,6 +3051,13 @@
   line-height: 20px;
 }
 
+.site-lead-modal__advertising input {
+  appearance: auto;
+  margin: 0;
+  accent-color: #9c78ff;
+  cursor: pointer;
+}
+
 .site-lead-modal__consent a {
   color: #ffffff;
   font-weight: 700;

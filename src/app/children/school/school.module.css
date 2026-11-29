@@ -150,16 +150,13 @@
   grid-column: 2;
   grid-row: 1 / 4;
   align-self: center;
-  justify-self: start;
-  display: block;
-  width: 105%;
-  max-width: none;
-  height: auto;
-}
-.heroPicture > img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 30px;
+  object-fit: cover;
+  object-position: 52% center;
 }
 
 .heroBenefits {
@@ -1381,7 +1378,11 @@
   .heroTitleLead { font-size: min(16cqi, 70px); }
   .heroTitleSubject { font-size: min(8.1cqi, 42px); }
   .hero h1 strong { font-size: min(7cqi, 34px); }
-  .heroPicture { width: 100%; }
+  .heroPicture {
+    aspect-ratio: 3 / 2;
+    border-radius: 22px;
+    object-position: center;
+  }
   .heroBenefits {
     font-size: clamp(14px, 4.1vw, 21px);
   }
@@ -1796,7 +1797,7 @@
     grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.09fr);
     column-gap: 64px;
   }
-  .heroCta { width: calc(100% + 58px); }
+  .heroCta { width: calc(100% + 26px); }
 }
 
 /* Use the header's 104px design gutters for the introductory block. */

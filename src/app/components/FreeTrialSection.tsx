@@ -20,10 +20,9 @@ const stepArt = [
 type FreeTrialSectionProps = {
   compact?: boolean;
   courseFocus?: string;
-  durationPrefix?: "до" | "за";
 };
 
-export function FreeTrialSection({ compact = false, courseFocus, durationPrefix = "до" }: FreeTrialSectionProps) {
+export function FreeTrialSection({ compact = false, courseFocus }: FreeTrialSectionProps) {
   const steps = courseFocus ? [
     { title: "Обсудим", text: "вашу цель и опыт, чтобы выбрать подходящую точку старта" },
     { title: "Разберём", text: courseFocus },
@@ -34,7 +33,7 @@ export function FreeTrialSection({ compact = false, courseFocus, durationPrefix 
     <section className={`${styles.section}${compact ? ` ${styles.compact}` : ""}`} aria-label="Бесплатное занятие">
       <div className={styles.heading}>
         <h2>
-          <span className={styles.duration}>{durationPrefix} <strong>45</strong> минут</span>
+          <span className={styles.duration}>за <strong>45</strong> минут</span>
           <span className={styles.title}>на бесплатном занятии</span>
         </h2>
         <p>{courseFocus
@@ -55,7 +54,7 @@ export function FreeTrialSection({ compact = false, courseFocus, durationPrefix 
       </ol>
       <div className={styles.footer}>
         <p>Абонемент покупаете после, если решите учиться</p>
-        <a className={styles.cta} href="/application?type=trial" data-application-open={courseFocus ? "" : undefined} aria-haspopup={courseFocus ? "dialog" : undefined}>
+        <a className={styles.cta} href="/application?type=trial" data-site-trial aria-haspopup="dialog">
           записаться на занятие
           <span aria-hidden="true">
             <svg viewBox="0 0 33.2913 33.2654" fill="none" focusable="false">

@@ -1,5 +1,6 @@
 "use client";
 import { LeadModal } from "./components/LeadModal";
+import { applicationSuccessHref, type ApplicationSuccessType } from "./applicationSuccess";
 import { getLeadPayload, isLeadPayloadValid, sendLeadApplication, type LeadPayload } from "./leadApplication";
 import "../styles/adult-pages.css";
 import { getCarouselStartInset, getRenderedScale, getVisibleCarouselCenter } from "./canvasGeometry";
@@ -567,6 +568,17 @@ function getClickedText(target: EventTarget | null, root: HTMLElement) {
   }
 
   return element.textContent?.replace(/\s+/g, " ").trim().toLowerCase() || "";
+}
+
+function getLeadApplicationType(label: string): ApplicationSuccessType {
+  const text = label.toLowerCase().replace(/\s+/g, " ").trim();
+  if (text === "открыт набор на обучение") return "course-enrollment";
+  if (text === "хочу такой же результат") return "story-enrollment";
+  if (text.includes("консультац")) return "consultation";
+  if (/подобрать (курс|направление)/.test(text)) return "course-selection";
+  if (text.includes("подобрать")) return "consultation";
+  if (/бесплатн|занятие/.test(text)) return "trial";
+  return "enrollment";
 }
 
 function getVisibleCarouselAnchor(carousel: HTMLElement) {
@@ -1503,14 +1515,12 @@ function ReviewStoryPage({
   onHome,
   headerScale,
   isMobile,
-  isConsultPrimed,
 }: {
   storyKey: ReviewStoryKey;
   onBack: () => void;
   onHome: () => void;
   headerScale: number;
   isMobile: boolean;
-  isConsultPrimed: boolean;
 }) {
   const story = REVIEW_STORIES[storyKey];
   const sections = getStorySections(storyKey);
@@ -1591,7 +1601,7 @@ function ReviewStoryPage({
                 <dd>{story.result}</dd>
               </div>
             </dl>
-            <button type="button">хочу такой же результат</button>
+            <button type="button" data-application-open aria-haspopup="dialog">хочу такой же результат</button>
           </aside>
 
           <article className="site-review-page__article">
@@ -1606,26 +1616,15 @@ function ReviewStoryPage({
           </article>
         </div>
 
-        <section
-          className="site-review-page__free"
-          data-active={isConsultPrimed ? "true" : undefined}
-          data-review-consult-block
-          role={isMobile ? "button" : undefined}
-          tabIndex={isMobile ? 0 : undefined}
-        >
+        <section className="site-review-page__free">
           <div>
             <h2>Попробуйте себя в новой профессии бесплатно</h2>
             <p>Получите вводный план по профессии, первый практический кейс и рекомендации по развитию навыков</p>
           </div>
         </section>
-        <button
-          className="site-review-page__consult"
-          data-review-consult
-          data-review-consult-ready={isConsultPrimed ? "true" : undefined}
-          type="button"
-        >
+        <a className="site-review-page__consult" href="/#home-application" data-home-lead-link>
           получить консультацию
-        </button>
+        </a>
 
         <section className="site-review-page__other" aria-label="Другие истории">
           <h2>Другие истории</h2>
@@ -3426,7 +3425,9 @@ export default function App({
   const router = useRouter();
   const viewport = useViewportState();
   const isMetrikaSelectorMode = useIsMetrikaSelectorMode();
-  const [leadModalState, setLeadModalState] = useState<"closed" | "form" | "success">("closed");
+  const [leadModalState, setLeadModalState] = useState<"closed" | "form">("closed");
+  const [leadApplicationType, setLeadApplicationType] = useState<ApplicationSuccessType>("enrollment");
+  const [leadTariff, setLeadTariff] = useState<string>();
   const [activeReviewStory, setActiveReviewStory] = useState<ReviewStoryKey | null>(
     initialRouteState.activeReviewStory,
   );
@@ -3456,12 +3457,10 @@ export default function App({
   // the overlay until hydration replaces the mobile SSR tree.
   const [shouldShowLoader, setShouldShowLoader] = useState(true);
   const [isConsentChecked, setIsConsentChecked] = useState(false);
-  const [isAdvertisingConsentChecked, setIsAdvertisingConsentChecked] = useState(false);
   const [isConsentError, setIsConsentError] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileMenuMounted, setIsMobileMenuMounted] = useState(false);
   const [openMobileNavGroup, setOpenMobileNavGroup] = useState<"adults" | "children" | "about" | null>(null);
-  const [isReviewConsultPrimed, setIsReviewConsultPrimed] = useState(false);
   const [isPageTransitionLoading, setIsPageTransitionLoading] = useState(false);
   const [leadDraft, setLeadDraft] = useState<LeadDraft>({});
   const [leadFormError, setLeadFormError] = useState("");
@@ -3681,10 +3680,6 @@ export default function App({
       window.clearTimeout(hideTimer);
     };
   }, [isReady, viewport.isMobile, viewport.scale]);
-
-  useEffect(() => {
-    setIsReviewConsultPrimed(false);
-  }, [activeReviewStory, viewport.isMobile]);
 
   useEffect(() => {
     if (!viewport.isMobile) {
@@ -3953,12 +3948,6 @@ export default function App({
       .forEach((toggle) => toggle.setAttribute("aria-checked", String(isConsentChecked)));
 
     document
-      .querySelectorAll("[data-advertising-consent-toggle]")
-      .forEach((toggle) =>
-        toggle.setAttribute("aria-checked", String(isAdvertisingConsentChecked)),
-      );
-
-    document
       .querySelectorAll<HTMLElement>('[data-name="заявка"] [data-name="кнопки пд"]')
       .forEach((button) => {
         const isDisabled = !isConsentChecked || isLeadSubmitting;
@@ -3971,7 +3960,6 @@ export default function App({
         }
       });
   }, [
-    isAdvertisingConsentChecked,
     isConsentChecked,
     viewport.isMobile,
     leadModalState,
@@ -3981,15 +3969,7 @@ export default function App({
   useEffect(() => {
     const handleConsentClick = (event: globalThis.MouseEvent) => {
       const target = event.target instanceof Element ? event.target : null;
-      const advertisingConsentToggle = target?.closest("[data-advertising-consent-toggle]");
       const consentToggle = target?.closest("[data-consent-toggle]");
-
-      if (advertisingConsentToggle && !target?.closest("a")) {
-        event.preventDefault();
-        event.stopPropagation();
-        setIsAdvertisingConsentChecked((checked) => !checked);
-        return;
-      }
 
       if (!consentToggle || target?.closest("a")) {
         return;
@@ -4010,16 +3990,6 @@ export default function App({
 
     const handleConsentKeyDown = (event: globalThis.KeyboardEvent) => {
       const target = event.target instanceof Element ? event.target : null;
-
-      if (
-        target?.closest("[data-advertising-consent-toggle]") &&
-        (event.key === "Enter" || event.key === " ")
-      ) {
-        event.preventDefault();
-        event.stopPropagation();
-        setIsAdvertisingConsentChecked((checked) => !checked);
-        return;
-      }
 
       if (
         !target?.closest("[data-consent-toggle]") ||
@@ -4057,7 +4027,10 @@ export default function App({
     });
   };
 
-  const openLeadModal = () => {
+  const openLeadModal = (type: ApplicationSuccessType, tariff?: string) => {
+    setLeadDraft({});
+    setLeadApplicationType(type);
+    setLeadTariff(tariff);
     setLeadModalState("form");
     setIsMobileMenuOpen(false);
     setIsConsentError(false);
@@ -4360,6 +4333,8 @@ export default function App({
   const submitLeadApplication = async (
     source?: ParentNode | null,
     formId = "ordinary-application",
+    type: ApplicationSuccessType = "enrollment",
+    tariff?: string,
   ) => {
     if (isLeadSubmitting) {
       return;
@@ -4370,11 +4345,17 @@ export default function App({
       return;
     }
 
-    const payload = {
+    if (leadModalState === "closed") {
+      setLeadApplicationType(type);
+      setLeadTariff(tariff);
+    }
+
+    const payload: LeadPayload = {
       ...getLeadPayload(source),
       personal_data_consent: true,
-      advertising_consent: isAdvertisingConsentChecked,
+      offer_variant: type === "course-enrollment" || type === "story-enrollment" ? type : undefined,
     };
+    if (tariff) payload.question = `Тариф: «${tariff}»`;
 
     setLeadDraft(payload);
 
@@ -4405,10 +4386,10 @@ export default function App({
       await sendLeadApplication(payload, captchaToken, formId);
       const submittedForm = source instanceof HTMLFormElement ? source : source?.querySelector<HTMLFormElement>("form[data-inline-lead-form]");
       submittedForm?.reset();
-      setLeadModalState("success");
+      setLeadModalState("closed");
       setLeadDraft({});
       setIsConsentChecked(false);
-      setIsAdvertisingConsentChecked(false);
+      router.push(applicationSuccessHref(type));
     } catch (error) {
       setLeadModalState((state) => state === "closed" ? "form" : state);
       setLeadFormError(
@@ -4429,7 +4410,7 @@ export default function App({
 
   const handleLeadFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    void submitLeadApplication(event.currentTarget, "lead-modal");
+    void submitLeadApplication(event.currentTarget, "lead-modal", leadApplicationType, leadTariff);
   };
 
   const toggleConsent = () => {
@@ -4446,11 +4427,14 @@ export default function App({
 
   const handleSiteClick = (event: MouseEvent<HTMLElement>) => {
     const target = event.target instanceof Element ? event.target : null;
+    if (event.defaultPrevented && target?.closest("[data-site-trial]")) return;
 
     if (target?.closest("a[href]") &&
       (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) {
       return;
     }
+
+    if (target?.closest("[data-home-lead-link], [data-course-consultation-link]")) return;
 
     const activeScrollTargets = viewport.isMobile ? mobileScrollTargets : desktopScrollTargets;
     const mobileMenuToggle = target?.closest<HTMLElement>("[data-mobile-menu-toggle]");
@@ -4486,7 +4470,7 @@ export default function App({
       }
 
       if (key === "form") {
-        openLeadModal();
+        openLeadModal("trial");
         return;
       }
 
@@ -4566,35 +4550,6 @@ export default function App({
       return;
     }
 
-    const courseLeadSubmit = target?.closest<HTMLElement>('[data-name="заявка"] .site-course-lead-submit');
-
-    if (courseLeadSubmit) {
-      event.preventDefault();
-
-      const leadSection = courseLeadSubmit.closest<HTMLElement>('[data-name="заявка"]');
-
-      void submitLeadApplication(leadSection || event.currentTarget, "course-inline-application");
-      return;
-    }
-
-    const reviewConsultTrigger = target?.closest<HTMLElement>("[data-review-consult]");
-    const reviewConsultBlock = target?.closest<HTMLElement>("[data-review-consult-block]");
-
-    if (viewport.isMobile && isReviewRoute && (reviewConsultTrigger || reviewConsultBlock)) {
-      event.preventDefault();
-
-      if (!isReviewConsultPrimed) {
-        setIsReviewConsultPrimed(true);
-        const consultBlock = reviewConsultBlock || document.querySelector<HTMLElement>("[data-review-consult-block]");
-
-        consultBlock?.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
-
-      openLeadModal();
-      return;
-    }
-
     const reviewStoryTrigger = target?.closest<HTMLElement>("[data-review-story]");
 
     if (reviewStoryTrigger) {
@@ -4652,7 +4607,7 @@ export default function App({
 
     if (applicationTrigger) {
       event.preventDefault();
-      openLeadModal();
+      openLeadModal(getLeadApplicationType(applicationTrigger.textContent || ""), applicationTrigger.dataset.applicationTariff);
       return;
     }
 
@@ -4799,12 +4754,12 @@ export default function App({
       text.includes("хочу такой же результат") ||
       text.includes("записаться")
     ) {
-      openLeadModal();
+      openLeadModal(getLeadApplicationType(text));
       return;
     }
 
     if (text.includes("получить консультацию")) {
-      openLeadModal();
+      openLeadModal("consultation");
       return;
     }
 
@@ -4813,17 +4768,21 @@ export default function App({
       text.includes("начать бесплатно") ||
       text.includes("открыт набор на обучение")
     ) {
-      openLeadModal();
+      openLeadModal(getLeadApplicationType(text));
+    }
+  };
+
+  const handleInlineLeadSubmit = (event: FormEvent<HTMLElement>) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.hasAttribute("data-inline-lead-form")) return;
+    event.preventDefault();
+
+    if (form.closest("[data-home-lead-section]")) {
+      void submitLeadApplication(form, "inline-application", "course-selection");
       return;
     }
 
-    if (text.includes("отправить заявку")) {
-      event.preventDefault();
-
-      const leadSection = target?.closest<HTMLElement>('[data-name="заявка"]');
-
-      void submitLeadApplication(leadSection || event.currentTarget, "inline-application");
-    }
+    void submitLeadApplication(form, "course-inline-application", "consultation");
   };
 
   const handleSiteKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -4853,32 +4812,10 @@ export default function App({
       return;
     }
 
-    if (
-      target?.closest("[data-application-open]") &&
-      (event.key === "Enter" || event.key === " ")
-    ) {
+    const applicationTrigger = target?.closest<HTMLElement>("[data-application-open]");
+    if (applicationTrigger && !applicationTrigger.hasAttribute("data-site-trial") && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
-      openLeadModal();
-      return;
-    }
-
-    if (
-      viewport.isMobile &&
-      isReviewRoute &&
-      target?.closest("[data-review-consult], [data-review-consult-block]") &&
-      (event.key === "Enter" || event.key === " ")
-    ) {
-      event.preventDefault();
-
-      if (!isReviewConsultPrimed) {
-        setIsReviewConsultPrimed(true);
-        document
-          .querySelector<HTMLElement>("[data-review-consult-block]")
-          ?.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
-
-      openLeadModal();
+      openLeadModal(getLeadApplicationType(applicationTrigger.textContent || ""), applicationTrigger.dataset.applicationTariff);
       return;
     }
 
@@ -4952,6 +4889,31 @@ export default function App({
     "--home-canvas-scale": viewport.scale,
   } as CSSProperties;
 
+  useEffect(() => {
+    if (isStandaloneRoute || !isReady || window.location.hash !== "#home-application") return;
+    const section = document.getElementById("home-application");
+    const canvas = homeCanvasRef.current;
+    if (!section || !canvas) return;
+
+    // The home canvas gains height as the sections above the form load.
+    const align = () => {
+      if (window.location.hash === "#home-application") section.scrollIntoView({ behavior: "instant" });
+    };
+    const observer = new ResizeObserver(align);
+    observer.observe(canvas);
+    align();
+    const timeout = window.setTimeout(stop, 2_000);
+    const inputEvents = ["wheel", "touchstart", "keydown"] as const;
+    inputEvents.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+
+    function stop() {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+      inputEvents.forEach((type) => window.removeEventListener(type, stop));
+    }
+    return stop;
+  }, [isStandaloneRoute, isReady, viewport.isMobile]);
+
   useLayoutEffect(() => {
     const canvas = homeCanvasRef.current;
     if (!canvas || isStandaloneRoute || (!isMetrikaSelectorMode && CSS.supports("zoom", "1"))) {
@@ -5000,10 +4962,10 @@ export default function App({
         isTariffsRoute ? "site-shell--tariffs-route" : "",
         !isStandaloneRoute ? "site-shell--home-route" : "",
         isConsentChecked ? "site-shell--consent-checked" : "",
-        isAdvertisingConsentChecked ? "site-shell--advertising-consent-checked" : "",
         isConsentError ? "site-shell--consent-error" : "",
       ].filter(Boolean).join(" ")}
       onClick={handleSiteClick}
+      onSubmit={handleInlineLeadSubmit}
       onKeyDown={handleSiteKeyDown}
       style={isStandaloneRoute || homeFallbackHeight === undefined ? undefined : { minHeight: homeFallbackHeight }}
     >
@@ -5029,7 +4991,6 @@ export default function App({
           onHome={goHome}
           headerScale={viewport.scale}
           isMobile={viewport.isMobile}
-          isConsultPrimed={isReviewConsultPrimed}
         />
       ) : isCourseReviewRoute ? (
         <CourseReviewsPage
@@ -5254,14 +5215,16 @@ export default function App({
       )}
       <LeadModal
         state={leadModalState}
+        showCallback={leadApplicationType === "course-enrollment" || leadApplicationType === "story-enrollment"}
+        title={leadTariff ? `Записаться на обучение по тарифу «${leadTariff}»`
+          : leadApplicationType === "trial" ? "Записаться на бесплатное занятие"
+          : leadApplicationType === "consultation" ? "Получить консультацию" : "Записаться на обучение"}
         onClose={closeLeadModal}
         onHome={() => { closeLeadModal(); goHome(); }}
         onSubmit={handleLeadFormSubmit}
         draft={leadDraft}
         consent={isConsentChecked}
-        advertisingConsent={isAdvertisingConsentChecked}
         onToggleConsent={toggleConsent}
-        onToggleAdvertisingConsent={() => setIsAdvertisingConsentChecked((checked) => !checked)}
         pending={isLeadSubmitting}
         error={leadFormError}
       />

@@ -92,12 +92,13 @@ describe("valid server HTML without changing programme icons", () => {
     expect(document.querySelector('button[data-mobile-menu-toggle]') || document.querySelector('button[type="button"]')).not.toBeNull();
   });
 
-  it("publishes both modal consent states before JavaScript", () => {
+  it("publishes personal data consent and the preselected mailing checkbox in the modal", () => {
     const document = new DOMParser().parseFromString(renderToStaticMarkup(<App initialRoute={{ page: "tariffs" }} />), "text/html");
     const controls = document.querySelectorAll('.site-lead-modal [role="checkbox"]');
-    expect(controls).toHaveLength(2);
-    expect(document.querySelectorAll('.site-lead-modal input[name="callback_window"]')).toHaveLength(6);
+    expect(controls).toHaveLength(1);
+    expect(document.querySelectorAll('.site-lead-modal input[name="callback_window"]')).toHaveLength(0);
     controls.forEach((control) => expect(control.getAttribute("aria-checked")).toBe("false"));
+    expect(document.querySelector('.site-lead-modal input[name="advertising_consent"]')?.hasAttribute("checked")).toBe(true);
   });
 
   it("keeps one main landmark on the about route", () => {

@@ -27,6 +27,6 @@ export default function BlogPage() {
       <div className={styles.cards}>{BLOG_ARTICLES.map((article) => <ArticleCard key={article.slug} article={article} />)}</div>
     </section>
     <BlogTrialBanner variant="index" className={styles.trialBannerIndex} />
-    <aside className={styles.indexCta}><div><span className={styles.eyebrow}>От чтения — к практике</span><h2>Выберите направление обучения</h2><p>Расскажите об опыте и целях — поможем выбрать направление и программу обучения</p></div><Link className={styles.primaryLink} href="/application">Подобрать курс <span aria-hidden="true">↗</span></Link></aside>
+    <aside className={styles.indexCta}><div><span className={styles.eyebrow}>От чтения — к практике</span><h2>Выберите направление обучения</h2><p>Расскажите об опыте и целях — поможем выбрать направление и программу обучения</p></div><Link className={styles.primaryLink} href="/application?type=course-selection">Подобрать курс <span aria-hidden="true">↗</span></Link></aside>
   </BlogShell>;
 }

@@ -1,9 +1,11 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import Page, { generateMetadata } from "./[slug]/page";
 import { childrenCourses, childrenCoursePath } from "./course-data";
 import { getChildrenCourseFaq } from "./course-faq";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 describe("children course search content", () => {
   it.each(childrenCourses)("renders factual unique FAQ and synchronized JSON-LD for $slug", async course => {

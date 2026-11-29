@@ -27,7 +27,14 @@
   outline: none;
 }
 .field > input[readonly] { background: #f6f3fc; color: #655384; font-size: 13px; }
-.field textarea { resize: vertical; min-height: 90px; }
+.field textarea {
+  min-height: 90px;
+  resize: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .fullWidth { grid-column: 1 / -1; }
 .consent { display: flex; align-items: flex-start; gap: 9px; margin: 0; font-size: 12px; font-weight: 400; line-height: 1.6; color: #6b6577; cursor: pointer; }
 .consent input { appearance: auto; flex: 0 0 17px; width: 17px; height: 17px; margin: 2px 0 0; accent-color: #9163ea; cursor: pointer; }
@@ -35,10 +42,6 @@
 .submit { width: 100%; min-height: 50px; padding: 12px 18px !important; font-size: 15px !important; white-space: normal; line-height: 1.4 !important; text-align: center; }
 .submit:disabled { cursor: not-allowed; opacity: 1; transform: none; background: #dedbe5; color: #7a7386; box-shadow: none; }
 .error { margin: 0; padding: 12px 14px; border: 1px solid #edc8c8; border-radius: 10px; background: #fff6f6; color: #912f3b; font-size: 13px; line-height: 1.6; }
-.success { display: grid; justify-items: center; gap: 14px; padding: 32px 12px; text-align: center; color: #383046; }
-.successIcon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #eee7fc; color: #8257d9; font-size: 28px; }
-.success h3, .success p { margin: 0; }
-.success p { font-size: 16px; line-height: 1.6; }
 @media (max-width: 560px) { .fields { grid-template-columns: minmax(0, 1fr); gap: 13px; } .field > :is(input, [data-lead-phone]), .field select, .field textarea { font-size: 16px; } .form { gap: 14px; } .submit { font-size: 14px !important; } }
 @media (prefers-reduced-motion: reduce) { .field > :is(input, [data-lead-phone]), .field select, .field textarea { transition: none; } }
 
@@ -48,10 +51,3 @@
 
 .field > :is(input, [data-lead-phone]), .field select, .field textarea { border-radius:22px; }
 @media(max-width:560px) { .field > :is(input, [data-lead-phone]), .field select, .field textarea { border-radius:18px; } }
-
-.contactHours {
-  margin: 0;
-  color: #514763;
-  font-size: 15px;
-  line-height: 1.45;
-}

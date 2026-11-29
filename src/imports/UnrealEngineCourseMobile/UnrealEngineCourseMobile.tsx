@@ -391,7 +391,7 @@ function Frame65() {
 function Frame181() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
-      <a className="bg-[#464a6a] cursor-pointer relative rounded-[40px] shrink-0 w-full no-underline" aria-haspopup="dialog" data-application-open data-name="кнопки пд" href="/application?type=trial">
+      <a className="bg-[#464a6a] cursor-pointer relative rounded-[40px] shrink-0 w-full no-underline" aria-haspopup="dialog" data-application-open data-site-trial data-name="кнопки пд" href="/application?type=trial">
         <span className="flex flex-row items-center justify-center size-full">
           <span className="content-stretch flex items-center justify-between px-[24px] py-[16px] relative size-full">
             <span className="block [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] text-white whitespace-nowrap">бесплатное занятие</span>
@@ -407,14 +407,14 @@ function Frame181() {
           </span>
         </span>
       </a>
-      <button className="bg-[rgba(255,255,255,0.8)] cursor-pointer h-[46px] relative rounded-[40px] shrink-0 w-full" data-name="кнопки пд">
+      <a href="#course-section-application" data-course-consultation-link className="bg-[rgba(255,255,255,0.8)] cursor-pointer h-[46px] relative rounded-[40px] shrink-0 w-full" data-name="кнопки пд">
         <span aria-hidden className="block absolute border-3 border-[rgba(0,0,0,0.6)] border-solid inset-0 pointer-events-none rounded-[40px]" />
         <span className="flex flex-row items-center justify-center size-full">
           <span className="content-stretch flex items-center justify-center p-[16px] relative size-full">
             <span className="block [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[22px] relative shrink-0 text-[20px] text-black text-left whitespace-nowrap">получить консультацию</span>
           </span>
         </span>
-      </button>
+      </a>
     </div>
   );
 }
@@ -3971,7 +3971,7 @@ function Frame52() {
 
 function Frame209() {
   return (
-    <div className="bg-[#464a6a] relative rounded-[24px] shrink-0 w-full" data-name="заявка">
+    <div className="bg-[#464a6a] relative rounded-[24px] shrink-0 w-full" id="course-section-application" data-name="заявка">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[40px] items-center px-[20px] py-[40px] relative size-full">
           <Frame48 />

@@ -4,19 +4,23 @@ import avitoLogo from "./python-course-avito.webp";
 const sharedCourseDetails = [
   { value: "4, 8 или 12", label: "занятий в месяц на выбор" },
   { value: "до 60 минут", label: "занятие один на один" },
-  { value: "бесплатно", label: "первое занятие до 45 минут" },
+  { value: "бесплатно", label: "первое занятие за 45 минут" },
 ];
 
+const gettingStartedQuestion = {
+  title: "Не поздно ли начинать в моём возрасте?",
+  answer: <>
+    Начать можно в любом возрасте. Если вы никогда не программировали, преподаватель объяснит основы на простых примерах, подберёт первые задачи по вашему уровню и поможет найти удобный темп. Получится ли у вас, можно проверить на{" "}
+    <a href="/application?type=trial" data-site-trial aria-haspopup="dialog" className="font-semibold underline underline-offset-4">бесплатном занятии</a>
+  </>,
+};
+
 const pythonQuestions = [
-  {
-    title: "Не поздно ли начинать в моём возрасте?",
-    answer:
-      "В школе обычно учатся люди от 9 до 64 лет. Получится ли у вас, можно проверить на бесплатном занятии",
-  },
+  gettingStartedQuestion,
   {
     title: "Нужно ли техническое образование?",
     answer:
-      "Курс рассчитан на тех, кто начинает с нуля, поэтому техническое образование не нужно. Между занятиями вы пишете вопросы преподавателю в чат, он отвечает в течение 48 часов в рабочие дни. Практика занимает 70% обучения",
+      "Курс рассчитан на тех, кто начинает с нуля, поэтому техническое образование не нужно. Между занятиями вы пишете вопросы преподавателю в чат, он отвечает в течение дня. Практика занимает 70% обучения",
   },
   {
     title: "Успею ли я учиться, если работаю?",
@@ -73,10 +77,7 @@ export function AdultCourseAvitoLogo({ compact = false }: { compact?: boolean })
 export function AdultCourseQuestions({ course, compact = false }: CourseOverviewProps) {
   const id = course === "python" ? "python-course-questions" : "adult-course-questions";
   const questions = course === "python" ? pythonQuestions : [
-    {
-      title: "Не поздно ли начинать в моём возрасте?",
-      answer: "На первом занятии преподаватель поможет оценить ваш уровень и подобрать посильную задачу. Дальше вы сможете выбрать темп, подходящий вашему графику.",
-    },
+    gettingStartedQuestion,
     {
       title: "Нужен ли опыт или техническое образование?",
       answer: `Практику подбираем по вашему уровню. Если вы начинаете с нуля, можно начать ${adultCourseOverviewContent[course].startingPoint}. Требования к документам для программы профпереподготовки указаны в условиях обучения.`,

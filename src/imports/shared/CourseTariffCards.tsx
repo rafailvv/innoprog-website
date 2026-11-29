@@ -81,8 +81,8 @@ export function CourseTariffCards({ compact = false }: { compact?: boolean }) {
             <TariffFeature included={plan.careerSupport}>2 тестовых технических собеседования</TariffFeature>
             <TariffFeature included={plan.careerSupport}>Подготовка резюме<br /> с HR-специалистом</TariffFeature>
           </ul>
-          <button type="button" className={styles.cta} data-application-open aria-haspopup="dialog">
-            <span className={styles.trim}>{compact ? "начать обучение" : "записаться"}</span>
+          <button type="button" className={styles.cta} data-application-open data-application-tariff={plan.name} aria-haspopup="dialog">
+            <span className={styles.trim}>записаться</span>
           </button>
         </article>
       ))}

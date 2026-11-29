@@ -72,6 +72,8 @@ describe("main screen server markup", () => {
     expect(html).not.toContain("государственный реестр");
     expect(html).toContain('href="/consent"');
     expect(html).toContain('href="/advertising-consent"');
+    expect(html).not.toContain("До занятия ничего не платите и ни к чему не обязаны");
+    expect(html).toMatch(/data-site-trial=/);
     expect(html).toContain("Я даю");
     expect(html).toContain("Форма защищена Yandex SmartCaptcha");
     expect(html).not.toContain("(необязательно)");
