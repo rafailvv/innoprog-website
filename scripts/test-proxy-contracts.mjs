@@ -100,7 +100,8 @@ assert.match(
   /href="\/consent"[\s\S]*<\/button>\s*<CaptchaNotice \/>/,
   "standalone application must place personal-data consent before submit and the captcha notice after it",
 );
-assert.match(standaloneApplication, /advertising_consent: false/, "standalone application must not request advertising consent");
+assert.match(standaloneApplication, /<AdvertisingConsent /, "standalone application must expose optional advertising consent");
+assert.match(standaloneApplication, /advertising_consent: formData\.get\("advertising_consent"\) === "on"/, "standalone application must send the visitor's choice");
 assert.doesNotMatch(
   standaloneApplication,
   /Нажимая на кнопку, вы даете/,
@@ -112,9 +113,11 @@ for (const file of generatedFormFiles) {
 }
 const inlineForm = read("src/app/components/InlineLeadForm.tsx");
 assert.match(inlineForm, /data-consent-toggle/, "shared form must expose personal consent");
-assert.match(inlineForm, /name="advertising_consent" type="checkbox"/, "shared form must expose optional advertising consent");
+assert.match(inlineForm, /<AdvertisingConsent /, "shared form must expose optional advertising consent");
 assert.match(inlineForm, /href="\/consent"/, "shared form must link personal consent");
-assert.match(inlineForm, /href="\/advertising-consent"/, "shared form must link advertising consent");
+const advertisingConsent = read("src/app/components/AdvertisingConsent.tsx");
+assert.match(advertisingConsent, /name="advertising_consent" type="checkbox" defaultChecked=\{checked \?\? false\}/, "optional advertising consent must start unchecked");
+assert.match(advertisingConsent, /href="\/advertising-consent"/, "advertising checkbox must link to its consent terms");
 assert.match(inlineForm, /<CallbackTimeReveal phone=\{phone\}>/, "callback choice must follow a filled phone");
 assert.match(inlineForm, /<\/button>\s*\{!separateCaptchaNotice && <CaptchaNotice \/>/, "captcha notice must follow submit");
 
