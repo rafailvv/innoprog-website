@@ -13,18 +13,39 @@ export function ReturnCountdown() {
   useEffect(trackApplicationConfirmation, []);
 
   useEffect(() => {
-    const deadline = Date.now() + RETURN_DELAY_MS;
     const face = clock.current;
-    face?.setAttribute("data-running", "");
-    const tick = window.setInterval(() => {
-      setSeconds(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
-    }, 200);
+    if (!face) return;
+
+    const startedAt = performance.now();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let previousSeconds = RETURN_DELAY_MS / 1000;
+    let frame: number;
+
+    const tick = () => {
+      const elapsed = Math.min(RETURN_DELAY_MS, performance.now() - startedAt);
+      const remainingSeconds = Math.ceil((RETURN_DELAY_MS - elapsed) / 1000);
+      const secondsChanged = remainingSeconds !== previousSeconds;
+
+      if (!reducedMotion.matches || secondsChanged) {
+        const visualElapsed = reducedMotion.matches
+          ? RETURN_DELAY_MS - remainingSeconds * 1000
+          : elapsed;
+        face.style.setProperty("--application-countdown-elapsed", `${visualElapsed / RETURN_DELAY_MS * 100}%`);
+      }
+      if (secondsChanged) {
+        previousSeconds = remainingSeconds;
+        setSeconds(remainingSeconds);
+      }
+      if (elapsed < RETURN_DELAY_MS) frame = window.requestAnimationFrame(tick);
+    };
+
+    frame = window.requestAnimationFrame(tick);
     const redirect = window.setTimeout(() => window.location.replace("/"), RETURN_DELAY_MS);
 
     return () => {
-      face?.removeAttribute("data-running");
-      window.clearInterval(tick);
+      window.cancelAnimationFrame(frame);
       window.clearTimeout(redirect);
+      face.style.removeProperty("--application-countdown-elapsed");
     };
   }, []);
 
