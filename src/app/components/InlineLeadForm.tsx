@@ -1,4 +1,5 @@
 "use client";
+import { AdvertisingConsent } from "./AdvertisingConsent";
 import { LeadSubmitLabel } from "./LeadSubmitLabel";
 
 import { LeadPhoneField } from "./LeadPhoneField";
@@ -35,12 +36,7 @@ export function InlineLeadForm({ course = false, separateCaptchaNotice = false, 
       </div> : null}
       <div className="site-consent-group">
         <Consent />
-        {!course && (
-          <label className={`site-consent ${styles.consent}`}>
-            <input className={styles.advertising} name="advertising_consent" type="checkbox" />
-            <span>Я согласен(на) получать <a className="site-consent__link" href="/advertising-consent" target="_blank" rel="noreferrer">рекламные и информационные сообщения</a></span>
-          </label>
-        )}
+        <AdvertisingConsent className={styles.consent} />
       </div>
       <button id={submitId} className={`${styles.submit}${course ? " site-course-lead-submit" : ""}`} data-name="кнопки пд" type="submit" disabled aria-disabled="true"><LeadSubmitLabel /></button>
       {!separateCaptchaNotice && <CaptchaNotice />}

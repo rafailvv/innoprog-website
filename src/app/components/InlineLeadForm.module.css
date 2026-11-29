@@ -7,20 +7,10 @@
 .course { width:464px; max-width:100%; }
 .course .fields > :is(input, [data-lead-phone]) { background:#716098; color:white; }
 .course .fields > input::placeholder, .course .fields > [data-lead-phone] input::placeholder { color:#f0e9fc; }
-.consent { display:flex; align-items:flex-start; gap:10px; font-size:13px; line-height:1.5; text-align:left; }
+.consent { display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:13px; line-height:1.5; text-align:left; }
 .consent a { color:inherit; font-weight:600; }
-.box { position:relative; flex:0 0 22px; width:22px; height:22px; border:1px solid #d8c9f3; border-radius:4px; }
+.box { position:relative; flex:0 0 22px; width:22px; height:22px; border:1px solid rgba(84,110,122,.8); border-radius:2px; }
 .form .submit { width:100%; min-height:56px; margin-top:0; padding:15px 20px; border:1px solid white; border-radius:22px; background:white; color:#39364f; font:inherit; font-size:18px; font-weight:700; line-height:1.4; text-transform:uppercase; cursor:pointer; }
 .form .submit:disabled { cursor:not-allowed; opacity:.6; }
 .form .submit:focus-visible { outline:3px solid #e5d9ff; outline-offset:3px; }
 @media(max-width:767px) { .form { --lead-gap:14px; } .fields > :is(input, [data-lead-phone]) { border-radius:18px; padding:13px 16px; font-size:16px; } .fields > :is(input, [data-lead-phone]) { height:50px; } .consent { font-size:12px; } .form .submit { min-height:50px; border-radius:18px; font-size:16px; } }
-
-.advertising {
-  appearance: auto;
-  flex: 0 0 22px;
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  accent-color: #9c78ff;
-  cursor: pointer;
-}

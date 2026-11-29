@@ -5,6 +5,7 @@ import { isCompleteLeadPhone, leadPhoneNumber } from "../leadPhone";
 import { CaptchaNotice } from "../components/CaptchaNotice";
 import { CONTACT_HOURS, CONTACT_RESPONSE_TIME } from "../contactHours";
 import { rememberApplicationSuccess } from "../analytics";
+import { AdvertisingConsent } from "../components/AdvertisingConsent";
 import { applicationSuccessHref } from "../applicationSuccess";
 import { postApplicationRequest } from "../leadApplication";
 import { ADULT_COURSE_LINKS } from "../courseNavigation";
@@ -90,7 +91,7 @@ export default function LeadApplicationPage() {
       email: String(formData.get("email") || "").trim(),
       question: String(formData.get("question") || "").trim(),
       personal_data_consent: true,
-      advertising_consent: false,
+      advertising_consent: formData.get("advertising_consent") === "on",
     };
 
     if (!isValidLead(payload)) {
@@ -148,11 +149,12 @@ export default function LeadApplicationPage() {
               <input aria-label="Ваш вопрос" name="question" placeholder="Ваш вопрос" type="text" />
             </div>
             <label className="site-application-consent">
-              <input checked={isConsentChecked} onChange={(event) => setIsConsentChecked(event.target.checked)} type="checkbox" />
+              <input className="site-application-checkbox" checked={isConsentChecked} onChange={(event) => setIsConsentChecked(event.target.checked)} type="checkbox" />
               <span>
                 Я даю <a href="/consent" rel="noopener noreferrer" target="_blank">согласие на обработку персональных данных</a>
               </span>
             </label>
+            <AdvertisingConsent className="site-application-consent" disabled={isSubmitting} />
             {error ? <p className="site-application-error" role="alert">{error}</p> : null}
             <button className="site-application-submit" aria-busy={isSubmitting} disabled={!isConsentChecked || isSubmitting} type="submit">
               <LeadSubmitLabel pending={isSubmitting} />

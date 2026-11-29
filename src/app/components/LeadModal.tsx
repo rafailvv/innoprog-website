@@ -1,7 +1,8 @@
 "use client";
 
 import { CONTACT_HOURS, CONTACT_RESPONSE_TIME } from "../contactHours";
-import type { FormEvent, KeyboardEvent, ReactNode } from "react";
+import type { FormEvent, ReactNode } from "react";
+import { AdvertisingConsent } from "./AdvertisingConsent";
 import { CallbackTimePicker } from "./CallbackTimePicker";
 import { CaptchaNotice } from "./CaptchaNotice";
 import { LeadPhoneField } from "./LeadPhoneField";
@@ -24,12 +25,6 @@ type Props = {
   title?: string;
   showCallback?: boolean;
 };
-
-function handleConsentKey(event: KeyboardEvent<HTMLDivElement>, toggle: () => void) {
-  if (event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
-  event.preventDefault();
-  toggle();
-}
 
 export function LeadModal({
   state, onClose, onHome, onSubmit, draft = {}, consent, submitDisabled = false,
@@ -109,38 +104,13 @@ export function LeadModal({
               <input type="hidden" name="callback_window" value={draft.callback_window} />
               {draft.callback_timezone && <input type="hidden" name="callback_timezone" value={draft.callback_timezone} />}
             </>}
-          <div
-            aria-checked={consent}
-            className="site-lead-modal__consent site-consent"
-            onClick={(event) => {
-              if (!(event.target instanceof Element && event.target.closest("a"))) onToggleConsent();
-            }}
-            onKeyDown={(event) => handleConsentKey(event, onToggleConsent)}
-            role="checkbox"
-            tabIndex={0}
-          >
-            <span className="site-lead-modal__checkbox site-consent__box">
-              <span className="site-lead-modal__checkbox-border site-consent__border" />
-              <svg className="site-consent__check" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12.5 10 17l9-10" fill="none" />
-              </svg>
-            </span>
+          <label className="site-lead-modal__consent">
+            <input className="site-application-checkbox" checked={consent} onChange={onToggleConsent} type="checkbox" disabled={pending} />
             <span>
-              Я даю&nbsp;
-              <a
-                className="site-consent__link"
-                href="/consent"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                согласие на обработку персональных данных
-              </a>
+              Я даю <a className="site-consent__link" href="/consent" rel="noopener noreferrer" target="_blank">согласие на обработку персональных данных</a>
             </span>
-          </div>
-          <label className="site-lead-modal__consent site-lead-modal__advertising">
-            <input className="site-lead-modal__checkbox" name="advertising_consent" type="checkbox" defaultChecked={draft.advertising_consent ?? true} disabled={pending} />
-            <span>Я согласен(на) получать <a className="site-consent__link" href="/advertising-consent" target="_blank" rel="noopener noreferrer">рекламные и информационные сообщения</a></span>
           </label>
+          <AdvertisingConsent className="site-lead-modal__consent" checked={draft.advertising_consent} disabled={pending} />
           {error ? (
             <p className="site-lead-modal__error" role="alert">
               {error}

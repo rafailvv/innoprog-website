@@ -225,6 +225,17 @@ describe("free module application source", () => {
   });
 });
 
+it("accepts older forms that send an empty optional callback timezone", async () => {
+  process.env.SMARTCAPTCHA_SERVER_KEY = "test-key";
+  const fetchMock = vi.spyOn(globalThis, "fetch")
+    .mockResolvedValueOnce(Response.json({ status: "ok" }))
+    .mockResolvedValueOnce(Response.json({ ok: true }));
+  const { POST } = await import("./route");
+  const response = await POST(request({ ...validPayload, callback_timezone: "", form_id: "site-trial-application" }));
+  expect(response.status).toBe(200);
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+});
+
 describe("application promotion in notifications", () => {
   it.each([
     ["standard", "lead-modal", "/python-course", "СТАРТ", 5],

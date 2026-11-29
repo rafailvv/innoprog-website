@@ -1,11 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const TrialApplicationDialog = dynamic(() => import("./TrialApplicationDialog"), { ssr: false });
 
+const ChildrenApplicationDialog = dynamic(() => import("../children/school/ChildrenApplicationDialog"), { ssr: false });
+
 export function TrialApplicationTrigger() {
+  const pathname = usePathname();
   const [trigger, setTrigger] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -22,5 +26,17 @@ export function TrialApplicationTrigger() {
     return () => document.removeEventListener("click", handleClick, true);
   }, []);
 
-  return trigger ? <TrialApplicationDialog trigger={trigger} onClose={() => setTrigger(null)} /> : null;
+  if (!trigger) return null;
+  const close = () => setTrigger(null);
+  if (/^\/children(?:\/|$)/.test(pathname || "")) {
+    return (
+      <ChildrenApplicationDialog
+        title={trigger.dataset.applicationPurpose === "course-selection" ? "Подобрать курс для ребёнка" : "Запись на бесплатное занятие"}
+        trigger={trigger}
+        onClose={close}
+        formId="children-site-trial-application"
+      />
+    );
+  }
+  return <TrialApplicationDialog trigger={trigger} onClose={close} />;
 }

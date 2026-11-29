@@ -92,7 +92,8 @@ export async function POST(req: NextRequest) {
     if (body.callback_window !== undefined && !isCallbackWindow(body.callback_window)) {
       return NextResponse.json({ ok: false, error: "invalid_callback_window" }, { status: 400 });
     }
-    if (body.callback_timezone !== undefined && !isCallbackTimezone(body.callback_timezone)) {
+    const callbackTimezone = body.callback_timezone === "" ? undefined : body.callback_timezone;
+    if (callbackTimezone !== undefined && !isCallbackTimezone(callbackTimezone)) {
       return NextResponse.json({ ok: false, error: "invalid_callback_timezone" }, { status: 400 });
     }
     const formId = normalizeFormId(body.form_id);
@@ -119,7 +120,7 @@ export async function POST(req: NextRequest) {
       name: String(body.name || "").trim(),
       phone: leadPhoneNumber(nationalLeadPhoneDigits(String(body.phone || ""))),
       email: String(body.email || "").trim(),
-      question: [question, body.callback_window ? callbackNote(body.callback_window, body.callback_timezone, submittedAt) : ""].filter(Boolean).join("\n"),
+      question: [question, body.callback_window ? callbackNote(body.callback_window, callbackTimezone, submittedAt) : ""].filter(Boolean).join("\n"),
       personal_data_consent: body.personal_data_consent === true,
       advertising_consent: body.advertising_consent === true,
       source_page: sourcePage,

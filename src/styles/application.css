@@ -214,14 +214,6 @@
   line-height: 1.35;
 }
 
-.site-application-consent input {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  margin: 0;
-  accent-color: #9c78ff;
-}
-
 .site-application-consent a {
   color: #5c389f;
   font-weight: 700;

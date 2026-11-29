@@ -39,7 +39,7 @@ export function getLeadPayload(scope?: ParentNode | null): LeadPayload {
   const question = findLeadFieldValue(root, ["question", "modal-question"]);
 
   const callback_window = root.querySelector<HTMLInputElement>('input[name="callback_window"]:checked, input[type="hidden"][name="callback_window"]')?.value;
-  const callback_timezone = findLeadFieldValue(root, ["callback_timezone"]);
+  const callback_timezone = findLeadFieldValue(root, ["callback_timezone"]) || undefined;
   const advertising_consent = scope?.querySelector<HTMLInputElement>('input[name="advertising_consent"]')?.checked ?? false;
   return { name, phone, email, question, callback_window, callback_timezone, advertising_consent };
 }

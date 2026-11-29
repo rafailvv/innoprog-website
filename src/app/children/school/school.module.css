@@ -1125,15 +1125,15 @@
   line-height: 1.45;
 }
 .taxBenefit .taxReturn {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: last baseline;
-  gap: 12px;
+  display: flex;
+  align-items: baseline;
+  column-gap: 12px;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.25;
 }
 .taxReturn b {
+  flex: none;
   color: var(--purple);
   font-size: clamp(34px, 4vw, 48px);
   font-weight: 850;

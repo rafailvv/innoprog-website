@@ -2,6 +2,7 @@
 import { applicationSuccessHref } from "../../applicationSuccess";
 import { postApplicationRequest } from "../../leadApplication";
 import { useRouter } from "next/navigation";
+import { AdvertisingConsent } from "../../components/AdvertisingConsent";
 import { LeadSubmitLabel } from "../../components/LeadSubmitLabel";
 import { LeadPhoneField } from "../../components/LeadPhoneField";
 import { isCompleteLeadPhone, leadPhoneNumber } from "../../leadPhone";
@@ -78,7 +79,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
         callback_window: isInline ? values.get("callback_window") ?? undefined : undefined,
         callback_timezone: isInline ? values.get("callback_timezone") ?? undefined : undefined,
         personal_data_consent: true,
-        advertising_consent: false,
+        advertising_consent: values.get("advertising_consent") === "on",
         captcha_token: token,
         offer_variant: "standard",
         source_page: window.location.href,
@@ -148,9 +149,10 @@ export default function LeadForm({ course, formId, context, presentation = "inli
         )}
       </div>
       <label className={formStyles.consent}>
-        <input type="checkbox" name="consent" required checked={personalConsent} onChange={(event) => setPersonalConsent(event.target.checked)} disabled={pending} />
+        <input className="site-application-checkbox" type="checkbox" name="consent" required checked={personalConsent} onChange={(event) => setPersonalConsent(event.target.checked)} disabled={pending} />
         <span>Я даю <a href="/consent" target="_blank" rel="noreferrer">согласие на обработку персональных данных</a> и принимаю <a href="/privacy" target="_blank" rel="noreferrer">политику конфиденциальности</a></span>
       </label>
+      <AdvertisingConsent className={formStyles.consent} disabled={pending} />
       {error ? <p id={`${id}-error`} role="alert" className={formStyles.error}>{error}{" "}<a href="https://t.me/innoprog_admin" target="_blank" rel="noreferrer">Написать в Telegram</a></p> : null}
       <button className={`${styles.button} ${formStyles.submit}`} type="submit" aria-busy={pending} disabled={pending || !personalConsent} aria-describedby={error ? `${id}-error` : undefined}><LeadSubmitLabel label="Отправить" pending={pending} /></button>
       <CaptchaNotice dark />

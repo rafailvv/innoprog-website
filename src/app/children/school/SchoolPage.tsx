@@ -9,8 +9,7 @@ import { useRef, useState, useSyncExternalStore, type MouseEvent, type CSSProper
 import Link from "next/link";
 import { CalendarDays, CalendarOff, CodeXml, Compass, GraduationCap, Laptop, Layers, Trophy, UserRound, UsersRound, WalletCards, Workflow } from "lucide-react";
 import mobileHomePaths from "../../../imports/MainScreenMobile/svg-paths";
-import * as Dialog from "@radix-ui/react-dialog";
-import { LeadSheetControls, leadSheetClassName } from "../../components/LeadSheetControls";
+import ChildrenApplicationDialog, { defaultApplicationDescription } from "./ChildrenApplicationDialog";
 import { SiteHeader } from "../../components/ResponsiveSiteHeader";
 import { ResponsiveSiteFooter } from "../../components/ResponsiveSiteFooter";
 import data from "./source-data.json";
@@ -157,9 +156,6 @@ const subscriptionBenefits = [
   },
 ];
 
-const defaultApplicationDescription =
-  "Оставьте заявку, и мы поможем подобрать направление и удобное время занятий";
-
 function subscribeViewport(callback: () => void) {
   window.addEventListener("resize", callback);
   return () => window.removeEventListener("resize", callback);
@@ -185,7 +181,6 @@ export default function SchoolPage() {
     description: defaultApplicationDescription,
     open: false,
   });
-  const applicationDialog = useRef<HTMLDivElement>(null);
   const applicationTrigger = useRef<HTMLElement | null>(null);
   const openApplication = (title: string, description = defaultApplicationDescription) => {
     applicationTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -687,40 +682,13 @@ export default function SchoolPage() {
         <ResponsiveSiteFooter applicationHref="#application" />
       </div>
       <ChildrenMobileMenu open={menuOpen} onOpenChange={setMenuOpen} onApplication={() => openApplication("Подобрать курс для ребёнка")} />
-      <Dialog.Root
+      <ChildrenApplicationDialog
         open={application.open}
-        onOpenChange={(open) => {
-          if (!open) closeApplication();
-        }}
-      >
-        <Dialog.Portal>
-          <Dialog.Overlay className={`${styles.overlay} ${styles.applicationOverlay}`} />
-          <Dialog.Content
-            ref={applicationDialog}
-            className={`${styles.modal} ${leadSheetClassName}`}
-            onOpenAutoFocus={(event) => {
-              event.preventDefault();
-              applicationDialog.current?.focus({ preventScroll: true });
-            }}
-            onCloseAutoFocus={(event) => {
-              event.preventDefault();
-              applicationTrigger.current?.focus({ preventScroll: true });
-            }}
-          >
-            <Dialog.Close className={styles.close} aria-label="Закрыть окно">
-              ×
-            </Dialog.Close>
-            <LeadSheetControls open={application.open} onClose={closeApplication} />
-            <div className={styles.applicationModalBody}>
-              <Dialog.Title>{application.title}</Dialog.Title>
-              <Dialog.Description className={styles.applicationModalDescription}>
-                {application.description}
-              </Dialog.Description>
-              <LeadForm key={application.title} context={application.title} presentation="modal" />
-            </div>
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
+        title={application.title}
+        description={application.description}
+        trigger={applicationTrigger.current}
+        onClose={closeApplication}
+      />
     </div>
   );
 }

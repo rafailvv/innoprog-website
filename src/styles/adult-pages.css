@@ -3056,6 +3056,7 @@
 }
 
 .site-lead-modal__consent {
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -3064,13 +3065,6 @@
   font-size: 16px;
   font-weight: 400;
   line-height: 20px;
-}
-
-.site-lead-modal__advertising input {
-  appearance: auto;
-  margin: 0;
-  accent-color: #9c78ff;
-  cursor: pointer;
 }
 
 .site-lead-modal__consent a {
@@ -3099,21 +3093,6 @@
   font-size: 16px;
   font-weight: 700;
   line-height: 21px;
-}
-
-.site-lead-modal__checkbox {
-  position: relative;
-  flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
-  border-radius: 2px;
-}
-
-.site-lead-modal__checkbox-border {
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(84, 110, 122, 0.8);
-  border-radius: 2px;
 }
 
 .site-lead-modal__submit {
@@ -3799,11 +3778,6 @@
     padding: 10px 12px;
     font-size: 12px;
     line-height: 16px;
-  }
-
-  .site-lead-modal__checkbox {
-    width: 22px;
-    height: 22px;
   }
 
   .site-lead-modal__submit {

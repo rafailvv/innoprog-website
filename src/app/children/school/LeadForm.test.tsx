@@ -185,10 +185,11 @@ describe("required personal consent controls submission", () => {
     expect(requestToken).not.toHaveBeenCalled();
   });
 
-  it("only requests personal data consent", () => {
+  it("offers separate unchecked personal data and advertising consent", () => {
     render(<LeadForm />);
-    expect(screen.getAllByRole("checkbox")).toHaveLength(1);
-    expect(screen.getByRole("checkbox")).toHaveAccessibleName(/обработку персональных данных/);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(2);
+    expect(screen.getByRole("checkbox", { name: /обработку персональных данных/ })).not.toBeChecked();
+    expect(screen.getByRole("checkbox", { name: /рекламные и информационные сообщения/ })).not.toBeChecked();
   });
 });
 

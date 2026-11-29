@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { applicationSuccessHref } from "../applicationSuccess";
 import { getLeadPayload, isLeadPayloadValid, sendLeadApplication } from "../leadApplication";
@@ -10,8 +10,6 @@ import "../../styles/adult-pages.css";
 
 export default function TrialApplicationDialog({ trigger, onClose }: { trigger: HTMLElement; onClose: () => void }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const isChildren = /^\/children(?:\/|$)/.test(pathname || "");
   const wrapper = useRef<HTMLDivElement>(null);
   const captcha = useRef<YandexSmartCaptchaHandle>(null);
   const inFlight = useRef(false);
@@ -74,9 +72,8 @@ export default function TrialApplicationDialog({ trigger, onClose }: { trigger: 
       const type = trigger.dataset.applicationPurpose === "course-selection" ? "course-selection" : "trial";
       await sendLeadApplication({
         ...payload,
-        question: isChildren ? "Запись на бесплатное занятие для ребёнка" : "",
         personal_data_consent: true,
-      }, token, isChildren ? "children-site-trial-application" : "site-trial-application");
+      }, token, "site-trial-application");
       onClose();
       router.push(applicationSuccessHref(type));
     } catch (cause) {
@@ -93,7 +90,6 @@ export default function TrialApplicationDialog({ trigger, onClose }: { trigger: 
       <LeadModal
         state="form"
         title="Записаться на бесплатное занятие"
-        subtitle={isChildren ? null : undefined}
         onClose={onClose}
         onHome={() => { onClose(); router.push("/"); }}
         onSubmit={submit}
