@@ -31,8 +31,14 @@ function CtaArrow() {
 }
 
 const a = data.assets;
-const heroPhoto = "/children/school/hero-school-v2-960.webp";
-const mobileHeroPhoto = "/children/school/hero-school-v2-720.webp";
+const heroPhoto = {
+  avif: "/children/school/hero-school-v3-960.avif",
+  webp: "/children/school/hero-school-v3-960.webp",
+};
+const mobileHeroPhoto = {
+  avif: "/children/school/hero-school-v3-720.avif",
+  webp: "/children/school/hero-school-v3-720.webp",
+};
 const mobileHeroMedia = "(max-width: 767px)";
 const faqItems = data.faq.map(([question, answer]) => ({ question, answer }));
 const courses = [
@@ -260,12 +266,14 @@ export default function SchoolPage() {
               <span>записаться на бесплатное занятие</span>
               <CtaArrow />
             </button>
-            <link rel="preload" as="image" href={mobileHeroPhoto} media={mobileHeroMedia} fetchPriority="high" />
-            <link rel="preload" as="image" href={heroPhoto} media="(min-width: 768px)" fetchPriority="high" />
+            <link rel="preload" as="image" type="image/avif" href={mobileHeroPhoto.avif} media={mobileHeroMedia} fetchPriority="high" />
+            <link rel="preload" as="image" type="image/avif" href={heroPhoto.avif} media="(min-width: 768px)" fetchPriority="high" />
             <picture className={styles.heroPicture}>
-              <source media={mobileHeroMedia} srcSet={mobileHeroPhoto} />
+              <source media={mobileHeroMedia} type="image/avif" srcSet={mobileHeroPhoto.avif} />
+              <source type="image/avif" srcSet={heroPhoto.avif} />
+              <source media={mobileHeroMedia} srcSet={mobileHeroPhoto.webp} />
               <img
-                src={heroPhoto}
+                src={heroPhoto.webp}
                 alt="Ученик ИННОПРОГ занимается программированием за ноутбуком"
                 width={960}
                 height={720}
