@@ -43,7 +43,7 @@
 }
 
 .priceDetails { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-right: 56px; border-right: 2px solid #000; }
-.price h3 { margin: 0; font-size: 40px; line-height: 1; font-weight: 800; text-transform: uppercase; }
+.price h3 { margin: 0; font-size: 40px; line-height: 1; font-weight: 800; }
 .price p { margin: 0; }
 .tariffsLink { min-height: 72px; padding: 0 24px; margin-top: 8px; color: #fff; background: #9c78ff; font-weight: 500; }
 .tariffsLink:hover { background: #8668df; }

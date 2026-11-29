@@ -15,7 +15,7 @@ export function HomePricePanel({ compact = false }: { compact?: boolean }) {
   return (
     <section className={`${styles.price}${compact ? ` ${styles.mobilePrice}` : ""}`} aria-label="Стоимость обучения">
       <div className={styles.priceDetails}>
-        <h3>7 990 {compact ? "руб." : "₽"} в месяц</h3>
+        <h3>7 990 рублей в месяц</h3>
         <p>Тариф «Базовый»: 4 индивидуальных занятия в месяц и 10 проектов в портфолио</p>
         <a className={styles.tariffsLink} data-main-nav="tariffs" href="/tariffs">сравнить тарифы</a>
       </div>
