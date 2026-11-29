@@ -1,4 +1,6 @@
+import assistantWebp from "../../../public/images/ai-showcase/assistant-in-lesson.webp";
 import AiDevelopmentDemo from "./AiDevelopmentDemo";
+import assistantAvif from "./ai-showcase/assistant-in-lesson.avif";
 import styles from "./AiLearningShowcase.module.css";
 
 export function AiDevelopmentShowcase({ layout }: { layout: "desktop" | "mobile" }) {
@@ -31,14 +33,17 @@ export function CourseAssistant({ layout }: { layout: "desktop" | "mobile" }) {
           непонятно, задайте уточняющий вопрос
         </p>
       </div>
-      <img
-        src="/images/ai-showcase/assistant-in-lesson.webp"
-        alt="Учебное задание с редактором кода и открытым справа чатом ИИ-ассистента"
-        width={1024}
-        height={642}
-        loading="lazy"
-        decoding="async"
-      />
+      <picture>
+        <source type="image/avif" srcSet={assistantAvif} />
+        <img
+          src={assistantWebp}
+          alt="Учебное задание с редактором кода и открытым справа чатом ИИ-ассистента"
+          width={1024}
+          height={642}
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
     </section>
   );
 }
