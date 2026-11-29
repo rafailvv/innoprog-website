@@ -1,5 +1,6 @@
 import { childrenTeachers } from "./school/teacher-data";
 import SchoolPage from "./school/SchoolPage";
+import { heroPhoto, mobileHeroMedia, mobileHeroPhoto } from "./school/hero-image";
 import source from "./school/source-data.json";
 import { childrenCourses, childrenCoursePath } from "./courses/course-data";
 import {
@@ -28,6 +29,8 @@ export const metadata = createPageMetadata({
 export default function Page() {
   return (
     <>
+      <link rel="preload" as="image" type="image/avif" imageSrcSet={mobileHeroPhoto.avif} imageSizes={mobileHeroPhoto.sizes} media={mobileHeroMedia} fetchPriority="high" />
+      <link rel="preload" as="image" type="image/avif" imageSrcSet={heroPhoto.avif} imageSizes={heroPhoto.sizes} media="(min-width: 768px)" fetchPriority="high" />
       <JsonLd data={{
         ...webPageJsonLd({ path: "/children", name: "Программирование для детей от 9 до 17 лет", description: "Индивидуальные онлайн-занятия программированием для школьников", primaryEntityId: `${absoluteUrl("/children")}#course-catalog` }),
         mentions: childrenTeachers.map((teacher) => ({

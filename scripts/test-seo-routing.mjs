@@ -83,8 +83,8 @@ try {
     assert.ok(ready, "Production server did not become ready");
   }
 
-  // Stable public images must be reusable, but validate freshness on every
-  // visit. HTML, service routes and missing paths retain their no-store policy.
+  // Versioned portraits can skip revalidation. Other public images must
+  // validate freshness and HTML, service routes and missing paths stay no-store.
   for (const [route, mime] of [
     ["/children/school/hero-mobile.webp", "image/webp"],
     ["/children/school/hero-school-v2-720.webp", "image/webp"],
@@ -98,6 +98,7 @@ try {
     ["/children/school/hero-school-v4-720.webp", "image/webp"],
     ["/children/school/hero-school-v4-960.webp", "image/webp"],
     ["/children/school/hero-school-v5-640.avif", "image/avif"],
+    ["/children/school/hero-school-v5-832.avif", "image/avif"],
     ["/children/school/hero-school-v5-960.avif", "image/avif"],
     ["/children/school/hero-school-v5-1080.avif", "image/avif"],
     ["/children/school/hero-school-v5-1440.avif", "image/avif"],
@@ -110,7 +111,10 @@ try {
     const asset = await request(route);
     assert.equal(asset.status, 200, route);
     assert.ok((asset.headers.get("content-type") || "").startsWith(mime), route);
-    assert.equal(asset.headers.get("cache-control"), "public, max-age=0, must-revalidate", route);
+    const expectedCache = route.includes("/hero-school-v")
+      ? "public, max-age=31536000, immutable"
+      : "public, max-age=0, must-revalidate";
+    assert.equal(asset.headers.get("cache-control"), expectedCache, route);
     const etag = asset.headers.get("etag");
     assert.ok(etag, `${route}: validator required`);
     await asset.arrayBuffer();
@@ -126,7 +130,20 @@ try {
     await response.text();
   }
 
-  for (const route of ["/children/school/nonexistent.webp", "/skill-icons/nonexistent.svg"]) {
+  const childrenResponse = await request("/children");
+  const childrenDocument = new JSDOM(await childrenResponse.text()).window.document;
+  for (const media of ["(max-width: 767px)", "(min-width: 768px)"]) {
+    const preload = childrenDocument.querySelector(`link[rel="preload"][as="image"][type="image/avif"][media="${media}"]`);
+    assert.ok(preload, `/children: portrait preload for ${media}`);
+    const source = [...childrenDocument.querySelectorAll('picture source[type="image/avif"]')]
+      .find((source) => source.getAttribute("srcset") === preload.getAttribute("imagesrcset"));
+    assert.ok(source, `/children: portrait preload and picture use the same candidates for ${media}`);
+    assert.equal(preload.getAttribute("imagesizes"), source.getAttribute("sizes"));
+    assert.equal(preload.getAttribute("fetchpriority"), "high");
+    assert.ok(preload.compareDocumentPosition(childrenDocument.querySelector("h1")) & 4);
+  }
+
+  for (const route of ["/children/school/nonexistent.webp", "/children/school/hero-school-v0-128.avif", "/skill-icons/nonexistent.svg"]) {
     const response = await request(route);
     assert.equal(response.status, 404, route);
     assert.match(response.headers.get("cache-control") || "", /no-store/, route);

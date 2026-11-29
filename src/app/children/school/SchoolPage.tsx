@@ -14,6 +14,7 @@ import { SiteHeader } from "../../components/ResponsiveSiteHeader";
 import { ResponsiveSiteFooter } from "../../components/ResponsiveSiteFooter";
 import data from "./source-data.json";
 import styles from "./school.module.css";
+import { heroPhoto, mobileHeroMedia, mobileHeroPhoto } from "./hero-image";
 import LeadForm from "./LeadForm";
 import SchoolComparison from "./SchoolComparison";
 import NearViewportImage from "../../components/NearViewportImage";
@@ -31,17 +32,6 @@ function CtaArrow() {
 }
 
 const a = data.assets;
-const heroPhoto = {
-  avif: "/children/school/hero-school-v5-960.avif 960w, /children/school/hero-school-v5-1440.avif 1440w",
-  webp: "/children/school/hero-school-v5-960.webp",
-  sizes: "47vw",
-};
-const mobileHeroPhoto = {
-  avif: "/children/school/hero-school-v5-640.avif 640w, /children/school/hero-school-v5-1080.avif 1080w",
-  webp: "/children/school/hero-school-v5-720.webp",
-  sizes: "calc(100vw - 40px)",
-};
-const mobileHeroMedia = "(max-width: 767px)";
 const faqItems = data.faq.map(([question, answer]) => ({ question, answer }));
 const courses = [
   {
@@ -268,8 +258,6 @@ export default function SchoolPage() {
               <span>записаться на бесплатное занятие</span>
               <CtaArrow />
             </button>
-            <link rel="preload" as="image" type="image/avif" imageSrcSet={mobileHeroPhoto.avif} imageSizes={mobileHeroPhoto.sizes} media={mobileHeroMedia} fetchPriority="high" />
-            <link rel="preload" as="image" type="image/avif" imageSrcSet={heroPhoto.avif} imageSizes={heroPhoto.sizes} media="(min-width: 768px)" fetchPriority="high" />
             <picture className={styles.heroPicture}>
               <source media={mobileHeroMedia} type="image/avif" srcSet={mobileHeroPhoto.avif} sizes={mobileHeroPhoto.sizes} />
               <source type="image/avif" srcSet={heroPhoto.avif} sizes={heroPhoto.sizes} />

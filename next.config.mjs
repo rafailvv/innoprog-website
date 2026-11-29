@@ -104,6 +104,11 @@ const nextConfig = {
         source: "/children/school/:asset([a-zA-Z0-9_.-]+[.](?:avif|webp|png|jpe?g|svg))",
         headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
       },
+      // Published portrait variants keep the same bytes at each versioned URL.
+      {
+        source: "/children/school/:asset(hero-school-v[0-9]+-[0-9]+[.](?:avif|webp))",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       {
         source: "/blog/images/:asset([a-zA-Z0-9_.-]+[.]webp)",
         headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
