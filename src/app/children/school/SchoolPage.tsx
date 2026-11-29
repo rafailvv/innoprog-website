@@ -32,12 +32,12 @@ function CtaArrow() {
 
 const a = data.assets;
 const heroPhoto = {
-  avif: "/children/school/hero-school-v3-960.avif",
-  webp: "/children/school/hero-school-v3-960.webp",
+  avif: "/children/school/hero-school-v4-960.avif",
+  webp: "/children/school/hero-school-v4-960.webp",
 };
 const mobileHeroPhoto = {
-  avif: "/children/school/hero-school-v3-720.avif",
-  webp: "/children/school/hero-school-v3-720.webp",
+  avif: "/children/school/hero-school-v4-720.avif",
+  webp: "/children/school/hero-school-v4-720.webp",
 };
 const mobileHeroMedia = "(max-width: 767px)";
 const faqItems = data.faq.map(([question, answer]) => ({ question, answer }));
