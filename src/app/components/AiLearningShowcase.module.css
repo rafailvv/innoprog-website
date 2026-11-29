@@ -62,7 +62,7 @@
   aspect-ratio: 896 / 546;
   border: 1px solid rgb(70 74 106 / 24%);
   border-radius: 32px;
-  background: #fafafa url("data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAABwCwCdASqgAGIAPrVaqU6nJSQiI7YI6OAWiWlu3QAPZaVRm51pVGbnS0uaqJ6C56sJWfn9eaIgCJw+HE/RtRrHLlxbkwF4ZsSHNbyL8a3ef/xFEpBec9gA6TNBBKIB0EEogHOgAP700wABaUuKLsjytf8XrlvPmOJPxyU1WeBZnamHgTSvmH0XQ2YcnFVlY9OsazQRUhext0dk7yQPcrg4o6lnldUViUqXmh8/TfbxWvU8EBovvpLHoLJEI9GQKJtIwLEl1Dx2VUm9PrOlO4Agg8kg7XbKM5ZcFWvd3IVMB/5epybxrydS2vUxqL3+uJ2y8Qy1XtonLRgn0BDccz3WVIWcUkcAB6LqDhd8gAA=") center / cover no-repeat;
+  background: #fafafa url("data:image/webp;base64,UklGRtgDAABXRUJQVlA4IMwDAABQHACdASoYAasAPpVKokylpCMiojJ4eLASiWlu7mFQDoZ9MYwa4KTXDoMA7dfj2KB3m8XP+39WnP0qC9J0MGaOMXNWmunyHoRo4xc1aa6fIehGjjFzVprp6UxOo/3fltbI/TB+zxuwY5sRrNXihc1T2eSlPNwMkJwbDUTNdTLBcjy3OGMeohgr1Y0RZo8fhWBfNOssLydUFrVrxET7o+/ntYLxtjJTAZqng/qhFSEZ06AHVSFRsTbiwwWBa94Crbe7R5iGM74wNQC9eBdKBZbk+UI0cYuatNdPkPQjRxi5q010+Q9CNHGLmqYAAP7+Z2AAHT8RWIoQMbB6Ma4S5O7Np9Cma4Kj7MU9+UmSzI9SwZ48a0jhuf2seKFvVCJr3GfLqbNd6TARxSksCa/0Nz+7U13ognvEO52m0bH/f+D7/VcX+f0Q+bvniKdfFxEt/3bSCwYOhhcA0tEuSVfxrbT5Ha8+jj1vhzD2P9r1pirtfyRx5K6uA56YJI3jcBn9WtFgK+2anG1le5Htj4fzltaM1r+6HswrqaRM7vEyDz9yQLvanhlCfbvMRbZ5a+DaLI/qwTr8Cmf6hAMRN+WN/rv1n8jB848Ar1x3ccoq9CMopTDsG8Ni/EnJLfSPGG+TAaW125yzXLGG2iOnIns2kwMuQM/lLOWkB+3k932Cl9HX2IWxPis7OlV+pKFHWPI3nLXjTg2YyzHs/7I4zHgFoLr/XoM1xABXgHQw1dN7EjQjvxTIvX1tuTp/q8H5KhiBNLp3gsIhqs9dKVU/XdJJPqqW6ApXCIhdACI1jR4ql6mLCN6+F3wLP11KEQx0e/y6nQW5O5vL2KUfPiRwkJyw/ZvUrp+zv6R+OfMR2moew/4ua/B+Zp6lmBe+EefcsC5uAhha60zbGIFcWmi2umGOb6HK5ojA4GvrsmfT5G5lGQYddRd8NOQl3E1QYJOcLdfBwfCWPHveSJPn8f7PllGTsZu6HQtwmTFbd/dcT7ePUvwMoqiYsfrFp4gig8j/8PHM2fqKYyDcfhRTZP2jhWih1mNGxRn2TSYL2K34yiLvulVVvW0r7Z4Nio8Z8GZKjGQaNtB2OJFbEcchEPJ6YjlN5k3121DxuvzAZZ76NexNtxglI3/U6E7QHvK5QEiLIzFc1Sjbr+AyIIzfPlFbuiRFLs9fh7xY8WEdk0l6ZUI/JOYHRU8K4IMdw1E/KNcWOhsAdUdUVHBnHNqrzJjktDExjCENra451i89RfycV+ftB6EbBoNWMEyrMT697uArNKxT1hYkEs5jlAAAAAAAAAA=") center / cover no-repeat;
 }
 
 .demo img,
@@ -75,11 +75,6 @@
 .demo picture {
   position: absolute;
   inset: 0;
-  opacity: 0;
-}
-
-.demo picture.animationReady {
-  opacity: 1;
 }
 
 .demo img {

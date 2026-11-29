@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import animationAvif from "./ai-showcase/ai-development-demo.avif";
 import animationGif from "./ai-showcase/ai-development-demo.gif";
 import animationWebp from "./ai-showcase/ai-development-demo.webp";
 import poster from "./ai-showcase/ai-development-poster.webp";
@@ -12,7 +13,6 @@ const height = 546;
 export default function AiDevelopmentDemo() {
   const demo = useRef<HTMLDivElement>(null);
   const [shouldAnimate, setShouldAnimate] = useState(false);
-  const [animationLoaded, setAnimationLoaded] = useState(false);
 
   useEffect(() => {
     const element = demo.current;
@@ -26,7 +26,6 @@ export default function AiDevelopmentDemo() {
 
       if (motion?.matches) {
         setShouldAnimate(false);
-        setAnimationLoaded(false);
         return;
       }
 
@@ -62,14 +61,15 @@ export default function AiDevelopmentDemo() {
         decoding="async"
       />
       {shouldAnimate && (
-        <picture className={animationLoaded ? styles.animationReady : undefined}>
+        <picture>
+          <source type="image/avif" srcSet={animationAvif} />
           <source type="image/webp" srcSet={animationWebp} />
           <img
             src={animationGif}
             alt=""
             width={width}
             height={height}
-            onLoad={() => setAnimationLoaded(true)}
+            onError={({ currentTarget }) => { currentTarget.style.visibility = "hidden"; }}
           />
         </picture>
       )}
