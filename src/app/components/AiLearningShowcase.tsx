@@ -1,3 +1,4 @@
+import AiDevelopmentDemo from "./AiDevelopmentDemo";
 import styles from "./AiLearningShowcase.module.css";
 
 export function AiDevelopmentShowcase({ layout }: { layout: "desktop" | "mobile" }) {
@@ -14,21 +15,7 @@ export function AiDevelopmentShowcase({ layout }: { layout: "desktop" | "mobile"
           Пройдите путь от идеи до работающего приложения
         </p>
       </div>
-      <picture>
-        <source
-          media="(prefers-reduced-motion: reduce)"
-          srcSet="/images/ai-showcase/ai-development-poster-v5.webp"
-        />
-        <img
-          className={styles.demo}
-          src="/images/ai-showcase/ai-development-demo-v6.gif"
-          alt="Запись разработки с ИИ: ввод запроса, траектория агента, изменения в коде и проверка фильтра жанров на сайте"
-          width={896}
-          height={546}
-          loading="lazy"
-          decoding="async"
-        />
-      </picture>
+      <AiDevelopmentDemo />
     </section>
   );
 }
