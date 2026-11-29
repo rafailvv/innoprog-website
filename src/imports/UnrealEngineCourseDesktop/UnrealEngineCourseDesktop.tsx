@@ -4394,41 +4394,6 @@ function Frame232() {
   );
 }
 
-function Frame194WithoutFooter() {
-  return (
-    <div className="content-stretch flex flex-col gap-[208px] items-center relative shrink-0 w-full">
-      <Frame262 />
-      <Component7 />
-      <Component8 />
-      <FreeTrialSection courseFocus={adultCourseOverviewContent.unrealEngine.trialFocus} />
-      <Component10 />
-      <AdultCourseQuestions course="unrealEngine" />
-      <Component11 />
-      <Component12 />
-    </div>
-  );
-}
-
-function Frame195WithoutFooter() {
-  return (
-    <div className="content-stretch flex flex-col gap-[208px] items-center relative shrink-0 w-full">
-      <Frame193 />
-      <Component3 />
-      <Frame78 />
-      <Frame194WithoutFooter />
-    </div>
-  );
-}
-
-function Frame202WithoutHeaderFooter() {
-  return (
-    <div className="content-stretch flex flex-col gap-[104px] items-center relative shrink-0 w-full">
-      <CourseTopSurface />
-      <Frame195WithoutFooter />
-    </div>
-  );
-}
-
 function CourseTopBackground() {
   return (
     <>
@@ -4460,10 +4425,19 @@ function CourseTopSurface() {
 
 export default function UnrealEngineCourseDesktop() {
   return (
-    <div className="bg-white overflow-visible relative w-[1440px]" data-name="python course desktop">
-      <div className="content-stretch flex flex-col items-center pb-[104px] relative w-full">
-        <Frame202WithoutHeaderFooter />
-      </div>
+    <div className="site-desktop-course bg-white overflow-visible relative w-[1440px]" data-name="python course desktop">
+      <CourseTopSurface />
+      <Frame193 />
+      <Component3 />
+      <Frame78 />
+      <Frame262 />
+      <Component7 />
+      <Component8 />
+      <FreeTrialSection courseFocus={adultCourseOverviewContent.unrealEngine.trialFocus} />
+      <Component10 />
+      <AdultCourseQuestions course="unrealEngine" />
+      <Component11 />
+      <Component12 />
     </div>
   );
 }

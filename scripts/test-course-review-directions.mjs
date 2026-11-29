@@ -62,8 +62,8 @@ for (const [courseName, duration] of Object.entries(expectedCourseDurations)) {
       throw new Error(`${courseName}${viewport} contains the obsolete 28-week duration`);
     }
 
-    const sharedCards = viewport === "Mobile" ? "<CourseTariffCards compact />" : "<CourseTariffCards />";
-    if (source.split(sharedCards).length !== 2) {
+    const sharedCards = source.match(/<CourseTariffCards\b[^>]*\/>/g) ?? [];
+    if (sharedCards.length !== 1 || /\bcompact\b/.test(sharedCards[0]) !== (viewport === "Mobile")) {
       throw new Error(`${courseName}${viewport} must render the shared tariff cards once`);
     }
   }

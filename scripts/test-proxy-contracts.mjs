@@ -87,14 +87,20 @@ assert.match(
 );
 assert.match(
   app,
-  /personal_data_consent: true,[\s\S]*advertising_consent: isAdvertisingConsentChecked/,
-  "interactive forms must send separate personal-data and advertising consent flags",
+  /\.\.\.getLeadPayload\(source\),\s*personal_data_consent: true,/,
+  "interactive forms must read the form payload and send explicit personal-data consent",
+);
+assert.match(
+  leadApplication,
+  /input\[name="advertising_consent"\][\s\S]*\?\.checked \?\? false/,
+  "advertising consent must come from its own checkbox",
 );
 assert.match(
   standaloneApplication,
-  /href="\/consent"[\s\S]*href="\/advertising-consent"[\s\S]*<\/button>[\s\S]*<CaptchaNotice \/>/,
-  "standalone application must separate consent, advertising and captcha notices",
+  /href="\/consent"[\s\S]*<\/button>\s*<CaptchaNotice \/>/,
+  "standalone application must place personal-data consent before submit and the captcha notice after it",
 );
+assert.match(standaloneApplication, /advertising_consent: false/, "standalone application must not request advertising consent");
 assert.doesNotMatch(
   standaloneApplication,
   /Нажимая на кнопку, вы даете/,
@@ -106,14 +112,14 @@ for (const file of generatedFormFiles) {
 }
 const inlineForm = read("src/app/components/InlineLeadForm.tsx");
 assert.match(inlineForm, /data-consent-toggle/, "shared form must expose personal consent");
-assert.match(inlineForm, /data-advertising-consent-toggle/, "shared form must expose optional advertising consent");
+assert.match(inlineForm, /name="advertising_consent" type="checkbox"/, "shared form must expose optional advertising consent");
 assert.match(inlineForm, /href="\/consent"/, "shared form must link personal consent");
 assert.match(inlineForm, /href="\/advertising-consent"/, "shared form must link advertising consent");
 assert.match(inlineForm, /<CallbackTimeReveal phone=\{phone\}>/, "callback choice must follow a filled phone");
 assert.match(inlineForm, /<\/button>\s*\{!separateCaptchaNotice && <CaptchaNotice \/>/, "captcha notice must follow submit");
 
 const desktopLead = read("src/app/components/DesktopCourseLeadSection.tsx");
-assert.match(desktopLead, /<InlineLeadForm course separateCaptchaNotice \/>\s*<CaptchaNotice \/>/, "desktop captcha notice must follow the form");
+assert.match(desktopLead, /<InlineLeadForm course separateCaptchaNotice submitId=\{submitId\} \/>\s*<CaptchaNotice \/>/, "desktop captcha notice must follow the form");
 
 assert.match(read("src/app/components/CaptchaNotice.tsx"), /Форма защищена Yandex SmartCaptcha/, "shared captcha notice must keep its vendor attribution");
 

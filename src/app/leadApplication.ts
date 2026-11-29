@@ -1,4 +1,4 @@
-import { trackApplicationSuccess } from "./analytics";
+import { rememberApplicationSuccess } from "./analytics";
 import { isCompleteLeadPhone, leadPhoneNumber } from "./leadPhone";
 import type { ComplimentaryCourseLeadSource } from "./complimentaryCourseLead";
 
@@ -80,7 +80,7 @@ export async function sendLeadApplication(
   const result = await response.json().catch(() => ({ error: null }));
 
   if (response.ok && result.ok) {
-    trackApplicationSuccess(formId);
+    rememberApplicationSuccess(formId);
     return;
   }
 

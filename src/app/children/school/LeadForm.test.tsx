@@ -42,7 +42,7 @@ function fill() {
 }
 describe("children lead submission", () => {
   it("sends the selected course with captcha and confirms only after success", async () => {
-    const track = vi.spyOn(analytics, "trackApplicationSuccess");
+    const track = vi.spyOn(analytics, "rememberApplicationSuccess");
     const fetch = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValue(Response.json({ ok: true }));
@@ -67,7 +67,7 @@ describe("children lead submission", () => {
     expect(track).toHaveBeenCalledExactlyOnceWith("children-python");
   });
   it("keeps entered values and offers retry when the backend fails", async () => {
-    const track = vi.spyOn(analytics, "trackApplicationSuccess");
+    const track = vi.spyOn(analytics, "rememberApplicationSuccess");
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       Response.json({ ok: false }, { status: 502 }),
     );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackApplicationConfirmation } from "../../analytics";
 import styles from "./success.module.css";
 
 const RETURN_DELAY_MS = 60_000;
@@ -8,6 +9,8 @@ const RETURN_DELAY_MS = 60_000;
 export function ReturnCountdown() {
   const clock = useRef<HTMLDivElement>(null);
   const [seconds, setSeconds] = useState(60);
+
+  useEffect(trackApplicationConfirmation, []);
 
   useEffect(() => {
     const deadline = Date.now() + RETURN_DELAY_MS;

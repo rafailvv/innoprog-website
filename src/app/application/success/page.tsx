@@ -51,9 +51,7 @@ export default async function ApplicationSuccessPage({
                 </div>
               </div>
             </div>
-            <div className={styles.links}>
-              <a href="/">На главную <ArrowUpRight aria-hidden="true" size={16} /></a>
-            </div>
+            <a className={styles.homeLink} href="/">На главную <ArrowUpRight aria-hidden="true" size={16} /></a>
           </div>
           <ReturnCountdown />
         </section>

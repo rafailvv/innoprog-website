@@ -1,12 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { trackApplicationSuccess, trackContactClick } from "./analytics";
+import { rememberApplicationSuccess, trackApplicationConfirmation, trackContactClick } from "./analytics";
 
 describe("conversion tracking", () => {
-  afterEach(() => { vi.unstubAllGlobals(); window.history.replaceState({}, "", "/"); });
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); window.sessionStorage.clear(); window.history.replaceState({}, "", "/"); });
   it("records only page, audience and form ID, excluding query data", () => {
     const ym = vi.fn(); vi.stubGlobal("ym", ym);
     window.history.replaceState({}, "", "/children/courses/python?email=private@example.test");
-    trackApplicationSuccess("children-python");
+    rememberApplicationSuccess("children-python");
+    expect(ym).not.toHaveBeenCalled();
+    window.history.replaceState({}, "", "/application/success?type=trial");
+    trackApplicationConfirmation();
+    trackApplicationConfirmation();
+    expect(ym).toHaveBeenCalledOnce();
     expect(ym).toHaveBeenCalledWith(110454081, "reachGoal", "application_success", { page_path: "/children/courses/python", audience: "children", form_id: "children-python" });
   });
   it("counts only the intended contact hosts without sending destination details", () => {
@@ -15,10 +20,19 @@ describe("conversion tracking", () => {
     expect(ym.mock.calls.map(call => call[2])).toEqual(["contact_telegram", "contact_whatsapp", "contact_phone"]);
     for (const call of ym.mock.calls) expect(call[3]).toEqual({ page_path: "/", audience: "adults" });
   });
-  it("does not break applications when analytics is blocked", () => {
-    vi.stubGlobal("ym", undefined);
-    expect(() => trackApplicationSuccess("application-page")).not.toThrow();
-    vi.stubGlobal("ym", () => { throw new Error("blocked"); });
-    expect(() => trackApplicationSuccess("application-page")).not.toThrow();
+  it("does not count a direct visit to the confirmation page", () => {
+    const ym = vi.fn(); vi.stubGlobal("ym", ym);
+    window.history.replaceState({}, "", "/application/success?type=trial");
+    trackApplicationConfirmation();
+    expect(ym).not.toHaveBeenCalled();
+  });
+  it("keeps the conversion when storage is blocked", () => {
+    const ym = vi.fn(); vi.stubGlobal("ym", ym);
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
+    rememberApplicationSuccess("application-page");
+    trackApplicationConfirmation();
+    expect(ym).toHaveBeenCalledExactlyOnceWith(110454081, "reachGoal", "application_success", {
+      page_path: "/", audience: "adults", form_id: "application-page",
+    });
   });
 });

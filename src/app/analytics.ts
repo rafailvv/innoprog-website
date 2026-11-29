@@ -2,11 +2,13 @@ const METRIKA_COUNTER_ID = 110454081;
 type Goal = "application_success" | "contact_telegram" | "contact_whatsapp" | "contact_phone";
 type MetrikaWindow = Window & { ym?: (id: number, method: string, goal: string, parameters: Record<string, string>) => void };
 
-function reachGoal(goal: Goal, formId?: string) {
-  if (typeof window === "undefined") return;
+const PENDING_APPLICATION_KEY = "innoprog:accepted-application";
+const PENDING_APPLICATION_MAX_AGE = 5 * 60_000;
+
+function reachGoal(goal: Goal, formId?: string, pagePath = window.location.pathname) {
   const parameters: Record<string, string> = {
-    page_path: window.location.pathname,
-    audience: /^\/children(?:\/|$)/.test(window.location.pathname) ? "children" : "adults",
+    page_path: pagePath,
+    audience: /^\/children(?:\/|$)/.test(pagePath) ? "children" : "adults",
   };
   // Never send contact details, form text, query parameters or full destination URLs.
   if (formId && /^[a-z0-9_-]{1,80}$/i.test(formId)) parameters.form_id = formId;
@@ -15,8 +17,32 @@ function reachGoal(goal: Goal, formId?: string) {
   } catch { /* Analytics must not interrupt navigation or successful applications. */ }
 }
 
-export function trackApplicationSuccess(formId: string) {
-  reachGoal("application_success", formId);
+export function rememberApplicationSuccess(formId: string) {
+  const pagePath = window.location.pathname;
+  try {
+    window.sessionStorage.setItem(PENDING_APPLICATION_KEY, JSON.stringify({
+      formId,
+      pagePath,
+      acceptedAt: Date.now(),
+    }));
+  } catch {
+    // Preserve the conversion if storage is disabled and cannot survive navigation.
+    reachGoal("application_success", formId, pagePath);
+  }
+}
+
+export function trackApplicationConfirmation() {
+  try {
+    const pending = window.sessionStorage.getItem(PENDING_APPLICATION_KEY);
+    if (!pending) return;
+    window.sessionStorage.removeItem(PENDING_APPLICATION_KEY);
+
+    const { formId, pagePath, acceptedAt } = JSON.parse(pending);
+    const age = Date.now() - acceptedAt;
+    if (typeof acceptedAt !== "number" || age < 0 || age > PENDING_APPLICATION_MAX_AGE ||
+        typeof formId !== "string" || typeof pagePath !== "string" || !/^\/(?!\/)[^?#]*$/.test(pagePath)) return;
+    reachGoal("application_success", formId, pagePath);
+  } catch { /* Storage and analytics are optional. */ }
 }
 
 export function trackContactClick(href: string) {

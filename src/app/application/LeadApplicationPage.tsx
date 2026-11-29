@@ -4,7 +4,7 @@ import { LeadPhoneField } from "../components/LeadPhoneField";
 import { isCompleteLeadPhone, leadPhoneNumber } from "../leadPhone";
 import { CaptchaNotice } from "../components/CaptchaNotice";
 import { CONTACT_HOURS, CONTACT_RESPONSE_TIME } from "../contactHours";
-import { trackApplicationSuccess } from "../analytics";
+import { rememberApplicationSuccess } from "../analytics";
 import { applicationSuccessHref } from "../applicationSuccess";
 import { postApplicationRequest } from "../leadApplication";
 import { ADULT_COURSE_LINKS } from "../courseNavigation";
@@ -52,7 +52,7 @@ async function sendApplication(payload: LeadPayload, captchaToken: string): Prom
   const result = await response.json().catch(() => ({ error: null }));
 
   if (response.ok && result.ok) {
-    trackApplicationSuccess("standalone-application");
+    rememberApplicationSuccess("standalone-application");
     return;
   }
 

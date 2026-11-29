@@ -3,9 +3,9 @@ import { standardCoursePricing } from "./standardCoursePricing";
 import styles from "./CourseTariffCards.module.css";
 
 const plans = [
-  { name: "Базовый", pricing: standardCoursePricing.basic, lessons: "4 индивидуальных занятия", featured: false, internship: false, careerSupport: false },
-  { name: "Расширенный", pricing: standardCoursePricing.extended, lessons: "8 индивидуальных занятий", featured: true, internship: true, careerSupport: false },
-  { name: "Персональный", pricing: standardCoursePricing.personal, lessons: "12 индивидуальных занятий", featured: false, internship: true, careerSupport: true },
+  { id: "basic", name: "Базовый", pricing: standardCoursePricing.basic, lessons: "4 индивидуальных занятия", featured: false, internship: false, careerSupport: false },
+  { id: "extended", name: "Расширенный", pricing: standardCoursePricing.extended, lessons: "8 индивидуальных занятий", featured: true, internship: true, careerSupport: false },
+  { id: "personal", name: "Персональный", pricing: standardCoursePricing.personal, lessons: "12 индивидуальных занятий", featured: false, internship: true, careerSupport: true },
 ] as const;
 
 const standardFeatures = [
@@ -52,7 +52,7 @@ function TariffFeature({ included = true, fullLineHeight = false, children }: {
   );
 }
 
-export function CourseTariffCards({ compact = false }: { compact?: boolean }) {
+export function CourseTariffCards({ compact = false, buttonIdPrefix }: { compact?: boolean; buttonIdPrefix?: string }) {
   return (
     <div className={compact ? `${styles.cards} ${styles.compact}` : styles.cards} data-course-tariff-cards>
       {plans.map((plan) => (
@@ -81,7 +81,7 @@ export function CourseTariffCards({ compact = false }: { compact?: boolean }) {
             <TariffFeature included={plan.careerSupport}>2 тестовых технических собеседования</TariffFeature>
             <TariffFeature included={plan.careerSupport}>Подготовка резюме<br /> с HR-специалистом</TariffFeature>
           </ul>
-          <button type="button" className={styles.cta} data-application-open data-application-tariff={plan.name} aria-haspopup="dialog">
+          <button type="button" id={buttonIdPrefix ? `${buttonIdPrefix}-${plan.id}` : undefined} className={styles.cta} data-application-open data-application-tariff={plan.name} aria-haspopup="dialog">
             <span className={styles.trim}>записаться</span>
           </button>
         </article>

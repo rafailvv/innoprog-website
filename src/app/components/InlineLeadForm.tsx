@@ -20,7 +20,7 @@ function Consent() {
   );
 }
 
-export function InlineLeadForm({ course = false, separateCaptchaNotice = false }: { course?: boolean; separateCaptchaNotice?: boolean }) {
+export function InlineLeadForm({ course = false, separateCaptchaNotice = false, submitId }: { course?: boolean; separateCaptchaNotice?: boolean; submitId?: string }) {
   const [phone, setPhone] = useState("");
   return (
     <form className={`${styles.form}${course ? ` ${styles.course}` : ""}`} data-inline-lead-form data-course-lead-form={course ? "" : undefined} onSubmit={(event) => event.preventDefault()} onReset={() => setPhone("")}>
@@ -42,7 +42,7 @@ export function InlineLeadForm({ course = false, separateCaptchaNotice = false }
           </label>
         )}
       </div>
-      <button className={`${styles.submit}${course ? " site-course-lead-submit" : ""}`} data-name="кнопки пд" type="submit" disabled aria-disabled="true"><LeadSubmitLabel /></button>
+      <button id={submitId} className={`${styles.submit}${course ? " site-course-lead-submit" : ""}`} data-name="кнопки пд" type="submit" disabled aria-disabled="true"><LeadSubmitLabel /></button>
       {!separateCaptchaNotice && <CaptchaNotice />}
     </form>
   );

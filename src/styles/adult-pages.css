@@ -2424,6 +2424,21 @@
   isolation: isolate;
 }
 
+.site-desktop-course {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 104px;
+}
+
+.site-desktop-course > * + * {
+  margin-top: 208px;
+}
+
+.site-desktop-course > :nth-child(2) {
+  margin-top: 104px;
+}
+
 .site-course-render-section {
   position: relative;
   contain: layout style;

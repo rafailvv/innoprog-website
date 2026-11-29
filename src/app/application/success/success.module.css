@@ -127,19 +127,13 @@
   user-select: all;
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.links a {
+.homeLink {
   display: inline-flex;
   gap: 4px;
   align-items: center;
   color: #4b4161;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -212,7 +206,7 @@
   .offer { gap: 11px; padding: 11px 13px; border-radius: 17px; }
   .discount { font-size: clamp(33px, 10vw, 46px); }
   .offerDetails p { font-size: 13px; }
-  .links { font-size: 12px; gap: 8px 15px; }
+  .homeLink { font-size: 12px; }
   .countdown {
     aspect-ratio: 1.2;
     border-radius: 21px;

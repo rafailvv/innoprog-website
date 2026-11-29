@@ -386,7 +386,7 @@ function Frame209() {
 
 function Frame73() {
   return (
-    <button className="bg-[#9c78ff] cursor-pointer relative rounded-[40px] shrink-0 w-full z-20" data-application-open type="button">
+    <button className="bg-[#9c78ff] cursor-pointer relative rounded-[40px] shrink-0 w-full z-20" data-application-open id="python-course-enrollment" type="button">
       <span className="flex flex-row items-center justify-center size-full">
         <span className="content-stretch flex items-center justify-center px-[24px] py-[16px] relative size-full">
           <span className="block [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Medium',sans-serif] font-medium leading-[35px] relative shrink-0 text-[32px] text-white whitespace-nowrap">Открыт набор на обучение</span>
@@ -526,7 +526,7 @@ function Frame74() {
 function Frame76() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-[465px]">
-      <a className="bg-[#464a6a] cursor-pointer relative rounded-[40px] shrink-0 w-full no-underline" aria-haspopup="dialog" data-application-open data-site-trial data-name="кнопки пд" href="/application">
+      <a className="bg-[#464a6a] cursor-pointer relative rounded-[40px] shrink-0 w-full no-underline" aria-haspopup="dialog" data-application-open data-site-trial data-name="кнопки пд" href="/application" id="python-course-hero-trial">
         <span className="flex flex-row items-center justify-center size-full">
           <span className="content-stretch flex items-center justify-between px-[24px] py-[16px] relative size-full">
             <span className="block [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[35px] relative shrink-0 text-[32px] text-white whitespace-nowrap">бесплатное занятие</span>
@@ -542,7 +542,7 @@ function Frame76() {
           </span>
         </span>
       </a>
-      <a href="#course-section-application" data-course-consultation-link className="bg-[rgba(255,255,255,0.8)] cursor-pointer relative rounded-[40px] shrink-0 w-full" data-name="кнопки пд">
+      <a href="#course-section-application" id="python-course-consultation" data-course-consultation-link className="bg-[rgba(255,255,255,0.8)] cursor-pointer relative rounded-[40px] shrink-0 w-full" data-name="кнопки пд">
         <span aria-hidden className="block absolute border-3 border-[rgba(0,0,0,0.6)] border-solid inset-0 pointer-events-none rounded-[40px]" />
         <span className="flex flex-row items-center justify-center size-full">
           <span className="content-stretch flex items-center justify-center p-[28px] relative size-full">
@@ -3835,7 +3835,7 @@ function Component10() {
     <div id="course-section-price" className="content-stretch flex flex-col gap-[80px] items-center relative shrink-0 w-[1280px] site-course-render-section" data-name="тариф">
       <Frame203 />
       <Frame179 />
-      <CourseTariffCards />
+      <CourseTariffCards buttonIdPrefix="python-course-tariff" />
     </div>
   );
 }
@@ -3957,7 +3957,7 @@ function Frame270() {
 }
 
 function Component11() {
-  return <DesktopCourseLeadSection intro={<Frame253 />} highlights={<Frame270 />} />;
+  return <DesktopCourseLeadSection intro={<Frame253 />} highlights={<Frame270 />} submitId="python-course-application-submit" />;
 }
 
 function Frame132() {
@@ -4381,44 +4381,6 @@ function Frame232() {
   );
 }
 
-function Frame194WithoutFooter() {
-  return (
-    <div className="content-stretch flex flex-col gap-[208px] items-center relative shrink-0 w-full">
-      <Frame262 />
-      <div className="flex w-full flex-col items-center">
-        <Component7 />
-        <FreeCoursePromo slug="python-start" />
-        <Component8 />
-      </div>
-      <FreeTrialSection />
-      <Component10 />
-      <AdultCourseQuestions course="python" />
-      <Component11 />
-      <Component12 />
-    </div>
-  );
-}
-
-function Frame195WithoutFooter() {
-  return (
-    <div className="content-stretch flex flex-col gap-[208px] items-center relative shrink-0 w-full">
-      <Frame193 />
-      <Component3 />
-      <Frame78 />
-      <Frame194WithoutFooter />
-    </div>
-  );
-}
-
-function Frame202WithoutHeaderFooter() {
-  return (
-    <div className="content-stretch flex flex-col gap-[104px] items-center relative shrink-0 w-full">
-      <CourseTopSurface />
-      <Frame195WithoutFooter />
-    </div>
-  );
-}
-
 function CourseTopBackground() {
   return (
     <>
@@ -4450,10 +4412,22 @@ function CourseTopSurface() {
 
 export default function PythonCourseDesktop() {
   return (
-    <div className="bg-white overflow-visible relative w-[1440px]" data-name="python course desktop">
-      <div className="content-stretch flex flex-col items-center pb-[104px] relative w-full">
-        <Frame202WithoutHeaderFooter />
+    <div className="site-desktop-course bg-white overflow-visible relative w-[1440px]" data-name="python course desktop">
+      <CourseTopSurface />
+      <Frame193 />
+      <Component3 />
+      <Frame78 />
+      <Frame262 />
+      <div className="flex w-full flex-col items-center">
+        <Component7 />
+        <FreeCoursePromo slug="python-start" />
+        <Component8 />
       </div>
+      <FreeTrialSection />
+      <Component10 />
+      <AdultCourseQuestions course="python" />
+      <Component11 />
+      <Component12 />
     </div>
   );
 }

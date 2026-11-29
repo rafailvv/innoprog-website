@@ -8,7 +8,7 @@ import { isCompleteLeadPhone, leadPhoneNumber } from "../../leadPhone";
 import { CallbackTimePicker } from "../../components/CallbackTimePicker";
 import { CallbackTimeReveal } from "../../components/CallbackTimeReveal";
 import { CaptchaNotice } from "../../components/CaptchaNotice";
-import { trackApplicationSuccess } from "../../analytics";
+import { rememberApplicationSuccess } from "../../analytics";
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import {
@@ -86,7 +86,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error("request-failed");
-      trackApplicationSuccess(formId || (course ? "children-course-application" : "children-school-application"));
+      rememberApplicationSuccess(formId || (course ? "children-course-application" : "children-school-application"));
       form.reset();
       setPhone("");
       const type = context?.startsWith("Рассчитать") ? "pricing"

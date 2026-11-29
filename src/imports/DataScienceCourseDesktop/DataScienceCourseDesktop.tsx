@@ -4417,44 +4417,6 @@ function Frame232() {
   );
 }
 
-function Frame194WithoutFooter() {
-  return (
-    <div className="content-stretch flex flex-col gap-[208px] items-center relative shrink-0 w-full">
-      <Frame262 />
-      <div className="flex w-full flex-col items-center">
-        <Component7 />
-        <FreeCoursePromo slug="data-science-start" />
-        <Component8 />
-      </div>
-      <FreeTrialSection courseFocus={adultCourseOverviewContent.dataScience.trialFocus} />
-      <Component10 />
-      <AdultCourseQuestions course="dataScience" />
-      <Component11 />
-      <Component12 />
-    </div>
-  );
-}
-
-function Frame195WithoutFooter() {
-  return (
-    <div className="content-stretch flex flex-col gap-[208px] items-center relative shrink-0 w-full">
-      <Frame193 />
-      <Component3 />
-      <Frame78 />
-      <Frame194WithoutFooter />
-    </div>
-  );
-}
-
-function Frame202WithoutHeaderFooter() {
-  return (
-    <div className="content-stretch flex flex-col gap-[104px] items-center relative shrink-0 w-full">
-      <CourseTopSurface />
-      <Frame195WithoutFooter />
-    </div>
-  );
-}
-
 function CourseTopBackground() {
   return (
     <>
@@ -4486,10 +4448,22 @@ function CourseTopSurface() {
 
 export default function DataScienceCourseDesktop() {
   return (
-    <div className="bg-white overflow-visible relative w-[1440px]" data-name="python course desktop">
-      <div className="content-stretch flex flex-col items-center pb-[104px] relative w-full">
-        <Frame202WithoutHeaderFooter />
+    <div className="site-desktop-course bg-white overflow-visible relative w-[1440px]" data-name="python course desktop">
+      <CourseTopSurface />
+      <Frame193 />
+      <Component3 />
+      <Frame78 />
+      <Frame262 />
+      <div className="flex w-full flex-col items-center">
+        <Component7 />
+        <FreeCoursePromo slug="data-science-start" />
+        <Component8 />
       </div>
+      <FreeTrialSection courseFocus={adultCourseOverviewContent.dataScience.trialFocus} />
+      <Component10 />
+      <AdultCourseQuestions course="dataScience" />
+      <Component11 />
+      <Component12 />
     </div>
   );
 }
