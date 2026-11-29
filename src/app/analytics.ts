@@ -31,6 +31,19 @@ export function rememberApplicationSuccess(formId: string) {
   }
 }
 
+function trackConfirmationView(sourcePath: string) {
+  try {
+    const initialUrl = window.performance.getEntriesByType?.("navigation")[0]?.name;
+    const { origin, pathname } = window.location;
+    // A full document load already sends a page view in the counter bootstrap.
+    if (!initialUrl || new URL(initialUrl).pathname === pathname) return;
+
+    (window as MetrikaWindow).ym?.(METRIKA_COUNTER_ID, "hit", origin + pathname, {
+      referer: origin + sourcePath,
+    });
+  } catch { /* A failed page view must not prevent recording the accepted lead. */ }
+}
+
 export function trackApplicationConfirmation() {
   try {
     const pending = window.sessionStorage.getItem(PENDING_APPLICATION_KEY);
@@ -41,6 +54,7 @@ export function trackApplicationConfirmation() {
     const age = Date.now() - acceptedAt;
     if (typeof acceptedAt !== "number" || age < 0 || age > PENDING_APPLICATION_MAX_AGE ||
         typeof formId !== "string" || typeof pagePath !== "string" || !/^\/(?!\/)[^?#]*$/.test(pagePath)) return;
+    trackConfirmationView(pagePath);
     reachGoal("application_success", formId, pagePath);
   } catch { /* Storage and analytics are optional. */ }
 }

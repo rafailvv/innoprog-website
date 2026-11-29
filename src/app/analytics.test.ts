@@ -3,16 +3,31 @@ import { rememberApplicationSuccess, trackApplicationConfirmation, trackContactC
 
 describe("conversion tracking", () => {
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); window.sessionStorage.clear(); window.history.replaceState({}, "", "/"); });
-  it("records only page, audience and form ID, excluding query data", () => {
+  it("records the confirmation view and conversion once after client navigation, excluding query data", () => {
     const ym = vi.fn(); vi.stubGlobal("ym", ym);
+    const origin = window.location.origin;
+    vi.stubGlobal("performance", { getEntriesByType: () => [{ name: origin + "/children/courses/python?utm_source=ad" }] });
     window.history.replaceState({}, "", "/children/courses/python?email=private@example.test");
     rememberApplicationSuccess("children-python");
     expect(ym).not.toHaveBeenCalled();
     window.history.replaceState({}, "", "/application/success?type=trial");
     trackApplicationConfirmation();
     trackApplicationConfirmation();
-    expect(ym).toHaveBeenCalledOnce();
+    expect(ym).toHaveBeenCalledTimes(2);
+    expect(ym).toHaveBeenNthCalledWith(1, 110454081, "hit", origin + "/application/success", {
+      referer: origin + "/children/courses/python",
+    });
     expect(ym).toHaveBeenCalledWith(110454081, "reachGoal", "application_success", { page_path: "/children/courses/python", audience: "children", form_id: "children-python" });
+  });
+  it("uses the automatic view on full navigation and still records the confirmed lead", () => {
+    const ym = vi.fn(); vi.stubGlobal("ym", ym);
+    vi.stubGlobal("performance", {
+      getEntriesByType: () => [{ name: window.location.origin + "/application/success?type=enrollment" }],
+    });
+    rememberApplicationSuccess("free-module");
+    window.history.replaceState({}, "", "/application/success?type=enrollment");
+    trackApplicationConfirmation();
+    expect(ym.mock.calls.map(call => call[1])).toEqual(["reachGoal"]);
   });
   it("counts only the intended contact hosts without sending destination details", () => {
     const ym = vi.fn(); vi.stubGlobal("ym", ym);
