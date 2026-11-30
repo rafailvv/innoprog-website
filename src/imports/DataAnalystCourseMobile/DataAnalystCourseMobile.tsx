@@ -2185,6 +2185,13 @@ function MobileCourseProgramModuleCard({
                 <li key={topic}>{topic}</li>
               ))}
             </ul>
+            {module.relatedArticle && (
+              <p className="site-course-program-description">
+                <a className="underline underline-offset-4" href={module.relatedArticle.href} tabIndex={isOpen ? undefined : -1}>
+                  {module.relatedArticle.text}
+                </a>
+              </p>
+            )}
           </div>
         </div>
       </div>

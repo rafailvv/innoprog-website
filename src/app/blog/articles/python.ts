@@ -7,7 +7,7 @@ export const pythonArticle: BlogArticle = {
   description: 'С чего начать изучение Python, когда переходить к SQL и веб-разработке, какие проекты собрать в портфолио и как проверить готовность к первым задачам.',
   excerpt: 'Что нужно Python-разработчику помимо синтаксиса: работа с данными, SQL, тесты и веб-сервисы. С примером кода и идеями для портфолио.',
   category: 'Python',
-  updatedAt: "2026-10-19",
+  updatedAt: "2026-11-30",
   publishedAt: '2026-10-16',
   hero: {
     src: '/blog/images/python-developer.webp',
@@ -47,15 +47,19 @@ export const pythonArticle: BlogArticle = {
       id: 'runnable-example',
       title: 'Как выглядит небольшая программа на Python',
       blocks: [
-        { type: 'paragraph', text: 'Допустим, нужно сложить расходы по категориям. Входные данные — CSV с двумя колонками: category и amount. Здесь видны сразу несколько основ языка: чтение строк, словарь, цикл, функция и обработка неверного значения. Код использует только стандартную библиотеку; его можно сохранить в expenses.py и запустить выбранным интерпретатором Python 3, например командой python3 expenses.py.' },
+        { type: 'paragraph', text: 'Сохраните этот CSV как expenses.csv в кодировке UTF-8. Скрипт прочитает даты, категории и суммы, а затем сложит расходы по категориям. Файл expenses.py сохраните в той же папке.' },
+        { type: 'code', language: 'text', caption: 'expenses.csv', code: `date,category,amount
+2026-11-01,Еда,350.50
+2026-11-01,Транспорт,120.00
+2026-11-02,Еда,149.50` },
         { type: 'code', language: 'python', caption: 'expenses.py', code: `import csv
+from datetime import date
 from decimal import Decimal, InvalidOperation
-from io import StringIO
 
 
-def summarize(text):
-    totals = {}
-    for row in csv.DictReader(StringIO(text)):
+def read_expenses(source):
+    for row in csv.DictReader(source):
+        day = date.fromisoformat(row["date"]).isoformat()
         category = (row.get("category") or "").strip()
         raw_amount = (row.get("amount") or "").strip()
         try:
@@ -64,25 +68,28 @@ def summarize(text):
             raise ValueError("Некорректная сумма") from None
         if not category or not amount.is_finite() or amount < 0:
             raise ValueError("Нужны категория и конечная сумма >= 0")
-        totals[category] = totals.get(category, Decimal("0")) + amount
+        cents = amount * 100
+        if cents != cents.to_integral_value():
+            raise ValueError("Сумма должна быть кратна одной копейке")
+        yield day, category, int(cents)
+
+
+def summarize(expenses):
+    totals = {}
+    for _, category, cents in expenses:
+        totals[category] = totals.get(category, 0) + cents
     return totals
 
 
-DATA = """category,amount
-Еда,350.50
-Транспорт,120.00
-Еда,149.50
-"""
-
-result = summarize(DATA)
-assert result == {"Еда": Decimal("500.00"), "Транспорт": Decimal("120.00")}
-assert summarize("category,amount\\n") == {}
-for category, amount in sorted(result.items()):
-    print(f"{category}: {amount:.2f}")
-print(f"Итого: {sum(result.values(), Decimal('0')):.2f}")` },
+if __name__ == "__main__":
+    with open("expenses.csv", encoding="utf-8-sig", newline="") as source:
+        result = summarize(read_expenses(source))
+    for category, cents in sorted(result.items()):
+        print(f"{category}: {Decimal(cents) / 100:.2f}")
+    print(f"Итого: {Decimal(sum(result.values())) / 100:.2f}")` },
+        { type: 'paragraph', text: 'Откройте терминал в папке с файлами. На Windows запустите py -3 expenses.py, на macOS или Linux запустите python3 expenses.py. Пример использует стандартную библиотеку Python 3.' },
         { type: 'code', language: 'text', caption: 'Ожидаемый вывод', code: 'Еда: 500.00\nТранспорт: 120.00\nИтого: 620.00' },
-        { type: 'paragraph', text: 'csv.DictReader связывает значения с заголовками колонок. Сумма передаётся в Decimal строкой: преобразование через float могло бы внести погрешность двоичного представления. is_finite отклоняет NaN и бесконечность, отдельное условие — отрицательные расходы. Две проверки assert фиксируют ожидаемые результаты для обычного набора и пустой таблицы.' },
-        { type: 'paragraph', text: 'Если вместо суммы передать abc или -1, функция вызовет ValueError. Пример рассчитан на небольшие данные с указанными заголовками, а не на любой банковский файл. Для полноценного импорта нужны проверка структуры CSV, номер строки в сообщении об ошибке и правило точности денежных сумм. Встроенные assert здесь показывают ожидаемый результат; проверку входных данных выполняют явные условия и исключения.' },
+        { type: 'paragraph', text: 'csv.DictReader читает значения по заголовкам. Скрипт переводит суммы из строк в Decimal, проверяет, что они кратны одной копейке, и складывает целые копейки. Попробуйте оставить в CSV только заголовок. Итог будет 0.00. Если вместо суммы ввести abc или -1, скрипт завершится с ValueError.' },
       ],
     },
     {
@@ -99,6 +106,25 @@ print(f"Итого: {sum(result.values(), Decimal('0')):.2f}")` },
       title: 'Когда переходить к базам данных и SQL',
       blocks: [
         { type: 'paragraph', text: 'Файл удобен для первого отчёта, но сервису нужны отдельные записи, связи и обновления. Разберите таблицы, первичные и внешние ключи, SELECT, INSERT, UPDATE, DELETE, фильтрацию, JOIN и группировку. Можно начать локально с SQLite, затем перенести учебный сервис в PostgreSQL. Сначала напишите запрос самостоятельно, а уже потом сравните его с запросом, который создаёт ORM.' },
+        { type: 'paragraph', text: 'Запишите строки из expenses.csv в SQLite и посчитайте расходы за 1 ноября. Сохраните код как expenses_by_day.py рядом с первыми двумя файлами. База для этого упражнения создаётся в памяти при каждом запуске.' },
+        { type: 'code', language: 'python', caption: 'expenses_by_day.py', code: `import sqlite3
+from contextlib import closing
+from decimal import Decimal
+
+from expenses import read_expenses
+
+
+day = "2026-11-01"
+with closing(sqlite3.connect(":memory:")) as db:
+    db.execute("CREATE TABLE expenses (day TEXT, category TEXT, cents INTEGER)")
+    with open("expenses.csv", encoding="utf-8-sig", newline="") as source:
+        db.executemany("INSERT INTO expenses VALUES (?, ?, ?)", read_expenses(source))
+    (total_cents,) = db.execute(
+        "SELECT COALESCE(SUM(cents), 0) FROM expenses WHERE day = ?", (day,)
+    ).fetchone()
+
+print(f"{day}: {Decimal(total_cents) / 100:.2f}")` },
+        { type: 'paragraph', text: 'На Windows запустите py -3 expenses_by_day.py, на macOS или Linux запустите python3 expenses_by_day.py. Скрипт выведет 470.50 за 2026-11-01. Поменяйте дату на 2026-11-02, чтобы получить 149.50. Позже тот же запрос можно вызывать из обработчика HTTP и передавать в него дату из формы.' },
         { type: 'paragraph', text: 'В сервисе расходов появляются пользователи, категории и записи о тратах. Запрос «сколько потратил каждый пользователь» требует группировки, а включение пользователей без расходов — внимательного выбора соединения таблиц. LEFT JOIN сохраняет строки левой таблицы без совпадений; фильтр по правой таблице в WHERE может убрать их из результата. Именно такие детали отличают знание названий SQL-команд от умения получить правильный отчёт.' },
         { type: 'paragraph', text: 'Изучите транзакции на операции из нескольких шагов. В PostgreSQL транзакция позволяет объединить изменения так, чтобы они были зафиксированы вместе или отменены. Например, создание заказа и его позиций не должно оставлять половину результата при сбое. Ограничения базы и проверки приложения дополняют друг друга: одна проверка формы не защищает все пути записи.' },
       ],
@@ -151,6 +177,7 @@ print(f"Итого: {sum(result.values(), Decimal('0')):.2f}")` },
     { title: 'Python: условия, циклы и функции', url: 'https://docs.python.org/3/tutorial/controlflow.html' },
     { title: 'Python: чтение CSV и DictReader', url: 'https://docs.python.org/3/library/csv.html' },
     { title: 'Python: десятичная арифметика Decimal', url: 'https://docs.python.org/3/library/decimal.html' },
+    { title: 'Python: создание таблицы и SQL-запросы в SQLite', url: 'https://docs.python.org/3.12/library/sqlite3.html#tutorial' },
     { title: 'Python: виртуальные окружения и пакеты', url: 'https://docs.python.org/3/tutorial/venv.html' },
     { title: 'pytest: первые тесты и проверки assert', url: 'https://docs.pytest.org/en/stable/getting-started.html' },
     { title: 'PostgreSQL: соединения таблиц и фильтрация', url: 'https://www.postgresql.org/docs/current/queries-table-expressions.html' },

@@ -10,11 +10,11 @@ import { ArticleCard } from "../ArticleCard";
 import { BlogTrialBanner } from "../BlogTrialBanner";
 import styles from "../blog.module.css";
 
-const mobileHeroBySlug: Partial<Record<string, string>> = {
-  "produktovaya-analitika-metriki-ab-testy": "/blog/images/product-analytics",
-  "python-ili-frontend": "/blog/images/python-developer",
-  "analitik-dannyh-ili-data-scientist": "/blog/images/data-science",
-};
+const articlesWithMobileHero = new Set([
+  "produktovaya-analitika-metriki-ab-testy",
+  "python-ili-frontend",
+  "analitik-dannyh-ili-data-scientist",
+]);
 const mobileHeroSizes = "calc(100vw - 32px)";
 
 // Unknown slugs must reach notFound(); Next 15's static-only fallback logs NoFallbackError.
@@ -32,7 +32,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const path = `/blog/${article.slug}`;
   const related = BLOG_ARTICLES.filter((entry) => entry.slug !== article.slug);
   const trialAfterIndex = Math.max(0, Math.floor(article.sections.length / 2) - 1);
-  const mobileHero = mobileHeroBySlug[article.slug];
+  const mobileHero = articlesWithMobileHero.has(article.slug)
+    ? article.hero.src.replace(/\.webp$/, "")
+    : undefined;
   const mobileHeroSrcSet = mobileHero
     ? `${mobileHero}-768.avif 768w, ${mobileHero}-1200.avif 1200w`
     : undefined;

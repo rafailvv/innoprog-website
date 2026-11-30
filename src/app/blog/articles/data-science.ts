@@ -6,7 +6,7 @@ export const dataScienceArticle: BlogArticle = {
   description: "Как начать изучать Data Science: Python, SQL, статистика, первый проект, baseline и проверка модели без утечки данных. Рабочий пример на scikit-learn.",
   excerpt: "Понятный маршрут от таблицы к проверенной модели: какие навыки нужны, как выбрать метрики и оформить первый проект в портфолио.",
   category: "Data Science",
-  updatedAt: "2026-10-19",
+  updatedAt: "2026-11-30",
   publishedAt: "2026-10-16",
   hero: {
     src: "/blog/images/data-science.webp",
@@ -189,14 +189,22 @@ export const dataScienceArticle: BlogArticle = {
         {
           type: "code",
           language: "text",
-          caption: "Окружение для macOS/Linux. Python-код ниже сохраните в iris_project.py перед запуском",
-          code: "python3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install scikit-learn pandas\npython iris_project.py\npython -m pip freeze > requirements.txt"
+          caption: "Windows (PowerShell). Сохраните код ниже в iris_project.py и откройте терминал в этой папке",
+          code: "py -3.12 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install scikit-learn==1.7.2 pandas==2.3.3\n.\\.venv\\Scripts\\python.exe iris_project.py"
+        },
+        {
+          type: "code",
+          language: "text",
+          caption: "macOS и Linux. Выполните команды в папке с iris_project.py",
+          code: "python3.12 -m venv .venv\n.venv/bin/python -m pip install scikit-learn==1.7.2 pandas==2.3.3\n.venv/bin/python iris_project.py"
         },
         {
           type: "code",
           language: "python",
-          caption: "iris_project.py — базовое решение и логистическая регрессия",
-          code: `import sklearn
+          caption: "Скрипт iris_project.py для сравнения двух моделей",
+          code: `import platform
+
+import sklearn
 import pandas as pd
 from sklearn.datasets import load_iris
 from sklearn.dummy import DummyClassifier
@@ -212,7 +220,9 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, stratify=y, random_state=42
 )
 
-print("Versions:", sklearn.__version__, pd.__version__)
+print("Python:", platform.python_version())
+print("scikit-learn:", sklearn.__version__)
+print("pandas:", pd.__version__)
 print("Train / test:", len(X_train), len(X_test))
 print("Missing values:", X_train.isna().sum().to_dict())
 print(X_train.describe().round(2))
@@ -240,7 +250,20 @@ for name, model in models.items():
         },
         {
           type: "paragraph",
-          text: "Baseline получит accuracy 0,333 и macro-F1 0,167: каждый класс занимает треть теста, а предсказывается только один. Матрица ошибок второй модели покажет, какие классы она перепутала. В тесте всего 30 наблюдений: одна дополнительная ошибка меняет accuracy на 3,3 процентного пункта."
+          text: "Macro-F1 даёт каждому классу одинаковый вес при усреднении F1. Ниже результат запуска на Python 3.12.10 со scikit-learn 1.7.2 и pandas 2.3.3."
+        },
+        {
+          type: "table",
+          caption: "Сравнение моделей на 30 тестовых наблюдениях Iris",
+          columns: ["Модель", "Accuracy", "Macro-F1"],
+          rows: [
+            ["Базовое решение", "0,333", "0,167"],
+            ["Логистическая регрессия", "0,933", "0,933"]
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "Базовое решение верно классифицировало 10 образцов из 30, предсказывая один класс. Логистическая регрессия верно классифицировала 28 из 30. В матрице ошибок видно по одному неверному ответу для классов 1 и 2. На таком тесте одна дополнительная ошибка меняет accuracy на 3,3 процентного пункта."
         },
         {
           type: "paragraph",

@@ -3,6 +3,7 @@ export type CourseProgramModule = {
   description: string;
   topics: string[];
   tags: string[];
+  relatedArticle?: { text: string; href: string };
 };
 
 export const pythonCourseProgramModules: CourseProgramModule[] = [
@@ -742,6 +743,10 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Юнит-экономика, декомпозиция изменений и рекомендации",
     ],
     tags: ["48 академических часов", "Продуктовые метрики", "Юнит-экономика"],
+    relatedArticle: {
+      text: "Как посчитать воронку и прочитать A/B-тест",
+      href: "/blog/produktovaya-analitika-metriki-ab-testy",
+    },
   },
   {
     title: "A/B-тестирование и экспериментальная аналитика",

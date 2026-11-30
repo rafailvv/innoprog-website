@@ -41,8 +41,14 @@ describe("published blog contracts", () => {
       expect(article.ogImage).toBeTruthy();
     } else {
       expect(article.publishedAt).toBe("2026-10-16");
-      expect(article.updatedAt).toBe("2026-10-19");
+      expect(article.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(article.updatedAt! > article.publishedAt).toBe(true);
     }
+  });
+  it("uses individual article covers and social previews", () => {
+    expect(new Set(BLOG_ARTICLES.map(article => article.hero.src)).size).toBe(BLOG_ARTICLES.length);
+    const socialImages = BLOG_ARTICLES.map(article => articleMetadata(article).openGraph?.images);
+    expect(new Set(socialImages.map(images => JSON.stringify(images))).size).toBe(BLOG_ARTICLES.length);
   });
   it("renders contextual links as crawlable anchors", () => {
     const html = renderToStaticMarkup(<ArticleBody block={{type:"links",items:[{text:"Сравнить направления",href:"/blog/python-ili-frontend"}]}} />);

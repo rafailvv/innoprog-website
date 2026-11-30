@@ -7,9 +7,13 @@ export type CourseFaqDirection =
 type DirectionAnswer = {
   months: 10 | 12;
   start: readonly string[];
+  startLink?: { text: string; href: string };
   comparison: readonly string[];
   links: readonly { text: string; href: string }[];
 };
+
+const pythonOrFrontend = { text: "Python или frontend: сравнить первые проекты", href: "/blog/python-ili-frontend" };
+const analystOrDataScientist = { text: "Аналитик данных или дата-сайентист: сравнение задач", href: "/blog/analitik-dannyh-ili-data-scientist" };
 
 // Program facts come from the corresponding arrays in courseProgramData.ts.
 // Keep the seven published question labels so collapsed accordion geometry stays unchanged.
@@ -21,13 +25,14 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
       "Дальше программа включает SQL и PostgreSQL, Django, FastAPI, Telegram-ботов, тестирование и Docker",
       "Django используется в программе для веб-приложений, FastAPI — для API, SQL и PostgreSQL — для работы с базами данных. Эти темы перечислены в опубликованной программе Python-разработки",
     ],
+    startLink: { text: "План обучения Python-разработчика с нуля", href: "/blog/python-razrabotchik-s-nulya" },
     comparison: [
       "На курсе Python индивидуальные занятия связаны с разработкой программ, серверной логикой, базами данных и API. Практика опирается на опубликованные модули программы",
       "Если интереснее интерфейсы в браузере, сравните направление с frontend: там отдельные модули посвящены HTML, CSS, JavaScript, TypeScript и React",
       "Для другой серверной технологии есть курс Java со Spring Boot. Направление стоит выбирать по интересующим задачам и инструментам",
     ],
     links: [
-      { text: "Сравнение направлений: задачи и выбор программы", href: "/blog/python-ili-frontend" },
+      pythonOrFrontend,
       { text: "Сравнить с курсом frontend-разработки", href: "/frontend-developer-course" },
       { text: "Посмотреть программу Java", href: "/java-developer-course" },
     ],
@@ -39,13 +44,14 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
       "В программе есть SQL и PostgreSQL, математика и статистика, подготовка данных, машинное обучение, глубокое обучение и MLOps",
       "В ходе обучения вы переходите от исследования и подготовки данных к обучению и оценке моделей. MLOps связывает модель с её использованием в приложении; содержание этих тем раскрыто в программе",
     ],
+    startLink: { text: "Первый проект по Data Science с проверкой модели", href: "/blog/data-science-s-nulya" },
     comparison: [
       "В Data Science индивидуальная работа с наставником охватывает анализ данных, статистику и модели машинного обучения",
       "В аналитике данных отдельно изучаются Excel, Google Таблицы, Power BI, бизнес-метрики и A/B-тестирование. Это направление стоит сравнить, если интереснее отчеты и решения на основе данных",
       "В ML-инженерии программа также включает модели, а инженерные модули посвящены структуре ML-проекта, API, деплою и мониторингу. У обоих направлений есть общие темы, поэтому сравнивайте полные программы",
     ],
     links: [
-      { text: "Сравнение направлений: задачи и выбор программы", href: "/blog/analitik-dannyh-ili-data-scientist" },
+      analystOrDataScientist,
       { text: "Сравнить с аналитикой данных", href: "/data-analyst-course" },
       { text: "Сравнить с ML-инженерией", href: "/ml-engineer-course" },
     ],
@@ -63,7 +69,7 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
       "Если интереснее серверная часть, базы данных и API, сравните программу с Python-разработкой. Эти направления решают разные части задачи приложения",
     ],
     links: [
-      { text: "Сравнение направлений: задачи и выбор программы", href: "/blog/python-ili-frontend" },
+      pythonOrFrontend,
       { text: "Сравнить с мобильной разработкой", href: "/mobile-developer-course" },
       { text: "Посмотреть программу Python", href: "/python-course" },
     ],
@@ -80,8 +86,10 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
       "Если интереснее обучение моделей, сравните направление с Data Science: в его программе есть машинное и глубокое обучение, подготовка данных и MLOps",
       "Python встречается в обеих программах, но выбирайте по задачам: аналитические расчеты и отчеты либо исследование данных и модели",
     ],
-    links: [{ text: "Сравнение направлений: задачи и выбор программы", href: "/blog/analitik-dannyh-ili-data-scientist" },
-      { text: "Сравнить с программой Data Science", href: "/data-science-course" }],
+    links: [
+      analystOrDataScientist,
+      { text: "Сравнить с программой Data Science", href: "/data-science-course" },
+    ],
   },
   cpp: {
     months: 12,
@@ -168,7 +176,11 @@ export function getCourseFaqItems(direction: CourseFaqDirection): readonly Cours
         ...item.answer.slice(1),
       ],
     };
-    if (index === 0) return { ...item, answer: content.start };
+    if (index === 0) return {
+      ...item,
+      answer: content.start,
+      links: content.startLink ? [...(item.links ?? []), content.startLink] : item.links,
+    };
     if (index === 4) return { ...item, answer: content.comparison, links: content.links };
     return item;
   });
