@@ -1,3 +1,4 @@
+import { childrenCoursePaths } from "./children/courses/course-paths";
 import { PassThrough } from "node:stream";
 import React from "react";
 import { renderToPipeableStream } from "react-dom/server";
@@ -52,7 +53,11 @@ describe("server-rendered navigation", () => {
     expect(new Date(entries.find(x => x.url.endsWith("/python-course"))!.lastModified!).toISOString()).toBe("2026-10-19T00:00:00.000Z");
     expect(new Date(entries.find(x => x.url.endsWith("/sveden/education"))!.lastModified!).toISOString()).toBe("2026-08-29T00:00:00.000Z");
     for (const entry of entries.filter(x => x.url.endsWith("/children") || x.url.includes("/children/courses/"))) {
-      expect(new Date(entry.lastModified!).toISOString()).toBe("2026-10-19T00:00:00.000Z");
+      const isExamPage = [childrenCoursePaths.exam, childrenCoursePaths.oge, childrenCoursePaths.ege]
+        .some(path => entry.url.endsWith(path));
+      expect(new Date(entry.lastModified!).toISOString()).toBe(
+        isExamPage ? "2026-12-02T00:00:00.000Z" : "2026-10-19T00:00:00.000Z",
+      );
     }
     expect(new Date(entries.find(x => x.url.endsWith("/children/stories/amir"))!.lastModified!).toISOString()).toBe("2026-10-14T00:00:00.000Z");
   });

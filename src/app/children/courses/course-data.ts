@@ -1,7 +1,8 @@
 import type { ChildrenProgramModule } from "./program-types";
 import { pythonProgram } from "./programs/python";
 import { webProgram } from "./programs/web-development";
-import { examsProgram } from "./programs/informatics-exams";
+import { examsProgram, ogeProgram, egeProgram } from "./programs/informatics-exams";
+import { childrenExamSlugs } from "./course-paths";
 import { olympiadProgram } from "./programs/olympiad-programming";
 import { aiProgram } from "./programs/neural-networks";
 import { gamesProgram } from "./programs/game-development";
@@ -19,6 +20,7 @@ export type ChildrenCourse = {
   modules: ChildrenProgramModule[];
   result: string;
   examples: { title: string; description: string }[];
+  exam?: "ОГЭ" | "ЕГЭ";
   story?: "amir" | "eldar" | "almaz";
 };
 
@@ -140,6 +142,60 @@ export const childrenCourses: ChildrenCourse[] = [
       },
     ],
     story: "almaz",
+  },
+  {
+    slug: childrenExamSlugs.oge,
+    asset: "exam",
+    exam: "ОГЭ",
+    title: "Индивидуальные занятия по информатике для ОГЭ",
+    seoTitle: "Подготовка к ОГЭ по информатике онлайн",
+    description:
+      "Подготовка к ОГЭ по информатике с преподавателем. Программа включает диагностику, задания обеих частей экзамена и пробную работу.",
+    age: "14–16 лет",
+    lead: "Разберём задания ОГЭ, восполним пробелы в школьной программе и потренируемся решать варианты на время.",
+    audience:
+      "Для школьников, которые готовятся сдавать ОГЭ по информатике в 9 классе. Преподаватель проверит текущие знания и поможет составить план занятий.",
+    skills: [
+      "Решать задачи на кодирование, логику и алгоритмы",
+      "Работать с таблицами и файлами",
+      "Писать и проверять код для заданий ОГЭ",
+      "Распределять время и проверять ответы",
+    ],
+    modules: ogeProgram,
+    result:
+      "Школьник познакомится с форматом ОГЭ, отработает сложные темы и научится проверять решения на пробных вариантах.",
+    examples: [
+      { title: "Работа с таблицами", description: "Используем формулы и проверяем ответы по исходным данным." },
+      { title: "Алгоритмы и код", description: "Разбираем условие, пишем решение и проверяем его на примерах." },
+      { title: "Пробный ОГЭ", description: "Решаем вариант на время и разбираем ошибки вместе с преподавателем." },
+    ],
+  },
+  {
+    slug: childrenExamSlugs.ege,
+    asset: "exam",
+    exam: "ЕГЭ",
+    title: "Индивидуальные занятия по информатике для ЕГЭ",
+    seoTitle: "Подготовка к ЕГЭ по информатике онлайн",
+    description:
+      "Подготовка к ЕГЭ по информатике с преподавателем. Программа включает диагностику, разбор сложных алгоритмических задач и пробный экзамен.",
+    age: "15–17 лет",
+    lead: "Проверим знания, разберём сложные задания ЕГЭ и отработаем решение полного варианта на время.",
+    audience:
+      "Для старшеклассников, которые готовятся сдавать ЕГЭ по информатике. Начнём с диагностики и подберём задания под текущий уровень.",
+    skills: [
+      "Решать задачи по логике, графам и сетям",
+      "Выбирать алгоритм с учётом ограничений задачи",
+      "Обрабатывать последовательности, данные из таблиц и файлов",
+      "Проверять решения и распределять время на экзамене",
+    ],
+    modules: egeProgram,
+    result:
+      "Школьник освоит подходы к сложным задачам ЕГЭ, потренируется на полных вариантах и поймёт, какие темы ещё нужно повторить.",
+    examples: [
+      { title: "Графы и сети", description: "Моделируем связи, ищем маршруты и решаем задания на IP-адресацию." },
+      { title: "Алгоритмы для больших данных", description: "Сравниваем перебор и более быстрые решения, проверяем код на тестах." },
+      { title: "Пробный ЕГЭ", description: "Решаем вариант на время и составляем план повторения по результатам." },
+    ],
   },
   {
     slug: "olympiad-programming",

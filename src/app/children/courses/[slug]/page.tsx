@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import ProgramAccordion from "../ProgramAccordion";
 import CourseArrow from "../CourseArrow";
+import { childrenCoursePaths } from "../course-paths";
 import { getChildrenCourseFaq, type ChildrenCourseFaq } from "../course-faq";
 import ChildrenShell from "../../ChildrenShell";
 import ChildrenFaq from "../../ChildrenFaq";
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props) {
     title: course.seoTitle,
     description: course.description,
     path: childrenCoursePath(slug),
-    ogImage: `/og/children-${slug}-v1.png`,
+    ogImage: `/og/children-${course.exam ? "informatics-exams" : slug}-v1.png`,
     ogImageAlt: `${course.title} — курс для детей ${course.age}`,
     ogImageSize: { width: 1200, height: 630 },
     keywords: [
@@ -54,10 +55,11 @@ export default async function Page({ params }: Props) {
   const course = getChildrenCourse(slug);
   if (!course) notFound();
   const path = childrenCoursePath(slug);
+  const applicationCourse = `Запись на курс «${course.title}»`;
   const artwork = `/children/school/course-icon-${course.asset}`;
   const artworkCandidates = `${artwork}-420.webp 420w, ${artwork}-480.webp 480w, ${artwork}-800.webp 800w`;
   const artworkSizes = "(max-width: 1100px) 240px, max(300px, 20.84vw)";
-  const waitsForFirstPaint = slug === "game-development" || slug === "informatics-exams";
+  const waitsForFirstPaint = slug === "game-development" || course.asset === "exam";
   const faq = getChildrenCourseFaq(course);
   const story = course.story
     ? source.reviews[["amir", "eldar", "almaz"].indexOf(course.story)]
@@ -146,7 +148,7 @@ export default async function Page({ params }: Props) {
                 </div>
                 <p>{course.lead.replace(/\.$/, "")}</p>
                 <div className={styles.heroActions}>
-                  <a className={`${school.button} ${styles.cta}`} href="#application" data-site-trial aria-haspopup="dialog">
+                  <a className={`${school.button} ${styles.cta}`} href="#application" data-site-trial data-application-course={course.exam ? applicationCourse : undefined} aria-haspopup="dialog">
                     Записаться на бесплатное занятие <CourseArrow />
                   </a>
                   <a className={`${school.button} ${styles.cta} ${styles.programLink}`} href="#program">
@@ -233,7 +235,7 @@ export default async function Page({ params }: Props) {
             <div className={styles.sectionHeading}>
               <span>04 / Практика</span>
               <h2 className={styles.sectionTitle}>
-                {slug === "informatics-exams" || slug === "olympiad-programming"
+                {course.asset === "exam" || slug === "olympiad-programming"
                   ? "Как будем практиковаться"
                   : "Что можно создать"}
               </h2>
@@ -360,17 +362,35 @@ export default async function Page({ params }: Props) {
               <h3>Заявка на курс</h3>
               <p>{course.title}</p>
               <LeadForm
-                course={`Запись на курс «${course.title}»`}
+                course={applicationCourse}
                 formId={`children-${course.slug}`}
               />
             </div>
           </div>
         </section>
+        {slug === "informatics-exams" && (
+          <section className={`${school.container} ${styles.related}`}>
+            <h2 className={styles.sectionTitle}>Выберите формат подготовки</h2>
+            <p className={styles.programIntro}>
+              Чтобы подтянуть школьную информатику,{' '}
+              <a className="text-inherit underline underline-offset-4" href="#program">посмотрите общую программу</a>.
+              Для подготовки к экзамену выберите ОГЭ или ЕГЭ.
+            </p>
+            <div>
+              <Link className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.oge}>
+                Подробнее об ОГЭ <CourseArrow />
+              </Link>
+              <Link className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.ege}>
+                Подробнее о ЕГЭ <CourseArrow />
+              </Link>
+            </div>
+          </section>
+        )}
         <section className={`${school.container} ${styles.related}`}>
           <h2 className={styles.sectionTitle}>Другие направления</h2>
           <div>
             {childrenCourses
-              .filter((c) => c.slug !== slug)
+              .filter((c) => c.slug !== slug && !c.exam)
               .map((c) => (
                 <Link className={`${school.button} ${styles.cta}`} href={childrenCoursePath(c.slug)} key={c.slug}>
                   {c.title} <CourseArrow />

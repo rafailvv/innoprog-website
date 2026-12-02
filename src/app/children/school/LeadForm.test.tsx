@@ -8,6 +8,7 @@ import {
 } from "@testing-library/react";
 import { forwardRef, useImperativeHandle } from "react";
 import LeadForm from "./LeadForm";
+import ChildrenApplicationDialog from "./ChildrenApplicationDialog";
 import * as analytics from "../../analytics";
 const { requestToken, push } = vi.hoisted(() => ({
   requestToken: vi.fn(async () => "test-captcha-token"),
@@ -65,6 +66,25 @@ describe("children lead submission", () => {
       form_id: "children-python",
     });
     expect(track).toHaveBeenCalledExactlyOnceWith("children-python");
+  });
+  it.each(["ОГЭ", "ЕГЭ"])("includes %s in the trial application dialog request", async (exam) => {
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ ok: true }));
+    const course = `Запись на курс «Индивидуальные занятия по информатике для ${exam}»`;
+    render(
+      <ChildrenApplicationDialog
+        title="Запись на бесплатное занятие"
+        trigger={null}
+        onClose={vi.fn()}
+        course={course}
+      />,
+    );
+    fill();
+    fireEvent.click(screen.getByRole("button", { name: "Отправить" }));
+    await waitFor(() => expect(push).toHaveBeenCalledOnce());
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(fetch.mock.calls[0][0]).toBe("/application/request");
+    expect(JSON.parse(String(fetch.mock.calls[0][1]?.body)).question)
+      .toContain(`Запись на бесплатное занятие\n${course}\n`);
   });
   it("keeps entered values and offers retry when the backend fails", async () => {
     const track = vi.spyOn(analytics, "rememberApplicationSuccess");

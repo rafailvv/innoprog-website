@@ -32,6 +32,7 @@ export function TrialApplicationTrigger() {
     return (
       <ChildrenApplicationDialog
         title={trigger.dataset.applicationPurpose === "course-selection" ? "Подобрать курс для ребёнка" : "Запись на бесплатное занятие"}
+        course={trigger.dataset.applicationCourse}
         trigger={trigger}
         onClose={close}
         formId="children-site-trial-application"

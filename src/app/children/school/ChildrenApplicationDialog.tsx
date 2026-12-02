@@ -10,7 +10,7 @@ export const defaultApplicationDescription =
   "Оставьте заявку, и мы поможем подобрать направление и удобное время занятий";
 
 export default function ChildrenApplicationDialog({
-  title, description = defaultApplicationDescription, open = true, trigger, onClose, formId,
+  title, description = defaultApplicationDescription, open = true, trigger, onClose, formId, course,
 }: {
   title: string;
   description?: string;
@@ -18,6 +18,7 @@ export default function ChildrenApplicationDialog({
   trigger: HTMLElement | null;
   onClose: () => void;
   formId?: string;
+  course?: string;
 }) {
   const dialog = useRef<HTMLDivElement>(null);
 
@@ -42,7 +43,7 @@ export default function ChildrenApplicationDialog({
           <div className={styles.applicationModalBody}>
             <Dialog.Title>{title}</Dialog.Title>
             <Dialog.Description className={styles.applicationModalDescription}>{description}</Dialog.Description>
-            <LeadForm key={title} context={title} formId={formId} presentation="modal" />
+            <LeadForm key={title} context={title} course={course} formId={formId} presentation="modal" />
           </div>
         </Dialog.Content>
       </Dialog.Portal>

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import Page, { generateMetadata } from "./[slug]/page";
 import { childrenCourses, childrenCoursePath } from "./course-data";
 import { getChildrenCourseFaq } from "./course-faq";
+import { childrenCoursePaths, childrenExamSlugs } from "./course-paths";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
@@ -35,10 +36,30 @@ describe("children course search content", () => {
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: course.slug }) });
     expect(metadata.alternates?.canonical).toContain(childrenCoursePath(course.slug));
     expect(metadata.title).toBe(course.seoTitle);
+    expect(metadata.description).toBe(course.description);
   });
+  it("links both exam courses from the combined landing page", async () => {
+    const page = await Page({ params: Promise.resolve({ slug: "informatics-exams" }) });
+    const document = new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
+    expect(document.querySelector(`main a[href="${childrenCoursePaths.oge}"]`)?.textContent?.trim()).toBe("Подробнее об ОГЭ");
+    expect(document.querySelector(`main a[href="${childrenCoursePaths.ege}"]`)?.textContent?.trim()).toBe("Подробнее о ЕГЭ");
+  });
+
+  it.each([
+    [childrenExamSlugs.oge, "ОГЭ", "ЕГЭ"],
+    [childrenExamSlugs.ege, "ЕГЭ", "ОГЭ"],
+  ])("shows the chosen exam in both the programme and application on %s", async (slug, exam, otherExam) => {
+    const page = await Page({ params: Promise.resolve({ slug }) });
+    const document = new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
+    expect(document.querySelector("#program")?.textContent).toContain(`Пробный вариант ${exam}`);
+    expect(document.querySelector("#program")?.textContent).not.toContain(otherExam);
+    expect(document.querySelector('[data-site-trial][href="#application"]')?.getAttribute("data-application-course"))
+      .toBe(`Запись на курс «Индивидуальные занятия по информатике для ${exam}»`);
+  });
+
   it("keeps unique programme-specific preparation and format answers", () => {
     for (const index of [0, 1, 3]) {
-      expect(new Set(childrenCourses.map(course => getChildrenCourseFaq(course)[index].answer[0])).size).toBe(6);
+      expect(new Set(childrenCourses.map(course => getChildrenCourseFaq(course)[index].answer[0])).size).toBe(childrenCourses.length);
     }
     expect(getChildrenCourseFaq(childrenCourses.find(c => c.slug === "informatics-exams")!)[1].answer[0]).toContain("экзамен");
     expect(getChildrenCourseFaq(childrenCourses.find(c => c.slug === "game-development")!)[1].answer[0]).toContain("Unreal Engine");
