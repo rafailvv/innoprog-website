@@ -40,7 +40,7 @@ import {
   MOBILE_DESIGN_WIDTH,
   MOBILE_SCROLL_TARGETS,
 } from "./mobileLayout";
-import { ADULT_COURSE_LINKS, ADULT_NAV_LINKS, CHILD_COURSE_LINKS, ABOUT_SITE_LINKS, CONTACTS_LINK } from "./courseNavigation";
+import { ADULT_COURSE_LINKS, ADULT_NAV_LINKS, CHILD_COURSE_LINKS, ABOUT_SITE_LINKS, CONTACTS_LINK, PYTHON_DIRECTION } from "./courseNavigation";
 import { lazy, memo, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, FormEvent, KeyboardEvent, MouseEvent, ReactNode } from "react";
 import { ResponsiveSiteFooter } from "./components/ResponsiveSiteFooter";
@@ -2120,7 +2120,7 @@ function PythonCoursePage({
   }, [headerScale, isMobile]);
 
   return (
-    <section className="site-python-course-page" aria-label="Python-разработчик">
+    <section className="site-python-course-page" aria-label={PYTHON_DIRECTION.label}>
       <SiteHeader courseAudience="adult" isMobile={isMobile} scale={headerScale} />
       <div className="site-python-course-page__content-shell" style={courseContentShellStyle}>
         <div

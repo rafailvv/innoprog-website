@@ -1,4 +1,5 @@
 import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiLearningShowcase";
+import { PYTHON_DIRECTION } from "../../app/courseNavigation";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { DesktopCourseLeadSection } from "../../app/components/DesktopCourseLeadSection";
 import { FreeCoursePromo } from "../shared/FreeCoursePromo";
@@ -254,7 +255,7 @@ function Frame165() {
         <Frame67 />
       </div>
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[42px] relative shrink-0 text-[40px] translate-x-[4px]">Курс</p>
-      <h1 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[97px] relative shrink-0 text-[96px] w-full">Python - разработчик</h1>
+      <h1 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[88px] relative shrink-0 text-[84px] w-full">{PYTHON_DIRECTION.label}</h1>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
-import { PYTHON_DIRECTION_DESCRIPTION, PYTHON_DIRECTION_TITLE, PythonMobileCard } from "../shared/PythonDirectionCard";
+import { PYTHON_DIRECTION_DESCRIPTION, PythonMobileCard } from "../shared/PythonDirectionCard";
+import { PYTHON_DIRECTION } from "../../app/courseNavigation";
 import { FreeCoursesBanner } from "../shared/FreeCoursesBanner";
 import { HomeFaqSection } from "../../app/components/HomeFaqSection";
 import { HomeLeadSection } from "../../app/components/HomeLeadSection";
@@ -1011,8 +1012,8 @@ function Frame184() {
     <div className="content-stretch flex h-[301px] items-center relative shrink-0 w-full site-carousel site-mobile-directions-carousel" data-carousel="mobile-directions" data-carousel-sync>
       <div className="flex flex-row items-center self-stretch">
         <PythonMobileCard
-          href="/python-course"
-          title={PYTHON_DIRECTION_TITLE}
+          href={PYTHON_DIRECTION.href}
+          title={PYTHON_DIRECTION.label}
           description={PYTHON_DIRECTION_DESCRIPTION}
           tagRows={[["≈12 месяцев", "С наставником"], ["Стажировка"]]}
         >

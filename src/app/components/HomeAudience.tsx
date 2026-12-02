@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { PYTHON_DIRECTION } from "../courseNavigation";
 import styles from "./HomeAudience.module.css";
 
 const audienceId = "komu-podoydet";
@@ -10,7 +11,7 @@ const audiences = [
     title: "С нуля",
     courses: [
       { label: "Бесплатные курсы", href: "/free-courses" },
-      { label: "Python-разработчик", href: "/python-course" },
+      PYTHON_DIRECTION,
     ],
   },
   {

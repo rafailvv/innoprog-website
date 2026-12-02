@@ -3,7 +3,6 @@ import { DirectionArrow } from "./DirectionArrow";
 import pythonArtwork from "../MainScreenDesktop/3f6061d637a4cfce23fccae8de31e69e558fd2a8.opt.webp";
 import { DirectionHoverOverlay } from "./DirectionHoverOverlay";
 
-export const PYTHON_DIRECTION_TITLE = "Python разработчик";
 export const PYTHON_DIRECTION_DESCRIPTION = "Освойте Python с нуля, научитесь писать программы, создавать сайты, ботов и автоматизировать рабочие задачи в проектах";
 
 type CardProps = {
@@ -76,7 +75,7 @@ export function PythonMobileCard({ href, title, description, tagRows, action, ar
           {!catalog && <DirectionArrow mobile />}
         </div>
         <div className="flex flex-col gap-[16px] items-start w-full">
-          <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] text-[32px]">{title}</h3>
+          <h3 className={`font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] ${catalog ? "text-[32px]" : "text-[26px] whitespace-nowrap"}`}>{title}</h3>
           {children ?? <p className="font-['Manrope:Regular',sans-serif] text-[16px] leading-[18px] tracking-[0.48px]">{description}</p>}
           {action && <span className="w-full rounded-[32px] bg-[#464a6a] p-[12px] text-center font-bold">{action}</span>}
         </div>

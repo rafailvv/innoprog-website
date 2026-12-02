@@ -1,5 +1,6 @@
 import { CourseAssistant, AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
+import { PYTHON_DIRECTION } from "../../app/courseNavigation";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
 import { FreeCoursePromo } from "../shared/FreeCoursePromo";
@@ -299,9 +300,8 @@ function Frame148() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start relative shrink-0 text-white uppercase w-[350px]">
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:SemiBold',sans-serif] font-semibold leading-[20px] pl-[2px] relative shrink-0 text-[16px] tracking-[0.48px] w-full">Курс</p>
-      <h1 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[0] relative shrink-0 text-[40px] w-full">
-        <span className="block leading-[43px]">{`Python `}</span>
-        <span className="block leading-[43px]">разработчик</span>
+      <h1 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[36px] relative shrink-0 text-[32px] w-full">
+        {PYTHON_DIRECTION.label}
       </h1>
     </div>
   );

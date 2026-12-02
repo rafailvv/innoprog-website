@@ -1,7 +1,8 @@
 import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
 import NearViewportImage from "../../app/components/NearViewportImage";
-import { PYTHON_DIRECTION_DESCRIPTION, PYTHON_DIRECTION_TITLE, PythonDesktopCard } from "../shared/PythonDirectionCard";
+import { PYTHON_DIRECTION_DESCRIPTION, PythonDesktopCard } from "../shared/PythonDirectionCard";
+import { PYTHON_DIRECTION } from "../../app/courseNavigation";
 import { DirectionHoverOverlay } from "../shared/DirectionHoverOverlay";
 import { FreeCoursesBanner } from "../shared/FreeCoursesBanner";
 import { HomeFaqSection } from "../../app/components/HomeFaqSection";
@@ -308,10 +309,10 @@ function Frame14() {
   return (
     <div className="content-stretch flex gap-[24px] items-center relative shrink-0">
       <PythonDesktopCard
-        href="/python-course"
-        title={PYTHON_DIRECTION_TITLE}
+        href={PYTHON_DIRECTION.href}
+        title={PYTHON_DIRECTION.label}
         description={PYTHON_DIRECTION_DESCRIPTION}
-        tagRows={[["≈12 месяцев", "С наставником"], ["Стажировка"]]}
+        tagRows={[["≈12 месяцев", "С наставником"], ["Стажировка", "+ ИИ"]]}
       />
       <a className="site-desktop-direction-card bg-[#9c78ff] content-stretch flex flex-col h-[452px] items-end justify-between overflow-clip p-[24px] relative rounded-[40px] shrink-0 text-white no-underline w-[410.667px]" data-name="курсы" href="/data-science-course">
         <div className="bg-[rgba(255,255,255,0.8)] content-stretch flex flex-col items-center justify-center p-[12px] relative rounded-[32px] shrink-0 size-[44px]">
