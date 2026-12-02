@@ -384,6 +384,10 @@
   letter-spacing: -0.025em;
   text-transform: uppercase;
 }
+.aiTitleSecondLine {
+  font-size: clamp(11px, 4.6cqi, 26px);
+  white-space: nowrap;
+}
 .course ul {
   padding-left: 19px;
   margin: 0 0 10px;

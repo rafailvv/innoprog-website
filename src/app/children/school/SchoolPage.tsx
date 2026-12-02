@@ -80,18 +80,18 @@ const courses = [
   },
   {
     id: "ai",
-    titleLines: ["разработка", "нейросетей"],
+    titleLines: ["нейросети", "искусственный интеллект"],
     age: "12–17 лет",
     level: "beginner",
     bullets: [
-      "Познакомим с разработкой нейросетей",
+      "Познакомим с работой с нейросетями",
       "Покажем, как тренировать модели",
       "Создадим собственные ИИ-проекты",
     ],
   },
   {
     id: "games",
-    titleLines: ["создание", "3D игр"],
+    titleLines: ["создание", "игр 3D"],
     age: "10–17 лет",
     level: "beginner",
     bullets: [
@@ -340,7 +340,10 @@ export default function SchoolPage() {
                         <span className={styles.age}>{courseLevelLabels[level]}</span>
                       </div>
                       <h3>
-                        {titleLines[0]}<br />{titleLines[1]}
+                        {titleLines[0]}<br />
+                        <span className={id === "ai" ? styles.aiTitleSecondLine : undefined}>
+                          {titleLines[1]}
+                        </span>
                       </h3>
                       <ul>
                         {bullets.map((text) => (
