@@ -18,7 +18,7 @@ const courseFaqItems = getCourseFaqItems("mobile");
 
 export const metadata = createPageMetadata({
   title:
-    "Курс Flutter и Dart с нуля: мобильная разработка — ИННОПРОГ",
+    "Курс Flutter и Dart с нуля: мобильная разработка - ИННОПРОГ",
   description:
     "Курс мобильной разработки на Flutter и Dart с нуля: интерфейсы, API, хранение данных и тестирование. 10 месяцев индивидуального обучения онлайн с наставником.",
   absoluteTitle: true,

@@ -18,7 +18,7 @@ const courseFaqItems = getCourseFaqItems("java");
 
 export const metadata = createPageMetadata({
   title:
-    "Курс Java с нуля с наставником: Spring Boot — ИННОПРОГ",
+    "Курс Java с нуля с наставником: Spring Boot - ИННОПРОГ",
   description:
     "Java-разработка с нуля онлайн: Java Core, ООП, SQL, PostgreSQL, Spring Boot и REST API. Индивидуальные занятия с наставником. Программа на 12 месяцев и тарифы.",
   absoluteTitle: true,

@@ -18,7 +18,7 @@ const courseFaqItems = getCourseFaqItems("dataAnalyst");
 
 export const metadata = createPageMetadata({
   title:
-    "Курс аналитика данных: SQL, Python и Power BI — ИННОПРОГ",
+    "Курс аналитика данных: SQL, Python и Power BI - ИННОПРОГ",
   description:
     "Курс аналитика данных с нуля: SQL, Python, Excel, Power BI, статистика и A/B-тестирование. Индивидуальные онлайн-занятия с наставником. Программа на 10 месяцев.",
   absoluteTitle: true,

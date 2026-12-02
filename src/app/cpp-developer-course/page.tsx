@@ -18,7 +18,7 @@ const courseFaqItems = getCourseFaqItems("cpp");
 
 export const metadata = createPageMetadata({
   title:
-    "Курс C++ с нуля онлайн с наставником — ИННОПРОГ",
+    "Курс C++ с нуля онлайн с наставником - ИННОПРОГ",
   description:
     "Обучение C++ с нуля онлайн: алгоритмы, структуры данных, ООП, STL, CMake и Linux. Индивидуальные занятия с наставником. Программа на 12 месяцев и тарифы.",
   absoluteTitle: true,
