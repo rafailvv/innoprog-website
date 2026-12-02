@@ -18,7 +18,7 @@ const courseFaqItems = getCourseFaqItems("mlEngineer");
 
 export const metadata = createPageMetadata({
   title:
-    "Курс ML-инженера с нуля: машинное обучение онлайн — ИННОПРОГ",
+    "Курс ML-инженера с нуля: машинное обучение онлайн - ИННОПРОГ",
   description:
     "Курс ML-инженера с нуля: Python, машинное обучение, нейросети, ML API и MLOps. Индивидуальное обучение онлайн с наставником. Программа на 12 месяцев и тарифы.",
   absoluteTitle: true,

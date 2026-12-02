@@ -18,7 +18,7 @@ const courseFaqItems = getCourseFaqItems("dataScience");
 
 export const metadata = createPageMetadata({
   title:
-    "Курс Data Science с нуля онлайн с наставником — ИННОПРОГ",
+    "Курс Data Science с нуля онлайн с наставником - ИННОПРОГ",
   description:
     "Data Science с нуля: индивидуальное обучение онлайн, Python, SQL, статистика, машинное обучение и MLOps. 12 месяцев с наставником. Программа и тарифы.",
   absoluteTitle: true,

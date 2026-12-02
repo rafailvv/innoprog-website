@@ -308,7 +308,7 @@ function Frame148() {
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start relative shrink-0 text-white uppercase w-[350px]">
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:SemiBold',sans-serif] font-semibold leading-[20px] pl-[2px] relative shrink-0 text-[16px] tracking-[0.48px] w-full">Курс</p>
       <h1 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[0] relative shrink-0 text-[36px] w-full">
-        <span className="block leading-[40px]">Frontend-</span>
+        <span className="block leading-[40px]">Frontend-{" "}</span>
         <span className="block leading-[40px]">разработчик</span>
       </h1>
     </div>

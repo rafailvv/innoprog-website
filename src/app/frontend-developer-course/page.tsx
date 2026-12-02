@@ -18,7 +18,7 @@ const courseFaqItems = getCourseFaqItems("frontend");
 
 export const metadata = createPageMetadata({
   title:
-    "Курс frontend с нуля: JavaScript и React онлайн — ИННОПРОГ",
+    "Курс frontend с нуля: JavaScript и React онлайн - ИННОПРОГ",
   description:
     "Frontend-разработка с нуля: HTML, CSS, JavaScript, TypeScript и React. Индивидуальные онлайн-занятия с наставником, практика, программа на 10 месяцев и тарифы.",
   absoluteTitle: true,
