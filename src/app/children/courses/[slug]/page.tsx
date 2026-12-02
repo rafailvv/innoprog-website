@@ -8,7 +8,6 @@ import { getChildrenCourseFaq, type ChildrenCourseFaq } from "../course-faq";
 import ChildrenShell from "../../ChildrenShell";
 import ChildrenFaq from "../../ChildrenFaq";
 import ChildrenTrialIntro from "../../ChildrenTrialIntro";
-import { childrenLessonPrice } from "../../lesson-price";
 import LeadForm from "../../school/LeadForm";
 import source from "../../school/source-data.json";
 import {
@@ -26,6 +25,11 @@ import {
 } from "../../../seo";
 import school from "../../school/school.module.css";
 import styles from "../course.module.css";
+
+const monthlyDiscount = 27;
+const olympiadMonthlyPrice = 9990;
+const regularOlympiadMonthlyPrice = Math.round(olympiadMonthlyPrice / (1 - monthlyDiscount / 100));
+const currencyAmount = new Intl.NumberFormat("ru-RU");
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -55,6 +59,9 @@ export default async function Page({ params }: Props) {
   const course = getChildrenCourse(slug);
   if (!course) notFound();
   const path = childrenCoursePath(slug);
+  const isOlympiad = path === childrenCoursePaths.olympiad;
+  const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
+  const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;
   const applicationCourse = `Запись на курс «${course.title}»`;
   const artwork = `/children/school/course-icon-${course.asset}`;
   const artworkCandidates = `${artwork}-420.webp 420w, ${artwork}-480.webp 480w, ${artwork}-800.webp 800w`;
@@ -96,14 +103,14 @@ export default async function Page({ params }: Props) {
           offers: {
             "@type": "Offer",
             url: `${absoluteUrl(path)}#application`,
-            price: String(childrenLessonPrice.starting),
+            price: String(monthlyPrice),
             priceCurrency: "RUB",
             seller: { "@id": "https://innoprog.ru/#organization" },
             priceSpecification: {
               "@type": "UnitPriceSpecification",
-              price: String(childrenLessonPrice.starting),
+              price: String(monthlyPrice),
               priceCurrency: "RUB",
-              unitText: "занятие",
+              unitText: "месяц",
             },
           },
           hasCourseInstance: {
@@ -353,9 +360,9 @@ export default async function Page({ params }: Props) {
               </p>
               <div className={styles.price} id="course-section-price">
                 <span>Стоимость обучения</span>
-                <del>{childrenLessonPrice.regularLabel}&nbsp;руб</del>
-                <b><span>от</span> {childrenLessonPrice.startingLabel} <span>руб за занятие</span></b>
-                <span className={school.discount}>−{childrenLessonPrice.discount}%</span>
+                <del>{currencyAmount.format(regularMonthlyPrice)}&nbsp;руб</del>
+                <b><span>от</span> {currencyAmount.format(monthlyPrice)} <span>руб в месяц</span></b>
+                <span className={school.discount}>−{monthlyDiscount}%</span>
               </div>
             </div>
             <div className={styles.formCard}>
