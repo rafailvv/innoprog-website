@@ -24,6 +24,8 @@
 - [Python for children](https://innoprog.ru/children/courses/python)
 - [Web development for children](https://innoprog.ru/children/courses/web-development)
 - [Informatics: OGE and EGE preparation](https://innoprog.ru/children/courses/informatics-exams)
+- [Informatics: OGE preparation](https://innoprog.ru/children/courses/oge-informatics)
+- [Informatics: EGE preparation](https://innoprog.ru/children/courses/ege-informatics)
 - [Competitive programming for children](https://innoprog.ru/children/courses/olympiad-programming)
 - [Neural networks for children](https://innoprog.ru/children/courses/neural-networks)
 - [Game development for children](https://innoprog.ru/children/courses/game-development)
