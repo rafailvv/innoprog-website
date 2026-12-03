@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { applicationSuccessHref } from "../applicationSuccess";
 import { getLeadPayload, isLeadPayloadValid, sendLeadApplication } from "../leadApplication";
+import { leadEntryForTrigger } from "../leadEntrySelection";
 import { LeadModal } from "./LeadModal";
 import { YandexSmartCaptcha, type YandexSmartCaptchaHandle } from "./YandexSmartCaptcha";
 import "../../styles/adult-pages.css";
@@ -70,7 +71,7 @@ export default function TrialApplicationDialog({ trigger, onClose }: { trigger: 
       const token = await captcha.current?.requestToken();
       if (!token) throw new Error("captcha-failed");
       const type = trigger.dataset.applicationPurpose === "course-selection" ? "course-selection" : "trial";
-      const successHref = applicationSuccessHref(type, window.location.pathname);
+      const successHref = applicationSuccessHref(type, window.location.pathname, leadEntryForTrigger(trigger));
       await sendLeadApplication({
         ...payload,
         personal_data_consent: true,

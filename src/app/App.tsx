@@ -1,5 +1,7 @@
 "use client";
 import { LeadModal } from "./components/LeadModal";
+import { HOME_DOUBTS_ANCHOR, type LeadEntry } from "./courseLeadEntries";
+import { clearInlineLeadEntry, inlineLeadEntry, leadEntryForTrigger } from "./leadEntrySelection";
 import { applicationSuccessHref, type ApplicationSuccessType } from "./applicationSuccess";
 import { getLeadPayload, isLeadPayloadValid, sendLeadApplication, type LeadPayload } from "./leadApplication";
 import "../styles/adult-pages.css";
@@ -2121,7 +2123,7 @@ function PythonCoursePage({
           </div>
         </div>
       </div>
-      <ResponsiveSiteFooter />
+      <ResponsiveSiteFooter applicationHref="/application?type=trial&entry=footer-trial" />
     </section>
   );
 }
@@ -2371,7 +2373,7 @@ function DataScienceCoursePage({
           </div>
         </div>
       </div>
-      <ResponsiveSiteFooter />
+      <ResponsiveSiteFooter applicationHref="/application?type=trial&entry=footer-trial" />
     </section>
   );
 }
@@ -2490,7 +2492,7 @@ function FrontendCoursePage({
           </div>
         </div>
       </div>
-      <ResponsiveSiteFooter />
+      <ResponsiveSiteFooter applicationHref="/application?type=trial&entry=footer-trial" />
     </section>
   );
 }
@@ -2609,7 +2611,7 @@ function DataAnalystCoursePage({
           </div>
         </div>
       </div>
-      <ResponsiveSiteFooter />
+      <ResponsiveSiteFooter applicationHref="/application?type=trial&entry=footer-trial" />
     </section>
   );
 }
@@ -2728,7 +2730,7 @@ function CppCoursePage({
           </div>
         </div>
       </div>
-      <ResponsiveSiteFooter />
+      <ResponsiveSiteFooter applicationHref="/application?type=trial&entry=footer-trial" />
     </section>
   );
 }
@@ -2847,7 +2849,7 @@ function MobileDeveloperCoursePage({
           </div>
         </div>
       </div>
-      <ResponsiveSiteFooter />
+      <ResponsiveSiteFooter applicationHref="/application?type=trial&entry=footer-trial" />
     </section>
   );
 }
@@ -2966,7 +2968,7 @@ function UnrealEngineCoursePage({
           </div>
         </div>
       </div>
-      <ResponsiveSiteFooter />
+      <ResponsiveSiteFooter applicationHref="/application?type=trial&entry=footer-trial" />
     </section>
   );
 }
@@ -3078,7 +3080,7 @@ function JavaCoursePage({
           </div>
         </div>
       </div>
-      <ResponsiveSiteFooter />
+      <ResponsiveSiteFooter applicationHref="/application?type=trial&entry=footer-trial" />
     </section>
   );
 }
@@ -3190,7 +3192,7 @@ function MlEngineerCoursePage({
           </div>
         </div>
       </div>
-      <ResponsiveSiteFooter />
+      <ResponsiveSiteFooter applicationHref="/application?type=trial&entry=footer-trial" />
     </section>
   );
 }
@@ -3410,6 +3412,7 @@ export default function App({
   const viewport = useViewportState();
   const isMetrikaSelectorMode = useIsMetrikaSelectorMode();
   const [leadModalState, setLeadModalState] = useState<"closed" | "form">("closed");
+  const [leadEntry, setLeadEntry] = useState<LeadEntry>();
   const [leadApplicationType, setLeadApplicationType] = useState<ApplicationSuccessType>("enrollment");
   const [leadTariff, setLeadTariff] = useState<string>();
   const [activeReviewStory, setActiveReviewStory] = useState<ReviewStoryKey | null>(
@@ -4011,7 +4014,8 @@ export default function App({
     });
   };
 
-  const openLeadModal = (type: ApplicationSuccessType, tariff?: string) => {
+  const openLeadModal = (type: ApplicationSuccessType, tariff?: string, entry?: LeadEntry) => {
+    setLeadEntry(entry);
     setLeadDraft({});
     setLeadApplicationType(type);
     setLeadTariff(tariff);
@@ -4319,6 +4323,7 @@ export default function App({
     formId = "ordinary-application",
     type: ApplicationSuccessType = "enrollment",
     tariff?: string,
+    entry?: LeadEntry,
   ) => {
     if (isLeadSubmitting) {
       return;
@@ -4330,6 +4335,7 @@ export default function App({
     }
 
     if (leadModalState === "closed") {
+      setLeadEntry(entry);
       setLeadApplicationType(type);
       setLeadTariff(tariff);
     }
@@ -4367,10 +4373,11 @@ export default function App({
     try {
       const captchaToken = await smartCaptchaRef.current?.requestToken();
       if (!captchaToken) throw new Error("captcha-failed");
-      const successHref = applicationSuccessHref(type, window.location.pathname);
+      const successHref = applicationSuccessHref(type, window.location.pathname, entry);
       await sendLeadApplication(payload, captchaToken, formId);
       const submittedForm = source instanceof HTMLFormElement ? source : source?.querySelector<HTMLFormElement>("form[data-inline-lead-form]");
       submittedForm?.reset();
+      clearInlineLeadEntry();
       setLeadModalState("closed");
       setLeadDraft({});
       setIsConsentChecked(false);
@@ -4395,7 +4402,7 @@ export default function App({
 
   const handleLeadFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    void submitLeadApplication(event.currentTarget, "lead-modal", leadApplicationType, leadTariff);
+    void submitLeadApplication(event.currentTarget, "lead-modal", leadApplicationType, leadTariff, leadEntry);
   };
 
   const toggleConsent = () => {
@@ -4470,7 +4477,7 @@ export default function App({
       }
 
       if (key === "form") {
-        openLeadModal("trial");
+        openLeadModal("trial", undefined, "menu-trial");
         return;
       }
 
@@ -4607,7 +4614,7 @@ export default function App({
 
     if (applicationTrigger) {
       event.preventDefault();
-      openLeadModal(getLeadApplicationType(applicationTrigger.textContent || ""), applicationTrigger.dataset.applicationTariff);
+      openLeadModal(getLeadApplicationType(applicationTrigger.textContent || ""), applicationTrigger.dataset.applicationTariff, leadEntryForTrigger(applicationTrigger));
       return;
     }
 
@@ -4777,12 +4784,14 @@ export default function App({
     if (!(form instanceof HTMLFormElement) || !form.hasAttribute("data-inline-lead-form")) return;
     event.preventDefault();
 
+    const entry = inlineLeadEntry(window.location.pathname);
     if (form.closest("[data-home-lead-section]")) {
-      void submitLeadApplication(form, "inline-application", "course-selection");
+      const homeEntry = window.location.hash === `#${HOME_DOUBTS_ANCHOR}` ? "doubts" : undefined;
+      void submitLeadApplication(form, "inline-application", "course-selection", undefined, homeEntry);
       return;
     }
 
-    void submitLeadApplication(form, "course-inline-application", "consultation");
+    void submitLeadApplication(form, "course-inline-application", "consultation", undefined, entry ?? "inline-consultation");
   };
 
   const handleSiteKeyDown = (event: KeyboardEvent<HTMLElement>) => {
@@ -4815,7 +4824,7 @@ export default function App({
     const applicationTrigger = target?.closest<HTMLElement>("[data-application-open]");
     if (applicationTrigger && !applicationTrigger.hasAttribute("data-site-trial") && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
-      openLeadModal(getLeadApplicationType(applicationTrigger.textContent || ""), applicationTrigger.dataset.applicationTariff);
+      openLeadModal(getLeadApplicationType(applicationTrigger.textContent || ""), applicationTrigger.dataset.applicationTariff, leadEntryForTrigger(applicationTrigger));
       return;
     }
 
@@ -4908,14 +4917,15 @@ export default function App({
   }, [isAdultCourseRoute, isReady, viewport.isMobile]);
 
   useEffect(() => {
-    if (isStandaloneRoute || !isReady || window.location.hash !== "#home-application") return;
+    const usesHomeFormAnchor = () => window.location.hash === "#home-application" || window.location.hash === `#${HOME_DOUBTS_ANCHOR}`;
+    if (isStandaloneRoute || !isReady || !usesHomeFormAnchor()) return;
     const section = document.getElementById("home-application");
     const canvas = homeCanvasRef.current;
     if (!section || !canvas) return;
 
     // The home canvas gains height as the sections above the form load.
     const align = () => {
-      if (window.location.hash === "#home-application") section.scrollIntoView({ behavior: "instant" });
+      if (usesHomeFormAnchor()) section.scrollIntoView({ behavior: "instant" });
     };
     const observer = new ResizeObserver(align);
     observer.observe(canvas);

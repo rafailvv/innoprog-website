@@ -20,9 +20,10 @@ const stepArt = [
 type FreeTrialSectionProps = {
   compact?: boolean;
   courseFocus?: string;
+  courseApplication?: boolean;
 };
 
-export function FreeTrialSection({ compact = false, courseFocus }: FreeTrialSectionProps) {
+export function FreeTrialSection({ compact = false, courseFocus, courseApplication = false }: FreeTrialSectionProps) {
   const steps = courseFocus ? [
     { title: "Обсудим", text: "вашу цель и опыт, чтобы выбрать подходящую точку старта" },
     { title: "Разберём", text: courseFocus },
@@ -54,7 +55,7 @@ export function FreeTrialSection({ compact = false, courseFocus }: FreeTrialSect
       </ol>
       <div className={styles.footer}>
         <p>абонемент покупаете после, если решите учиться</p>
-        <a className={styles.cta} href="/application?type=trial" data-site-trial data-course-trial-section aria-haspopup="dialog">
+        <a className={styles.cta} href={courseApplication ? "/application?type=trial&entry=trial-section" : "/application?type=trial"} data-site-trial data-course-trial-section aria-haspopup="dialog">
           записаться на занятие
           <span aria-hidden="true">
             <svg viewBox="0 0 33.2913 33.2654" fill="none" focusable="false">

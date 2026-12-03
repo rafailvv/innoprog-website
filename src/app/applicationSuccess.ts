@@ -1,10 +1,13 @@
 import { courseDirectionForPath, courseThanksPath } from "./courseApplications";
+import type { LeadEntry } from "./courseLeadEntries";
 
 export type ApplicationSuccessType = "trial" | "consultation" | "enrollment" | "course-enrollment" | "story-enrollment" | "pricing" | "employer-pricing" | "course-selection";
 
-export function applicationSuccessHref(type: ApplicationSuccessType, coursePath?: string) {
+export function applicationSuccessHref(type: ApplicationSuccessType, coursePath?: string, entry?: LeadEntry) {
   const direction = coursePath && courseDirectionForPath(coursePath);
-  const path = direction ? courseThanksPath(direction) : "/application/success";
+  const path = direction
+    ? courseThanksPath(direction, entry === "doubts" ? undefined : entry)
+    : coursePath === "/" && entry === "doubts" ? "/thanks/home/doubts" : "/application/success";
   return `${path}?type=${type}`;
 }
 

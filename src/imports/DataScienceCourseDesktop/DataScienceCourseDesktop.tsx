@@ -605,7 +605,7 @@ function Frame74() {
 function Frame76() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-[465px]">
-      <a className="bg-[#464a6a] cursor-pointer relative rounded-[40px] shrink-0 w-full no-underline" aria-haspopup="dialog" data-application-open data-site-trial data-name="кнопки пд" href="/application?type=trial">
+      <a className="bg-[#464a6a] cursor-pointer relative rounded-[40px] shrink-0 w-full no-underline" aria-haspopup="dialog" data-application-open data-site-trial data-name="кнопки пд" href="/application?type=trial&entry=hero-trial">
         <span className="flex flex-row items-center justify-center size-full">
           <span className="content-stretch flex items-center justify-between px-[24px] py-[16px] relative size-full">
             <span className="block [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[35px] relative shrink-0 text-[32px] text-white whitespace-nowrap">бесплатное занятие</span>
@@ -3620,7 +3620,7 @@ export default function DataScienceCourseDesktop() {
         <FreeCoursePromo slug="data-science-start" />
         <Component8 />
       </div>
-      <FreeTrialSection courseFocus={adultCourseOverviewContent.dataScience.trialFocus} />
+      <FreeTrialSection courseApplication courseFocus={adultCourseOverviewContent.dataScience.trialFocus} />
       <Component10 />
       <AdultCourseQuestions course="dataScience" />
       <Component11 />

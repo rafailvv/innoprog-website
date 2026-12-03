@@ -1,4 +1,6 @@
 "use client";
+import type { CourseLeadEntry } from "../../courseLeadEntries";
+import { clearInlineLeadEntry, inlineLeadEntry } from "../../leadEntrySelection";
 import { applicationSuccessHref } from "../../applicationSuccess";
 import { postApplicationRequest } from "../../leadApplication";
 import { useRouter } from "next/navigation";
@@ -20,7 +22,7 @@ import { childrenCourseNavigation } from "../courses/course-paths";
 import styles from "./school.module.css";
 import formStyles from "./form.module.css";
 
-export default function LeadForm({ course, formId, context, presentation = "inline" }: { course?: string; formId?: string; context?: string; presentation?: "inline" | "modal" }) {
+export default function LeadForm({ course, formId, context, presentation = "inline", entry }: { course?: string; formId?: string; context?: string; presentation?: "inline" | "modal"; entry?: CourseLeadEntry }) {
   const isInline = presentation === "inline";
   const router = useRouter();
   const id = useId();
@@ -67,7 +69,8 @@ export default function LeadForm({ course, formId, context, presentation = "inli
       const type = context?.startsWith("Рассчитать") ? "pricing"
         : context?.startsWith("Подобрать") ? "course-selection"
         : "trial";
-      const successHref = applicationSuccessHref(type, window.location.pathname);
+      const path = window.location.pathname;
+      const successHref = applicationSuccessHref(type, path, isInline ? inlineLeadEntry(path) ?? "inline-trial" : entry);
       const response = await postApplicationRequest({
         name,
         phone: normalizedPhone,
@@ -92,6 +95,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error("request-failed");
       rememberApplicationSuccess(formId || (course ? "children-course-application" : "children-school-application"));
+      if (isInline) clearInlineLeadEntry();
       form.reset();
       setPhone("");
       router.push(successHref);

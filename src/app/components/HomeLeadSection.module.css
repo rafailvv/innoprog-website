@@ -1,3 +1,4 @@
+.anchor { position:absolute; top:0; left:0; }
 .section { --home-lead-ink:#464a6a; position:relative; isolation:isolate; flex-shrink:0; width:100%; overflow:hidden; border-radius:60px 60px 0 0; padding:80px; background:radial-gradient(ellipse at center, #fff 0%,#cebcff 50%,#b59aff 75%,#9c78ff 100%); color:var(--home-lead-ink); font-family:var(--font-manrope),Arial,sans-serif; }
 .art { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
 .artFrame { position:absolute; display:flex; align-items:center; justify-content:center; width:3443.535px; height:3281.282px; left:-883px; top:-1728px; }

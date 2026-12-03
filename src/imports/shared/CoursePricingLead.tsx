@@ -55,7 +55,9 @@ export function CoursePricingLead({ course, onClose }: {
     try {
       const token = await captcha.current?.requestToken();
       if (!token) throw new Error("captcha-failed");
-      const successHref = applicationSuccessHref("employer-pricing", window.location.pathname);
+      const path = window.location.pathname;
+      const entry = path.startsWith("/tariffs/") ? "tariff-employer" : "employer-pricing";
+      const successHref = applicationSuccessHref("employer-pricing", path, entry);
       const response = await postApplicationRequest({
         name,
         phone,

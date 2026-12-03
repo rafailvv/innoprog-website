@@ -9,6 +9,7 @@ import { AdvertisingConsent } from "../components/AdvertisingConsent";
 import { applicationSuccessHref } from "../applicationSuccess";
 import { postApplicationRequest } from "../leadApplication";
 import { ADULT_COURSE_LINKS } from "../courseNavigation";
+import { isStandaloneTrialEntry } from "../courseLeadEntries";
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useRef, useState } from "react";
@@ -106,8 +107,10 @@ export default function LeadApplicationPage() {
       if (!captchaToken) throw new Error("captcha-failed");
       const sourcePage = getApplicationSourcePage();
       await sendApplication(payload, captchaToken, sourcePage);
-      const type = new URLSearchParams(window.location.search).get("type") === "course-selection" ? "course-selection" : "trial";
-      router.replace(applicationSuccessHref(type, new URL(sourcePage).pathname));
+      const params = new URLSearchParams(window.location.search);
+      const type = params.get("type") === "course-selection" ? "course-selection" : "trial";
+      const entry = params.get("entry");
+      router.replace(applicationSuccessHref(type, new URL(sourcePage).pathname, type === "trial" && isStandaloneTrialEntry(entry) ? entry : undefined));
     } catch (submitError) {
       setError(
         submitError instanceof Error && submitError.message === "captcha-closed"

@@ -1,3 +1,4 @@
+import { HOME_DOUBTS_ANCHOR } from "../../app/courseLeadEntries";
 import { minimumCourseDuration } from "../shared/standardCoursePricing";
 import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
@@ -1590,7 +1591,7 @@ function Frame64() {
 
 function ProblemSupportCta() {
   return (
-    <a href="#home-application" data-home-lead-link className="bg-[#464a6a] h-[68px] relative rounded-[40px] shrink-0 w-full">
+    <a href={`#${HOME_DOUBTS_ANCHOR}`} data-home-lead-link data-doubts-application className="bg-[#464a6a] h-[68px] relative rounded-[40px] shrink-0 w-full">
       <span className="flex flex-row items-center justify-center size-full">
         <span className="content-stretch flex items-center justify-center px-[24px] py-[16px] relative size-full">
           <span className="block font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] text-white whitespace-nowrap">подобрать направление</span>

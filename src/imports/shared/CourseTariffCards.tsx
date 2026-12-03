@@ -132,7 +132,7 @@ function TariffCard({ course, plan, payment, promoThrough }: {
           )}
         </div>
         <div className={styles.cardActions}>
-          <button className={featured ? styles.primary : styles.primaryDark} type="button" aria-haspopup="dialog" data-application-open data-application-tariff={tariff}>
+          <button className={featured ? styles.primary : styles.primaryDark} type="button" aria-haspopup="dialog" data-application-open data-application-tariff={tariff} data-tariff-plan={plan}>
             Узнать подробнее <ArrowRight aria-hidden="true" />
           </button>
           <a className={styles.freeOnLight} href={FREE_COURSES_LINK.href} data-tariff-free-course>Попробовать бесплатно</a>

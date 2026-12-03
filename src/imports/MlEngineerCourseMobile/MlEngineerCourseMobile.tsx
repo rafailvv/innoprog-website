@@ -446,7 +446,7 @@ function Frame65() {
 function Frame181() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full">
-      <a className="bg-[#464a6a] cursor-pointer relative rounded-[40px] shrink-0 w-full no-underline" aria-haspopup="dialog" data-application-open data-site-trial data-name="кнопки пд" href="/application?type=trial">
+      <a className="bg-[#464a6a] cursor-pointer relative rounded-[40px] shrink-0 w-full no-underline" aria-haspopup="dialog" data-application-open data-site-trial data-name="кнопки пд" href="/application?type=trial&entry=hero-trial">
         <span className="flex flex-row items-center justify-center size-full">
           <span className="content-stretch flex items-center justify-between px-[24px] py-[16px] relative size-full">
             <span className="block [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] text-white whitespace-nowrap">бесплатное занятие</span>
@@ -3491,7 +3491,7 @@ function Frame213() {
         <FreeCoursePromo slug="data-science-start" />
         <Frame251 />
       </div>
-      <FreeTrialSection courseFocus={adultCourseOverviewContent.mlEngineer.trialFocus} compact />
+      <FreeTrialSection courseApplication courseFocus={adultCourseOverviewContent.mlEngineer.trialFocus} compact />
       <Frame212 />
       <AdultCourseQuestions course="mlEngineer" compact />
       <Frame209 />

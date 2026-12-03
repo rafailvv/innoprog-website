@@ -1,4 +1,5 @@
 import { childrenCoursePaths } from "./children/courses/course-paths";
+import { adultCourseLeadEntries, childCourseLeadEntries, type CourseLeadEntry } from "./courseLeadEntries";
 
 const adultCourseDirections = {
   "/python-course": "python",
@@ -39,11 +40,20 @@ export function courseDirectionForPath(pathname: string): CourseDirection | unde
     : undefined;
 }
 
-export function courseThanksPath(direction: CourseDirection) {
-  return `/thanks/${direction}`;
+const adultDirections = new Set<string>(Object.values(adultCourseDirections));
+
+export function isLeadEntryForCourse(direction: CourseDirection, value: string): value is CourseLeadEntry {
+  const entries = adultDirections.has(direction) ? adultCourseLeadEntries : childCourseLeadEntries;
+  return Object.hasOwn(entries, value);
+}
+
+export function courseThanksPath(direction: CourseDirection, entry?: CourseLeadEntry) {
+  const coursePath = `/thanks/${direction}`;
+  return entry && isLeadEntryForCourse(direction, entry) ? `${coursePath}/${entry}` : coursePath;
 }
 
 export function courseDirectionForThanks(pathname: string): CourseDirection | undefined {
-  const match = /^\/thanks\/([^/]+)$/.exec(pathname);
-  return match && isCourseDirection(match[1]) ? match[1] : undefined;
+  const match = /^\/thanks\/([^/]+)(?:\/([^/]+))?$/.exec(pathname);
+  if (!match || !isCourseDirection(match[1])) return;
+  return !match[2] || isLeadEntryForCourse(match[1], match[2]) ? match[1] : undefined;
 }

@@ -56,7 +56,7 @@ describe("children lead submission", () => {
     const notice = screen.getByText("Форма защищена Yandex SmartCaptcha");
     expect(notice.previousElementSibling?.tagName).toBe("BUTTON");
     fireEvent.click(screen.getByRole("button", { name: "Отправить" }));
-    await waitFor(() => expect(push).toHaveBeenCalledExactlyOnceWith("/thanks/children-python?type=trial"));
+    await waitFor(() => expect(push).toHaveBeenCalledExactlyOnceWith("/thanks/children-python/inline-trial?type=trial"));
     expect(fetch).toHaveBeenCalledOnce();
     expect(fetch.mock.calls[0][0]).toBe("/application/request");
     expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({

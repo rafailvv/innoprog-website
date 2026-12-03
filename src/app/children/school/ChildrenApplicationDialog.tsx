@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
+import { leadEntryForTrigger } from "../../leadEntrySelection";
 import LeadForm from "./LeadForm";
 import styles from "./school.module.css";
 
@@ -41,7 +42,7 @@ export default function ChildrenApplicationDialog({
           <Dialog.Close className={styles.close} aria-label="Закрыть окно">×</Dialog.Close>
           <Dialog.Title>{title}</Dialog.Title>
           <Dialog.Description className={styles.applicationModalDescription}>{description}</Dialog.Description>
-          <LeadForm key={title} context={title} course={course} formId={formId} presentation="modal" />
+          <LeadForm key={title} context={title} course={course} formId={formId} presentation="modal" entry={leadEntryForTrigger(trigger)} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

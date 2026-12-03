@@ -158,7 +158,7 @@ export function MainScreenDesktopHeader({
           data-site-trial={applicationHref ? undefined : ""}
           aria-haspopup={applicationHref ? undefined : "dialog"}
           data-name="кнопки пд"
-          href={applicationHref ?? TRIAL_APPLICATION_HREF}
+          href={applicationHref ?? (courseAudience === "adult" ? `${TRIAL_APPLICATION_HREF}?entry=header-trial` : TRIAL_APPLICATION_HREF)}
         >
           <div className="flex flex-row items-center justify-center size-full">
             <div className="content-stretch flex items-center justify-center px-[24px] py-[16px] relative size-full">
