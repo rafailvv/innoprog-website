@@ -1,6 +1,44 @@
 const METRIKA_COUNTER_ID = 110454081;
+const PAGE_COUNTERS: Readonly<Record<string, number>> = {
+  "/python-course": 97763313,
+  "/cpp-developer-course": 114864136,
+  "/data-science-course": 100414749,
+  "/data-analyst-course": 114864143,
+  "/children": 114864144,
+};
+
 type Goal = "application_success" | "contact_telegram" | "contact_whatsapp" | "contact_phone";
-type MetrikaWindow = Window & { ym?: (id: number, method: string, goal: string, parameters: Record<string, string>) => void };
+type Metrika = {
+  (id: number, method: "init", options: { defer: true; accurateTrackBounce: true }): void;
+  (id: number, method: "reachGoal" | "hit", value: string, parameters: Record<string, string>): void;
+};
+type MetrikaWindow = Window & { ym?: Metrika; innoprogPageCounters?: Set<number> };
+
+function pageCounter(pathname: string) {
+  return PAGE_COUNTERS[pathname.replace(/\/$/, "")];
+}
+
+function initPageCounter(id: number, ym: Metrika) {
+  const metrika = window as MetrikaWindow;
+  const initialized = metrika.innoprogPageCounters ??= new Set<number>();
+  if (!initialized.has(id)) {
+    ym(id, "init", { defer: true, accurateTrackBounce: true });
+    initialized.add(id);
+  }
+}
+
+export function trackScopedPageView(pathname: string, previousPath?: string) {
+  const id = pageCounter(pathname);
+  const ym = (window as MetrikaWindow).ym;
+  if (!id || !ym) return;
+
+  try {
+    initPageCounter(id, ym);
+    ym(id, "hit", window.location.href, {
+      referer: previousPath ? window.location.origin + previousPath : document.referrer,
+    });
+  } catch { /* Analytics must not interrupt page navigation. */ }
+}
 
 const PENDING_APPLICATION_KEY = "innoprog:accepted-application";
 const PENDING_APPLICATION_MAX_AGE = 5 * 60_000;
@@ -13,7 +51,14 @@ function reachGoal(goal: Goal, formId?: string, pagePath = window.location.pathn
   // Never send contact details, form text, query parameters or full destination URLs.
   if (formId && /^[a-z0-9_-]{1,80}$/i.test(formId)) parameters.form_id = formId;
   try {
-    (window as MetrikaWindow).ym?.(METRIKA_COUNTER_ID, "reachGoal", goal, parameters);
+    const ym = (window as MetrikaWindow).ym;
+    if (!ym) return;
+    ym(METRIKA_COUNTER_ID, "reachGoal", goal, parameters);
+    const id = pageCounter(pagePath);
+    if (id) {
+      initPageCounter(id, ym);
+      ym(id, "reachGoal", goal, parameters);
+    }
   } catch { /* Analytics must not interrupt navigation or successful applications. */ }
 }
 
@@ -39,12 +84,19 @@ function trackConfirmationView(sourcePath: string) {
   try {
     const initialUrl = window.performance.getEntriesByType?.("navigation")[0]?.name;
     const { origin, pathname } = window.location;
-    // A full document load already sends a page view in the counter bootstrap.
-    if (!initialUrl || new URL(initialUrl).pathname === pathname) return;
+    const ym = (window as MetrikaWindow).ym;
+    if (!ym) return;
+    const parameters = { referer: origin + sourcePath };
+    // A full document load already sends the main counter's page view.
+    if (initialUrl && new URL(initialUrl).pathname !== pathname) {
+      ym(METRIKA_COUNTER_ID, "hit", origin + pathname, parameters);
+    }
 
-    (window as MetrikaWindow).ym?.(METRIKA_COUNTER_ID, "hit", origin + pathname, {
-      referer: origin + sourcePath,
-    });
+    const id = pageCounter(sourcePath);
+    if (id) {
+      initPageCounter(id, ym);
+      ym(id, "hit", origin + pathname, parameters);
+    }
   } catch { /* A failed page view must not prevent recording the accepted lead. */ }
 }
 
