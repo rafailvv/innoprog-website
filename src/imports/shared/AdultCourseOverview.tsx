@@ -12,7 +12,7 @@ const gettingStartedQuestion = {
   title: "Не поздно ли начинать в моём возрасте?",
   answer: <>
     Начать можно в любом возрасте. Если вы никогда не программировали, преподаватель объяснит основы на простых примерах, подберёт первые задачи по вашему уровню и поможет найти удобный темп. Получится ли у вас, можно проверить на{" "}
-    <a href="/application?type=trial" data-site-trial aria-haspopup="dialog" className="font-semibold underline underline-offset-4">бесплатном занятии</a>
+    <a href="/application?type=trial" data-site-trial data-course-faq-trial aria-haspopup="dialog" className="font-semibold underline underline-offset-4">бесплатном занятии</a>
   </>,
 };
 

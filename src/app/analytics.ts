@@ -1,13 +1,10 @@
-const METRIKA_COUNTER_ID = 110454081;
-const PAGE_COUNTERS: Readonly<Record<string, number>> = {
-  "/python-course": 97763313,
-  "/cpp-developer-course": 114864136,
-  "/data-science-course": 100414749,
-  "/data-analyst-course": 114864143,
-  "/children": 114864144,
-};
+import { courseDirectionForPath, courseDirectionForThanks } from "./courseApplications";
+import type { CourseApplicationClick } from "./courseApplicationClicks";
+import { courseMetrikaCounters } from "./courseMetrikaCounters";
+import { FREE_COURSES_LINK } from "./courseNavigation";
 
-type Goal = "application_success" | "contact_telegram" | "contact_whatsapp" | "contact_phone";
+const METRIKA_COUNTER_ID = 110454081;
+type Goal = "application_success" | "contact_telegram" | "contact_whatsapp" | "contact_phone" | "contact_max" | "contact_email" | CourseApplicationClick;
 type Metrika = {
   (id: number, method: "init", options: { defer: true; accurateTrackBounce: true }): void;
   (id: number, method: "reachGoal" | "hit", value: string, parameters: Record<string, string>): void;
@@ -15,7 +12,10 @@ type Metrika = {
 type MetrikaWindow = Window & { ym?: Metrika; innoprogPageCounters?: Set<number> };
 
 function pageCounter(pathname: string) {
-  return PAGE_COUNTERS[pathname.replace(/\/$/, "")];
+  const path = pathname.replace(/\/$/, "");
+  if (path === "/children") return 114864144;
+  const direction = courseDirectionForPath(path) ?? courseDirectionForThanks(path);
+  return direction && courseMetrikaCounters[direction];
 }
 
 function initPageCounter(id: number, ym: Metrika) {
@@ -28,15 +28,24 @@ function initPageCounter(id: number, ym: Metrika) {
 }
 
 export function trackScopedPageView(pathname: string, previousPath?: string) {
-  const id = pageCounter(pathname);
   const ym = (window as MetrikaWindow).ym;
-  if (!id || !ym) return;
+  if (!ym) return;
 
   try {
+    const { origin, href } = window.location;
+    const referer = previousPath ? origin + previousPath : document.referrer;
+    const freeCatalog = pathname === FREE_COURSES_LINK.href;
+    let id = pageCounter(pathname);
+    if (freeCatalog && referer) {
+      const source = new URL(referer);
+      const direction = source.origin === origin && courseDirectionForPath(source.pathname);
+      id = direction ? courseMetrikaCounters[direction] : undefined;
+    }
+    if (!id) return;
+
     initPageCounter(id, ym);
-    ym(id, "hit", window.location.href, {
-      referer: previousPath ? window.location.origin + previousPath : document.referrer,
-    });
+    const url = freeCatalog || courseDirectionForThanks(pathname) ? origin + pathname : href;
+    ym(id, "hit", url, { referer });
   } catch { /* Analytics must not interrupt page navigation. */ }
 }
 
@@ -62,12 +71,12 @@ function reachGoal(goal: Goal, formId?: string, pagePath = window.location.pathn
   } catch { /* Analytics must not interrupt navigation or successful applications. */ }
 }
 
-export function trackInlineApplicationSuccess(formId: string) {
-  reachGoal("application_success", formId);
+export function trackCourseApplicationClick(goal: CourseApplicationClick) {
+  const path = window.location.pathname;
+  if (courseDirectionForPath(path)) reachGoal(goal, undefined, path);
 }
 
-export function rememberApplicationSuccess(formId: string) {
-  const pagePath = window.location.pathname;
+export function rememberApplicationSuccess(formId: string, pagePath = window.location.pathname) {
   try {
     window.sessionStorage.setItem(PENDING_APPLICATION_KEY, JSON.stringify({
       formId,
@@ -93,7 +102,8 @@ function trackConfirmationView(sourcePath: string) {
     }
 
     const id = pageCounter(sourcePath);
-    if (id) {
+    // Dedicated thank-you routes send their own scoped view.
+    if (id && !courseDirectionForThanks(pathname)) {
       initPageCounter(id, ym);
       ym(id, "hit", origin + pathname, parameters);
     }
@@ -120,5 +130,7 @@ export function trackContactClick(href: string) {
   try { url = new URL(href, window.location.href); } catch { return; }
   if (url.protocol === "tel:") reachGoal("contact_phone");
   else if (url.protocol === "https:" && ["t.me", "telegram.me"].includes(url.hostname)) reachGoal("contact_telegram");
+  else if (url.protocol === "mailto:") reachGoal("contact_email");
   else if (url.protocol === "https:" && ["wa.me", "api.whatsapp.com"].includes(url.hostname)) reachGoal("contact_whatsapp");
+  else if (url.protocol === "https:" && url.hostname === "max.ru") reachGoal("contact_max");
 }

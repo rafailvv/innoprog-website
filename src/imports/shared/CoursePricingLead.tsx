@@ -1,9 +1,11 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { Check, X } from "lucide-react";
+import { X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { trackInlineApplicationSuccess } from "../../app/analytics";
+import { rememberApplicationSuccess } from "../../app/analytics";
+import { applicationSuccessHref } from "../../app/applicationSuccess";
 import { AdvertisingConsent } from "../../app/components/AdvertisingConsent";
 import { CaptchaNotice } from "../../app/components/CaptchaNotice";
 import { LeadConsentText } from "../../app/components/LeadConsentText";
@@ -17,13 +19,12 @@ export function CoursePricingLead({ course, onClose }: {
   course?: CourseTariffKey;
   onClose: () => void;
 }) {
+  const router = useRouter();
   const captcha = useRef<YandexSmartCaptchaHandle>(null);
-  const closeButton = useRef<HTMLButtonElement>(null);
   const submitting = useRef(false);
   const [payer, setPayer] = useState<keyof typeof coursePayers>("company");
   const [consent, setConsent] = useState(false);
   const [pending, setPending] = useState(false);
-  const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -36,10 +37,6 @@ export function CoursePricingLead({ course, onClose }: {
       if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
     };
   }, []);
-
-  useEffect(() => {
-    if (success) closeButton.current?.focus();
-  }, [success]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,6 +55,7 @@ export function CoursePricingLead({ course, onClose }: {
     try {
       const token = await captcha.current?.requestToken();
       if (!token) throw new Error("captcha-failed");
+      const successHref = applicationSuccessHref("employer-pricing", window.location.pathname);
       const response = await postApplicationRequest({
         name,
         phone,
@@ -70,13 +68,12 @@ export function CoursePricingLead({ course, onClose }: {
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.ok !== true) throw new Error("pricing-application-failed");
-      trackInlineApplicationSuccess(COURSE_PRICING_FORM_ID);
-      setSuccess(true);
+      rememberApplicationSuccess(COURSE_PRICING_FORM_ID);
+      router.push(successHref);
     } catch (cause) {
       setError(cause instanceof Error && cause.message === "captcha-closed"
         ? "Чтобы отправить заявку, пройдите проверку и попробуйте ещё раз."
         : "Не удалось отправить заявку. Попробуйте ещё раз.");
-    } finally {
       submitting.current = false;
       setPending(false);
     }
@@ -104,7 +101,7 @@ export function CoursePricingLead({ course, onClose }: {
     }}>
       <Dialog.Portal>
         <div className={styles.overlay} data-pending={pending || undefined} aria-hidden="true" />
-        <Dialog.Content
+        <Dialog.Content data-course-application-dialog
           aria-modal="true"
           className={styles.dialog}
           data-pending={pending || undefined}
@@ -115,63 +112,48 @@ export function CoursePricingLead({ course, onClose }: {
           onKeyDown={keepTabInside}
         >
           <Dialog.Close asChild>
-            <button type="button" ref={closeButton} className={styles.dialogClose} disabled={pending} aria-label="Закрыть">
+            <button type="button" className={styles.dialogClose} disabled={pending} aria-label="Закрыть">
               <X size={21} />
             </button>
           </Dialog.Close>
-          {success ? (
-            <div className={styles.success} role="status">
-              <span className={styles.successIcon}><Check size={26} aria-hidden="true" /></span>
-              <Dialog.Title className={styles.dialogTitle}>Заявка отправлена</Dialog.Title>
-              <Dialog.Description className={styles.dialogDescription}>
-                Свяжемся с вами по указанному номеру и расскажем, как оплатить обучение.
-              </Dialog.Description>
-              <Dialog.Close asChild>
-                <button className={styles.primary} type="button">Готово</button>
-              </Dialog.Close>
+          <Dialog.Title className={styles.dialogTitle}>Оставить заявку</Dialog.Title>
+          <Dialog.Description className={styles.dialogDescription}>
+            {course && `${courseTariffName(course)}. `}Свяжемся с вами и подскажем, как оформить оплату.
+          </Dialog.Description>
+          <form className={styles.form} onSubmit={submit}>
+            <label className={styles.fieldLabel}>
+              Имя
+              <input autoComplete="name" disabled={pending} maxLength={100} minLength={2} name="name" placeholder="Например, Анна" required />
+            </label>
+            <div className={styles.fieldLabel}>
+              Контактный телефон
+              <LeadPhoneField className={styles.phone} disabled={pending} required />
             </div>
-          ) : (
-            <>
-              <Dialog.Title className={styles.dialogTitle}>Оставить заявку</Dialog.Title>
-              <Dialog.Description className={styles.dialogDescription}>
-                {course && `${courseTariffName(course)}. `}Свяжемся с вами и подскажем, как оформить оплату.
-              </Dialog.Description>
-              <form className={styles.form} onSubmit={submit}>
-                <label className={styles.fieldLabel}>
-                  Имя
-                  <input autoComplete="name" disabled={pending} maxLength={100} minLength={2} name="name" placeholder="Например, Анна" required />
-                </label>
-                <div className={styles.fieldLabel}>
-                  Контактный телефон
-                  <LeadPhoneField className={styles.phone} disabled={pending} required />
-                </div>
-                <fieldset className={styles.payBy} disabled={pending}>
-                  <legend>Кто оплатит обучение?</legend>
-                  <div className={styles.payerOptions}>
-                    {([
-                      ["self", "За свой счёт"],
-                      ["company", "Работодатель / компания / ИП"],
-                    ] as const).map(([value, label]) => (
-                      <label key={value}>
-                        <input type="radio" name="payer" value={value} checked={payer === value} onChange={() => setPayer(value)} />
-                        <span>{label}</span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                <label className={styles.consent}>
-                  <input className="site-application-checkbox" type="checkbox" checked={consent} disabled={pending} onChange={(event) => setConsent(event.target.checked)} required />
-                  <span><LeadConsentText includePrivacy /></span>
-                </label>
-                <AdvertisingConsent className={styles.consent} disabled={pending} />
-                {error && <p className={styles.error} role="alert">{error}</p>}
-                <button className={styles.primary} disabled={!consent || pending} type="submit">
-                  {pending ? "Отправляем…" : "Отправить заявку"}
-                </button>
-                <CaptchaNotice />
-              </form>
-            </>
-          )}
+            <fieldset className={styles.payBy} disabled={pending}>
+              <legend>Кто оплатит обучение?</legend>
+              <div className={styles.payerOptions}>
+                {([
+                  ["self", "За свой счёт"],
+                  ["company", "Работодатель / компания / ИП"],
+                ] as const).map(([value, label]) => (
+                  <label key={value}>
+                    <input type="radio" name="payer" value={value} checked={payer === value} onChange={() => setPayer(value)} />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <label className={styles.consent}>
+              <input className="site-application-checkbox" type="checkbox" checked={consent} disabled={pending} onChange={(event) => setConsent(event.target.checked)} required />
+              <span><LeadConsentText includePrivacy /></span>
+            </label>
+            <AdvertisingConsent className={styles.consent} disabled={pending} />
+            {error && <p className={styles.error} role="alert">{error}</p>}
+            <button className={styles.primary} disabled={!consent || pending} type="submit">
+              {pending ? "Отправляем…" : "Отправить заявку"}
+            </button>
+            <CaptchaNotice />
+          </form>
           <YandexSmartCaptcha ref={captcha} />
         </Dialog.Content>
       </Dialog.Portal>

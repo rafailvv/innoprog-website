@@ -1,7 +1,8 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { trackContactClick, trackScopedPageView } from "../analytics";
+import { trackContactClick, trackCourseApplicationClick, trackScopedPageView } from "../analytics";
+import { courseApplicationClick } from "../courseApplicationClicks";
 
 export function ConversionTracking() {
   const pathname = usePathname();
@@ -16,6 +17,8 @@ export function ConversionTracking() {
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
       if (!(event.target instanceof Element)) return;
+      const goal = courseApplicationClick(event.target);
+      if (goal) trackCourseApplicationClick(goal);
       const link = event.target.closest<HTMLAnchorElement>("a[href]");
       if (link) trackContactClick(link.href);
     };

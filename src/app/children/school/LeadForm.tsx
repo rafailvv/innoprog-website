@@ -64,6 +64,10 @@ export default function LeadForm({ course, formId, context, presentation = "inli
     try {
       const token = await captcha.current?.requestToken();
       if (!token) throw new Error("captcha-failed");
+      const type = context?.startsWith("Рассчитать") ? "pricing"
+        : context?.startsWith("Подобрать") ? "course-selection"
+        : "trial";
+      const successHref = applicationSuccessHref(type, window.location.pathname);
       const response = await postApplicationRequest({
         name,
         phone: normalizedPhone,
@@ -90,10 +94,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
       rememberApplicationSuccess(formId || (course ? "children-course-application" : "children-school-application"));
       form.reset();
       setPhone("");
-      const type = context?.startsWith("Рассчитать") ? "pricing"
-        : context?.startsWith("Подобрать") ? "course-selection"
-        : "trial";
-      router.push(applicationSuccessHref(type));
+      router.push(successHref);
     } catch (cause) {
       setError(
         cause instanceof Error && cause.message === "captcha-script-failed"
@@ -110,7 +111,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
     }
   }
   return (
-    <form className={formStyles.form} onSubmit={submit} aria-busy={pending} aria-label={context || "Заявка на бесплатное занятие"}>
+    <form data-child-course-form={isInline ? "" : undefined} className={formStyles.form} onSubmit={submit} aria-busy={pending} aria-label={context || "Заявка на бесплатное занятие"}>
       <YandexSmartCaptcha ref={captcha} />
       <div className={formStyles.fields}>
         <label className={formStyles.field}>

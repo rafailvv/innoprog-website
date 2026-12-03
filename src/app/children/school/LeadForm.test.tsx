@@ -25,6 +25,7 @@ vi.mock("../../components/YandexSmartCaptcha", () => ({
 }));
 afterEach(() => {
   cleanup();
+  window.history.replaceState({}, "", "/");
   push.mockClear();
   vi.restoreAllMocks();
   requestToken.mockReset();
@@ -43,6 +44,7 @@ function fill() {
 }
 describe("children lead submission", () => {
   it("sends the selected course with captcha and confirms only after success", async () => {
+    window.history.replaceState({}, "", "/children/courses/python");
     const track = vi.spyOn(analytics, "rememberApplicationSuccess");
     const fetch = vi
       .spyOn(globalThis, "fetch")
@@ -54,7 +56,7 @@ describe("children lead submission", () => {
     const notice = screen.getByText("Форма защищена Yandex SmartCaptcha");
     expect(notice.previousElementSibling?.tagName).toBe("BUTTON");
     fireEvent.click(screen.getByRole("button", { name: "Отправить" }));
-    await waitFor(() => expect(push).toHaveBeenCalledExactlyOnceWith("/application/success?type=trial"));
+    await waitFor(() => expect(push).toHaveBeenCalledExactlyOnceWith("/thanks/children-python?type=trial"));
     expect(fetch).toHaveBeenCalledOnce();
     expect(fetch.mock.calls[0][0]).toBe("/application/request");
     expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({
@@ -104,6 +106,7 @@ describe("children lead submission", () => {
     );
     expect(screen.queryByRole("status")).toBeNull();
     expect(track).not.toHaveBeenCalled();
+    expect(push).not.toHaveBeenCalled();
     expect(
       (screen.getByRole("button", { name: "Отправить" }) as HTMLButtonElement)
         .disabled,

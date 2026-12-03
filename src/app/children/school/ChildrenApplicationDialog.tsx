@@ -26,6 +26,7 @@ export default function ChildrenApplicationDialog({
       <Dialog.Portal>
         <Dialog.Overlay className={`${styles.overlay} ${styles.applicationOverlay}`} />
         <Dialog.Content
+          data-course-application-dialog
           ref={dialog}
           className={styles.modal}
           onOpenAutoFocus={(event) => {

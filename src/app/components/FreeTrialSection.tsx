@@ -54,7 +54,7 @@ export function FreeTrialSection({ compact = false, courseFocus }: FreeTrialSect
       </ol>
       <div className={styles.footer}>
         <p>абонемент покупаете после, если решите учиться</p>
-        <a className={styles.cta} href="/application?type=trial" data-site-trial aria-haspopup="dialog">
+        <a className={styles.cta} href="/application?type=trial" data-site-trial data-course-trial-section aria-haspopup="dialog">
           записаться на занятие
           <span aria-hidden="true">
             <svg viewBox="0 0 33.2913 33.2654" fill="none" focusable="false">

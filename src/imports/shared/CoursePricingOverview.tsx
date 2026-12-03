@@ -31,7 +31,7 @@ export function CoursePricingOverview({ course, compact = false }: { course: Cou
       <div className={styles.overviewContent}>
         <h2 id="course-pricing-heading">Стоимость курса</h2>
         <p className={styles.overviewIntro}>
-          Курс можно оплатить в рассрочку, целиком со скидкой или <a className={styles.overviewMonthlyLink} data-course-tariffs-link href={monthlyTariffsHref}>помесячно без рассрочки</a>. Если пока выбираете, попробуйте первый урок бесплатно
+          Курс можно оплатить в рассрочку, целиком со скидкой или <a className={styles.overviewMonthlyLink} data-course-tariffs-link data-monthly-tariffs-link href={monthlyTariffsHref}>помесячно без рассрочки</a>. Если пока выбираете, попробуйте первый урок бесплатно
         </p>
         <div className={styles.overviewPrice}>
           <div className={styles.bankLogos}>
@@ -50,7 +50,7 @@ export function CoursePricingOverview({ course, compact = false }: { course: Cou
         </div>
         <div className={styles.overviewActions}>
           <a className={styles.freeOnDark} data-course-tariffs-link href={courseTariffHref(course)}>Посмотреть тарифы <ArrowUpRight aria-hidden="true" /></a>
-          <a className={styles.tariffsLink} href={FREE_COURSES_LINK.href}>Посмотреть бесплатно <ArrowDownRight aria-hidden="true" /></a>
+          <a className={styles.tariffsLink} href={FREE_COURSES_LINK.href} data-course-free-catalog>Посмотреть бесплатно <ArrowDownRight aria-hidden="true" /></a>
         </div>
       </div>
       {!compact && <img className={styles.coins} src="/course-pricing-coins.webp" width="1000" height="667" alt="" loading="lazy" decoding="async" />}
@@ -58,11 +58,11 @@ export function CoursePricingOverview({ course, compact = false }: { course: Cou
         <li>
           <CreditCard aria-hidden="true" />
           <span>
-            Есть возможность <a className={styles.overviewMonthlyLink} data-course-tariffs-link href={monthlyTariffsHref}>помесячной оплаты без рассрочки</a> и кредитов
+            Есть возможность <a className={styles.overviewMonthlyLink} data-course-tariffs-link data-monthly-tariffs-link href={monthlyTariffsHref}>помесячной оплаты без рассрочки</a> и кредитов
           </span>
         </li>
         <li><ReceiptText aria-hidden="true" /><span>{courseTaxBenefitLabel(course)}</span></li>
-        <li><BriefcaseBusiness aria-hidden="true" /><span>Оплата через работодателя, свою компанию или ИП, <button className={styles.textButton} type="button" aria-haspopup="dialog" onClick={() => setLeadOpen(true)}>оставить заявку</button></span></li>
+        <li><BriefcaseBusiness aria-hidden="true" /><span>Оплата через работодателя, свою компанию или ИП, <button className={styles.textButton} type="button" data-course-employer-application aria-haspopup="dialog" onClick={() => setLeadOpen(true)}>оставить заявку</button></span></li>
       </ul>
       {leadOpen && <CoursePricingLead course={course} onClose={() => setLeadOpen(false)} />}
     </section>

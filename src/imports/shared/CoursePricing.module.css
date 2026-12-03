@@ -968,26 +968,6 @@
   font-size: 13px;
 }
 
-.success {
-  display: grid;
-  gap: 12px;
-  justify-items: start;
-}
-
-.successIcon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.success .dialogDescription {
-  margin: 0;
-}
-
 @media (max-width: 1024px), (max-width: 1366px) and (pointer: coarse) {
   .cardIntro p {
     font-size: 14px;

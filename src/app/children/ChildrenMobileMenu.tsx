@@ -66,7 +66,7 @@ export default function ChildrenMobileMenu({ open, onOpenChange, onApplication, 
               </>
             )}
           </nav>
-          {onApplication ? <button type="button" className="site-mobile-menu__cta" onClick={() => { close(); onApplication(); }}>подобрать направление</button> : <a className="site-mobile-menu__cta" style={{ textDecoration: "none" }} href={applicationHref} onClick={close}>подобрать направление</a>}
+          {onApplication ? <button type="button" className="site-mobile-menu__cta" onClick={() => { close(); onApplication(); }}>подобрать направление</button> : <a className="site-mobile-menu__cta" style={{ textDecoration: "none" }} href={applicationHref} data-child-course-menu-application onClick={close}>подобрать направление</a>}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

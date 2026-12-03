@@ -1,7 +1,11 @@
-export type ApplicationSuccessType = "trial" | "consultation" | "enrollment" | "course-enrollment" | "story-enrollment" | "pricing" | "course-selection";
+import { courseDirectionForPath, courseThanksPath } from "./courseApplications";
 
-export function applicationSuccessHref(type: ApplicationSuccessType) {
-  return `/application/success?type=${type}`;
+export type ApplicationSuccessType = "trial" | "consultation" | "enrollment" | "course-enrollment" | "story-enrollment" | "pricing" | "employer-pricing" | "course-selection";
+
+export function applicationSuccessHref(type: ApplicationSuccessType, coursePath?: string) {
+  const direction = coursePath && courseDirectionForPath(coursePath);
+  const path = direction ? courseThanksPath(direction) : "/application/success";
+  return `${path}?type=${type}`;
 }
 
 export function applicationOffer(type: ApplicationSuccessType) {

@@ -34,7 +34,7 @@ function isValidLead(payload: LeadPayload) {
 
 function getApplicationSourcePage(): string {
   const application = new URL(window.location.href);
-  if (application.searchParams.get("type") !== "trial" || !document.referrer) return application.href;
+  if (application.searchParams.get("type") === "course-selection" || !document.referrer) return application.href;
 
   const source = new URL(document.referrer);
   return source.origin === application.origin && ADULT_COURSE_LINKS.some(({ href }) => href === source.pathname)
@@ -42,18 +42,18 @@ function getApplicationSourcePage(): string {
     : application.href;
 }
 
-async function sendApplication(payload: LeadPayload, captchaToken: string): Promise<void> {
+async function sendApplication(payload: LeadPayload, captchaToken: string, sourcePage: string): Promise<void> {
   const response = await postApplicationRequest({
     ...payload,
     captcha_token: captchaToken,
-    source_page: getApplicationSourcePage(),
+    source_page: sourcePage,
     form_id: "standalone-application",
     offer_variant: "standard",
   });
   const result = await response.json().catch(() => ({ error: null }));
 
   if (response.ok && result.ok) {
-    rememberApplicationSuccess("standalone-application");
+    rememberApplicationSuccess("standalone-application", new URL(sourcePage).pathname);
     return;
   }
 
@@ -104,9 +104,10 @@ export default function LeadApplicationPage() {
     try {
       const captchaToken = await smartCaptchaRef.current?.requestToken();
       if (!captchaToken) throw new Error("captcha-failed");
-      await sendApplication(payload, captchaToken);
+      const sourcePage = getApplicationSourcePage();
+      await sendApplication(payload, captchaToken, sourcePage);
       const type = new URLSearchParams(window.location.search).get("type") === "course-selection" ? "course-selection" : "trial";
-      router.replace(applicationSuccessHref(type));
+      router.replace(applicationSuccessHref(type, new URL(sourcePage).pathname));
     } catch (submitError) {
       setError(
         submitError instanceof Error && submitError.message === "captcha-closed"

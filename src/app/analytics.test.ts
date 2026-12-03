@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { rememberApplicationSuccess, trackApplicationConfirmation, trackContactClick, trackScopedPageView } from "./analytics";
+import { courseApplicationClick } from "./courseApplicationClicks";
+import { rememberApplicationSuccess, trackApplicationConfirmation, trackContactClick, trackCourseApplicationClick, trackScopedPageView } from "./analytics";
 
 describe("conversion tracking", () => {
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); window.sessionStorage.clear(); Reflect.deleteProperty(window, "innoprogPageCounters"); window.history.replaceState({}, "", "/"); });
@@ -13,11 +14,17 @@ describe("conversion tracking", () => {
     window.history.replaceState({}, "", "/application/success?type=trial");
     trackApplicationConfirmation();
     trackApplicationConfirmation();
-    expect(ym).toHaveBeenCalledTimes(2);
-    expect(ym).toHaveBeenNthCalledWith(1, 110454081, "hit", origin + "/application/success", {
-      referer: origin + "/children/courses/python",
-    });
-    expect(ym).toHaveBeenCalledWith(110454081, "reachGoal", "application_success", { page_path: "/children/courses/python", audience: "children", form_id: "children-python" });
+    const confirmation = origin + "/application/success";
+    const sourcePath = "/children/courses/python";
+    const hit = { referer: origin + sourcePath };
+    const accepted = { page_path: sourcePath, audience: "children", form_id: "children-python" };
+    expect(ym.mock.calls).toEqual([
+      [110454081, "hit", confirmation, hit],
+      [114864343, "init", { defer: true, accurateTrackBounce: true }],
+      [114864343, "hit", confirmation, hit],
+      [110454081, "reachGoal", "application_success", accepted],
+      [114864343, "reachGoal", "application_success", accepted],
+    ]);
   });
   it("uses the automatic view on full navigation and still records the confirmed lead", () => {
     const ym = vi.fn(); vi.stubGlobal("ym", ym);
@@ -73,6 +80,69 @@ describe("conversion tracking", () => {
       [id, "hit", origin + "/application/success", { referer: origin + path }],
       [id, "reachGoal", "application_success", { page_path: path, audience: path === "/children" ? "children" : "adults", form_id: "test-form" }],
     ]);
+  });
+
+  it("sends a CTA click, a single clean thank-you view and a confirmed lead to the owning course counter", () => {
+    const ym = vi.fn();
+    vi.stubGlobal("ym", ym);
+    const origin = window.location.origin;
+    const source = "/python-course";
+    const destination = "/thanks/python";
+    vi.stubGlobal("performance", { getEntriesByType: () => [{ name: origin + source }] });
+    window.history.replaceState({}, "", source);
+    trackScopedPageView(source);
+
+    const trial = document.createElement("a");
+    trial.dataset.courseTrialSection = "";
+    const label = trial.appendChild(document.createElement("span"));
+    const goal = courseApplicationClick(label);
+    expect(goal).toBe("cta_trial_section");
+    if (goal) trackCourseApplicationClick(goal);
+    expect(ym).not.toHaveBeenCalledWith(97763313, "reachGoal", "application_success", expect.anything());
+
+    rememberApplicationSuccess("test-form");
+    window.history.replaceState({}, "", destination + "?type=trial&_ym_debug=1");
+    trackApplicationConfirmation();
+    trackScopedPageView(destination, source);
+    expect(ym.mock.calls.filter(call => call[1] === "hit" && call[2] === origin + destination))
+      .toEqual([
+        [110454081, "hit", origin + destination, { referer: origin + source }],
+        [97763313, "hit", origin + destination, { referer: origin + source }],
+      ]);
+    expect(ym).toHaveBeenCalledWith(97763313, "reachGoal", "cta_trial_section", { page_path: source, audience: "adults" });
+    expect(ym).toHaveBeenCalledWith(97763313, "reachGoal", "application_success", { page_path: source, audience: "adults", form_id: "test-form" });
+    expect(ym.mock.calls.map(call => call[0])).not.toContain(114864136);
+  });
+
+  it("counts tariff and free-catalog page views for the originating course", () => {
+    const ym = vi.fn();
+    vi.stubGlobal("ym", ym);
+    const origin = window.location.origin;
+    const course = "/data-science-course";
+    const tariffs = "/tariffs/data-science-course";
+    window.history.replaceState({}, "", tariffs + "?payment=monthly");
+    trackScopedPageView(tariffs, course);
+    window.history.replaceState({}, "", "/free-courses");
+    trackScopedPageView("/free-courses", tariffs);
+    expect(ym.mock.calls).toEqual([
+      [100414749, "init", { defer: true, accurateTrackBounce: true }],
+      [100414749, "hit", origin + tariffs + "?payment=monthly", { referer: origin + course }],
+      [100414749, "hit", origin + "/free-courses", { referer: origin + tariffs }],
+    ]);
+  });
+
+  it("attributes a full-document catalog visit to a same-site course referrer only", () => {
+    const ym = vi.fn();
+    vi.stubGlobal("ym", ym);
+    const origin = window.location.origin;
+    window.history.replaceState({}, "", "/free-courses");
+    const referrer = vi.spyOn(document, "referrer", "get");
+    referrer.mockReturnValue("https://external.test/python-course");
+    trackScopedPageView("/free-courses");
+    expect(ym).not.toHaveBeenCalled();
+    referrer.mockReturnValue(origin + "/python-course");
+    trackScopedPageView("/free-courses");
+    expect(ym).toHaveBeenCalledWith(97763313, "hit", origin + "/free-courses", { referer: origin + "/python-course" });
   });
 
 });

@@ -135,7 +135,7 @@ function TariffCard({ course, plan, payment, promoThrough }: {
           <button className={featured ? styles.primary : styles.primaryDark} type="button" aria-haspopup="dialog" data-application-open data-application-tariff={tariff}>
             Узнать подробнее <ArrowRight aria-hidden="true" />
           </button>
-          <a className={styles.freeOnLight} href={FREE_COURSES_LINK.href}>Попробовать бесплатно</a>
+          <a className={styles.freeOnLight} href={FREE_COURSES_LINK.href} data-tariff-free-course>Попробовать бесплатно</a>
         </div>
         <ul className={styles.features} aria-label={`Что входит в ${name}`}>
           {course && <TariffFeature text={`${trainingDuration(price.months)} обучения`} emphasized />}
@@ -189,7 +189,7 @@ export function CourseTariffCards({ course }: { course?: CourseTariffKey }) {
         )}
         <ul className={styles.comparisonBenefits} aria-label="Условия оплаты">
           <li><ReceiptText aria-hidden="true" /> <span>{courseTaxBenefitLabel(course)}</span></li>
-          <li><BriefcaseBusiness aria-hidden="true" /> <span>Оплата через работодателя, свою компанию или ИП, <button className={styles.textButton} type="button" aria-haspopup="dialog" onClick={() => setLeadOpen(true)}>оставить заявку</button></span></li>
+          <li><BriefcaseBusiness aria-hidden="true" /> <span>Оплата через работодателя, свою компанию или ИП, <button className={styles.textButton} type="button" data-course-employer-application aria-haspopup="dialog" onClick={() => setLeadOpen(true)}>оставить заявку</button></span></li>
         </ul>
         <fieldset className={styles.switch}>
           <legend className="sr-only">Способ оплаты</legend>

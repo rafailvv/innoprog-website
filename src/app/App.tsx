@@ -4367,13 +4367,14 @@ export default function App({
     try {
       const captchaToken = await smartCaptchaRef.current?.requestToken();
       if (!captchaToken) throw new Error("captcha-failed");
+      const successHref = applicationSuccessHref(type, window.location.pathname);
       await sendLeadApplication(payload, captchaToken, formId);
       const submittedForm = source instanceof HTMLFormElement ? source : source?.querySelector<HTMLFormElement>("form[data-inline-lead-form]");
       submittedForm?.reset();
       setLeadModalState("closed");
       setLeadDraft({});
       setIsConsentChecked(false);
-      router.push(applicationSuccessHref(type));
+      router.push(successHref);
     } catch (error) {
       setLeadModalState((state) => state === "closed" ? "form" : state);
       setLeadFormError(
