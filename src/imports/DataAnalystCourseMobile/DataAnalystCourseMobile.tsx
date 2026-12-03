@@ -1,3 +1,4 @@
+import { courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { CourseAssistant, AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
@@ -11,7 +12,7 @@ import { CourseReviewCard } from "../shared/CourseReviewCard";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import svgPaths from "../shared/adultCourseMobileSvgPaths";
 import { AdultCourseResume } from "../shared/AdultCourseResume";
-import { CourseTariffCards } from "../shared/CourseTariffCards";
+import { CoursePricingOverview } from "../shared/CoursePricingOverview";
 import { LazyAutoplayVideo } from "../../app/components/LazyAutoplayVideo";
 const imgImage119 = "/videos/data-analyst-mentor-hd-v1.mp4";
 import imgBenefitCard1 from "../MainScreenDesktop/benefit-card1-figma.png";
@@ -466,7 +467,7 @@ function Frame182() {
     <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
       <AdultCourseDetails course="dataAnalyst" compact />
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Bold',sans-serif] font-bold leading-[0] relative shrink-0 text-[20px] text-center text-white uppercase w-full" data-course-learning-summary>
-        <p className="leading-[20px] mb-0">За 10 месяцев освоите с нуля</p>
+        <p className="leading-[20px] mb-0">Обучение {minimumCourseDuration("dataAnalyst")}<br />Освоите с нуля</p>
         <p className="leading-[20px] mb-0">анализ данных</p>
         <p className="leading-[20px]">SQL, Python и BI</p>
       </div>
@@ -544,7 +545,7 @@ function Frame32() {
   return (
     <div className="content-stretch flex flex-col gap-[12px] items-start relative rounded-[40px] shrink-0 w-full">
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[16px] uppercase w-full">Налоговый вычет</p>
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[17px] relative shrink-0 text-[12px] tracking-[0.36px] w-full">По окончании обучения вы сможете оформить налоговый вычет и вернуть 13% от стоимости обучения</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[17px] relative shrink-0 text-[12px] tracking-[0.36px] w-full">{courseTaxBenefitLabel("dataAnalyst")}</p>
     </div>
   );
 }
@@ -3003,74 +3004,8 @@ function Frame251() {
   );
 }
 
-function Frame152() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-center relative shrink-0 text-black whitespace-nowrap">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">Оплата за один месяц</p>
-      <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[16px] text-center tracking-[0.48px]">
-        <p className="leading-[18px] mb-0">Без кредитов, рассрочек</p>
-        <p className="leading-[18px]">и скрытых обязательств</p>
-      </div>
-    </div>
-  );
-}
-
-function Frame153() {
-  return (
-    <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-center relative shrink-0 text-black text-center w-full">
-      <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[0] relative shrink-0 text-[20px] uppercase w-full">
-        <p className="leading-[20px] mb-0">Можно вернуть до 13%</p>
-        <p className="leading-[20px]">от цены курса</p>
-      </div>
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] tracking-[0.48px] w-full">Воспользуйтесь налоговым вычетом</p>
-    </div>
-  );
-}
-
-function Frame157() {
-  return (
-    <div className="relative rounded-[20px] shrink-0 w-full">
-      <div aria-hidden className="absolute border-5 border-[#9c78ff] border-solid inset-0 pointer-events-none rounded-[20px]" />
-      <div className="flex flex-col items-center justify-center size-full">
-        <div className="content-stretch flex flex-col gap-[24px] items-center justify-center px-[16px] py-[20px] relative size-full">
-          <Frame152 />
-          <div className="flex h-[0.902px] items-center justify-center relative shrink-0 w-[155.5px]">
-            <div className="flex-none rotate-[0.33deg]">
-              <div className="h-0 relative w-[155.503px]">
-                <div className="absolute inset-[-1.5px_0]">
-                  <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 155.503 3">
-                    <path d="M0 1.5H155.503" stroke="var(--stroke-0, black)" strokeWidth="3" />
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-          <Frame153 />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Frame204() {
-  return (
-    <div className="content-stretch flex flex-col gap-[40px] items-center relative shrink-0 w-[350px]">
-      <h2 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[0] relative shrink-0 text-[0px] text-black text-center uppercase w-[301px]">
-        <span className="block leading-[32px] relative text-[#9c78ff] text-[51px] top-[-6px]">{`Выгодные `}</span>
-        <span className="block leading-[32px] text-[32px]">условия</span>
-      </h2>
-      <Frame157 />
-    </div>
-  );
-}
-
 function Frame212() {
-  return (
-    <div id="course-section-price" className="content-stretch flex flex-col gap-[40px] items-center relative shrink-0 w-full">
-      <Frame204 />
-      <CourseTariffCards compact />
-    </div>
-  );
+  return <CoursePricingOverview course="dataAnalyst" compact />;
 }
 
 function Frame48() {
@@ -3144,8 +3079,8 @@ function Frame166() {
 function Frame162() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">40</p>
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">учебных недель</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">{minimumCourseDuration("dataAnalyst")}</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">обучения</p>
     </div>
   );
 }

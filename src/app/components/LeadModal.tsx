@@ -5,8 +5,8 @@ import type { FormEvent, ReactNode } from "react";
 import { AdvertisingConsent } from "./AdvertisingConsent";
 import { CallbackTimePicker } from "./CallbackTimePicker";
 import { CaptchaNotice } from "./CaptchaNotice";
+import { LeadConsentText } from "./LeadConsentText";
 import { LeadPhoneField } from "./LeadPhoneField";
-import { LeadSheetControls, leadSheetClassName } from "./LeadSheetControls";
 import { LeadSubmitLabel } from "./LeadSubmitLabel";
 import type { LeadPayload } from "../leadApplication";
 
@@ -49,12 +49,14 @@ export function LeadModal({
       <section
         aria-label={title}
         aria-modal="true"
-        className={`site-lead-modal__card ${leadSheetClassName}`}
+        className="site-lead-modal__card"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
         tabIndex={-1}
       >
-        <LeadSheetControls open={state !== "closed"} onClose={onClose} />
+        <button className="site-lead-modal__close" type="button" onClick={onClose} aria-label="Закрыть окно">
+          <span aria-hidden="true">×</span>
+        </button>
         <div className="site-lead-modal__top">
           <div className="site-lead-modal__brand">
             <button className="site-lead-modal__back" onClick={onClose} type="button">
@@ -107,7 +109,7 @@ export function LeadModal({
           <label className="site-lead-modal__consent">
             <input className="site-application-checkbox" checked={consent} onChange={onToggleConsent} type="checkbox" disabled={pending} />
             <span>
-              Я даю <a className="site-consent__link" href="/consent" rel="noopener noreferrer" target="_blank">согласие на обработку персональных данных</a>
+              <LeadConsentText />
             </span>
           </label>
           <AdvertisingConsent className="site-lead-modal__consent" checked={draft.advertising_consent} disabled={pending} />

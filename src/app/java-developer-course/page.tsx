@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../../imports/shared/standardCoursePricing";
 import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { javaDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
@@ -20,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Java с нуля с наставником: Spring Boot - ИННОПРОГ",
   description:
-    "Java-разработка с нуля онлайн: Java Core, ООП, SQL, PostgreSQL, Spring Boot и REST API. Индивидуальные занятия с наставником. Программа на 12 месяцев и тарифы.",
+    `Java-разработка с нуля онлайн: Java Core, ООП, SQL, PostgreSQL, Spring Boot и REST API. Индивидуальные занятия с наставником. Обучение ${minimumCourseDuration("java")}.`,
   absoluteTitle: true,
   path: "/java-developer-course",
   keywords: JAVA_COURSE_KEYWORDS,

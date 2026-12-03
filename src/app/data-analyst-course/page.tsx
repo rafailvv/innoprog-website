@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../../imports/shared/standardCoursePricing";
 import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { dataAnalystDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
@@ -20,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс аналитика данных: SQL, Python и Power BI - ИННОПРОГ",
   description:
-    "Курс аналитика данных с нуля: SQL, Python, Excel, Power BI, статистика и A/B-тестирование. Индивидуальные онлайн-занятия с наставником. Программа на 10 месяцев.",
+    `Курс аналитика данных с нуля: SQL, Python, Excel, Power BI, статистика и A/B-тестирование. Индивидуальные онлайн-занятия с наставником. Обучение ${minimumCourseDuration("dataAnalyst")}.`,
   absoluteTitle: true,
   path: "/data-analyst-course",
   keywords: DATA_ANALYST_COURSE_KEYWORDS,

@@ -1703,28 +1703,14 @@
     font-size: 12px;
   }
   .modal {
-    --lead-sheet-grip-height: 36px;
-    inset: auto 0 0;
-    width: 100%;
-    max-height: calc(100dvh - max(16px, env(safe-area-inset-top)));
-    padding: 0;
-    transform: none;
-    border-radius: 24px 24px 0 0;
+    padding: 24px 20px;
     overscroll-behavior-y: contain;
   }
   .modal[data-state="open"] {
-    animation-name: application-sheet-in;
-    animation-duration: 340ms;
+    animation-name: application-overlay-in;
   }
   .modal[data-state="closed"] {
-    animation-name: application-sheet-out;
-    animation-duration: 260ms;
-  }
-  .modal .close {
-    display: none;
-  }
-  .applicationModalBody {
-    padding: 0 20px max(24px, env(safe-area-inset-bottom));
+    animation-name: application-overlay-out;
   }
   .modal h2 {
     font-size: 24px;
@@ -1813,12 +1799,6 @@
   .heroInner { width: calc(100% * 1232 / 1440); }
 }
 
-@keyframes application-sheet-in {
-  from { transform: translateY(100%); }
-}
-@keyframes application-sheet-out {
-  to { transform: translateY(100%); }
-}
 @media (prefers-reduced-motion: reduce) {
   .modal[data-state],
   .applicationOverlay[data-state] {

@@ -49,8 +49,8 @@ import { MobileMenuContacts } from "../imports/shared/HeaderContactLinks";
 import { CourseSectionLinks } from "../imports/shared/CourseSectionNav";
 import { TariffsInformation } from "./tariffs/TariffsInformation";
 import { CourseTariffCards } from "../imports/shared/CourseTariffCards";
+import { courseTariffFromSlug, minimumCourseDuration, type CourseTariffKey } from "../imports/shared/standardCoursePricing";
 import { YandexSmartCaptcha, type YandexSmartCaptchaHandle } from "./components/YandexSmartCaptcha";
-import { EducationLicenseLink } from "./components/EducationLicenseLink";
 import { EDUCATION_DISCLOSURE_LABEL, LEGAL_LINKS } from "./legalLinks";
 
 const MainScreen = memo(dynamic(() => import("../imports/MainScreenDesktop/MainScreenDesktop")));
@@ -133,7 +133,7 @@ export type AppInitialRoute =
   | { page: "reviews"; direction?: string | null }
   | { page: "courseReview"; review: CourseReviewKey }
   | { page: "studentReview"; review: string }
-  | { page: "tariffs" }
+  | { page: "tariffs"; course?: CourseTariffKey }
   | { page: "review"; story: ReviewStoryKey };
 
 function isCoursePageRoute(route: AppInitialRoute) {
@@ -930,6 +930,11 @@ function getRouteFromLocation(): AppInitialRoute {
 
   if (pathname === "/tariffs") {
     return { page: "tariffs" };
+  }
+
+  if (pathname.startsWith("/tariffs/")) {
+    const course = courseTariffFromSlug(pathname.slice("/tariffs/".length));
+    if (course) return { page: "tariffs", course };
   }
 
   if (pathname === "/python-course") {
@@ -1841,6 +1846,7 @@ function TariffsPage({
   return (
     <section className="site-tariffs-page" aria-label="Стоимость обучения">
       <SiteHeader isMobile={isMobile} scale={headerScale} />
+      <CourseTariffCards />
       <div className="site-tariffs-page__content-shell" style={tariffContentShellStyle}>
         <div
           className="site-tariffs-page__content-canvas"
@@ -1848,28 +1854,6 @@ function TariffsPage({
           style={tariffContentCanvasStyle}
         >
           <div className="site-tariffs-page__inner">
-            <header className="site-tariffs-page__title">
-              <h1>
-                <span>Выгодные</span>{" "}
-                <strong>условия оплаты</strong>
-              </h1>
-              <EducationLicenseLink className="site-tariffs-page__license" />
-            </header>
-
-            <section className="site-tariffs-page__conditions" aria-label="Условия оплаты">
-              <article>
-                <h2>Оплата<br />за один месяц</h2>
-                <p>Без кредитов, рассрочек и скрытых обязательств</p>
-              </article>
-              <article>
-                <h2>Можно вернуть<br />до 13% от цены курса</h2>
-                <p>Воспользуйтесь налоговым вычетом</p>
-              </article>
-            </section>
-
-            <section className="site-tariffs-page__cards" aria-label="Список тарифов">
-              <CourseTariffCards compact={isMobile} />
-            </section>
             <TariffsInformation isMobile={isMobile} />
           </div>
         </div>
@@ -2160,8 +2144,8 @@ function DataScienceCourseHero({ isMobile }: { isMobile: boolean }) {
       </div>
       <div className="site-python-course-hero__facts" aria-label="Ключевые особенности курса">
         {(isMobile
-          ? ["960 академических часов", "48 учебных недель", "13 проектных работ"]
-          : ["960 академических часов", "48 учебных недель", "13 проектных работ"]
+          ? ["960 академических часов", minimumCourseDuration("dataScience"), "13 проектных работ"]
+          : ["960 академических часов", minimumCourseDuration("dataScience"), "13 проектных работ"]
         ).map((fact) => (
           <span key={fact}>{fact}</span>
         ))}
@@ -4436,6 +4420,21 @@ export default function App({
 
     if (target?.closest("[data-home-lead-link], [data-course-consultation-link]")) return;
 
+    const courseTariffsHref = target?.closest("[data-course-tariffs-link]")?.getAttribute("href");
+    if (courseTariffsHref) {
+      event.preventDefault();
+      pushInternalRoute(courseTariffsHref);
+      return;
+    }
+
+    if (target?.closest("[data-course-tariffs-back]")) {
+      if (window.history.length > 1 && window.history.state?.[INTERNAL_NAVIGATION_HISTORY_KEY]) {
+        event.preventDefault();
+        router.back();
+      }
+      return;
+    }
+
     const activeScrollTargets = viewport.isMobile ? mobileScrollTargets : desktopScrollTargets;
     const mobileMenuToggle = target?.closest<HTMLElement>("[data-mobile-menu-toggle]");
 
@@ -4882,6 +4881,7 @@ export default function App({
   const isAdultCourseRoute = isPythonCourseRoute || isDataScienceCourseRoute || isFrontendCourseRoute || isDataAnalystCourseRoute
     || isCppCourseRoute || isMobileDeveloperCourseRoute || isUnrealEngineCourseRoute || isJavaCourseRoute || isMlEngineerCourseRoute;
   const isStandaloneRoute = isReviewRoute || isCourseReviewRoute || isStudentReviewRoute || isReviewsRoute || isAboutRoute || isAdultCourseRoute || isTariffsRoute;
+  const tariffCourse = isTariffsRoute && initialRoute.page === "tariffs" ? initialRoute.course : undefined;
   const viewportWidth = activeDesign.width * viewport.scale;
   const aboutScale = viewportWidth / ABOUT_DESIGN_WIDTH;
   const canvasStyle: CSSProperties = {
@@ -4896,6 +4896,15 @@ export default function App({
     });
     return () => window.cancelAnimationFrame(frame);
   }, [isAdultCourseRoute, isStandaloneRoute, isReady, viewport.isMobile]);
+
+  useEffect(() => {
+    if (!isAdultCourseRoute || !isReady || window.location.hash !== "#course-section-price") return;
+    if (typeof window.history.state?.[RETURN_SCROLL_HISTORY_KEY] === "number") return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("course-section-price")?.scrollIntoView({ behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [isAdultCourseRoute, isReady, viewport.isMobile]);
 
   useEffect(() => {
     if (isStandaloneRoute || !isReady || window.location.hash !== "#home-application") return;
@@ -4968,6 +4977,7 @@ export default function App({
         isJavaCourseRoute ? "site-shell--python-course-route site-shell--java-course-route" : "",
         isMlEngineerCourseRoute ? "site-shell--python-course-route site-shell--ml-engineer-course-route" : "",
         isTariffsRoute ? "site-shell--tariffs-route" : "",
+        tariffCourse ? "site-shell--course-tariffs-route" : "",
         !isStandaloneRoute ? "site-shell--home-route" : "",
         isConsentChecked ? "site-shell--consent-checked" : "",
         isConsentError ? "site-shell--consent-error" : "",
@@ -5083,10 +5093,9 @@ export default function App({
           isMobile={viewport.isMobile}
         />
       ) : isTariffsRoute ? (
-        <TariffsPage
-          headerScale={viewport.scale}
-          isMobile={viewport.isMobile}
-        />
+        tariffCourse
+          ? <CourseTariffCards key={tariffCourse} course={tariffCourse} />
+          : <TariffsPage headerScale={viewport.scale} isMobile={viewport.isMobile} />
       ) : (
         <>
           <div className="site-home-header">
@@ -5224,6 +5233,7 @@ export default function App({
       <LeadModal
         state={leadModalState}
         showCallback={leadApplicationType === "course-enrollment" || leadApplicationType === "story-enrollment"}
+        subtitle={leadTariff ? null : undefined}
         title={leadTariff ? `Записаться на обучение по тарифу «${leadTariff}»`
           : leadApplicationType === "trial" ? "Записаться на бесплатное занятие"
           : leadApplicationType === "consultation" ? "Получить консультацию" : "Записаться на обучение"}

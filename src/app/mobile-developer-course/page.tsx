@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../../imports/shared/standardCoursePricing";
 import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { mobileDeveloperDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
@@ -20,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Flutter и Dart с нуля: мобильная разработка - ИННОПРОГ",
   description:
-    "Курс мобильной разработки на Flutter и Dart с нуля: интерфейсы, API, хранение данных и тестирование. 10 месяцев индивидуального обучения онлайн с наставником.",
+    `Курс мобильной разработки на Flutter и Dart с нуля: интерфейсы, API, хранение данных и тестирование. Обучение ${minimumCourseDuration("mobileDeveloper")}.`,
   absoluteTitle: true,
   path: "/mobile-developer-course",
   keywords: MOBILE_DEVELOPER_COURSE_KEYWORDS,

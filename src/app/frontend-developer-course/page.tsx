@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../../imports/shared/standardCoursePricing";
 import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { frontendDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
@@ -20,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс frontend с нуля: JavaScript и React онлайн - ИННОПРОГ",
   description:
-    "Frontend-разработка с нуля: HTML, CSS, JavaScript, TypeScript и React. Индивидуальные онлайн-занятия с наставником, практика, программа на 10 месяцев и тарифы.",
+    `Frontend-разработка с нуля: HTML, CSS, JavaScript, TypeScript и React. Индивидуальные онлайн-занятия с наставником, практика, программа на Обучение ${minimumCourseDuration("frontend")}.`,
   absoluteTitle: true,
   path: "/frontend-developer-course",
   keywords: FRONTEND_COURSE_KEYWORDS,

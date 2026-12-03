@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../shared/standardCoursePricing";
 import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
 import { PYTHON_DIRECTION_DESCRIPTION, PythonMobileCard } from "../shared/PythonDirectionCard";
@@ -437,7 +438,7 @@ function MobilePlatformStartButton() {
 function Frame12() {
   return (
     <div className="bg-[#464a6a] content-stretch flex items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">≈12 месяцев</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{minimumCourseDuration("dataScience")}</p>
     </div>
   );
 }
@@ -506,7 +507,7 @@ function Frame15() {
 function Frame17() {
   return (
     <div className="bg-[#464a6a] content-stretch flex items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">≈10 месяцев</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{minimumCourseDuration("frontend")}</p>
     </div>
   );
 }
@@ -579,7 +580,7 @@ function Frame20() {
 function Frame22() {
   return (
     <div className="bg-[#464a6a] content-stretch flex items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">≈10 месяцев</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{minimumCourseDuration("dataAnalyst")}</p>
     </div>
   );
 }
@@ -652,7 +653,7 @@ function Frame25() {
 function Frame27() {
   return (
     <div className="bg-[#464a6a] content-stretch flex items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">≈12 месяцев</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{minimumCourseDuration("cpp")}</p>
     </div>
   );
 }
@@ -721,7 +722,7 @@ function Frame30() {
 function Frame32() {
   return (
     <div className="bg-[#464a6a] content-stretch flex items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">≈10 месяцев</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{minimumCourseDuration("mobileDeveloper")}</p>
     </div>
   );
 }
@@ -793,7 +794,7 @@ function Frame35() {
 function Frame37() {
   return (
     <div className="bg-[#464a6a] content-stretch flex items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">≈10 месяцев</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{minimumCourseDuration("unrealEngine")}</p>
     </div>
   );
 }
@@ -865,7 +866,7 @@ function Frame40() {
 function Frame42() {
   return (
     <div className="bg-[#464a6a] content-stretch flex items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">≈12 месяцев</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{minimumCourseDuration("java")}</p>
     </div>
   );
 }
@@ -937,7 +938,7 @@ function Frame45() {
 function Frame47() {
   return (
     <div className="bg-[#464a6a] content-stretch flex items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">≈12 месяцев</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{minimumCourseDuration("mlEngineer")}</p>
     </div>
   );
 }
@@ -1015,7 +1016,7 @@ function Frame184() {
           href={PYTHON_DIRECTION.href}
           title={PYTHON_DIRECTION.label}
           description={PYTHON_DIRECTION_DESCRIPTION}
-          tagRows={[["≈12 месяцев", "С наставником"], ["Стажировка"]]}
+          tagRows={[[minimumCourseDuration("python"), "С наставником"], ["Стажировка"]]}
         >
           <div className="font-['Manrope:Regular',sans-serif] text-[16px] leading-[18px] tracking-[0.48px]">
             <p>Освойте Python с нуля, научитесь писать программы, создавать сайты, ботов</p>
@@ -1786,8 +1787,8 @@ function Frame129() {
     <div className="content-stretch flex flex-col gap-[16px] items-end relative shrink-0 w-full">
       <p className="font-['Manrope:Medium',sans-serif] font-medium leading-[20px] relative shrink-0 text-[16px] uppercase w-full">личный чат</p>
       <div className="font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[12px] tracking-[0.36px] w-full site-mobile-mentor-chat-copy">
-        <p className="leading-[16px] mb-0">преподаватель: до 48 ч</p>
-        <p className="leading-[16px]">в рабочие дни</p>
+        <p className="leading-[16px] mb-0">с наставником</p>
+        <p className="leading-[16px]">вне урока</p>
       </div>
     </div>
   );
@@ -1798,8 +1799,8 @@ function Frame130() {
     <div className="content-stretch flex flex-col gap-[16px] items-end relative shrink-0 w-full">
       <p className="font-['Manrope:Medium',sans-serif] font-medium leading-[20px] relative shrink-0 text-[16px] uppercase whitespace-nowrap w-full">Мок-интервью</p>
       <div className="font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[12px] tracking-[0.36px] w-full site-mobile-mentor-interview-copy">
-        <p className="leading-[16px] mb-0">в тарифе</p>
-        <p className="leading-[16px]">«Персональный»</p>
+        <p className="leading-[16px] mb-0">в формате реального</p>
+        <p className="leading-[16px]">собеседования</p>
       </div>
     </div>
   );
@@ -1811,7 +1812,7 @@ function Frame159() {
       <div className="bg-[#9c78ff] flex-[1_0_0] min-w-px overflow-hidden relative rounded-[32px] self-stretch">
         <MentorBenefitIcon variant="chat" />
         <div className="flex flex-col items-end size-full">
-          <div className="content-stretch flex flex-col gap-[24px] items-end p-[16px] relative size-full text-right text-white">
+          <div className="content-stretch flex flex-col gap-[36px] items-end p-[16px] relative size-full text-right text-white">
             <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[35px] relative shrink-0 text-[20px] w-full">(4)</p>
             <Frame129 />
           </div>

@@ -1,3 +1,4 @@
+import { courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiLearningShowcase";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
@@ -10,7 +11,7 @@ import { useState, type ReactNode } from "react";
 import svgPaths from "../shared/adultCourseDesktopSvgPaths";
 import { DesktopTeacherCarousel } from "../shared/TeacherCarousels";
 import { AdultCourseResume } from "../shared/AdultCourseResume";
-import { CourseTariffCards } from "../shared/CourseTariffCards";
+import { CoursePricingOverview } from "../shared/CoursePricingOverview";
 import { mlEngineerDesktopHero as imgMlEngineerHero } from "../courseDesktopHeroAssets";
 import { LazyAutoplayVideo } from "../../app/components/LazyAutoplayVideo";
 import { FooterLegalDetails } from "../../app/FooterLegalDetails";
@@ -652,7 +653,7 @@ function Frame77() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-[628px]">
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[0] min-w-full relative shrink-0 text-[40px] text-white uppercase w-[min-content]">
-        <p className="leading-[42px] mb-0">За 12 месяцев освоите</p>
+        <p className="leading-[42px] mb-0">Обучение {minimumCourseDuration("mlEngineer")}<br />Освоите</p>
         <p className="leading-[42px]">анализ данных, ML и Python</p>
       </div>
       <Frame76 />
@@ -742,7 +743,7 @@ function Frame41() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-start relative rounded-[40px] shrink-0 w-full">
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">Налоговый вычет</p>
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] w-full">По окончании обучения вы сможете оформить налоговый вычет и вернуть 13% от стоимости обучения</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] w-full">{courseTaxBenefitLabel("mlEngineer")}</p>
     </div>
   );
 }
@@ -3048,73 +3049,8 @@ function Component8() {
   );
 }
 
-function Frame203() {
-  return (
-    <h2 className="[word-break:break-word] content-stretch flex flex-col font-['Raleway:Bold',sans-serif] font-bold gap-[16px] items-center relative shrink-0 text-center uppercase">
-      <span className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[97px] relative shrink-0 text-[#9c78ff] text-[96px] top-[-10px] w-[916px]">{`Выгодные `}</span>
-      <span className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[33px] relative shrink-0 text-[85px] text-black whitespace-nowrap">условия</span>
-    </h2>
-  );
-}
-
-function Frame174() {
-  return (
-    <div className="flex-[1_0_0] min-w-px relative rounded-[40px]">
-      <div className="flex flex-col items-center justify-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-center justify-center p-[32px] relative size-full text-black text-center">
-          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase w-full">Оплата за один месяц</p>
-          <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[24px] w-full">
-            <p className="leading-[30px] mb-0">Без кредитов, рассрочек</p>
-            <p className="leading-[30px]">и скрытых обязательств</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Frame175() {
-  return (
-    <div className="flex-[1_0_0] h-[196px] min-w-px relative rounded-[40px]">
-      <div className="flex flex-col items-center justify-center size-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-center justify-center p-[32px] relative size-full text-black text-center">
-          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase w-full">Можно вернуть до 13% от цены курса</p>
-          <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] w-full">Воспользуйтесь налоговым вычетом</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Frame179() {
-  return (
-    <div className="content-stretch flex gap-[40px] items-center justify-center relative rounded-[40px] shrink-0 w-full">
-      <div aria-hidden className="absolute border-5 border-[#9c78ff] border-solid inset-[-5px] pointer-events-none rounded-[45px]" />
-      <Frame174 />
-      <div className="flex h-[124px] items-center justify-center relative shrink-0 w-0">
-        <div className="flex-none rotate-90">
-          <div className="h-0 relative w-[124px]">
-            <div className="absolute inset-[-3px_0_0_0]">
-              <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 124 3">
-                <line stroke="var(--stroke-0, black)" strokeWidth="3" x2="124" y1="1.5" y2="1.5" />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-      <Frame175 />
-    </div>
-  );
-}
-
 function Component10() {
-  return (
-    <div id="course-section-price" className="content-stretch flex flex-col gap-[80px] items-center relative shrink-0 w-[1280px] site-course-render-section" data-name="тариф">
-      <Frame203 />
-      <Frame179 />
-      <CourseTariffCards />
-    </div>
-  );
+  return <CoursePricingOverview course="mlEngineer" />;
 }
 
 function Frame253() {
@@ -3193,10 +3129,9 @@ function Frame198() {
 function Frame199() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start justify-center px-[20px] py-[16px] relative shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase">48</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase">{minimumCourseDuration("mlEngineer")}</p>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[32px]">
-        <p className="leading-[30px] mb-0 whitespace-pre">{`учебных `}</p>
-        <p className="leading-[30px] whitespace-pre">недель</p>
+        <p className="leading-[30px]">обучения</p>
       </div>
     </div>
   );

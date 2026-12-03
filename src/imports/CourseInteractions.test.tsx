@@ -42,20 +42,23 @@ describe("course pages remain interactive after SEO changes", () => {
     expect(iconKeys).not.toContain(undefined);
     expect(new Set(iconKeys).size).toBe(chips.length);
 
-    const decks = container.querySelectorAll("[data-course-tariff-cards]");
-    expect(decks).toHaveLength(1);
-    const cards = [...decks[0].querySelectorAll("[data-tariff-card]")];
-    expect(cards.map((card) => card.querySelector("[data-tariff-monthly]")?.textContent?.replace(/\s+/g, " "))).toEqual(
-      ["7 990", "14 390", "18 890"].map((price) => `${price} руб./мес.`),
-    );
-    cards.forEach((card, index) => {
-      const interviews = [...card.querySelectorAll("li")].filter((row) => row.textContent?.includes("собеседован"));
-      expect(interviews).toHaveLength(1);
-      expect(Boolean(interviews[0].querySelector("svg"))).toBe(index === 2);
-      const register = card.querySelector('button[data-application-open]');
-      expect(register).toHaveAttribute("data-application-tariff", ["Базовый", "Расширенный", "Персональный"][index]);
-      expect(register).toHaveTextContent("записаться");
-    });
+    const price = getByRole("region", { name: "Стоимость курса" });
+    expect(price).toHaveAttribute("id", "course-section-price");
+    expect(price).toHaveTextContent("рассрочка на 36 месяцев");
+    expect(price).not.toHaveTextContent("рассрочка на 36 месяцев.");
+    expect(price).toHaveTextContent("до −36%");
+    expect(price).toHaveTextContent(/\d \d{3} ₽/);
+    const tariffs = price.querySelector<HTMLAnchorElement>('a[href^="/tariffs/"]:not([href*="?"])');
+    expect(tariffs).toHaveTextContent("Посмотреть тарифы");
+    const monthlyLinks = [...price.querySelectorAll<HTMLAnchorElement>('a[href$="?payment=monthly"]')];
+    expect(monthlyLinks.map((link) => link.textContent)).toEqual([
+      "помесячно без рассрочки", "помесячной оплаты без рассрочки",
+    ]);
+    expect(monthlyLinks.map((link) => link.pathname)).toEqual([tariffs?.pathname, tariffs?.pathname]);
+    const free = price.querySelector('a[href="/free-courses"]');
+    expect(free).toHaveTextContent("Посмотреть бесплатно");
+    expect(tariffs?.nextElementSibling).toBe(free);
+    expect(price.querySelector('button[aria-haspopup="dialog"]')).toHaveTextContent("оставить заявку");
 
     const faq = [...container.querySelectorAll<HTMLButtonElement>(".site-course-faq-trigger")];
     expect(faq.length).toBeGreaterThan(2);

@@ -7,15 +7,15 @@ import MainScreenMobile from "./MainScreenMobile/MainScreenMobile";
 // Approved course durations shown on the landing cards (desktop carousel and
 // mobile carousel render the same nine courses in the same order).
 const APPROVED_LANDING_PERIODS = [
-  ["/python-course", "≈12 месяцев"],
-  ["/data-science-course", "≈12 месяцев"],
-  ["/frontend-developer-course", "≈10 месяцев"],
-  ["/data-analyst-course", "≈10 месяцев"],
-  ["/cpp-developer-course", "≈12 месяцев"],
-  ["/mobile-developer-course", "≈10 месяцев"],
-  ["/unreal-engine-course", "≈10 месяцев"],
-  ["/java-developer-course", "≈12 месяцев"],
-  ["/ml-engineer-course", "≈12 месяцев"],
+  ["/python-course", "от 10 месяцев"],
+  ["/data-science-course", "от 12 месяцев"],
+  ["/frontend-developer-course", "от 9 месяцев"],
+  ["/data-analyst-course", "от 8 месяцев"],
+  ["/cpp-developer-course", "от 9 месяцев"],
+  ["/mobile-developer-course", "от 10 месяцев"],
+  ["/unreal-engine-course", "от 10 месяцев"],
+  ["/java-developer-course", "от 10 месяцев"],
+  ["/ml-engineer-course", "от 11 месяцев"],
 ] as const;
 
 const APPROVED_COURSES: readonly string[] = APPROVED_LANDING_PERIODS.map(([course]) => course);
@@ -30,11 +30,12 @@ function publishedLandingPeriods(html: string) {
   // duration chip between their href and the next course link.
   const cards = ordered.flatMap((card, index) => {
     const end = index + 1 < ordered.length ? ordered[index + 1].index : html.length;
-    const period = html.slice(card.index, end).match(/≈\d+ месяцев/)?.[0];
+    const period = html.slice(card.index, end).match(/от \d+ месяцев/)?.[0];
     return period ? [{ course: card.course, period }] : [];
   });
 
   const copies = cards.length / APPROVED_COURSES.length;
+  expect(copies).toBeGreaterThan(0);
   expect(Number.isInteger(copies), `expected ${APPROVED_COURSES.length} course cards per copy, found ${cards.length}`).toBe(true);
   expect(cards.map(({ course }) => course)).toEqual(
     Array.from({ length: copies }, () => APPROVED_COURSES).flat(),
@@ -56,6 +57,8 @@ describe("main screen server markup", () => {
     expect(html).toContain('href="/software-operation-manual"');
     expect(html).toContain('href="/functional-characteristics"');
     expect(html).toContain("Сведения об образовательной организации");
+    expect(html).toContain("Лучшим ученикам после обучения — возможность стажировки по условиям тарифов «Расширенный» и «Персональный»");
+    expect(html).toContain("По окончании обучения вы сможете оформить налоговый вычет и вернуть 13% от стоимости обучения");
     expect(html).toContain('href="tel:+79586067980">Тел: +7 (958) 606-79-80</a>');
     expect(html).toContain('href="mailto:education@innoprog.ru">Email: education@innoprog.ru</a>');
     const landingPeriods = publishedLandingPeriods(html);

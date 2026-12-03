@@ -3,9 +3,9 @@ import svgPaths from "../MainScreenDesktop/svg-j2mtrggl1r";
 export function DirectionHoverOverlay({
   title,
   description,
-  period = "≈10 месяцев",
+  period,
   showArrow = false,
-  tagRows = [[period, "С наставником"], ["Стажировка"]],
+  tagRows = period ? [[period, "С наставником"], ["Стажировка"]] : [],
   wrapTags = false,
   action = "подробнее",
 }: {

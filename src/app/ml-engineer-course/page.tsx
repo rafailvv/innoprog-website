@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../../imports/shared/standardCoursePricing";
 import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { mlEngineerDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
@@ -20,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс ML-инженера с нуля: машинное обучение онлайн - ИННОПРОГ",
   description:
-    "Курс ML-инженера с нуля: Python, машинное обучение, нейросети, ML API и MLOps. Индивидуальное обучение онлайн с наставником. Программа на 12 месяцев и тарифы.",
+    `Курс ML-инженера с нуля: Python, машинное обучение, нейросети, ML API и MLOps. Индивидуальное обучение онлайн с наставником. Обучение ${minimumCourseDuration("mlEngineer")}.`,
   absoluteTitle: true,
   path: "/ml-engineer-course",
   keywords: ML_ENGINEER_COURSE_KEYWORDS,

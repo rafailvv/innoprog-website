@@ -671,9 +671,9 @@ export default function SchoolPage() {
               <div className={styles.taxBenefit}>
                 <h4>налоговый вычет</h4>
                 <p className={styles.taxReturn}>
-                  <b>13%</b> <span>от стоимости обучения</span>
+                  <b>13%</b> <span>ставка НДФЛ в примере</span>
                 </p>
-                <p>вычет можно оформить после окончания курса</p>
+                <p>возврат зависит от формы обучения, расходов за год и уплаченного НДФЛ</p>
               </div>
             </aside>
             <div className={styles.applicationCard} id="application">

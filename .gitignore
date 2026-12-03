@@ -9,3 +9,17 @@ coverage/
 skills-lock.json
 .env*
 !.env.example
+
+# Local environment files and private key material
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+!.env.example
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+!*.example.env

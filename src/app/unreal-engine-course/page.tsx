@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../../imports/shared/standardCoursePricing";
 import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { unrealEngineDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
@@ -20,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Unreal Engine 5 с нуля: Blueprint и игры - ИННОПРОГ",
   description:
-    "Создание игр на Unreal Engine 5 с нуля: Blueprint, игровые механики, уровни и UMG. Индивидуальные онлайн-занятия с наставником. Программа на 10 месяцев.",
+    `Создание игр на Unreal Engine 5 с нуля: Blueprint, игровые механики, уровни и UMG. Индивидуальные онлайн-занятия с наставником. Обучение ${minimumCourseDuration("unrealEngine")}.`,
   absoluteTitle: true,
   path: "/unreal-engine-course",
   keywords: UNREAL_ENGINE_COURSE_KEYWORDS,

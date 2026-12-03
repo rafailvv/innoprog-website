@@ -28,7 +28,7 @@ describe("Python course structured learning outcomes", () => {
     expect(pythonCourseJsonLd.hasCourseInstance.courseWorkload).toBe("960 академических часов");
     expect(pythonCourseJsonLd.offers.priceSpecification).toMatchObject({
       "@type": "UnitPriceSpecification",
-      price: "7990",
+      price: "11990",
       priceCurrency: "RUB",
       unitText: "месяц",
     });

@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../shared/standardCoursePricing";
 import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
 import NearViewportImage from "../../app/components/NearViewportImage";
@@ -312,7 +313,7 @@ function Frame14() {
         href={PYTHON_DIRECTION.href}
         title={PYTHON_DIRECTION.label}
         description={PYTHON_DIRECTION_DESCRIPTION}
-        tagRows={[["≈12 месяцев", "С наставником"], ["Стажировка", "+ ИИ"]]}
+        tagRows={[[minimumCourseDuration("python"), "С наставником"], ["Стажировка", "+ ИИ"]]}
       />
       <a className="site-desktop-direction-card bg-[#9c78ff] content-stretch flex flex-col h-[452px] items-end justify-between overflow-clip p-[24px] relative rounded-[40px] shrink-0 text-white no-underline w-[410.667px]" data-name="курсы" href="/data-science-course">
         <div className="bg-[rgba(255,255,255,0.8)] content-stretch flex flex-col items-center justify-center p-[12px] relative rounded-[32px] shrink-0 size-[44px]">
@@ -332,9 +333,9 @@ function Frame14() {
           </div>
         </div>
         <DirectionHoverOverlay
+          period={minimumCourseDuration("dataScience")}
           title="Data Science"
           description="Научитесь работать с данными, Python, статистикой и моделями ИИ, чтобы находить закономерности и решать бизнес-задачи"
-          period="≈12 месяцев"
         />
       </a>
       <a className="site-desktop-direction-card bg-[#9c78ff] content-stretch flex flex-col h-[452px] items-end justify-between overflow-clip p-[24px] relative rounded-[40px] shrink-0 text-white no-underline w-[410.667px]" href="/frontend-developer-course">
@@ -353,6 +354,7 @@ function Frame14() {
           <img alt="Курс Frontend-разработчик в ИННОПРОГ" title="Курс Frontend-разработчик в ИННОПРОГ" decoding="async" loading="lazy" className="absolute inset-0 max-w-none mix-blend-lighten object-bottom pointer-events-none size-full" src={imgImg29773} />
         </div>
         <DirectionHoverOverlay
+          period={minimumCourseDuration("frontend")}
           title="Фронтенд разработчик"
           description="Освойте современную фронтенд-разработку, React, TypeScript и работу с API, чтобы создавать полноценные веб-приложения"
         />
@@ -409,6 +411,7 @@ function Frame132() {
           </div>
         </div>
         <DirectionHoverOverlay
+          period={minimumCourseDuration("dataAnalyst")}
           title="Data-аналитик"
           description="Освойте анализ данных, отчеты и визуализацию, чтобы находить закономерности и делать обоснованные выводы для бизнеса"
         />
@@ -431,9 +434,9 @@ function Frame132() {
           </div>
         </div>
         <DirectionHoverOverlay
+          period={minimumCourseDuration("cpp")}
           title="Разработчик С++"
           description="Освойте C++, алгоритмы, структуры данных и принципы разработки быстрых программ, игр и технически сложных решений на практике"
-          period="≈12 месяцев"
         />
       </a>
       <a className="site-desktop-direction-card bg-[#9c78ff] content-stretch flex flex-col h-[452px] items-end justify-between overflow-clip p-[24px] relative rounded-[40px] shrink-0 text-white no-underline w-[410.667px]" href="/mobile-developer-course">
@@ -452,6 +455,7 @@ function Frame132() {
           <img alt="Курс Мобильный разработчик в ИННОПРОГ" title="Курс Мобильный разработчик в ИННОПРОГ" decoding="async" loading="lazy" className="absolute inset-0 max-w-none object-bottom pointer-events-none size-full" src={imgImg29775} />
         </div>
         <DirectionHoverOverlay
+          period={minimumCourseDuration("mobileDeveloper")}
           title="Мобильный разработчик"
           description="Научитесь создавать мобильные приложения, проектировать экраны и запускать удобные цифровые продукты для пользователей"
         />
@@ -508,6 +512,7 @@ function Frame15() {
           </div>
         </div>
         <DirectionHoverOverlay
+          period={minimumCourseDuration("unrealEngine")}
           title="Unreal Engine"
           description="Освойте разработку игр и 3D-миров на Unreal Engine, работая с визуальной логикой, объектами и игровыми механиками"
         />
@@ -528,9 +533,9 @@ function Frame15() {
           <img alt="Курс Java-разработчик в ИННОПРОГ" title="Курс Java-разработчик в ИННОПРОГ" decoding="async" loading="lazy" className="absolute inset-0 max-w-none mix-blend-lighten object-bottom pointer-events-none size-full" src={imgImg29777} />
         </div>
         <DirectionHoverOverlay
+          period={minimumCourseDuration("java")}
           title="Java разработчик"
           description="Изучите Java, ООП и backend-разработку, чтобы создавать приложения, сервисы и надежную логику проектов на сервере"
-          period="≈12 месяцев"
         />
       </a>
       <a className="site-desktop-direction-card bg-[#9c78ff] content-stretch flex flex-col h-[452px] items-end justify-between overflow-clip p-[24px] relative rounded-[40px] shrink-0 text-white no-underline w-[410.667px]" href="/ml-engineer-course">
@@ -551,9 +556,9 @@ function Frame15() {
           </div>
         </div>
         <DirectionHoverOverlay
+          period={minimumCourseDuration("mlEngineer")}
           title="ML-инженер"
           description="Разберитесь в машинном обучении и нейросетях, научитесь обучать модели и применять их для прогнозирования"
-          period="≈12 месяцев"
         />
       </a>
     </div>
@@ -1082,8 +1087,8 @@ function Frame109() {
     <div className="content-stretch flex flex-col gap-[24px] items-end relative shrink-0 text-[24px] text-right text-white w-full">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[31px] relative shrink-0 uppercase w-full">Личный чат</p>
       <div className="font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 w-full">
-        <p className="leading-[30px] mb-0">ответ преподавателя —</p>
-        <p className="leading-[30px]">до 48 ч в рабочие дни</p>
+        <p className="leading-[30px] mb-0">с наставником</p>
+        <p className="leading-[30px]">для вопросов вне урока</p>
       </div>
     </div>
   );
@@ -1110,7 +1115,7 @@ function Frame110() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-end relative shrink-0 text-[24px] text-right text-white w-full">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[31px] relative shrink-0 uppercase w-full">Поддержка и помощь</p>
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 w-full">Карьерные услуги зависят от тарифа</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 w-full">вам не нужно переживать о том, что, где и когда</p>
     </div>
   );
 }
@@ -1119,7 +1124,7 @@ function Frame111() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-end min-w-0 relative shrink-0 text-[24px] text-right text-white w-full">
       <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[31px] relative shrink-0 uppercase w-full">Мок-интервью</p>
-      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 w-full">{` в тарифе «Персональный»`}</p>
+      <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 w-full">в формате реального собеседования</p>
     </div>
   );
 }

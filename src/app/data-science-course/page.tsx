@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../../imports/shared/standardCoursePricing";
 import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { dataScienceDesktopHeroCandidates, dataScienceDesktopHeroSizes } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
@@ -20,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Data Science с нуля онлайн с наставником - ИННОПРОГ",
   description:
-    "Data Science с нуля: индивидуальное обучение онлайн, Python, SQL, статистика, машинное обучение и MLOps. 12 месяцев с наставником. Программа и тарифы.",
+    `Data Science с нуля: индивидуальное обучение онлайн, Python, SQL, статистика, машинное обучение и MLOps. Обучение ${minimumCourseDuration("dataScience")}. Программа и тарифы.`,
   absoluteTitle: true,
   path: "/data-science-course",
   keywords: DATA_SCIENCE_COURSE_KEYWORDS,

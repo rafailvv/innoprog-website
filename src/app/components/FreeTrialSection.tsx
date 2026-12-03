@@ -37,8 +37,8 @@ export function FreeTrialSection({ compact = false, courseFocus }: FreeTrialSect
           <span className={styles.title}>на бесплатном занятии</span>
         </h2>
         <p>{courseFocus
-          ? "Вы познакомитесь с преподавателем и поймёте, подходит ли вам направление и формат обучения"
-          : "Вы поймёте, подходит ли вам направление и получается ли у вас писать код"}</p>
+          ? "вы познакомитесь с преподавателем и поймёте, подходит ли вам направление и формат обучения"
+          : "вы поймёте, подходит ли вам направление и получается ли у вас писать код"}</p>
       </div>
       <ol className={styles.steps}>
         {steps.map((step, index) => (
@@ -53,7 +53,7 @@ export function FreeTrialSection({ compact = false, courseFocus }: FreeTrialSect
         ))}
       </ol>
       <div className={styles.footer}>
-        <p>Абонемент покупаете после, если решите учиться</p>
+        <p>абонемент покупаете после, если решите учиться</p>
         <a className={styles.cta} href="/application?type=trial" data-site-trial aria-haspopup="dialog">
           записаться на занятие
           <span aria-hidden="true">

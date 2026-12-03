@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "../../imports/shared/standardCoursePricing";
 import { AdultMobileCoursePreload } from "../../imports/shared/AdultMobileCourseIntro";
 import { pythonDesktopHero } from "../../imports/courseDesktopHeroAssets";
 import App from "../App";
@@ -20,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Python с нуля с наставником: Django, FastAPI - ИННОПРОГ",
   description:
-    "Курс Python-разработчика с нуля: индивидуальные онлайн-занятия с наставником, Django, FastAPI, SQL и PostgreSQL. 12 месяцев. Программа, практика и тарифы.",
+    `Курс Python-разработчика с нуля: индивидуальные онлайн-занятия с наставником, Django, FastAPI, SQL и PostgreSQL. Обучение ${minimumCourseDuration("python")}. Программа, практика и тарифы.`,
   absoluteTitle: true,
   path: "/python-course",
   keywords: PYTHON_COURSE_KEYWORDS,

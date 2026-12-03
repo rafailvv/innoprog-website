@@ -1,4 +1,5 @@
 import React, { type ReactNode } from "react";
+import { coursePlanKeys, coursePlans, formatRubles, LESSONS_PER_MONTH } from "../../imports/shared/standardCoursePricing";
 import { ResponsiveSiteFooter } from "../components/ResponsiveSiteFooter";
 import { SvedenAccessibilityToggle, SvedenHeader } from "./SvedenHeader";
 import { ScrollableTableRegion } from "./ScrollableTableRegion";
@@ -463,12 +464,12 @@ function PaidEducationSection() {
   return (
     <>
       <h3>Стоимость обучения</h3>
-      <p>Тарифы применяются ко всем реализуемым образовательным программам, если отдельным распорядительным актом не утверждена иная стоимость.</p>
+      <p>Тарифы для взрослых курсов при помесячной оплате.</p>
       <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Стоимость платных образовательных услуг">
         <table className={styles.dataTable}><thead><tr><th>Тариф</th><th>Занятий в месяц</th><th>Стоимость в месяц</th></tr></thead><tbody>
-          <tr><td>Базовый</td><td>4</td><td>7 990 руб.</td></tr>
-          <tr><td>Расширенный</td><td>8</td><td>14 390 руб.</td></tr>
-          <tr><td>Персональный</td><td>12</td><td>18 890 руб.</td></tr>
+          {coursePlanKeys.map((plan) => (
+            <tr key={plan}><td>{coursePlans[plan].name}</td><td>{LESSONS_PER_MONTH}</td><td>{formatRubles(coursePlans[plan].monthly)}</td></tr>
+          ))}
         </tbody></table>
       </div>
       <p itemProp="paidParents">Плата за присмотр и уход за детьми не взимается, поскольку соответствующие услуги не оказываются.</p>

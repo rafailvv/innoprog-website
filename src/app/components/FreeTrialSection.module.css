@@ -21,7 +21,6 @@
 .heading h2, .heading p, .footer p, .step h3, .step p { margin: 0; }
 .heading p { max-width: 500px; }
 .heading p, .footer p, .step p { font-size: 24px; line-height: 30px; }
-.footer p { color: #464a6a; font-weight: 700; }
 
 .duration, .title {
   display: block;

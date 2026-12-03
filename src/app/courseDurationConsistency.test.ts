@@ -49,19 +49,19 @@ const approvedDataAnalystBlocks = [
 ] as const;
 
 const courseComponents = [
-  ["Cpp", 960, 48],
-  ["DataAnalyst", 800, 40],
-  ["DataScience", 960, 48],
-  ["Frontend", 800, 40],
-  ["Java", 960, 48],
-  ["MlEngineer", 960, 48],
-  ["MobileDeveloper", 800, 40],
-  ["Python", 960, null],
-  ["UnrealEngine", 800, 40],
+  ["Cpp", 960],
+  ["DataAnalyst", 800],
+  ["DataScience", 960],
+  ["Frontend", 800],
+  ["Java", 960],
+  ["MlEngineer", 960],
+  ["MobileDeveloper", 800],
+  ["Python", 960],
+  ["UnrealEngine", 800],
 ] as const;
 
 describe("public course duration facts", () => {
-  it.each(courseComponents)("publishes approved facts for %s on desktop and mobile", (course, hours, weeks) => {
+  it.each(courseComponents)("publishes approved facts for %s on desktop and mobile", (course, hours) => {
     for (const viewport of ["Desktop", "Mobile"] as const) {
       const componentName = `${course}Course${viewport}`;
       const source = readFileSync(
@@ -70,25 +70,24 @@ describe("public course duration facts", () => {
       );
 
       expect(source).toContain(`>${hours}</p>`);
-      if (weeks !== null) expect(source).toContain(`>${weeks}</p>`);
       expect(source).not.toContain(">560</p>");
       expect(source).not.toContain(">28</p>");
     }
   });
 
-  it("publishes approved calendar months in every adult course description", () => {
-    const durations = [
-      ["cpp-developer-course", 12], ["java-developer-course", 12],
-      ["python-course", 12], ["data-science-course", 12], ["ml-engineer-course", 12],
-      ["frontend-developer-course", 10], ["data-analyst-course", 10],
-      ["mobile-developer-course", 10], ["unreal-engine-course", 10],
-    ] as const;
-    for (const [route, months] of durations) {
-      const source = readFileSync(resolve(process.cwd(), "src", "app", route, "page.tsx"), "utf8");
-      const description = source.match(/description:\s*"([^"]+)"/)?.[1];
-      expect(description, route).toContain(`${months} месяцев`);
-      expect(description, route).not.toContain(`${months === 12 ? 10 : 12} месяцев`);
-    }
+  it.each([
+    ["python-course", 10, () => import("./python-course/page")],
+    ["data-science-course", 12, () => import("./data-science-course/page")],
+    ["frontend-developer-course", 9, () => import("./frontend-developer-course/page")],
+    ["data-analyst-course", 8, () => import("./data-analyst-course/page")],
+    ["cpp-developer-course", 9, () => import("./cpp-developer-course/page")],
+    ["mobile-developer-course", 10, () => import("./mobile-developer-course/page")],
+    ["unreal-engine-course", 10, () => import("./unreal-engine-course/page")],
+    ["java-developer-course", 10, () => import("./java-developer-course/page")],
+    ["ml-engineer-course", 11, () => import("./ml-engineer-course/page")],
+  ] as const)("publishes the minimum duration in metadata for %s", async (_route, months, load) => {
+    const { metadata } = await load();
+    expect(metadata.description).toContain(`от ${months} месяцев`);
   });
 
   it("publishes all 20 approved Python program blocks in order with 960 total hours", () => {

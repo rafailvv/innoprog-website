@@ -28,19 +28,19 @@ describe("published commercial conditions", () => {
 
   it("explains the purchased period and qualified refund without requiring subsequent purchases", () => {
     const answer = courseFaqItems[6].answer.join(" ");
-    expect(answer).toContain("предоплатой 100%");
-    expect(answer).toContain("покупать следующие месяцы необязательно");
+    expect(answer).toContain("покупаете месяц вперёд");
+    expect(answer).toContain("Покупать следующие месяцы необязательно");
     expect(answer).toContain("education@innoprog.ru");
     expect(answer).toContain("предоставленного доступа, занятий и подтверждённых расходов");
     expect(courseFaqItems[6].links?.some((link) => link.href === "/oferta")).toBe(true);
   });
 
-  it.each([["desktop", MainDesktop], ["mobile", MainMobile]] as const)("keeps career conditions and teacher timing explicit on %s", (_variant, Screen) => {
+  it.each([["desktop", MainDesktop], ["mobile", MainMobile]] as const)("shows career conditions and mentor chat on %s", (variant, Screen) => {
     const html = renderToStaticMarkup(<Screen />);
     expect(html).not.toContain("круглосуточная поддержка");
-    expect(html).toContain("«Расширенный» и «Персональный»");
-    expect(html).toContain("48 ч");
-    expect(html).toContain("«Персональный»");
+    expect(html).toContain("с наставником");
+    expect(html).toContain(variant === "desktop" ? "для вопросов вне урока" : "вне урока");
+    expect(html).toContain("возможность стажировки по условиям тарифов");
     expect(html).toContain("Условия тарифов");
   });
 });

@@ -1,8 +1,9 @@
+import { minimumCourseDuration } from "./standardCoursePricing";
 import { adultCourseOverviewContent, type AdultCourseOverviewKey } from "./adultCourseOverviewContent";
 import avitoLogo from "./python-course-avito.webp";
 
 const sharedCourseDetails = [
-  { value: "4, 8 или 12", label: "занятий в месяц на выбор" },
+  { value: "4 занятия", label: "индивидуально каждый месяц" },
   { value: "до 60 минут", label: "занятие один на один" },
   { value: "бесплатно", label: "первое занятие за 45 минут" },
 ];
@@ -30,15 +31,15 @@ const pythonQuestions = [
   {
     title: "А если не пойдёт, деньги пропадут?",
     answer:
-      "Вы оплачиваете один месяц, следующий по желанию. Отказаться от договора можно в любой момент. Вычтем занятия, проведённые или пропущенные по вашей вине, доступ и подтверждённые расходы, остаток вернём за 10 календарных дней",
+      "При помесячной оплате вы покупаете один месяц, следующий по желанию. Отказаться от договора можно в любой момент. Вычтем занятия, проведённые или пропущенные по вашей вине, доступ и подтверждённые расходы, остаток вернём за 10 календарных дней",
   },
 ];
 
 type CourseOverviewProps = { course: AdultCourseOverviewKey; compact?: boolean };
 
 export function AdultCourseDetails({ course, compact = false }: CourseOverviewProps) {
-  const { name, months } = adultCourseOverviewContent[course];
-  const courseDetails = [{ value: `${months} месяцев`, label: "длится программа" }, ...sharedCourseDetails];
+  const { name } = adultCourseOverviewContent[course];
+  const courseDetails = [{ value: minimumCourseDuration(course), label: "длится программа" }, ...sharedCourseDetails];
   const cardRadius = compact ? "rounded-[16px]" : "rounded-[32px]";
   return (
     <ul
@@ -88,7 +89,7 @@ export function AdultCourseQuestions({ course, compact = false }: CourseOverview
     },
     {
       title: "Что будет с оплатой, если я решу остановиться?",
-      answer: "Абонемент оплачивается на один месяц. Продление по желанию. При отказе от обучения сумма возврата определяется по фактически оказанным услугам и расходам по оферте.",
+      answer: "При помесячной оплате продление абонемента по желанию. При отказе от обучения сумма возврата определяется по фактически оказанным услугам и расходам по оферте.",
     },
   ];
   return (

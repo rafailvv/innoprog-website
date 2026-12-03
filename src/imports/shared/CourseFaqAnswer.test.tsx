@@ -18,9 +18,9 @@ describe("published course FAQ conditions", () => {
     container.innerHTML = html;
     const paragraphs = [...container.querySelectorAll("p")].map((p) => p.textContent!);
 
-    expect(paragraphs.find((p) => p.includes("стажировки"))).toContain("«Расширенный» и «Персональный»");
-    expect(paragraphs.find((p) => p.includes("HR-специалистом"))).toContain("В тарифе «Персональный»");
-    expect(paragraphs.find((p) => p.includes("два тестовых"))).toContain("В тарифе «Персональный»");
+    expect(paragraphs.find((p) => p.includes("стажировки"))).toContain("в тарифах Junior и Middle");
+    expect(paragraphs.find((p) => p.includes("HR-специалистом"))).toContain("В тариф Middle");
+    expect(paragraphs.find((p) => p.includes("два тестовых"))).toContain("В тариф Middle");
     expect(container.querySelector('a[href="/tariffs"]')?.getAttribute("href")).toBe("/tariffs");
     expect(container.textContent).not.toContain("поиску работу");
     expect(container.textContent).not.toContain("бесплатно подключаем HR");
@@ -64,7 +64,7 @@ describe("published course FAQ conditions", () => {
   it("explains session count without inventing a fixed total or adding links to unrelated answers", () => {
     const duration = courseFaqItems.find(({ question }) => question.startsWith("Сколько времени"))!;
     const html = renderToStaticMarkup(<CourseFaqAnswer item={duration} isOpen />);
-    expect(html).toContain("Количество индивидуальных занятий зависит от тарифа и срока обучения");
+    expect(html).toContain("На обоих тарифах предусмотрено 4 индивидуальных занятия в месяц");
     expect(html).toContain('href="/tariffs"');
     const first = renderToStaticMarkup(<CourseFaqAnswer item={courseFaqItems[0]} isOpen />);
     expect(first).not.toContain("<a");

@@ -65,8 +65,9 @@ describe("individual course FAQ integration", () => {
       expect(normalize([...row.querySelectorAll(".site-course-faq-answer p")].map((paragraph) => paragraph.textContent!).join(" "))).toBe(normalize(schema.mainEntity[index].acceptedAnswer.text));
       row.querySelectorAll("a").forEach((anchor) => expect(anchor.tabIndex).toBe(-1));
     });
-    const months = ["frontend", "dataAnalyst", "mobile", "unreal"].includes(direction) ? 10 : 12;
-    expect(rows[1].textContent).toContain(`Срок освоения этой программы — ${months} месяцев`);
+    const months = { python: 10, dataScience: 12, frontend: 9, dataAnalyst: 8, cpp: 9, mobile: 10, unreal: 10, java: 10, mlEngineer: 11 }[direction];
+    expect(rows[1].textContent).toContain(`Обучение длится от ${months} месяцев`);
+    expect(container.textContent).toContain(`Обучение от ${months} месяцев`);
     expect(data[1].tariffsLink).toBe(true);
     expect(data[1].answer.slice(1)).toEqual(courseFaqItems[1].answer.slice(1));
     expect(rows[0].textContent!.toLocaleLowerCase()).toContain(marker.toLocaleLowerCase());

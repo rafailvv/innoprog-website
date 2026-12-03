@@ -283,3 +283,36 @@ it("forwards the server timestamp and browser timezone independently of the call
   expect(Date.parse(forwarded.submitted_at)).toBeGreaterThanOrEqual(before);
   expect(Date.parse(forwarded.submitted_at)).toBeLessThanOrEqual(Date.now());
 });
+
+describe("course pricing application", () => {
+  const form_id = "course-pricing-application";
+
+  it.each([
+    [{ course: "python", payer: "company" }, "Плательщик: Через работодателя, свою компанию или ИП", false],
+    [{ course: "python", payer: "self" }, "Плательщик: За свой счёт", true],
+    [{ payer: "company" }, "Направление не выбрано", false],
+  ])("forwards the course and selected terms to the existing Telegram intake", async (pricing, expected, advertising_consent) => {
+    process.env.SMARTCAPTCHA_SERVER_KEY = "test-key";
+    const fetchMock = vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ status: "ok" }))
+      .mockResolvedValueOnce(Response.json({ ok: true }));
+    const { POST } = await import("./route");
+    const response = await POST(request({ ...validPayload, form_id, pricing, advertising_consent }));
+    expect(response.status).toBe(200);
+    const payload = JSON.parse(String(fetchMock.mock.calls[1][1]?.body));
+    expect(payload).toMatchObject({ form_id, site_audience: "adults", personal_data_consent: true, advertising_consent });
+    expect(payload.question).toContain(pricing.course ? "Направление: Python-разработчик" : "Направление не выбрано");
+    expect(payload.question).toContain(expected);
+  });
+
+  it.each([
+    { personal_data_consent: false },
+    { pricing: { course: "python", payer: "invalid" } },
+  ])("rejects incomplete or unauthorized input before calling the bot", async (overrides) => {
+    const fetchMock = vi.spyOn(globalThis, "fetch");
+    const { POST } = await import("./route");
+    const response = await POST(request({ ...validPayload, form_id, pricing: { course: "python", payer: "company" }, ...overrides }));
+    expect(response.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});

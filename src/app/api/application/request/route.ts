@@ -1,3 +1,4 @@
+import { COURSE_PRICING_FORM_ID, coursePricingApplicationNote } from "../../../../imports/shared/standardCoursePricing";
 import { FREE_MODULE_FORM_ID, complimentaryCourseLeadLabel, parseComplimentaryCourseLead } from "../../../complimentaryCourseLead";
 import { applicationOffer } from "../../../applicationSuccess";
 import { ADULT_COURSE_LINKS } from "../../../courseNavigation";
@@ -106,14 +107,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "invalid_free_module_source" }, { status: 400 });
     }
 
-    const question = String(body.question || "").trim();
+    const pricingNote = formId === COURSE_PRICING_FORM_ID ? coursePricingApplicationNote(body.pricing) : null;
+    if (formId === COURSE_PRICING_FORM_ID && !pricingNote) {
+      return NextResponse.json({ ok: false, error: "invalid_pricing_application" }, { status: 400 });
+    }
+    const question = pricingNote ?? String(body.question || "").trim();
     const sourcePage = normalizeSourcePage(body.source_page, req.headers.get("referer") || "");
     const sourcePath = new URL(sourcePage).pathname;
     const courseEnrollment = body.offer_variant === "course-enrollment" && formId === "lead-modal"
       && ADULT_COURSE_LINKS.some(({ href }) => href === sourcePath);
     const storyEnrollment = body.offer_variant === "story-enrollment" && formId === "lead-modal"
       && sourcePath.startsWith("/reviews/") && Object.hasOwn(REVIEW_ROUTE_TO_KEY, sourcePath.slice("/reviews/".length));
-    const offer = body.offer_variant === "standard" || body.offer_variant === "course-enrollment" || body.offer_variant === "story-enrollment"
+    const offer = !pricingNote && (body.offer_variant === "standard" || body.offer_variant === "course-enrollment" || body.offer_variant === "story-enrollment")
       ? applicationOffer(storyEnrollment ? "story-enrollment" : courseEnrollment ? "course-enrollment" : "enrollment")
       : null;
     const payload = {

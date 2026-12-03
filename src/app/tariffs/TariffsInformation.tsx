@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { coursePlanKeys, coursePlans, courseTariffName, courseTaxExample, formatRubles, highestUpfrontCourse } from "../../imports/shared/standardCoursePricing";
 import { LEGAL_LINKS } from "../legalLinks";
 import styles from "./tariffs-information.module.css";
 
@@ -6,8 +7,8 @@ const EMAIL = "education@innoprog.ru";
 const FNS_DEDUCTION_GUIDE = "https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/soc_nv_ob/";
 
 const paymentSteps = [
-  { title: "Выбираете тариф", text: "После бесплатного занятия решаете, сколько вам нужно в месяц: 4, 8 или 12 занятий" },
-  { title: "Оплачиваете онлайн", text: "Оплачиваете выбранный абонемент на месяц вперёд" },
+  { title: "Выбираете тариф", text: "Сравниваете Junior и Middle, срок и состав обучения. На каждом тарифе по 4 индивидуальных занятия в месяц" },
+  { title: "Оплачиваете онлайн", text: "Оставляете заявку и получаете условия и ссылку для выбранного способа оплаты" },
   { title: "Получаете чек", text: "Электронный чек придёт на почту, которую вы укажете при оплате" },
   { title: "Начинаете учиться", text: "После оплаты откроем доступ к личному кабинету на платформе" },
 ];
@@ -15,7 +16,7 @@ const paymentSteps = [
 const questions: { question: string; answer: ReactNode }[] = [
   {
     question: "Платить за весь курс нужно сразу?",
-    answer: "Вы оплачиваете один месяц вперёд. Можно выбрать абонемент на 4, 8 или 12 занятий. Следующий месяц покупать необязательно",
+    answer: "Можно покупать по одному месяцу без рассрочки и продлевать обучение по желанию. Также можно оплатить курс одним платежом или уточнить условия рассрочки на 36 месяцев",
   },
   {
     question: "Вернёте деньги, если я передумаю?",
@@ -56,6 +57,9 @@ const questions: { question: string; answer: ReactNode }[] = [
 ];
 
 export function TariffsInformation({ isMobile }: { isMobile: boolean }) {
+  const exampleCourse = highestUpfrontCourse();
+  const examples = coursePlanKeys.map((plan) => ({ plan, ...courseTaxExample(exampleCourse, plan) }));
+  const { annualLimit, rate } = examples[0];
   const layout = isMobile ? "mobile" : "desktop";
 
   return (
@@ -76,9 +80,9 @@ export function TariffsInformation({ isMobile }: { isMobile: boolean }) {
         <p className={styles.paymentMethods}>Физлица платят онлайн. Юрлица оплачивают по счёту безналичным переводом</p>
       </section>
 
-      <section className={styles.tax} aria-labelledby="tariff-tax">
+      <section className={styles.tax} aria-labelledby="tariff-tax-title" id="tariff-tax" tabIndex={-1}>
         <div className={styles.taxInstructions}>
-          <h2 className={styles.boxHeading} id="tariff-tax">Налоговый вычет за обучение</h2>
+          <h2 className={styles.boxHeading} id="tariff-tax-title">Налоговый вычет за обучение</h2>
           <ol>
             <li>Отправьте заявление и чеки об оплате на <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Школа подготовит справку об оплате образовательных услуг</li>
             <li>Подайте документы через личный кабинет на сайте ФНС или оформите вычет через работодателя</li>
@@ -86,10 +90,17 @@ export function TariffsInformation({ isMobile }: { isMobile: boolean }) {
           </ol>
         </div>
         <div className={styles.taxExample}>
-          <h3>Пример расчёта</h3>
-          <p>12 месяцев × 7 990 ₽ = 95 880 ₽</p>
-          <p className={styles.taxTotal}>Около 12 464 руб. при ставке 13%</p>
-          <p className={styles.taxNote}>Пример для тарифа «Базовый», если всю сумму оплачивают за один календарный год и она входит в доступный лимит вычета. Возврат зависит от суммы уплаченного НДФЛ</p>
+          <h3>Примеры при ставке {rate}%</h3>
+          <p>Если курс «{courseTariffName(exampleCourse)}» полностью оплачен в одном календарном году</p>
+          <dl className={styles.taxPlans}>
+            {examples.map(({ plan, paid, refund }) => (
+              <div key={plan}>
+                <dt>{coursePlans[plan].name} — {formatRubles(paid)}</dt>
+                <dd>Возврат около {formatRubles(refund)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={styles.taxNote}>В расчёте учтён общий годовой лимит социальных вычетов — {formatRubles(annualLimit)}. Возврат зависит от уплаченного НДФЛ и других расходов, заявленных к вычету.</p>
         </div>
       </section>
 

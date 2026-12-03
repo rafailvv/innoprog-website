@@ -78,6 +78,7 @@
 }
 
 .tax {
+  scroll-margin-top: 144px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 104px;
@@ -90,8 +91,7 @@
   padding-right: 56px;
 }
 
-.boxHeading,
-.taxExample .taxTotal {
+.boxHeading {
   margin: 0;
   font-size: 40px;
   font-weight: 800;
@@ -125,6 +125,18 @@
   font-weight: 700;
   line-height: 31px;
   text-transform: uppercase;
+}
+
+.taxPlans {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(16px, 2vw, 22px);
+}
+
+.taxPlans dd {
+  margin: 2px 0 0;
+  font-weight: 800;
 }
 
 .taxExample .taxNote {
@@ -244,6 +256,7 @@
 }
 
 .mobile .tax {
+  scroll-margin-top: 112px;
   grid-template-columns: 1fr;
   gap: 20px;
   margin-top: 48px;
@@ -256,11 +269,6 @@
 }
 
 .mobile .boxHeading,
-.mobile .taxExample .taxTotal {
-  font-size: 24px;
-  line-height: 26px;
-}
-
 .mobile .tax ol {
   gap: 10px;
   margin-top: 14px;

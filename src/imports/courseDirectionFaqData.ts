@@ -1,3 +1,4 @@
+import { minimumCourseDuration } from "./shared/standardCoursePricing";
 import { courseFaqItems, type CourseFaqItem } from "./courseFaqData";
 
 export type CourseFaqDirection =
@@ -5,7 +6,6 @@ export type CourseFaqDirection =
   | "mobile" | "unreal" | "java" | "mlEngineer";
 
 type DirectionAnswer = {
-  months: 10 | 12;
   start: readonly string[];
   startLink?: { text: string; href: string };
   comparison: readonly string[];
@@ -19,7 +19,6 @@ const analystOrDataScientist = { text: "Аналитик данных или д�
 // Keep the seven published question labels so collapsed accordion geometry stays unchanged.
 const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
   python: {
-    months: 12,
     start: [
       "Да, курс Python можно начать с нуля: в программе есть основы языка, условия, циклы, функции и работа с данными. Наставник помогает разобраться в темах и ошибках",
       "Дальше программа включает SQL и PostgreSQL, Django, FastAPI, Telegram-ботов, тестирование и Docker",
@@ -38,7 +37,6 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     ],
   },
   dataScience: {
-    months: 12,
     start: [
       "Да, программа Data Science начинается с Python для анализа данных. Наставник помогает освоить базовые инструменты и перейти к работе с наборами данных",
       "В программе есть SQL и PostgreSQL, математика и статистика, подготовка данных, машинное обучение, глубокое обучение и MLOps",
@@ -57,7 +55,6 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     ],
   },
   frontend: {
-    months: 10,
     start: [
       "Да, программа frontend начинается с HTML, CSS и адаптивной верстки. Затем вы переходите к JavaScript и TypeScript; наставник помогает разбирать код и практические задания",
       "Дальше изучаются React, маршрутизация, управление состоянием, работа с API, тестирование и доступность интерфейсов",
@@ -75,7 +72,6 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     ],
   },
   dataAnalyst: {
-    months: 10,
     start: [
       "Да, программа аналитики данных включает Excel, Google Таблицы, основы Python и SQL. Наставник помогает последовательно освоить инструменты для работы с данными",
       "Дальше изучаются PostgreSQL, статистика, Power BI, бизнес- и продуктовая аналитика, A/B-тестирование и аналитические витрины",
@@ -92,7 +88,6 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     ],
   },
   cpp: {
-    months: 12,
     start: [
       "Да, программа C++ включает основы языка, алгоритмы и структуры данных. Наставник помогает разобраться в коде, отладке и практических заданиях",
       "Затем изучаются современный C++, стандартная библиотека, объектно-ориентированное программирование, CMake, Git, PostgreSQL, Linux и тестирование",
@@ -106,7 +101,6 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     links: [{ text: "Сравнить с курсом Unreal Engine 5", href: "/unreal-engine-course" }],
   },
   mobile: {
-    months: 10,
     start: [
       "Да, мобильная программа начинается с основ Dart и алгоритмизации. Наставник помогает перейти от базовых конструкций к коду приложения",
       "В программе есть Flutter, навигация и состояние, API и JSON, локальное хранение данных, платформенные возможности, тестирование и сборка",
@@ -120,7 +114,6 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     links: [{ text: "Сравнить с frontend-разработкой", href: "/frontend-developer-course" }],
   },
   unreal: {
-    months: 10,
     start: [
       "Да, программа Unreal Engine начинается с принципов создания игр и знакомства с редактором Unreal Engine 5. Наставник помогает разобраться с проектом, сценой и базовой логикой",
       "Дальше изучаются визуальное программирование Blueprint, игровые механики, уровни, State Tree, интерфейс UMG и проверка игрового прототипа",
@@ -134,7 +127,6 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     links: [{ text: "Посмотреть отдельную программу C++", href: "/cpp-developer-course" }],
   },
   java: {
-    months: 12,
     start: [
       "Да, программа Java включает базовые конструкции языка, объектно-ориентированное программирование, коллекции и работу с исключениями. Наставник помогает разбирать темы и практические задачи",
       "Дальше изучаются SQL, PostgreSQL, JDBC, JPA и Hibernate, Spring Framework и Spring Boot, REST API, тестирование и Docker",
@@ -148,7 +140,6 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     links: [{ text: "Сравнить с программой Python", href: "/python-course" }],
   },
   mlEngineer: {
-    months: 12,
     start: [
       "Да, программа ML-инженерии начинается с Python для задач машинного обучения. Наставник помогает освоить язык и постепенно перейти к работе с данными и моделями",
       "В программе есть SQL, PostgreSQL, математика, подготовка данных, валидация моделей, глубокое обучение, MLOps, ML API, деплой и мониторинг",
@@ -168,11 +159,12 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
 
 export function getCourseFaqItems(direction: CourseFaqDirection): readonly CourseFaqItem[] {
   const content = directionAnswers[direction];
+  const course = direction === "mobile" ? "mobileDeveloper" : direction === "unreal" ? "unrealEngine" : direction;
   return courseFaqItems.map((item, index) => {
     if (index === 1) return {
       ...item,
       answer: [
-        `Срок освоения этой программы — ${content.months} месяцев. Темп зависит от стартового уровня, регулярности занятий и самостоятельной практики`,
+        `Обучение длится ${minimumCourseDuration(course)}. Темп зависит от стартового уровня, регулярности занятий и самостоятельной практики`,
         ...item.answer.slice(1),
       ],
     };

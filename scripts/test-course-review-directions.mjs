@@ -35,36 +35,17 @@ for (const direction of requiredDirections) {
   }
 }
 
-const expectedCourseDurations = {
-  CppCourse: "12 месяцев",
-  DataAnalystCourse: "10 месяцев",
-  DataScienceCourse: "12 месяцев",
-  FrontendCourse: "10 месяцев",
-  JavaCourse: "12 месяцев",
-  MlEngineerCourse: "12 месяцев",
-  MobileDeveloperCourse: "10 месяцев",
-  PythonCourse: "12 месяцев",
-  UnrealEngineCourse: "10 месяцев",
-};
-
-for (const [courseName, duration] of Object.entries(expectedCourseDurations)) {
+for (const componentName of Object.keys(expectedCourseDirections)) {
+  const courseName = componentName.replace(/Page$/, "");
   for (const viewport of ["Desktop", "Mobile"]) {
     const source = readFileSync(
       `src/imports/${courseName}${viewport}/${courseName}${viewport}.tsx`,
       "utf8",
     );
 
-    if (!source.includes(`За ${duration} освоите`)) {
-      throw new Error(`${courseName}${viewport} must show the approved duration: ${duration}`);
-    }
-
-    if (/За 28 недель освоите/.test(source)) {
-      throw new Error(`${courseName}${viewport} contains the obsolete 28-week duration`);
-    }
-
-    const sharedCards = source.match(/<CourseTariffCards\b[^>]*\/>/g) ?? [];
-    if (sharedCards.length !== 1 || /\bcompact\b/.test(sharedCards[0]) !== (viewport === "Mobile")) {
-      throw new Error(`${courseName}${viewport} must render the shared tariff cards once`);
+    const pricingSections = source.match(/<CoursePricingOverview\b[^>]*\/>/g) ?? [];
+    if (pricingSections.length !== 1 || /\bcompact\b/.test(pricingSections[0]) !== (viewport === "Mobile")) {
+      throw new Error(`${courseName}${viewport} must render the course pricing overview once`);
     }
   }
 }

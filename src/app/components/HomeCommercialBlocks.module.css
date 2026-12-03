@@ -1,8 +1,8 @@
-.coursesLink, .tariffsLink, .price, .application {
+.tariffsLink, .price, .application {
   font-family: var(--font-manrope), Manrope, Arial, sans-serif;
 }
 
-.coursesLink, .tariffsLink {
+.tariffsLink {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -11,20 +11,7 @@
   white-space: nowrap;
 }
 
-.coursesLink {
-  height: 88px;
-  padding: 0 25px;
-  border: 3px solid rgb(0 0 0 / 60%);
-  color: #000;
-  background: #ece4ff;
-  font-size: 32px;
-  line-height: 35px;
-  font-weight: 500;
-}
-
-.coursesLink:hover { background: #fff; }
-.mobileCoursesLink { width: 100%; height: 56px; font-size: 20px; line-height: 24px; }
-.coursesLink:focus-visible, .tariffsLink:focus-visible { outline: 3px solid #464a6a; outline-offset: 3px; }
+.tariffsLink:focus-visible { outline: 3px solid #464a6a; outline-offset: 3px; }
 
 .price {
   width: 1280px;
@@ -49,7 +36,8 @@
 .tariffsLink:hover { background: #8668df; }
 .terms { display: grid; gap: 16px; align-content: center; margin: 0; padding: 0; list-style: none; }
 .terms li { display: flex; align-items: center; gap: 16px; }
-.terms li span { flex: 0 0 auto; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; background: #9c78ff; font-size: 20px; font-weight: 700; }
+.termCheck { flex: 0 0 auto; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; background: #9c78ff; font-size: 20px; font-weight: 700; }
+.taxAmount { display: block; }
 
 .mobilePrice { width: 350px; display: flex; flex-direction: column; gap: 16px; margin-top: 0; padding: 24px; border-radius: 32px; font-size: 16px; line-height: 20px; }
 .mobilePrice .priceDetails { display: contents; }
@@ -58,7 +46,7 @@
 .mobilePrice .tariffsLink:hover { background: #393c58; }
 .mobilePrice .terms { gap: 10px; }
 .mobilePrice .terms li { gap: 12px; }
-.mobilePrice .terms li span { width: 24px; height: 24px; font-size: 14px; }
+.mobilePrice .termCheck { width: 24px; height: 24px; font-size: 14px; }
 
 .application {
   display: flex;

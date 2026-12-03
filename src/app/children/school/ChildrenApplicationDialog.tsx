@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { LeadSheetControls, leadSheetClassName } from "../../components/LeadSheetControls";
 import LeadForm from "./LeadForm";
 import styles from "./school.module.css";
 
@@ -28,7 +27,7 @@ export default function ChildrenApplicationDialog({
         <Dialog.Overlay className={`${styles.overlay} ${styles.applicationOverlay}`} />
         <Dialog.Content
           ref={dialog}
-          className={`${styles.modal} ${leadSheetClassName}`}
+          className={styles.modal}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             dialog.current?.focus({ preventScroll: true });
@@ -39,12 +38,9 @@ export default function ChildrenApplicationDialog({
           }}
         >
           <Dialog.Close className={styles.close} aria-label="Закрыть окно">×</Dialog.Close>
-          <LeadSheetControls open={open} onClose={onClose} />
-          <div className={styles.applicationModalBody}>
-            <Dialog.Title>{title}</Dialog.Title>
-            <Dialog.Description className={styles.applicationModalDescription}>{description}</Dialog.Description>
-            <LeadForm key={title} context={title} course={course} formId={formId} presentation="modal" />
-          </div>
+          <Dialog.Title>{title}</Dialog.Title>
+          <Dialog.Description className={styles.applicationModalDescription}>{description}</Dialog.Description>
+          <LeadForm key={title} context={title} course={course} formId={formId} presentation="modal" />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

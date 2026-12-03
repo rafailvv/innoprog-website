@@ -1,11 +1,11 @@
 .banner {
   position: relative;
   isolation: isolate;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   width: 100%;
   min-height: 300px;
-  padding: 32px;
   overflow: hidden;
   border-radius: 40px;
   background: #9c78ff;
@@ -29,16 +29,16 @@
 }
 
 .banner :global(.site-desktop-direction-hover) {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  align-self: stretch;
   padding: 24px 32px;
   gap: 16px;
 }
 
 .banner :global(.site-desktop-direction-hover__bottom) {
   gap: 20px;
-}
-
-.banner :global(.site-desktop-direction-hover__description) {
-  max-width: 980px;
 }
 
 .banner :global(.site-desktop-direction-hover__button) {
@@ -51,8 +51,10 @@
 
 .copy {
   display: grid;
+  grid-area: 1 / 1;
   gap: 16px;
   max-width: 50%;
+  padding: 32px 0 32px 32px;
 }
 
 .copy h3 {
@@ -108,6 +110,7 @@
   .copy {
     gap: 12px;
     max-width: none;
+    padding: 0;
   }
 
   .copy h3 {

@@ -1,27 +1,34 @@
 import { MynauiTelegram, TablerPhoneCall } from "../../imports/shared/ContactIcons";
+import { COURSE_INTERNSHIP_LABEL, coursePlanPrice, courseTaxBenefitAmount, formatRubles, lowestInstallmentCourse } from "../../imports/shared/standardCoursePricing";
 import styles from "./HomeCommercialBlocks.module.css";
 
 export function HomeCoursesLink({ compact = false }: { compact?: boolean }) {
-  return <a className={`${styles.coursesLink}${compact ? ` ${styles.mobileCoursesLink}` : ""}`} href="#courses">выбрать курс</a>;
+  return <a className={`site-home-courses-link${compact ? " site-home-courses-link--mobile" : ""}`} href="#courses">выбрать курс</a>;
 }
 
 const priceTerms = [
-  "Без кредитов и рассрочек",
-  "Можно вернуть до 13% налоговым вычетом",
-  "Отказаться можно в любой момент",
+  { key: "payment", text: "Помесячная оплата, можно БЕЗ\u00a0РАССРОЧКИ" },
+  {
+    key: "tax",
+    text: <>Поможем оформить налоговый вычет до <span className={styles.taxAmount}>{courseTaxBenefitAmount()}</span></>,
+  },
+  { key: "internship", text: COURSE_INTERNSHIP_LABEL },
+  { key: "cancellation", text: "Отказаться можно в любой момент" },
 ];
 
 export function HomePricePanel({ compact = false }: { compact?: boolean }) {
+  const minimumPayment = coursePlanPrice(lowestInstallmentCourse("junior"), "junior").installment;
+
   return (
     <section className={`${styles.price}${compact ? ` ${styles.mobilePrice}` : ""}`} aria-label="Стоимость обучения">
       <div className={styles.priceDetails}>
-        <h3>7 990 рублей в месяц</h3>
-        <p>Тариф «Базовый»: 4 индивидуальных занятия в месяц и 10 проектов в портфолио</p>
-        <a className={styles.tariffsLink} data-main-nav="tariffs" href="/tariffs">сравнить тарифы</a>
+        <h3>от {formatRubles(minimumPayment)} в месяц</h3>
+        <p>Тариф Junior: индивидуальные занятия с опытным наставником, персональный подход к обучению и работа над реальными проектами</p>
+        <a className={styles.tariffsLink} data-main-nav="tariffs" href="/tariffs">доступные выгоды</a>
       </div>
       <ul className={styles.terms}>
-        {priceTerms.map((term) => (
-          <li key={term}><span aria-hidden="true">✓</span>{term}</li>
+        {priceTerms.map(({ key, text }) => (
+          <li key={key}><span className={styles.termCheck} aria-hidden="true">✓</span><span>{text}</span></li>
         ))}
       </ul>
     </section>

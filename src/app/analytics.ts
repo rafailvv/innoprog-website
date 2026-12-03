@@ -17,6 +17,10 @@ function reachGoal(goal: Goal, formId?: string, pagePath = window.location.pathn
   } catch { /* Analytics must not interrupt navigation or successful applications. */ }
 }
 
+export function trackInlineApplicationSuccess(formId: string) {
+  reachGoal("application_success", formId);
+}
+
 export function rememberApplicationSuccess(formId: string) {
   const pagePath = window.location.pathname;
   try {
