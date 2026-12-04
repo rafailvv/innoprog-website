@@ -5,10 +5,12 @@ export type ApplicationSuccessType = "trial" | "consultation" | "enrollment" | "
 
 export function applicationSuccessHref(type: ApplicationSuccessType, coursePath?: string, entry?: LeadEntry) {
   const direction = coursePath && courseDirectionForPath(coursePath);
-  const path = direction
-    ? courseThanksPath(direction, entry === "doubts" ? undefined : entry)
-    : coursePath === "/" && entry === "doubts" ? "/thanks/home/doubts" : "/application/success";
-  return `${path}?type=${type}`;
+  if (direction) {
+    return `${courseThanksPath(direction, entry === "doubts" ? undefined : entry)}?type=${type}`;
+  }
+  if (coursePath === "/" && entry === "doubts") return `/thanks/home/doubts?type=${type}`;
+  if (coursePath && /^\/children(?:\/|$)/.test(coursePath)) return `/thanks/children?type=${type}`;
+  return `/application/success?type=${type}`;
 }
 
 export function applicationOffer(type: ApplicationSuccessType) {

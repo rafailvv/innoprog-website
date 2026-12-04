@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ApplicationSuccess, applicationSuccessMetadata, type ApplicationSuccessSearchParams } from "../../../application/success/ApplicationSuccess";
-import { courseDirectionForThanks } from "../../../courseApplications";
+import { childrenCoursePathForDirection, courseDirectionForThanks } from "../../../courseApplications";
 
 export const metadata = applicationSuccessMetadata;
 
@@ -9,8 +9,9 @@ export default async function LeadEntryThanksPage({ params, searchParams }: {
   searchParams: ApplicationSuccessSearchParams;
 }) {
   const { direction, entry } = await params;
-  if (!courseDirectionForThanks(`/thanks/${direction}/${entry}`) && !(direction === "home" && entry === "doubts")) notFound();
+  const courseDirection = courseDirectionForThanks(`/thanks/${direction}/${entry}`);
+  if (!courseDirection && !(direction === "home" && entry === "doubts")) notFound();
 
   const { type } = await searchParams;
-  return <ApplicationSuccess type={type} />;
+  return <ApplicationSuccess type={type} returnHref={courseDirection ? childrenCoursePathForDirection(courseDirection) : undefined} />;
 }

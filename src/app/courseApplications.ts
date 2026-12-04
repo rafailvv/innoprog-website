@@ -13,8 +13,7 @@ const adultCourseDirections = {
   "/unreal-engine-course": "unreal-engine",
 } as const;
 
-const courseDirectionsByPath = {
-  ...adultCourseDirections,
+const childrenCourseDirections = {
   [childrenCoursePaths.python]: "children-python",
   [childrenCoursePaths.web]: "children-web-development",
   [childrenCoursePaths.exam]: "informatics-exams",
@@ -25,7 +24,13 @@ const courseDirectionsByPath = {
   [childrenCoursePaths.games]: "game-development",
 } as const;
 
+const courseDirectionsByPath = { ...adultCourseDirections, ...childrenCourseDirections };
+
 export type CourseDirection = typeof courseDirectionsByPath[keyof typeof courseDirectionsByPath];
+
+export function childrenCoursePathForDirection(direction: CourseDirection) {
+  return Object.entries(childrenCourseDirections).find(([, value]) => value === direction)?.[0];
+}
 
 const courseDirections = new Set<string>(Object.values(courseDirectionsByPath));
 

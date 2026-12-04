@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { childrenCoursePaths } from "./children/courses/course-paths";
 import { applicationSuccessHref } from "./applicationSuccess";
-import { courseDirectionForThanks } from "./courseApplications";
+import { childrenCoursePathForDirection, courseDirectionForPath, courseDirectionForThanks } from "./courseApplications";
 import { clearInlineLeadEntry, inlineLeadEntry, leadEntryForTrigger, rememberInlineLeadEntry } from "./leadEntrySelection";
 
 afterEach(clearInlineLeadEntry);
@@ -35,6 +36,17 @@ describe("course lead-entry attribution", () => {
     expect(applicationSuccessHref("trial", course, inlineLeadEntry(course))).toBe("/thanks/children-python/menu-selection?type=trial");
     clearInlineLeadEntry();
     expect(inlineLeadEntry(course)).toBeUndefined();
+  });
+
+  it.each(Object.values(childrenCoursePaths))("returns to the originating course %s", (path) => {
+    const direction = courseDirectionForPath(path)!;
+    expect(childrenCoursePathForDirection(direction)).toBe(path);
+  });
+
+  it("opens the children landing confirmation for shared children forms", () => {
+    expect(applicationSuccessHref("trial", "/children")).toBe("/thanks/children?type=trial");
+    expect(applicationSuccessHref("pricing", "/children")).toBe("/thanks/children?type=pricing");
+    expect(childrenCoursePathForDirection("python")).toBeUndefined();
   });
 
   it("keeps base links and rejects an entry made for another audience", () => {

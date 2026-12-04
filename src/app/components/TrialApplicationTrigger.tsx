@@ -10,6 +10,10 @@ const ChildrenApplicationDialog = dynamic(() => import("../children/school/Child
 
 export function TrialApplicationTrigger() {
   const pathname = usePathname();
+  return <TrialApplicationForPage key={pathname} pathname={pathname} />;
+}
+
+function TrialApplicationForPage({ pathname }: { pathname: string | null }) {
   const [trigger, setTrigger] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -26,9 +30,9 @@ export function TrialApplicationTrigger() {
     return () => document.removeEventListener("click", handleClick, true);
   }, []);
 
-  if (!trigger) return null;
+  if (!pathname || !trigger) return null;
   const close = () => setTrigger(null);
-  if (/^\/children(?:\/|$)/.test(pathname || "")) {
+  if (/^\/children(?:\/|$)/.test(pathname)) {
     return (
       <ChildrenApplicationDialog
         title={trigger.dataset.applicationPurpose === "course-selection" ? "Подобрать курс для ребёнка" : "Запись на бесплатное занятие"}

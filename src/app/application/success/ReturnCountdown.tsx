@@ -6,7 +6,7 @@ import styles from "./success.module.css";
 
 const RETURN_DELAY_MS = 60_000;
 
-export function ReturnCountdown() {
+export function ReturnCountdown({ href }: { href: string }) {
   const clock = useRef<HTMLDivElement>(null);
   const [seconds, setSeconds] = useState(60);
 
@@ -40,14 +40,14 @@ export function ReturnCountdown() {
     };
 
     frame = window.requestAnimationFrame(tick);
-    const redirect = window.setTimeout(() => window.location.replace("/"), RETURN_DELAY_MS);
+    const redirect = window.setTimeout(() => window.location.replace(href), RETURN_DELAY_MS);
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(redirect);
       face.style.removeProperty("--application-countdown-elapsed");
     };
-  }, []);
+  }, [href]);
 
   const time = seconds === 60 ? "01:00" : `00:${String(seconds).padStart(2, "0")}`;
 

@@ -25,7 +25,7 @@ const descriptions = {
 
 export type ApplicationSuccessSearchParams = Promise<{ type?: string | string[] }>;
 
-export function ApplicationSuccess({ type }: { type?: string | string[] }) {
+export function ApplicationSuccess({ type, returnHref = "/" }: { type?: string | string[]; returnHref?: string }) {
   const applicationType = typeof type === "string" && Object.hasOwn(descriptions, type)
     ? type as keyof typeof descriptions
     : "trial";
@@ -52,9 +52,12 @@ export function ApplicationSuccess({ type }: { type?: string | string[] }) {
                 </div>
               </div>
             )}
-            <a className={styles.homeLink} href="/">На главную <ArrowUpRight aria-hidden="true" size={16} /></a>
+            <a className={styles.homeLink} href={returnHref}>
+              {returnHref === "/" ? "На главную" : returnHref === "/children" ? "К детским курсам" : "На страницу курса"}
+              <ArrowUpRight aria-hidden="true" size={16} />
+            </a>
           </div>
-          <ReturnCountdown />
+          <ReturnCountdown href={returnHref} />
         </section>
       </main>
     </div>
