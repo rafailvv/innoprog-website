@@ -9,6 +9,7 @@ const widget = vi.hoisted(() => ({ props: null as null | {
   onNetworkError: () => void;
   onJavascriptError: () => void;
   onChallengeHidden: () => void;
+  onChallengeVisible: () => void;
 } }));
 vi.mock("@yandex/smart-captcha", () => ({
   InvisibleSmartCaptcha: (props: NonNullable<typeof widget.props>) => {
@@ -46,6 +47,18 @@ describe("on-demand mandatory CAPTCHA", () => {
     act(() => widget.props!.onSuccess("verified-token"));
     await expect(token).resolves.toBe("verified-token");
     expect(widget.props?.visible).toBe(false);
+  });
+  it("signals when the external challenge opens and closes", async () => {
+    const onChallengeVisibilityChange = vi.fn();
+    const ref = createRef<YandexSmartCaptchaHandle>();
+    render(<YandexSmartCaptcha ref={ref} onChallengeVisibilityChange={onChallengeVisibilityChange} />);
+    const rejected = expect(request(ref)).rejects.toThrow("captcha-closed");
+    expect(onChallengeVisibilityChange).not.toHaveBeenCalled();
+    act(() => widget.props!.onChallengeVisible());
+    expect(onChallengeVisibilityChange).toHaveBeenLastCalledWith(true);
+    act(() => widget.props!.onChallengeHidden());
+    await rejected;
+    expect(onChallengeVisibilityChange).toHaveBeenLastCalledWith(false);
   });
   it("rejects a simultaneous request without replacing the pending one", async () => {
     const { ref } = setup();

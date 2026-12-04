@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { leadEntryForTrigger } from "../../leadEntrySelection";
 import LeadForm from "./LeadForm";
@@ -21,13 +21,36 @@ export default function ChildrenApplicationDialog({
   course?: string;
 }) {
   const dialog = useRef<HTMLDivElement>(null);
+  const [challengeVisible, setChallengeVisible] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [open]);
+
+  function handleChallengeVisibility(visible: boolean) {
+    setChallengeVisible(visible);
+    if (!visible && !dialog.current?.contains(document.activeElement)) {
+      dialog.current?.focus({ preventScroll: true });
+    }
+  }
+
+  // SmartCaptcha opens its challenge in an iframe outside the form dialog.
   return (
-    <Dialog.Root open={open} onOpenChange={(nextOpen) => { if (!nextOpen) onClose(); }}>
+    <Dialog.Root modal={false} open={open} onOpenChange={(nextOpen) => { if (!nextOpen) onClose(); }}>
       <Dialog.Portal>
-        <Dialog.Overlay className={`${styles.overlay} ${styles.applicationOverlay}`} />
+        <div aria-hidden="true" data-state={open ? "open" : "closed"} className={`${styles.overlay} ${styles.applicationOverlay}`} />
         <Dialog.Content
           data-course-application-dialog
+          aria-modal={challengeVisible ? undefined : true}
+          onFocusOutside={(event) => {
+            event.preventDefault();
+            if (!challengeVisible) dialog.current?.focus({ preventScroll: true });
+          }}
+          onInteractOutside={(event) => { if (challengeVisible) event.preventDefault(); }}
+          onEscapeKeyDown={(event) => { if (challengeVisible) event.preventDefault(); }}
           ref={dialog}
           className={styles.modal}
           onOpenAutoFocus={(event) => {
@@ -42,7 +65,7 @@ export default function ChildrenApplicationDialog({
           <Dialog.Close className={styles.close} aria-label="Закрыть окно">×</Dialog.Close>
           <Dialog.Title>{title}</Dialog.Title>
           <Dialog.Description className={styles.applicationModalDescription}>{description}</Dialog.Description>
-          <LeadForm key={title} context={title} course={course} formId={formId} presentation="modal" entry={leadEntryForTrigger(trigger)} />
+          <LeadForm key={title} context={title} course={course} formId={formId} presentation="modal" entry={leadEntryForTrigger(trigger)} onChallengeVisibilityChange={handleChallengeVisibility} />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

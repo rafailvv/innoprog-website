@@ -22,7 +22,14 @@ import { childrenCourseNavigation } from "../courses/course-paths";
 import styles from "./school.module.css";
 import formStyles from "./form.module.css";
 
-export default function LeadForm({ course, formId, context, presentation = "inline", entry }: { course?: string; formId?: string; context?: string; presentation?: "inline" | "modal"; entry?: CourseLeadEntry }) {
+export default function LeadForm({ course, formId, context, presentation = "inline", entry, onChallengeVisibilityChange }: {
+  course?: string;
+  formId?: string;
+  context?: string;
+  presentation?: "inline" | "modal";
+  entry?: CourseLeadEntry;
+  onChallengeVisibilityChange?: (visible: boolean) => void;
+}) {
   const isInline = presentation === "inline";
   const router = useRouter();
   const id = useId();
@@ -116,7 +123,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
   }
   return (
     <form data-child-course-form={isInline ? "" : undefined} className={formStyles.form} onSubmit={submit} aria-busy={pending} aria-label={context || "Заявка на бесплатное занятие"}>
-      <YandexSmartCaptcha ref={captcha} />
+      <YandexSmartCaptcha ref={captcha} onChallengeVisibilityChange={onChallengeVisibilityChange} />
       <div className={formStyles.fields}>
         <label className={formStyles.field}>
           <span>Ваше имя <span aria-hidden="true">*</span></span>

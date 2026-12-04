@@ -18,8 +18,8 @@ type PendingChallenge = {
   timeoutId: ReturnType<typeof setTimeout>;
 };
 
-export const YandexSmartCaptcha = forwardRef<YandexSmartCaptchaHandle>(
-  function YandexSmartCaptcha(_props, ref) {
+export const YandexSmartCaptcha = forwardRef<YandexSmartCaptchaHandle, { onChallengeVisibilityChange?: (visible: boolean) => void }>(
+  function YandexSmartCaptcha({ onChallengeVisibilityChange }, ref) {
     const [mounted, setMounted] = useState(false);
     const [visible, setVisible] = useState(false);
     const [requested, setRequested] = useState(false);
@@ -45,6 +45,7 @@ export const YandexSmartCaptcha = forwardRef<YandexSmartCaptchaHandle>(
       clearTimeout(pending.timeoutId);
       pendingRef.current = null;
       setVisible(false);
+      onChallengeVisibilityChange?.(false);
 
       if (token) {
         pending.resolve(token);
@@ -90,6 +91,7 @@ export const YandexSmartCaptcha = forwardRef<YandexSmartCaptchaHandle>(
         host="smartcaptcha.yandexcloud.net"
         hideShield
         language="ru"
+        onChallengeVisible={() => onChallengeVisibilityChange?.(true)}
         onChallengeHidden={() => finish(undefined, new Error("captcha-closed"))}
         onJavascriptError={() => {
           scriptFailedRef.current = true;
