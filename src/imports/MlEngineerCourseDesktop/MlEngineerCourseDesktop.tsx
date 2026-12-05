@@ -1,5 +1,5 @@
 import professionalPrograms from "../shared/professionalPrograms.json";
-import { courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
+import { adultCoursePrices, courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { ML_ENGINEER_DIRECTION } from "../../app/courseNavigation";
 import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiLearningShowcase";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
@@ -50,9 +50,11 @@ import imgBenefitCard1Figma from "../MainScreenDesktop/benefit-card1-figma.png";
 import { getCourseFaqItems } from "../courseDirectionFaqData";
 import { CourseFaqAnswer } from "../shared/CourseFaqAnswer";
 import { mlEngineerCourseProgramModules, type CourseProgramModule } from "../courseProgramData";
+import { coursePlatformCounts } from "../coursePlatformCounts";
 import { CourseProgramTagIcon } from "../courseProgramIcons";
 import { mlEngineerProjectVisualImages } from "../mlEngineerProjectVisualImages";
 
+const platformCounts = coursePlatformCounts.mlEngineer;
 const courseFaqItems = getCourseFaqItems("mlEngineer");
 
 const projectVisuals = [
@@ -3073,10 +3075,10 @@ function Frame253() {
 function Frame192() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start justify-center px-[20px] py-[16px] relative shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase">172</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase">{platformCounts.lessons}</p>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[32px]">
-        <p className="leading-[30px] mb-0">интерактивных</p>
-        <p className="leading-[30px]">урока</p>
+        <p className="leading-[30px] mb-0">{platformCounts.lessonUnit}</p>
+        <p className="leading-[30px]">на платформе</p>
       </div>
     </div>
   );
@@ -3085,9 +3087,9 @@ function Frame192() {
 function Frame196() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start justify-center px-[20px] py-[16px] relative shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase">Практика</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase">{platformCounts.taskMinimum}</p>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[32px]">
-        <p className="leading-[30px] mb-0">задания</p>
+        <p className="leading-[30px] mb-0">заданий</p>
         <p className="leading-[30px]">на платформе</p>
       </div>
     </div>
@@ -3131,8 +3133,9 @@ function Frame198() {
 function Frame199() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start justify-center px-[20px] py-[16px] relative shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase">{minimumCourseDuration("mlEngineer")}</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase"><span className="text-[0.7em] font-normal normal-case">от</span>{" "}{adultCoursePrices.mlEngineer.junior.months}</p>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[32px]">
+        <p className="leading-[30px] mb-0">месяцев</p>
         <p className="leading-[30px]">обучения</p>
       </div>
     </div>
@@ -3142,7 +3145,7 @@ function Frame199() {
 function Frame200() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start justify-center px-[20px] py-[16px] relative shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase">от {professionalPrograms.mlEngineer.junior.hours}</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[40px] relative shrink-0 text-[40px] uppercase"><span className="text-[0.7em] font-normal normal-case">от</span>{" "}{professionalPrograms.mlEngineer.junior.hours}</p>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[32px]">
         <p className="leading-[30px] mb-0 whitespace-pre">{`академических `}</p>
         <p className="leading-[30px] whitespace-pre">часов</p>

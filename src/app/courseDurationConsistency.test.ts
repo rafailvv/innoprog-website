@@ -69,7 +69,7 @@ describe("public course duration facts", () => {
         "utf8",
       );
 
-      expect(source).toContain(`>от {professionalPrograms.${courseKey}.junior.hours}</p>`);
+      expect(source).toContain(`>от</span>{" "}{professionalPrograms.${courseKey}.junior.hours}</p>`);
       expect(source).not.toContain(">560</p>");
       expect(source).not.toContain(">28</p>");
     }

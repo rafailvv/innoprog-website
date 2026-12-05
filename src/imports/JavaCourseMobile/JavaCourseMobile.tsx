@@ -1,5 +1,5 @@
 import professionalPrograms from "../shared/professionalPrograms.json";
-import { courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
+import { adultCoursePrices, courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { CourseAssistant, AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
@@ -38,10 +38,12 @@ import { imgGroup } from "./svg-htygp";
 import { getCourseFaqItems } from "../courseDirectionFaqData";
 import { CourseFaqAnswer } from "../shared/CourseFaqAnswer";
 import { javaCourseProgramModules, type CourseProgramModule } from "../courseProgramData";
+import { coursePlatformCounts } from "../coursePlatformCounts";
 import { CourseProgramTagIcon } from "../courseProgramIcons";
 import { javaProjectVisualImages } from "../javaProjectVisualImages";
 import { MainScreenMobileTeachersSection } from "../shared/MobileTeachersSection";
 
+const platformCounts = coursePlatformCounts.java;
 const courseFaqItems = getCourseFaqItems("java");
 
 const mobileProjectVisuals = [
@@ -3029,10 +3031,10 @@ function Frame48() {
 function Frame164() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">172</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">{platformCounts.lessons}</p>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[12px] tracking-[0.36px]">
-        <p className="leading-[16px] mb-0">интерактивных</p>
-        <p className="leading-[16px]">урока</p>
+        <p className="leading-[16px] mb-0">{platformCounts.lessonUnit}</p>
+        <p className="leading-[16px]">на платформе</p>
       </div>
     </div>
   );
@@ -3041,8 +3043,8 @@ function Frame164() {
 function Frame165() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">Практика</p>
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">задания на платформе</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">{platformCounts.taskMinimum}</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">заданий на платформе</p>
     </div>
   );
 }
@@ -3071,8 +3073,8 @@ function Frame166() {
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0 w-full">
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">15</p>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[12px] tracking-[0.36px]">
-        <p className="leading-[16px] mb-0">примерных тем</p>
-        <p className="leading-[16px]">проектов</p>
+        <p className="leading-[16px] mb-0">проектных работ</p>
+        <p className="leading-[16px]">на выбор</p>
       </div>
     </div>
   );
@@ -3081,8 +3083,8 @@ function Frame166() {
 function Frame162() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">{minimumCourseDuration("java")}</p>
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">обучения</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase"><span className="text-[0.7em] font-normal normal-case">от</span>{" "}{adultCoursePrices.java.junior.months}</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">месяцев<br />обучения</p>
     </div>
   );
 }
@@ -3090,7 +3092,7 @@ function Frame162() {
 function Frame163() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">от {professionalPrograms.java.junior.hours}</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase"><span className="text-[0.7em] font-normal normal-case">от</span>{" "}{professionalPrograms.java.junior.hours}</p>
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">академических часов</p>
     </div>
   );

@@ -1,5 +1,5 @@
 import professionalPrograms from "../shared/professionalPrograms.json";
-import { courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
+import { adultCoursePrices, courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { DATA_ANALYST_DIRECTION } from "../../app/courseNavigation";
 import { CourseAssistant, AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
@@ -40,10 +40,12 @@ import { imgGroup } from "./svg-htygp";
 import { getCourseFaqItems } from "../courseDirectionFaqData";
 import { CourseFaqAnswer } from "../shared/CourseFaqAnswer";
 import { dataAnalystCourseProgramModules, type CourseProgramModule } from "../courseProgramData";
+import { coursePlatformCounts } from "../coursePlatformCounts";
 import { CourseProgramTagIcon } from "../courseProgramIcons";
 import { dataAnalystProjectVisualImages } from "../dataAnalystProjectVisualImages";
 import { MainScreenMobileTeachersSection } from "../shared/MobileTeachersSection";
 
+const platformCounts = coursePlatformCounts.dataAnalyst;
 const courseFaqItems = getCourseFaqItems("dataAnalyst");
 
 const dataAnalystProgramPdfHref = "/files/sveden/education/professional/Data-%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%20%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F.pdf?v=326ef5718c508ba3";
@@ -3022,10 +3024,10 @@ function Frame48() {
 function Frame164() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">172</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">{platformCounts.lessons}</p>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[12px] tracking-[0.36px]">
-        <p className="leading-[16px] mb-0">интерактивных</p>
-        <p className="leading-[16px]">урока</p>
+        <p className="leading-[16px] mb-0">{platformCounts.lessonUnit}</p>
+        <p className="leading-[16px]">на платформе</p>
       </div>
     </div>
   );
@@ -3034,8 +3036,8 @@ function Frame164() {
 function Frame165() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">Практика</p>
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">задания на платформе</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">{platformCounts.taskMinimum}</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">заданий на платформе</p>
     </div>
   );
 }
@@ -3064,8 +3066,8 @@ function Frame166() {
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0 w-full">
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">15</p>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[12px] tracking-[0.36px]">
-        <p className="leading-[16px] mb-0">примерных тем</p>
-        <p className="leading-[16px]">проектов</p>
+        <p className="leading-[16px] mb-0">проектных работ</p>
+        <p className="leading-[16px]">на выбор</p>
       </div>
     </div>
   );
@@ -3074,8 +3076,8 @@ function Frame166() {
 function Frame162() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">{minimumCourseDuration("dataAnalyst")}</p>
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">обучения</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase"><span className="text-[0.7em] font-normal normal-case">от</span>{" "}{adultCoursePrices.dataAnalyst.junior.months}</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">месяцев<br />обучения</p>
     </div>
   );
 }
@@ -3083,7 +3085,7 @@ function Frame162() {
 function Frame163() {
   return (
     <div className="content-stretch flex flex-col gap-[8px] items-start justify-center relative rounded-[40px] shrink-0">
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase">от {professionalPrograms.dataAnalyst.junior.hours}</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Bold',sans-serif] font-bold leading-[20px] relative shrink-0 text-[20px] uppercase"><span className="text-[0.7em] font-normal normal-case">от</span>{" "}{professionalPrograms.dataAnalyst.junior.hours}</p>
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[0.36px]">академических часов</p>
     </div>
   );
