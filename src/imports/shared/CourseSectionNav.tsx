@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type MouseEventHandler } from "react";
 import { usePathname } from "next/navigation";
-import { childrenCourseNavigation } from "../../app/children/courses/course-paths";
+import { childrenCourseLinks } from "../../app/children/courses/course-paths";
 import { ADULT_COURSE_LINKS } from "../../app/courseNavigation";
 
 export type CourseAudience = "adult" | "children";
@@ -88,7 +88,7 @@ export function CourseSectionNav({ audience }: { audience: CourseAudience }) {
 
 function CourseMenuLinks({ audience, open = true, onClick }: { audience: CourseAudience; open?: boolean; onClick?: MouseEventHandler<HTMLAnchorElement> }) {
   const path = usePathname();
-  const links = audience === "children" ? childrenCourseNavigation : ADULT_COURSE_LINKS;
+  const links = audience === "children" ? childrenCourseLinks : ADULT_COURSE_LINKS;
 
   return links.map(({ label, href }) => (
     <a key={href} href={href} aria-current={path === href ? "page" : undefined} tabIndex={open ? undefined : -1} onClick={onClick}>

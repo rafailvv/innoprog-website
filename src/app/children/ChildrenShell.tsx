@@ -2,7 +2,7 @@
 
 import { getLandingScale } from "../landingScale";
 import ChildrenMobileMenu from "./ChildrenMobileMenu";
-import { childrenCourseNavigation } from "./courses/course-paths";
+import { childrenCourseLinks } from "./courses/course-paths";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { SiteHeader } from "../components/ResponsiveSiteHeader";
 import { ResponsiveSiteFooter } from "../components/ResponsiveSiteFooter";
@@ -52,7 +52,7 @@ export default function ChildrenShell({
           courseAudience={courseNavigation ? "children" : undefined}
           childrenActive
           childrenHref="/children"
-          childrenLinks={childrenCourseNavigation}
+          childrenLinks={childrenCourseLinks}
           applicationHref={applicationHref}
           renderBoth
           isMobile={isMobile}

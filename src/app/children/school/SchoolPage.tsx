@@ -5,7 +5,7 @@ import ChildrenMobileMenu from "../ChildrenMobileMenu";
 import ChildrenFaq from "../ChildrenFaq";
 import ChildrenTrialIntro from "../ChildrenTrialIntro";
 import { childrenLessonPrice } from "../lesson-price";
-import { childrenCourseNavigation, childrenCoursePaths } from "../courses/course-paths";
+import { childrenCourseLinks, childrenCoursePaths } from "../courses/course-paths";
 
 import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import Link from "next/link";
@@ -58,14 +58,25 @@ const courses = [
     ],
   },
   {
-    id: "exam",
-    titleLines: ["информатика", "ОГЭ/ЕГЭ"],
-    age: "9–17 лет",
+    id: "oge",
+    titleLines: ["информатика", "ОГЭ"],
+    age: "14–16 лет",
     level: "beginner",
     bullets: [
-      "Разберём темы, на которых теряются баллы",
-      "Закроем пробелы и подтянем слабые знания",
-      "Выведем результат на нужный балл",
+      "Разберём задания обеих частей ОГЭ",
+      "Потренируемся работать с таблицами и писать код",
+      "Решим пробные варианты на время",
+    ],
+  },
+  {
+    id: "ege",
+    titleLines: ["информатика", "ЕГЭ"],
+    age: "15–17 лет",
+    level: "beginner",
+    bullets: [
+      "Проверим знания и составим план подготовки",
+      "Разберём сложные задания по алгоритмам",
+      "Решим полный вариант ЕГЭ на время",
     ],
   },
   {
@@ -219,7 +230,7 @@ export default function SchoolPage() {
         <SiteHeader
           childrenActive
           childrenHref="/children"
-          childrenLinks={childrenCourseNavigation}
+          childrenLinks={childrenCourseLinks}
           mobileApplicationHref="/application"
           renderBoth
           isMobile={isMobile}
@@ -333,7 +344,7 @@ export default function SchoolPage() {
             </header>
             <div className={styles.courseGrid}>
               {courses.map(({ id, titleLines, age, level, bullets }) => (
-                <article className={styles.course} key={id} id={id}>
+                <article className={styles.course} key={id} id={id === "oge" ? "exam" : id}>
                   <div className={styles.courseContent}>
                     <div className={styles.courseMeta}>
                       <div className={styles.courseBadges}>
@@ -353,7 +364,7 @@ export default function SchoolPage() {
                       </ul>
                       <NearViewportImage
                         className={styles.courseIcon}
-                        src={`/children/school/catalog-icon-${id}.webp`}
+                        src={`/children/school/catalog-icon-${id === "oge" || id === "ege" ? "exam" : id}.webp`}
                         alt=""
                         width={240}
                         height={360}
@@ -362,28 +373,17 @@ export default function SchoolPage() {
                         fetchPriority="low"
                       />
                     </div>
-                    {id === "exam" ? (
-                      <div className={styles.examDetailLinks}>
-                        <Link className={`${styles.button} ${styles.detailLink}`} href={childrenCoursePaths.oge}>
-                          <span>подробнее ОГЭ</span> <CtaArrow />
-                        </Link>
-                        <Link className={`${styles.button} ${styles.detailLink}`} href={childrenCoursePaths.ege}>
-                          <span>подробнее ЕГЭ</span> <CtaArrow />
-                        </Link>
-                      </div>
-                    ) : (
-                      <Link
-                        className={`${styles.button} ${styles.detailLink}`}
-                        href={childrenCoursePaths[id]}
-                      >
-                        подробнее
-                        <span className={styles.srOnly}>
-                          {" "}
-                          о курсе «{titleLines.join(" ")}»
-                        </span>
-                        <CtaArrow />
-                      </Link>
-                    )}
+                    <Link
+                      className={`${styles.button} ${styles.detailLink}`}
+                      href={childrenCoursePaths[id]}
+                    >
+                      подробнее
+                      <span className={styles.srOnly}>
+                        {" "}
+                        о курсе «{titleLines.join(" ")}»
+                      </span>
+                      <CtaArrow />
+                    </Link>
                   </div>
                 </article>
               ))}

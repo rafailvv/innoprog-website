@@ -5,6 +5,19 @@
   box-sizing: border-box;
 }
 
+:root {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* WebKit can mark focus restored by a pointer-opened dialog as keyboard focus. */
+html[data-pointer-focus] :focus {
+  outline: none !important;
+}
+
+:where(dialog, [role="dialog"][tabindex="-1"]):focus {
+  outline: none;
+}
+
 /* Preserve the case entered by visitors in application fields. */
 input[type="text"],
 input[type="email"],
@@ -1647,13 +1660,6 @@ body:has(> .site-shell--course-tariffs-route) {
 .site-course-program-section > :not(.site-course-program-star-wrap) {
   position: relative;
   z-index: 1;
-}
-
-[data-name="кнопки пд"],
-button,
-[class*="cursor-pointer"],
-p {
-  -webkit-tap-highlight-color: transparent;
 }
 
 [data-name="кнопки пд"],
@@ -3604,11 +3610,10 @@ button[data-name="кнопки пд"] {
 .site-course-structure__sticky-balance-art {
   contain: layout paint style;
   pointer-events: none;
-  transform: translateZ(0);
-  backface-visibility: hidden;
 }
 
-.site-course-program-star,
+.site-course-reviews-bg,
+.site-course-structure__sticky-balance-art,
 .site-course-reviews-bg img,
 .site-course-structure__sticky-balance-art img {
   transform: translateZ(0);

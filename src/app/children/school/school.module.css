@@ -428,26 +428,6 @@
   font-weight: 700;
   text-decoration: none;
 }
-.examDetailLinks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-self: stretch;
-  gap: clamp(6px, 2cqi, 12px);
-  margin-top: auto;
-}
-.examDetailLinks .detailLink {
-  margin-top: 0;
-  text-align: left;
-  white-space: nowrap;
-}
-@container (width < 480px) {
-  .examDetailLinks .detailLink {
-    --hero-cta-arrow-size: clamp(16px, 6cqi, 36px);
-    gap: 3px;
-    padding-inline: clamp(5px, 2cqi, 18px);
-    font-size: clamp(12px, 4cqi, 19px);
-  }
-}
 .courseAdvice {
   grid-column: 1 / -1;
   display: grid;

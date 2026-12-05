@@ -11,7 +11,7 @@ import ProgramAccordion from "../ProgramAccordion";
 import ChildrenCourseHero from "../ChildrenCourseHero";
 import CoursePracticeCarousel from "../CoursePracticeCarousel";
 import CourseArrow from "../CourseArrow";
-import { childrenCoursePaths, childrenExamSlugs } from "../course-paths";
+import { childrenCourseLinks, childrenCoursePaths, childrenExamSlugs } from "../course-paths";
 import { getChildrenCourseFaq, type ChildrenCourseFaq } from "../course-faq";
 import ChildrenShell from "../../ChildrenShell";
 import ChildrenFaq from "../../ChildrenFaq";
@@ -408,14 +408,14 @@ export default async function Page({ params }: Props) {
             </div>
           </section>
         )}
-        <section className={`${school.container} ${styles.related}`}>
-          <h2 className={styles.sectionTitle}>Другие направления</h2>
+        <section className={`${school.container} ${styles.related}`} aria-labelledby="related-directions">
+          <h2 className={styles.sectionTitle} id="related-directions">Другие направления</h2>
           <div>
-            {childrenCourses
-              .filter((c) => c.slug !== slug && !c.exam)
-              .map((c) => (
-                <Link prefetch={false} className={`${school.button} ${styles.cta}`} href={childrenCoursePath(c.slug)} key={c.slug}>
-                  {c.title} <CourseArrow />
+            {childrenCourseLinks
+              .filter(({ href }) => href !== childrenCoursePath(slug))
+              .map(({ href, label }) => (
+                <Link prefetch={false} className={`${school.button} ${styles.cta}`} href={href} key={href}>
+                  {label} <CourseArrow />
                 </Link>
               ))}
           </div>

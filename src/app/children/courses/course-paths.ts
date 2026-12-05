@@ -24,17 +24,9 @@ export const childrenCourseTitles = {
 export const childrenCourseLinks = [
   { label: "Программирование на Python", href: childrenCoursePaths.python },
   { label: "Создание сайтов с нуля", href: childrenCoursePaths.web },
-  { label: "Информатика ОГЭ/ЕГЭ", href: childrenCoursePaths.exam },
+  { label: "Информатика ОГЭ", href: childrenCoursePaths.oge },
+  { label: "Информатика ЕГЭ", href: childrenCoursePaths.ege },
   { label: "Олимпиадное программирование", href: childrenCoursePaths.olympiad },
   { label: childrenCourseTitles.ai, href: childrenCoursePaths.ai },
   { label: childrenCourseTitles.games, href: childrenCoursePaths.games },
 ] as const;
-
-export const childrenCourseNavigation = childrenCourseLinks.flatMap<{ label: string; href: string }>((course) =>
-  course.href === childrenCoursePaths.exam
-    ? [
-      { label: "Информатика ОГЭ", href: childrenCoursePaths.oge },
-      { label: "Информатика ЕГЭ", href: childrenCoursePaths.ege },
-    ]
-    : [course],
-);

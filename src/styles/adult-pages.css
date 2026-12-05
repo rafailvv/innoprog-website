@@ -2338,6 +2338,9 @@
   position: relative;
   contain: layout style;
   isolation: isolate;
+}
+
+.site-course-render-section:not(.site-course-program-section) {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
@@ -2357,6 +2360,13 @@
 .site-course-program-section,
 .site-course-structure {
   clip-path: inset(0 calc(-1 * var(--site-band-outset, 0px)));
+}
+
+/* Keep the programme backdrop independent of the rotated decorative layer. */
+.site-course-program-section[data-site-band="navy"] {
+  border-image: none;
+  background-color: #464a6a;
+  box-shadow: 0 0 0 var(--site-band-outset, 0px) #464a6a;
 }
 
 .site-python-course-top-surface__content {

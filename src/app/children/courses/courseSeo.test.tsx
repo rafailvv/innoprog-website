@@ -39,6 +39,15 @@ describe("children course search content", () => {
       expect(heading.textContent).toBe(course.title);
     }
     expect(document.querySelector('a[href="#application"]')).not.toBeNull();
+    const related = document.querySelector('section[aria-labelledby="related-directions"]')!;
+    expect(related.querySelector(`a[href="${childrenCoursePaths.exam}"]`)).toBeNull();
+    for (const [slug, href, label] of [
+      [childrenExamSlugs.oge, childrenCoursePaths.oge, "Информатика ОГЭ"],
+      [childrenExamSlugs.ege, childrenCoursePaths.ege, "Информатика ЕГЭ"],
+    ]) {
+      const button = related.querySelector(`a[href="${href}"]`);
+      expect(button?.textContent?.trim() ?? null).toBe(course.slug === slug ? null : label);
+    }
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: course.slug }) });
     expect(metadata.alternates?.canonical).toContain(childrenCoursePath(course.slug));
     expect(metadata.title).toBe(course.seoTitle);

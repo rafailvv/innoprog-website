@@ -96,6 +96,14 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+const focusModalityBootstrap = `
+(() => {
+  const root = document.documentElement;
+  document.addEventListener("pointerdown", () => root.setAttribute("data-pointer-focus", ""), { capture: true, passive: true });
+  document.addEventListener("keydown", () => root.removeAttribute("data-pointer-focus"), true);
+})();
+`;
+
 const analyticsBootstrap = `
 (function (w, d) {
   w.ym = w.ym || function () { (w.ym.a = w.ym.a || []).push(arguments); };
@@ -152,6 +160,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript><style>{".site-loader{display:none!important}"}</style></noscript>
         <meta name="yandex-verification" content="ca948d488c7e73d2" />
         <meta name="google-site-verification" content="ASsR_pT14eTWgOIz2S4bbEAO5UhRtcHBqv1F1O2a1AE" />
+        <script dangerouslySetInnerHTML={{ __html: focusModalityBootstrap }} />
         <script dangerouslySetInnerHTML={{ __html: analyticsBootstrap }} />
       </head>
       <body className={manrope.className}>

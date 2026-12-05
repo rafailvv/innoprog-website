@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ADULT_NAV_LINKS, ABOUT_SITE_LINKS } from "../courseNavigation";
-import { childrenCourseNavigation } from "./courses/course-paths";
+import { childrenCourseLinks } from "./courses/course-paths";
 import { CourseSectionLinks, MobileCourseMenu } from "../../imports/shared/CourseSectionNav";
 
 export default function ChildrenMobileMenu({ open, onOpenChange, onApplication, applicationHref = "#application", courseNavigation = false }: {
@@ -24,7 +24,7 @@ export default function ChildrenMobileMenu({ open, onOpenChange, onApplication, 
   }, [open, onOpenChange]);
   const groups = [
     { key: "adults", label: "для взрослых", href: "/", expand: "Показать направления для взрослых", links: ADULT_NAV_LINKS },
-    { key: "children", label: "для детей", href: "/children", expand: "Показать направления для детей", links: childrenCourseNavigation },
+    { key: "children", label: "для детей", href: "/children", expand: "Показать направления для детей", links: childrenCourseLinks },
     { key: "about", label: "о нас", href: "/about", expand: "Показать информацию об ИННОПРОГ", links: ABOUT_SITE_LINKS },
   ];
   const close = () => onOpenChange(false);

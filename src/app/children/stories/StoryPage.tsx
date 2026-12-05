@@ -2,7 +2,7 @@
 
 import { getLandingScale } from "../../landingScale";
 import ChildrenMobileMenu from "../ChildrenMobileMenu";
-import { childrenCourseNavigation } from "../courses/course-paths";
+import { childrenCourseLinks } from "../courses/course-paths";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -40,7 +40,7 @@ export default function StoryPage({ index }: { index: number }) {
         <SiteHeader
           childrenActive
           childrenHref="/children"
-          childrenLinks={childrenCourseNavigation}
+          childrenLinks={childrenCourseLinks}
           applicationHref="/children#tariff"
           renderBoth
           isMobile={isMobile}
