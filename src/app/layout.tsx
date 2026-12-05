@@ -1,5 +1,6 @@
 import { TrialApplicationTrigger } from "./components/TrialApplicationTrigger";
 import { ConversionTracking } from "./components/ConversionTracking";
+import { childrenCourseDirections } from "./courseApplications";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
@@ -114,7 +115,15 @@ const analyticsBootstrap = `
   });
 
   var pixel = w._apxl || (w._apxl = []);
-  pixel.push({ id: 8824496, start: Date.now() });
+  var pixelConfig = { id: 8824496, start: Date.now() };
+  var path = w.location.pathname.split("/");
+  var childrenThanksDirections = ${JSON.stringify(["children", ...Object.values(childrenCourseDirections)])};
+  if (path[1] === "children" || (path[1] === "thanks" && childrenThanksDirections.includes(path[2]))) {
+    w.dataLayer = w.dataLayer || [];
+    pixelConfig.ecom = true;
+    pixelConfig.dataLayerName = "dataLayer";
+  }
+  pixel.push(pixelConfig);
   pixel.q = pixel.q || [];
   pixel.sendEvent = pixel.sendEvent || function (args) {
     pixel.q.push([args, w.location.href, Date.now()]);

@@ -13,7 +13,7 @@ const adultCourseDirections = {
   "/unreal-engine-course": "unreal-engine",
 } as const;
 
-const childrenCourseDirections = {
+export const childrenCourseDirections = {
   [childrenCoursePaths.python]: "children-python",
   [childrenCoursePaths.web]: "children-web-development",
   [childrenCoursePaths.exam]: "informatics-exams",
