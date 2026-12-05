@@ -365,11 +365,11 @@ export default function SchoolPage() {
                     {id === "exam" ? (
                       <div className={styles.examLinks}>
                         <Link className={`${styles.button} ${styles.detailLink}`} href={childrenCoursePaths.oge}>
-                          Подробнее об ОГЭ
+                          подробнее об ОГЭ
                           <CtaArrow />
                         </Link>
                         <Link className={`${styles.button} ${styles.detailLink}`} href={childrenCoursePaths.ege}>
-                          Подробнее о ЕГЭ
+                          подробнее о ЕГЭ
                           <CtaArrow />
                         </Link>
                       </div>
