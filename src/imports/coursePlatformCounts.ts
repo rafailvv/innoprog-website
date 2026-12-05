@@ -22,7 +22,7 @@ export const coursePlatformCounts = {
   dataScience: platformCounts(405, 2438),
   cpp: platformCounts(356, 2154),
   mobile: platformCounts(140, 667),
-  dataAnalyst: platformCounts(329, 1980),
+  dataAnalyst: platformCounts(338, 2007),
   java: platformCounts(335, 2380),
   mlEngineer: platformCounts(505, 2954),
 };
