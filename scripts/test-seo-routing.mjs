@@ -232,7 +232,7 @@ try {
         assert.equal(new Set(keywords).size, keywords.length, `${route}: duplicate keywords`);
       }
       if (!route.startsWith("/children") && !route.startsWith("/sveden/")) {
-        for (const path of ["/children", "/children/courses/python", "/children/courses/web-development", "/children/courses/informatics-exams", "/children/courses/olympiad-programming", "/children/courses/neural-networks", "/children/courses/game-development"]) {
+        for (const path of ["/children", "/children/courses/python", "/children/courses/web-development", "/children/courses/oge-informatics", "/children/courses/ege-informatics", "/children/courses/olympiad-programming", "/children/courses/neural-networks", "/children/courses/game-development"]) {
           assert.ok(document.querySelector(`a[href="${path}"]`), `${route}: missing server children link ${path}`);
         }
         const menu = document.querySelector('nav[aria-label="Мобильное меню"]');
