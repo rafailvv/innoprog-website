@@ -187,7 +187,7 @@ body:has(> .site-shell--course-tariffs-route) {
   @supports (zoom: calc(100vw / 390px)) {
     /* Fit the mobile designs before React reads the layout viewport. */
     :root {
-      --site-mobile-fit: min(1, calc((100vw - 24px) / 390px));
+      --site-mobile-fit: calc(100vw / 390px);
     }
 
     .site-canvas--mobile:not(.site-canvas--selector) {
