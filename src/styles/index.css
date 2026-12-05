@@ -2747,7 +2747,6 @@ button[data-name="кнопки пд"] {
   flex-direction: column;
   gap: 16px;
   font-family: var(--font-manrope), Arial, sans-serif;
-  text-transform: uppercase;
 }
 
 .site-mobile-projects-heading h2 {
@@ -2756,6 +2755,10 @@ button[data-name="кнопки пд"] {
   font-size: 34px;
   font-weight: 800;
   line-height: 1.08;
+}
+
+.site-mobile-projects-heading h2 span {
+  font-size: 0.7em;
 }
 
 .site-mobile-projects-heading p {

@@ -1299,7 +1299,7 @@ function Frame89() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[0] relative shrink-0 text-white w-full">
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold relative shrink-0 text-[24px] uppercase w-full">
-        <p className="leading-[27px] mb-0">150+ теоретических материалов</p>
+        <p className="leading-[27px] mb-0">{platformCounts.lessons} {platformCounts.lessonUnit}</p>
         <p className="leading-[27px]">с практическими примерами</p>
       </div>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal relative shrink-0 text-[16px] tracking-[0.48px] w-full">
@@ -1330,8 +1330,8 @@ function Frame91() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start leading-[0] relative shrink-0 text-white w-full">
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:ExtraBold',sans-serif] font-extrabold relative shrink-0 text-[24px] uppercase w-full">
-        <p className="leading-[27px] mb-0">15 примерных тем</p>
-        <p className="leading-[27px]">проектов</p>
+        <p className="leading-[27px] mb-0">15 проектных работ</p>
+        <p className="leading-[27px]">на выбор</p>
       </div>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal relative shrink-0 text-[16px] tracking-[0.48px] w-full">
         <p className="leading-[18px] mb-0">Во время обучения вы работаете</p>
@@ -1389,7 +1389,7 @@ function Frame97() {
         <p className="leading-[27px]">для отработки навыков</p>
       </div>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal relative shrink-0 text-[16px] tracking-[0.48px] w-full">
-        <p className="leading-[18px] mb-0">На платформе вы решаете практические задания, отрабатываете навыки</p>
+        <p className="leading-[18px] mb-0">На платформе доступно {platformCounts.taskMinimum} заданий. Вы отрабатываете навыки</p>
         <p className="leading-[18px]">и закрепляете материал в интерактивном формате — без необходимости использовать сторонние сервисы</p>
       </div>
     </div>
@@ -1848,7 +1848,7 @@ function Frame101() {
     <div className="content-stretch flex gap-[10px] items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
       <div aria-hidden className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[32px]" />
       <TdesignTaskDouble />
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">38 теоретических материалов</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{platformCounts.lessons} {platformCounts.lessonUnit}</p>
     </div>
   );
 }
@@ -1875,7 +1875,7 @@ function Frame100() {
     <div className="content-stretch flex gap-[10px] items-center justify-center p-[8px] relative rounded-[32px] shrink-0">
       <div aria-hidden className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[32px]" />
       <GrommetIconsTask />
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">Практические задания</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] text-white tracking-[0.48px] whitespace-nowrap">{platformCounts.taskMinimum} заданий на платформе</p>
     </div>
   );
 }

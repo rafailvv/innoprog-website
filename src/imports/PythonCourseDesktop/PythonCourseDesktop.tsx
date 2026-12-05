@@ -1331,7 +1331,7 @@ function Frame101() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start leading-[0] relative shrink-0 text-white w-full">
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Medium',sans-serif] font-medium relative shrink-0 text-[40px] uppercase w-full">
-        <p className="leading-[44px] mb-0">200+ видеоуроков</p>
+        <p className="leading-[44px] mb-0">{platformCounts.lessons} {platformCounts.lessonUnit}</p>
         <p className="leading-[44px]">с практическими примерами</p>
       </div>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal relative shrink-0 text-[24px] w-full">
@@ -1366,8 +1366,8 @@ function Frame103() {
   return (
     <div className="[word-break:break-word] content-stretch flex flex-col gap-[24px] items-start relative shrink-0 text-white w-full">
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Medium',sans-serif] font-medium leading-[0] relative shrink-0 text-[40px] uppercase w-full whitespace-pre-wrap">
-        <p className="leading-[44px] mb-0">{`15 примерных тем `}</p>
-        <p className="leading-[44px]">проектов</p>
+        <p className="leading-[44px] mb-0">{`15 проектных работ `}</p>
+        <p className="leading-[44px]">на выбор</p>
       </div>
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[30px] relative shrink-0 text-[24px] w-full">Во время обучения вы работаете над проектами разного уровня сложности, закрепляете навыки на практике и постепенно собираете портфолио</p>
     </div>
@@ -1426,7 +1426,7 @@ function Frame109() {
         <p className="leading-[44px]">для отработки навыков</p>
       </div>
       <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal relative shrink-0 text-[24px] w-full">
-        <p className="leading-[30px] mb-0">На платформе вы решаете практические задания, отрабатываете навыки и закрепляете материал</p>
+        <p className="leading-[30px] mb-0">На платформе доступно {platformCounts.taskMinimum} заданий. Вы отрабатываете навыки и закрепляете материал</p>
         <p className="leading-[30px]">в интерактивном формате — без необходимости использовать сторонние сервисы</p>
       </div>
     </div>
@@ -1496,9 +1496,9 @@ function Frame259() {
     <div className="[word-break:break-word] content-stretch flex flex-col font-['Raleway:Bold',sans-serif] font-bold gap-[24px] items-start px-[80px] relative shrink-0 uppercase w-full">
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[0] relative shrink-0 text-[#9c78ff] text-[0px] w-full">
         <span className="leading-[97px] text-[128px]">15</span>
-        <span className="leading-[97px] text-[96px]">{` примерных тем`}</span>
+        <span className="leading-[97px] text-[64px] normal-case">{" "}проектных работ</span>
       </p>
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[57px] relative shrink-0 text-[64px] text-black w-full">по программе обучения</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] leading-[57px] relative shrink-0 text-[64px] text-black w-full normal-case">на выбор</p>
     </div>
   );
 }
@@ -1917,7 +1917,7 @@ function Frame114() {
     <div className="content-stretch flex gap-[10px] items-center justify-center p-[16px] relative rounded-[32px] shrink-0">
       <div aria-hidden className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[32px]" />
       <TdesignTaskDouble />
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[27px] relative shrink-0 text-[20px] text-white whitespace-nowrap">150+ теоретических материалов</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[27px] relative shrink-0 text-[20px] text-white whitespace-nowrap">{platformCounts.lessons} {platformCounts.lessonUnit}</p>
     </div>
   );
 }
@@ -1944,7 +1944,7 @@ function Frame113() {
     <div className="content-stretch flex gap-[10px] items-center justify-center p-[16px] relative rounded-[32px] shrink-0">
       <div aria-hidden className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[32px]" />
       <GrommetIconsTask />
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[27px] relative shrink-0 text-[20px] text-white whitespace-nowrap">15 примерных тем проектов</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[27px] relative shrink-0 text-[20px] text-white whitespace-nowrap">{platformCounts.taskMinimum} заданий на платформе</p>
     </div>
   );
 }

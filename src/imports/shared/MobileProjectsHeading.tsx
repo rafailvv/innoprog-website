@@ -1,8 +1,8 @@
-export function MobileProjectsHeading({ count, label = "примерных тем" }: { count: number; label?: string }) {
+export function MobileProjectsHeading({ count, subtitle = "на выбор" }: { count: number; subtitle?: string }) {
   return (
     <div className="site-mobile-projects-heading">
-      <h2>{count} {label}</h2>
-      <p>по программе обучения</p>
+      <h2>{count} <span>проектных работ</span></h2>
+      <p>{subtitle}</p>
     </div>
   );
 }
