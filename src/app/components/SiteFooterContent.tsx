@@ -1,6 +1,7 @@
 import { ArrowDownRight } from "lucide-react";
 import { CONTACT_HOURS, CONTACT_RESPONSE_TIME } from "../contactHours";
-import { ADULT_COURSE_LINKS, CHILD_COURSE_LINKS, CONTACTS_LINK } from "../courseNavigation";
+import { ADULT_COURSE_LINKS, CONTACTS_LINK } from "../courseNavigation";
+import { childrenCourseLinks } from "../children/courses/course-paths";
 import { PARENT_GUIDE } from "../firstLessonLinks";
 import { FooterLegalDetails } from "../FooterLegalDetails";
 import { LEGAL_LINKS } from "../legalLinks";
@@ -55,7 +56,7 @@ export function SiteFooterContent({
       <div className={styles.main}>
         <section className={styles.contacts}>
           <h2>Контакты</h2>
-          <a className={styles.phone} href="tel:+79586067980">Тел: +7 (958) 606-79-80</a>
+          <a className={styles.phone} href="tel:+79586067980">+7 (958) 606-79-80</a>
           <div className={styles.messengers}>
             <a href="https://t.me/innoprog_admin" rel="noopener noreferrer" target="_blank">
               <span className={styles.telegramIcon} aria-hidden="true"><MynauiTelegram /></span>
@@ -69,11 +70,12 @@ export function SiteFooterContent({
           <a href="mailto:education@innoprog.ru">Email: education@innoprog.ru</a>
           <p className={styles.hours}><strong>{CONTACT_HOURS}</strong><br />{CONTACT_RESPONSE_TIME}</p>
           <a className={styles.trial} href={applicationHref} data-site-trial aria-haspopup="dialog">
-            Бесплатный урок <ArrowDownRight aria-hidden="true" size={20} strokeWidth={2} />
+            <span>Бесплатный урок</span>
+            <ArrowDownRight aria-hidden="true" size={20} strokeWidth={2} />
           </a>
         </section>
         <FooterLinks title="Взрослым" links={ADULT_COURSE_LINKS} />
-        <FooterLinks title="Детям" links={CHILD_COURSE_LINKS} />
+        <FooterLinks title="Детям" links={childrenCourseLinks} />
         <FooterLinks title="О школе" links={schoolLinks} />
         <FooterLinks title="Памятки" links={guideLinks} />
       </div>

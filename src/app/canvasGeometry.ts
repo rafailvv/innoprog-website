@@ -13,9 +13,5 @@ export function getVisibleCarouselCenter(element: HTMLElement, viewportWidth: nu
 }
 
 export function getCarouselStartInset(carousel: HTMLElement) {
-  const style = window.getComputedStyle(carousel);
-  const inset = carousel.classList.contains("site-course-projects-carousel")
-    ? style.getPropertyValue("--projects-edge-inset")
-    : style.paddingLeft;
-  return Number.parseFloat(inset) || 0;
+  return Number.parseFloat(window.getComputedStyle(carousel).paddingLeft) || 0;
 }

@@ -48,7 +48,7 @@ const screens: readonly [CourseFaqDirection, string, string, programs.CourseProg
 ];
 const normalize = (text: string) => text.replace(/\s+/g, " ").trim();
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => null }));
 
 describe("individual course FAQ integration", () => {
   it.each(screens)("renders seven consistent FAQ answers for %s (%s)", (direction, path, marker, modules, Screen) => {
@@ -91,9 +91,12 @@ describe("individual course FAQ integration", () => {
   it.each(childrenCourses)("links $slug to the actual shared teachers without an invented assignment", async ({ slug }) => {
     const container = document.createElement("div");
     container.innerHTML = renderToStaticMarkup(await ChildrenCoursePage({ params: Promise.resolve({ slug }) }));
-    const link = container.querySelector('a[href="/children#teachers"]');
+    const link = container.querySelector('#course-section-format a[href="#course-section-teachers"]');
     expect(link?.textContent).toBe("преподавателем");
     expect(normalize(link!.parentElement!.textContent!)).toBe("Ребёнок занимается с преподавателем один на один, сразу задаёт вопросы и получает обратную связь по своей работе");
+    const teachers = container.querySelector(link!.getAttribute("href")!);
+    expect(teachers?.querySelector("h2")?.textContent).toBe("Преподаватели");
+    expect(teachers?.querySelectorAll("article")).toHaveLength(3);
     const course = [...container.querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent!)).find((item) => item["@type"] === "Course");
     expect(course.hasCourseInstance.instructor).toBeUndefined();
   });

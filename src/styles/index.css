@@ -127,6 +127,8 @@ body {
 }
 
 .site-shell {
+  --site-landing-design-width: 1440px;
+  --site-band-outset: max(0px, calc((100vw / var(--site-mobile-fit, var(--site-landing-scale, 1)) - var(--site-landing-design-width)) / 2));
   position: relative;
   width: 100%;
   max-width: 100vw;
@@ -148,6 +150,7 @@ body:has(> .site-shell--course-tariffs-route) {
 }
 
 .site-shell--mobile {
+  --site-landing-design-width: 390px;
   width: 100vw;
   overflow-x: hidden;
   overflow-x: clip;
@@ -163,9 +166,9 @@ body:has(> .site-shell--course-tariffs-route) {
 .site-canvas {
   position: absolute;
   top: 0;
-  left: 0;
-  transform-origin: top left;
-  transform: scale(var(--home-canvas-scale, 1));
+  left: 50%;
+  transform-origin: top center;
+  transform: translateX(-50%) scale(var(--home-canvas-scale, 1));
   opacity: 1;
 }
 
@@ -173,6 +176,8 @@ body:has(> .site-shell--course-tariffs-route) {
   /* Keep the page in normal flow and let each section paint its own background. */
   .site-canvas:not(.site-canvas--selector) {
     position: relative;
+    left: auto;
+    margin-inline: auto;
     zoom: var(--home-canvas-scale, 1);
     transform: none;
   }
@@ -180,9 +185,13 @@ body:has(> .site-shell--course-tariffs-route) {
 
 @media (max-width: 767px) {
   @supports (zoom: calc(100vw / 390px)) {
-    /* Match the phone viewport before the home canvas hydrates. */
+    /* Fit the mobile designs before React reads the layout viewport. */
+    :root {
+      --site-mobile-fit: min(1, calc((100vw - 24px) / 390px));
+    }
+
     .site-canvas--mobile:not(.site-canvas--selector) {
-      zoom: calc(100vw / 390px);
+      zoom: var(--site-mobile-fit);
     }
   }
 }
@@ -212,17 +221,43 @@ body:has(> .site-shell--course-tariffs-route) {
   .site-shell--home-route { overflow: clip; }
 }
 
-.site-shell--home-route:has(> .site-cookie-banner) .site-canvas [data-site-footer] {
+.site-shell--home-route:has(> .site-cookie-banner) .site-home-footer [data-site-footer] {
   padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
 }
 
 .site-canvas--mobile {
-  left: 0;
-  transform-origin: top left;
   max-width: 390px;
-  overflow-x: hidden;
-  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Paint the section background through the gutters without widening its content. */
+[data-site-band] {
+  border-image: var(--site-band-image) 0 fill / 0 / 0 var(--site-band-outset, 0px);
+}
+
+[data-site-band="purple"] {
+  --site-band-image: linear-gradient(#9c78ff, #9c78ff);
+}
+
+[data-site-band="navy"] {
+  --site-band-image: linear-gradient(#464a6a, #464a6a);
+}
+
+[data-site-band="documents"] {
+  --site-band-image: linear-gradient(to bottom, rgb(156 120 255 / 80%), rgb(112 60 255 / 80%));
+}
+
+[data-site-band="home-reviews"] {
+  --site-band-image: radial-gradient(ellipse closest-side, #9c78ff, #7363b6 50%, #5e5891 75%, #494d6c);
+}
+
+.site-full-width-art,
+.site-results-background {
+  width: calc(var(--site-landing-design-width, 1440px) + 2 * var(--site-band-outset, 0px));
+}
+
+.site-results-background {
+  left: calc(-80px - var(--site-band-outset, 0px));
 }
 
 .site-mobile-readable-copy,
@@ -235,7 +270,7 @@ body:has(> .site-shell--course-tariffs-route) {
   position: relative;
   isolation: isolate;
   z-index: 1200;
-  border-radius: 999px;
+  border-radius: 18px;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 12px 36px rgba(70, 74, 106, 0);
   transform: translateZ(0);
@@ -268,13 +303,19 @@ body:has(> .site-shell--course-tariffs-route) {
   box-shadow: none;
 }
 
+.site-main-header--desktop,
+.site-main-header--mobile {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
 .site-main-header--desktop {
   position: fixed !important;
   top: 24px !important;
   min-height: 104px;
   padding: 16px 24px;
   gap: 20px;
-  border-radius: 40px;
+  border-radius: 24px;
 }
 
 .site-main-header--desktop:has(> .site-course-section-nav) {
@@ -302,6 +343,31 @@ body:has(> .site-shell--course-tariffs-route) {
 .site-course-section-nav > a:is(:hover, :focus-visible) {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.site-course-section-nav__courses {
+  position: relative;
+  flex: none;
+}
+
+.site-course-section-nav__courses > button {
+  position: relative;
+  min-height: 44px;
+  border: 0;
+  padding: 0 16px 0 0;
+  background: transparent;
+  color: #000;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-course-section-nav__courses .site-main-header__nav-arrow {
+  top: 16px;
+  right: 2px;
+}
+
+.site-course-section-nav__courses > .site-main-header__dropdown[hidden] {
+  display: none;
 }
 
 .site-shell--python-course-route [id^="course-section-"] {
@@ -332,6 +398,16 @@ body:has(> .site-shell--course-tariffs-route) {
   color: inherit;
   line-height: 0;
   cursor: pointer;
+}
+
+.site-main-header__brand-logo {
+  display: block;
+  width: 190px;
+  height: auto;
+}
+
+.site-main-header--mobile .site-main-header__brand-logo {
+  width: 170px;
 }
 
 .site-main-header [data-name="кнопки пд"] {
@@ -440,10 +516,6 @@ body:has(> .site-shell--course-tariffs-route) {
 }
 
 
-.site-main-header__course-logo {
-  display: none;
-}
-
 .site-main-header--mobile {
   --mobile-header-control-size: 40px;
   position: absolute !important;
@@ -472,18 +544,7 @@ body:has(> .site-shell--course-tariffs-route) {
   position: fixed !important;
   padding: 8px 10px;
   background: transparent;
-  border-radius: 32px;
-}
-
-.site-shell--mobile.site-shell--python-course-route .site-main-header--mobile .site-main-header__logo-button > :is(div, span) {
-  display: none;
-}
-
-.site-shell--mobile.site-shell--python-course-route .site-main-header--mobile .site-main-header__course-logo {
-  display: block;
-  width: 170px;
-  height: 41px;
-  object-fit: contain;
+  border-radius: 18px;
 }
 
 .site-main-header--desktop > div:nth-child(2) {
@@ -596,7 +657,8 @@ body:has(> .site-shell--course-tariffs-route) {
 
 .site-main-header__nav-group:hover .site-main-header__dropdown,
 .site-main-header__nav-group:focus-within .site-main-header__dropdown,
-.site-main-header__nav-group[data-adult-dropdown-open="true"] .site-main-header__dropdown {
+.site-main-header__nav-group[data-adult-dropdown-open="true"] .site-main-header__dropdown,
+.site-course-section-nav__courses > .site-main-header__dropdown:not([hidden]) {
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, 0);
@@ -644,7 +706,8 @@ body:has(> .site-shell--course-tariffs-route) {
 }
 
 .site-main-header__dropdown a:hover,
-.site-main-header__dropdown a:focus-visible {
+.site-main-header__dropdown a:focus-visible,
+.site-main-header__dropdown a[aria-current="page"] {
   background: rgba(156, 120, 255, 0.14);
   color: #464a6a;
   outline: none;
@@ -686,6 +749,7 @@ body:has(> .site-shell--course-tariffs-route) {
   z-index: 1200;
   width: 100%;
   max-width: 100vw;
+  height: calc(var(--mobile-header-height) * var(--site-mobile-fit, var(--mobile-header-scale, 1)));
   margin: 0 auto;
 }
 
@@ -695,7 +759,9 @@ body:has(> .site-shell--course-tariffs-route) {
 
 .site-main-header-surface__mobile-canvas {
   position: relative;
-  transform-origin: top left;
+  left: 50%;
+  transform: translateX(-50%) scale(var(--site-mobile-fit, var(--mobile-header-scale, 1)));
+  transform-origin: top center;
 }
 
 .site-responsive-header--mobile {
@@ -1670,72 +1736,31 @@ button[data-name="кнопки пд"] *,
   scroll-snap-align: start;
 }
 
-.site-course-projects-carousel > :first-child {
-  margin-inline-start: var(--projects-edge-inset, 0px);
-}
-
-.site-course-projects-carousel > :last-child {
-  margin-inline-end: var(--projects-edge-inset, 0px);
-}
-
-.site-shell--python-course-route:not(.site-shell--mobile) .site-course-projects-carousel {
-  --projects-edge-inset: 80px;
-  width: 1440px !important;
+/* Keep the tracks full-width and start their cards at the content edge. */
+.site-shell :is(
+  .site-teachers-carousel,
+  .site-mobile-teachers-carousel,
+  .site-course-projects-carousel,
+  .site-course-reviews-carousel
+) {
+  --carousel-inset: calc(var(--site-band-outset) + 80px);
+  align-self: center;
+  width: calc(var(--site-landing-design-width) + 2 * var(--site-band-outset));
   max-width: none;
   margin-inline: 0;
-  padding-inline: 0;
-  scroll-padding-inline: var(--projects-edge-inset);
-}
-
-.site-shell--python-course-route:not(.site-shell--mobile) .site-course-reviews-carousel {
-  width: 1440px !important;
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
-  padding-left: 80px;
-  padding-right: 0;
-  scroll-padding-left: 80px;
-  scroll-padding-right: 0;
-}
-
-.site-shell--python-course-route:not(.site-shell--mobile) .site-course-reviews-carousel > a {
-  height: 437px;
-}
-
-.site-shell--mobile .site-course-projects-carousel {
-  --projects-edge-inset: 20px;
-  width: calc(100% + 2 * var(--projects-edge-inset)) !important;
-  max-width: none;
-  margin-inline: calc(-1 * var(--projects-edge-inset));
-  padding-inline: 0;
-  scroll-padding-inline: var(--projects-edge-inset);
-  overscroll-behavior: auto;
-  touch-action: pan-x pan-y;
-  scroll-behavior: auto;
+  padding-inline: var(--carousel-inset);
+  scroll-padding-inline: var(--carousel-inset);
   scroll-snap-type: none;
+}
+
+.site-shell--mobile :is(.site-mobile-teachers-carousel, .site-course-projects-carousel, .site-course-reviews-carousel) {
+  --carousel-inset: calc(var(--site-band-outset) + 20px);
+}
+
+.site-shell--mobile :is(.site-course-projects-carousel, .site-course-reviews-carousel) {
+  scroll-behavior: auto;
   contain: layout paint style;
   overscroll-behavior-x: contain;
-}
-
-.site-shell--mobile .site-course-reviews-carousel {
-  width: calc(100% + 40px) !important;
-  max-width: none;
-  margin-left: -20px;
-  margin-right: -20px;
-  padding-left: 20px;
-  padding-right: 20px;
-  scroll-padding-left: 0;
-  scroll-padding-right: 20px;
-  overscroll-behavior: auto;
-  touch-action: pan-x pan-y;
-  scroll-behavior: auto;
-  scroll-snap-type: none;
-  contain: layout paint style;
-  overscroll-behavior-x: contain;
-}
-
-.site-shell--mobile .site-course-reviews-carousel > a {
-  height: 407px;
 }
 
 .site-shell--mobile .site-course-projects-carousel > .site-course-mobile-project-card {
@@ -1770,7 +1795,7 @@ button[data-name="кнопки пд"] *,
 .site-shell--mobile .site-course-reviews-carousel > a.site-course-review-card--dynamic {
   contain: layout paint style;
   width: 350px !important;
-  height: 407px;
+  min-height: 407px;
   border-radius: 40px !important;
 }
 
@@ -2110,7 +2135,7 @@ button[data-name="кнопки пд"] *,
   padding-inline: max(80px, calc((100% - 791px) / 2));
   scroll-padding-left: max(80px, calc((100% - 791px) / 2));
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .site-reviews-carousel > [data-review-story] {
@@ -2134,7 +2159,7 @@ button[data-name="кнопки пд"] *,
 }
 
 .site-mobile-teachers-carousel {
-  width: 390px !important;
+  width: 390px;
   max-width: none;
   margin-left: -20px;
   margin-right: -20px;
@@ -2144,7 +2169,7 @@ button[data-name="кнопки пд"] *,
   scroll-padding-right: 20px;
   overflow-x: auto;
   overflow-y: clip;
-  touch-action: pan-x pan-y;
+  touch-action: manipulation;
   scroll-snap-type: none;
   contain: layout paint style;
   padding-bottom: 20px;
@@ -2159,7 +2184,7 @@ button[data-name="кнопки пд"] *,
   padding-right: 8px;
   scroll-padding-left: 8px;
   scroll-padding-right: 8px;
-  touch-action: pan-x pan-y;
+  touch-action: manipulation;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   contain: layout paint style;
@@ -2833,6 +2858,11 @@ button[data-name="кнопки пд"] {
   outline: none;
 }
 
+.site-mobile-menu__submenu a[aria-current="page"] {
+  background: rgba(156, 120, 255, 0.26);
+  font-weight: 700;
+}
+
 .site-mobile-menu__cta {
   width: min(350px, calc(100vw - 48px));
   min-height: 46px;
@@ -2922,7 +2952,7 @@ button[data-name="кнопки пд"] {
   margin: 0;
   gap: 28px;
   padding: 16px 24px;
-  border-radius: 40px;
+  border-radius: 24px;
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 12px 36px rgba(70, 74, 106, 0);
   transform: translateX(-50%) scale(var(--site-header-scale, 1));
@@ -2953,7 +2983,8 @@ button[data-name="кнопки пд"] {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: fill;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .site-review-page__nav {
@@ -3438,7 +3469,6 @@ button[data-name="кнопки пд"] {
   height: 533px;
   margin: 76px auto 0;
   overflow: hidden;
-  border-radius: 48px 48px 0 0;
   background: #464a6a;
   color: #ffffff;
 }
@@ -3969,7 +3999,7 @@ button[data-name="кнопки пд"] {
     gap: 0;
     margin: 0;
     padding: 8px 10px;
-    border-radius: 999px;
+    border-radius: 18px;
     top: calc(40px * var(--site-header-scale, 1));
     left: calc(23px * var(--site-header-scale, 1));
     transform: scale(var(--site-header-scale, 1));
@@ -4185,7 +4215,6 @@ button[data-name="кнопки пд"] {
     min-height: 0;
     margin-top: 48px;
     padding: 52px 22px 34px;
-    border-radius: 34px 34px 0 0;
   }
 
   .site-review-page__footer-logo {

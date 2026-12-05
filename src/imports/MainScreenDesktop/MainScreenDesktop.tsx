@@ -3,7 +3,13 @@ import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
 import NearViewportImage from "../../app/components/NearViewportImage";
 import { PYTHON_DIRECTION_DESCRIPTION, PythonDesktopCard } from "../shared/PythonDirectionCard";
-import { PYTHON_DIRECTION } from "../../app/courseNavigation";
+import {
+  DATA_ANALYST_DIRECTION,
+  DATA_SCIENCE_DIRECTION,
+  FRONTEND_DIRECTION,
+  ML_ENGINEER_DIRECTION,
+  PYTHON_DIRECTION,
+} from "../../app/courseNavigation";
 import { DirectionHoverOverlay } from "../shared/DirectionHoverOverlay";
 import { FreeCoursesBanner } from "../shared/FreeCoursesBanner";
 import { HomeFaqSection } from "../../app/components/HomeFaqSection";
@@ -12,7 +18,6 @@ import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { HomeCoursesLink, HomePricePanel } from "../../app/components/HomeCommercialBlocks";
 import { MentorBenefitBriefcaseIcon, MentorBenefitSupportIcon } from "../shared/MentorBenefitIcons";
 export { MainScreenDesktopHeader } from "../shared/DesktopSiteHeader";
-import { SiteFooterContent } from "../../app/components/SiteFooterContent";
 import svgPaths from "./svg-j2mtrggl1r";
 import { DesktopTeacherCarousel } from "../shared/TeacherCarousels";
 import imgGain from "./home-background.opt.webp";
@@ -291,7 +296,7 @@ function Frame17() {
 function Frame6() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 text-white w-full">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">Data Science</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">{DATA_SCIENCE_DIRECTION.label}</h3>
       <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[22px] relative shrink-0 text-[20px] w-full">Научитесь работать с данными, Python, статистикой и моделями ИИ, чтобы находить закономерности и решать бизнес-задачи</p>
     </div>
   );
@@ -300,7 +305,7 @@ function Frame6() {
 function Frame7() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 text-white w-full">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">Фронтенд разработчик</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">{FRONTEND_DIRECTION.label}</h3>
       <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[22px] relative shrink-0 text-[20px] w-full">Освойте современную фронтенд-разработку, React, TypeScript и работу с API, чтобы создавать полноценные веб-приложения</p>
     </div>
   );
@@ -334,7 +339,7 @@ function Frame14() {
         </div>
         <DirectionHoverOverlay
           period={minimumCourseDuration("dataScience")}
-          title="Data Science"
+          title={DATA_SCIENCE_DIRECTION.label}
           description="Научитесь работать с данными, Python, статистикой и моделями ИИ, чтобы находить закономерности и решать бизнес-задачи"
         />
       </a>
@@ -355,7 +360,7 @@ function Frame14() {
         </div>
         <DirectionHoverOverlay
           period={minimumCourseDuration("frontend")}
-          title="Фронтенд разработчик"
+          title={FRONTEND_DIRECTION.label}
           description="Освойте современную фронтенд-разработку, React, TypeScript и работу с API, чтобы создавать полноценные веб-приложения"
         />
       </a>
@@ -366,7 +371,7 @@ function Frame14() {
 function Frame8() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 text-white w-full">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">Data-аналитик</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">{DATA_ANALYST_DIRECTION.label}</h3>
       <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[22px] relative shrink-0 text-[20px] w-full">Освойте анализ данных, отчеты и визуализацию, чтобы находить закономерности и делать обоснованные выводы для бизнеса</p>
     </div>
   );
@@ -412,7 +417,7 @@ function Frame132() {
         </div>
         <DirectionHoverOverlay
           period={minimumCourseDuration("dataAnalyst")}
-          title="Data-аналитик"
+          title={DATA_ANALYST_DIRECTION.label}
           description="Освойте анализ данных, отчеты и визуализацию, чтобы находить закономерности и делать обоснованные выводы для бизнеса"
         />
       </a>
@@ -485,7 +490,7 @@ function Frame12() {
 function Frame13() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 text-white w-full">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">ML-инженер</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">{ML_ENGINEER_DIRECTION.label}</h3>
       <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[22px] relative shrink-0 text-[20px] w-full">Разберитесь в машинном обучении и нейросетях, научитесь обучать модели и применять их для прогнозирования</p>
     </div>
   );
@@ -557,7 +562,7 @@ function Frame15() {
         </div>
         <DirectionHoverOverlay
           period={minimumCourseDuration("mlEngineer")}
-          title="ML-инженер"
+          title={ML_ENGINEER_DIRECTION.label}
           description="Разберитесь в машинном обучении и нейросетях, научитесь обучать модели и применять их для прогнозирования"
         />
       </a>
@@ -711,8 +716,8 @@ function Component1() {
   return (
     <div className="content-stretch flex flex-col gap-[40px] items-start relative shrink-0 w-[1280px]" data-name="наставник">
       <Frame30 />
-      <div className="h-[735px] relative rounded-[40px] shrink-0 w-[1280px] site-smooth-photo site-smooth-photo--40" data-name="image 119">
-        <LazyAutoplayVideo className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[40px] size-full" src={imgImage119} />
+      <div className="relative rounded-[40px] shrink-0 w-[1280px] site-smooth-photo site-smooth-photo--40 aspect-[8/5]" data-name="image 119">
+        <LazyAutoplayVideo className="absolute inset-0 max-w-none object-contain pointer-events-none rounded-[40px] size-full" src={imgImage119} />
       </div>
     </div>
   );
@@ -932,7 +937,7 @@ function TeachersCarouselBlock() {
 
 function Component2() {
   return (
-    <div className="bg-[#464a6a] content-stretch flex flex-col gap-[80px] items-center pb-[52px] pt-[80px] relative rounded-[40px] shrink-0 w-[1440px]" data-name="преподаватели">
+    <div data-site-band="navy" className="content-stretch flex flex-col gap-[80px] items-center pb-[52px] pt-[80px] relative shrink-0 w-[1440px]" data-name="преподаватели">
       <h2 className="font-['Raleway:Bold',sans-serif] font-bold leading-[0] relative shrink-0 text-[96px] text-center text-white uppercase w-[1280px]">
         <span className="leading-[97px] text-[rgba(255,255,255,0.4)]">наши</span>
         <span className="leading-[97px]">{` преподаватели`}</span>
@@ -1227,7 +1232,7 @@ function Frame82() {
 
 function Component4() {
   return (
-    <div className="bg-gradient-to-b content-stretch flex flex-col from-[rgba(156,120,255,0.8)] gap-[80px] items-center mb-[-40px] pb-[144px] pt-[104px] px-[80px] relative rounded-tl-[40px] rounded-tr-[40px] shrink-0 to-[rgba(112,60,255,0.8)] w-[1440px]" data-name="документы">
+    <div data-site-band="documents" className="content-stretch flex flex-col gap-[80px] items-center mb-[-40px] pb-[144px] pt-[104px] px-[80px] relative shrink-0 w-[1440px]" data-name="документы">
       <Frame80 />
       <Frame82 />
     </div>
@@ -1600,7 +1605,7 @@ function Frame76() {
 
 function Component6() {
   return (
-    <div className="content-stretch flex flex-col gap-[60px] items-center py-[80px] relative rounded-[60px] shrink-0 w-[1440px]" style={{ backgroundImage: "url('data:image/svg+xml;utf8,<svg viewBox=\\'0 0 1440 1129\\' xmlns=\\'http://www.w3.org/2000/svg\\' preserveAspectRatio=\\'none\\'><rect x=\\'0\\' y=\\'0\\' height=\\'100%\\' width=\\'100%\\' fill=\\'url(%23grad)\\' opacity=\\'1\\'/><defs><radialGradient id=\\'grad\\' gradientUnits=\\'userSpaceOnUse\\' cx=\\'0\\' cy=\\'0\\' r=\\'10\\' gradientTransform=\\'matrix(4.4087e-15 56.45 -72 3.4566e-15 720 564.5)\\'><stop stop-color=\\'rgba(156,120,255,1)\\' offset=\\'0\\'/><stop stop-color=\\'rgba(115,99,182,1)\\' offset=\\'0.5\\'/><stop stop-color=\\'rgba(94,88,145,1)\\' offset=\\'0.75\\'/><stop stop-color=\\'rgba(73,77,108,1)\\' offset=\\'1\\'/></radialGradient></defs></svg>')" }} data-name="отзывы">
+    <div data-site-band="home-reviews" className="content-stretch flex flex-col gap-[60px] items-center py-[80px] relative shrink-0 w-[1440px]" data-name="отзывы">
       <Frame76 />
       <a href="#home-application" data-home-lead-link className="bg-white content-stretch flex items-center justify-center p-[28px] relative rounded-[40px] shrink-0">
         <span className="block font-['Manrope:Regular',sans-serif] font-normal leading-[35px] relative shrink-0 text-[32px] text-black whitespace-nowrap">подобрать курс</span>
@@ -1835,19 +1840,6 @@ function Component7() {
   );
 }
 
-function Component8() {
-  return <HomeLeadSection />;
-}
-
-function Frame126() {
-  return (
-    <div className="content-stretch flex flex-col items-start relative shrink-0">
-      <Component8 />
-      <SiteFooterContent landmark />
-    </div>
-  );
-}
-
 function HomeSections({ beforeCourses }: { beforeCourses?: ReactNode }) {
   return (
     <div className="flex flex-col gap-[148px] items-center">
@@ -1862,7 +1854,7 @@ function HomeSections({ beforeCourses }: { beforeCourses?: ReactNode }) {
       <Component7 />
       <FreeTrialSection />
       <HomeFaqSection />
-      <Frame126 />
+      <HomeLeadSection />
     </div>
   );
 }
@@ -1944,8 +1936,8 @@ export default function Component({ beforeCourses }: { beforeCourses?: ReactNode
   return (
     <div className="w-full" data-name="главный экран Д">
       <div className="relative h-[3436px]">
-        <div className="-translate-x-1/2 absolute bg-[#464a6a] h-[1345px] left-1/2 rounded-[60px] top-[1883px] w-[1440px]" />
-        <div className="-translate-x-1/2 absolute h-[1612px] left-1/2 top-[592px] w-[1440px]">
+        <div data-site-band="navy" className="-translate-x-1/2 absolute h-[1345px] left-1/2 top-[1883px] w-[1440px]" />
+        <div className="-translate-x-1/2 absolute h-[1612px] left-1/2 top-[592px] site-full-width-art">
           <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 1440 1546">
             <path d={svgPaths.p32693a00} fill="var(--fill-0, #9C78FF)" />
           </svg>

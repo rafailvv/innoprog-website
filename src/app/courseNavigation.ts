@@ -3,16 +3,21 @@ import { childrenCourseNavigation } from "./children/courses/course-paths";
 
 export const PYTHON_DIRECTION = { label: "Python-разработчик + ИИ", href: "/python-course" } as const;
 
+export const DATA_SCIENCE_DIRECTION = { label: "Data Science + ИИ", href: "/data-science-course" } as const;
+export const FRONTEND_DIRECTION = { label: "Frontend-разработчик + ИИ", href: "/frontend-developer-course" } as const;
+export const DATA_ANALYST_DIRECTION = { label: "Data-аналитик + ИИ", href: "/data-analyst-course" } as const;
+export const ML_ENGINEER_DIRECTION = { label: "ML-инженер + ИИ", href: "/ml-engineer-course" } as const;
+
 export const ADULT_COURSE_LINKS = [
   PYTHON_DIRECTION,
-  { label: "Data Science", href: "/data-science-course" },
-  { label: "Frontend-разработчик", href: "/frontend-developer-course" },
-  { label: "Data-аналитик", href: "/data-analyst-course" },
+  DATA_SCIENCE_DIRECTION,
+  FRONTEND_DIRECTION,
+  DATA_ANALYST_DIRECTION,
   { label: "C++ разработчик", href: "/cpp-developer-course" },
   { label: "Мобильный разработчик", href: "/mobile-developer-course" },
   { label: "Unreal Engine", href: "/unreal-engine-course" },
   { label: "Java-разработчик", href: "/java-developer-course" },
-  { label: "ML-инженер", href: "/ml-engineer-course" },
+  ML_ENGINEER_DIRECTION,
 ] as const;
 
 export const FREE_COURSES_LINK = { label: "Бесплатные курсы", href: "/free-courses" } as const;

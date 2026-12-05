@@ -1,4 +1,7 @@
 "use client";
+
+import { getLandingScale } from "./landingScale";
+import { SiteFooterContent } from "./components/SiteFooterContent";
 import { LeadModal } from "./components/LeadModal";
 import { HOME_DOUBTS_ANCHOR, type LeadEntry } from "./courseLeadEntries";
 import { clearInlineLeadEntry, inlineLeadEntry, leadEntryForTrigger } from "./leadEntrySelection";
@@ -48,7 +51,7 @@ import type { CSSProperties, FormEvent, KeyboardEvent, MouseEvent, ReactNode } f
 import { ResponsiveSiteFooter } from "./components/ResponsiveSiteFooter";
 import { SiteHeader } from "./components/ResponsiveSiteHeader";
 import { MobileMenuContacts } from "../imports/shared/HeaderContactLinks";
-import { CourseSectionLinks } from "../imports/shared/CourseSectionNav";
+import { CourseSectionLinks, MobileCourseMenu } from "../imports/shared/CourseSectionNav";
 import { TariffsInformation } from "./tariffs/TariffsInformation";
 import { CourseTariffCards } from "../imports/shared/CourseTariffCards";
 import { courseTariffFromSlug, minimumCourseDuration, type CourseTariffKey } from "../imports/shared/standardCoursePricing";
@@ -503,7 +506,7 @@ function getViewportStateFromWidth(width: number) {
 
   return {
     isMobile,
-    scale: width / design.width,
+    scale: getLandingScale(width, design.width, isMobile),
     design,
   };
 }
@@ -1029,7 +1032,7 @@ function getStorySections(story: ReviewStoryKey) {
 }
 
 function SitePageHeader({
-  logoSrc = "/logo-education-360.webp",
+  logoSrc = "/logo-innoprog.svg",
   onHome,
   scale = 1,
 }: {
@@ -1804,12 +1807,12 @@ function TariffsPage({
   const [tariffCanvasHeight, setTariffCanvasHeight] = useState(0);
   const tariffDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const tariffContentShellStyle = isMobile
-    ? { height: `${Math.ceil((tariffCanvasHeight || 3300) * headerScale)}px` }
+    ? { height: `calc(${tariffCanvasHeight || 3300}px * var(--site-mobile-fit, ${headerScale}))` }
     : undefined;
   const tariffContentCanvasStyle = isMobile
     ? {
       width: `${tariffDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : {
       width: `${tariffDesignWidth}px`,
@@ -1907,7 +1910,7 @@ function PythonCoursePage({
   const courseDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const courseContentShellStyle = isMobile
     ? {
-      height: `${Math.ceil((courseCanvasHeight || 9400) * headerScale)}px`,
+      height: `calc(${courseCanvasHeight || 9400}px * var(--site-mobile-fit, ${headerScale}))`,
       marginTop: 0,
     }
     : isMetrikaSelectorMode
@@ -1919,7 +1922,7 @@ function PythonCoursePage({
   const courseContentCanvasStyle = isMobile
     ? {
       width: `${courseDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : isMetrikaSelectorMode
       ? {
@@ -2168,14 +2171,14 @@ function DataScienceCoursePage({
   const courseDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const courseContentShellStyle = isMobile
     ? {
-      height: `${Math.ceil((courseCanvasHeight || 9400) * headerScale)}px`,
+      height: `calc(${courseCanvasHeight || 9400}px * var(--site-mobile-fit, ${headerScale}))`,
       marginTop: 0,
     }
     : undefined;
   const courseContentCanvasStyle = isMobile
     ? {
       width: `${courseDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : {
       width: `${courseDesignWidth}px`,
@@ -2390,14 +2393,14 @@ function FrontendCoursePage({
   const courseDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const courseContentShellStyle = isMobile
     ? {
-      height: `${Math.ceil((courseCanvasHeight || 9400) * headerScale)}px`,
+      height: `calc(${courseCanvasHeight || 9400}px * var(--site-mobile-fit, ${headerScale}))`,
       marginTop: 0,
     }
     : undefined;
   const courseContentCanvasStyle = isMobile
     ? {
       width: `${courseDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : {
       width: `${courseDesignWidth}px`,
@@ -2509,14 +2512,14 @@ function DataAnalystCoursePage({
   const courseDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const courseContentShellStyle = isMobile
     ? {
-      height: `${Math.ceil((courseCanvasHeight || 9400) * headerScale)}px`,
+      height: `calc(${courseCanvasHeight || 9400}px * var(--site-mobile-fit, ${headerScale}))`,
       marginTop: 0,
     }
     : undefined;
   const courseContentCanvasStyle = isMobile
     ? {
       width: `${courseDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : {
       width: `${courseDesignWidth}px`,
@@ -2628,14 +2631,14 @@ function CppCoursePage({
   const courseDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const courseContentShellStyle = isMobile
     ? {
-      height: `${Math.ceil((courseCanvasHeight || 9400) * headerScale)}px`,
+      height: `calc(${courseCanvasHeight || 9400}px * var(--site-mobile-fit, ${headerScale}))`,
       marginTop: 0,
     }
     : undefined;
   const courseContentCanvasStyle = isMobile
     ? {
       width: `${courseDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : {
       width: `${courseDesignWidth}px`,
@@ -2747,14 +2750,14 @@ function MobileDeveloperCoursePage({
   const courseDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const courseContentShellStyle = isMobile
     ? {
-      height: `${Math.ceil((courseCanvasHeight || 9400) * headerScale)}px`,
+      height: `calc(${courseCanvasHeight || 9400}px * var(--site-mobile-fit, ${headerScale}))`,
       marginTop: 0,
     }
     : undefined;
   const courseContentCanvasStyle = isMobile
     ? {
       width: `${courseDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : {
       width: `${courseDesignWidth}px`,
@@ -2866,14 +2869,14 @@ function UnrealEngineCoursePage({
   const courseDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const courseContentShellStyle = isMobile
     ? {
-      height: `${Math.ceil((courseCanvasHeight || 9400) * headerScale)}px`,
+      height: `calc(${courseCanvasHeight || 9400}px * var(--site-mobile-fit, ${headerScale}))`,
       marginTop: 0,
     }
     : undefined;
   const courseContentCanvasStyle = isMobile
     ? {
       width: `${courseDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : {
       width: `${courseDesignWidth}px`,
@@ -2985,14 +2988,14 @@ function JavaCoursePage({
   const courseDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const courseContentShellStyle = isMobile
     ? {
-      height: `${Math.ceil((courseCanvasHeight || 9400) * headerScale)}px`,
+      height: `calc(${courseCanvasHeight || 9400}px * var(--site-mobile-fit, ${headerScale}))`,
       marginTop: 0,
     }
     : undefined;
   const courseContentCanvasStyle = isMobile
     ? {
       width: `${courseDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : {
       width: `${courseDesignWidth}px`,
@@ -3097,14 +3100,14 @@ function MlEngineerCoursePage({
   const courseDesignWidth = isMobile ? MOBILE_DESIGN.width : DESKTOP_DESIGN.width;
   const courseContentShellStyle = isMobile
     ? {
-      height: `${Math.ceil((courseCanvasHeight || 9400) * headerScale)}px`,
+      height: `calc(${courseCanvasHeight || 9400}px * var(--site-mobile-fit, ${headerScale}))`,
       marginTop: 0,
     }
     : undefined;
   const courseContentCanvasStyle = isMobile
     ? {
       width: `${courseDesignWidth}px`,
-      transform: `scale(${headerScale})`,
+      transform: `scale(var(--site-mobile-fit, ${headerScale}))`,
     }
     : {
       width: `${courseDesignWidth}px`,
@@ -3780,7 +3783,7 @@ export default function App({
     const handleWheel = (event: WheelEvent) => {
       const carousel = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;
 
-      if (!carousel || carousel.scrollWidth <= carousel.clientWidth) {
+      if (event.ctrlKey || event.metaKey || !carousel || carousel.scrollWidth <= carousel.clientWidth) {
         return;
       }
 
@@ -4993,10 +4996,10 @@ export default function App({
         isConsentChecked ? "site-shell--consent-checked" : "",
         isConsentError ? "site-shell--consent-error" : "",
       ].filter(Boolean).join(" ")}
+      style={{ "--site-landing-scale": viewport.scale } as CSSProperties}
       onClick={handleSiteClick}
       onSubmit={handleInlineLeadSubmit}
       onKeyDown={handleSiteKeyDown}
-      style={isStandaloneRoute || homeFallbackHeight === undefined ? undefined : { minHeight: homeFallbackHeight }}
     >
       {!isMetrikaSelectorMode && (shouldShowLoader || isPageTransitionLoading) ? (
         <div className="site-loader" aria-hidden={isReady && !isPageTransitionLoading}>
@@ -5125,6 +5128,9 @@ export default function App({
               <MainScreen beforeCourses={homeBeforeCourses} />
             )}
           </div>
+          <div className="site-home-footer" style={{ paddingTop: homeFallbackHeight }}>
+            <SiteFooterContent landmark />
+          </div>
         </>
       )}
       {(
@@ -5145,7 +5151,7 @@ export default function App({
         >
           <div className="site-mobile-menu__top">
             <button aria-label="На главную" className="site-mobile-menu__logo" data-site-home type="button">
-              <img alt="ИННОПРОГ Education" title="ИННОПРОГ Education" src="/logo-mobile-menu.png" loading="lazy" />
+              <img alt="ИННОПРОГ Education" title="ИННОПРОГ Education" src="/logo-innoprog-on-dark.svg" loading="lazy" />
             </button>
             <button aria-label="Закрыть меню" className="site-mobile-menu__close" data-mobile-menu-toggle type="button">
               <span aria-hidden="true" />
@@ -5153,6 +5159,7 @@ export default function App({
           </div>
           {isAdultCourseRoute && (
             <div className="site-mobile-menu__links site-mobile-menu__course-links" role="group" aria-label="Разделы курса">
+              <MobileCourseMenu audience="adult" menuOpen={isMobileMenuOpen} onNavigate={() => setIsMobileMenuOpen(false)} />
               <CourseSectionLinks audience="adult" onClick={() => setIsMobileMenuOpen(false)} />
             </div>
           )}

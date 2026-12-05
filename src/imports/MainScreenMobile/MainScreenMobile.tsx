@@ -3,7 +3,13 @@ import { minimumCourseDuration } from "../shared/standardCoursePricing";
 import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
 import { PYTHON_DIRECTION_DESCRIPTION, PythonMobileCard } from "../shared/PythonDirectionCard";
-import { PYTHON_DIRECTION } from "../../app/courseNavigation";
+import {
+  DATA_ANALYST_DIRECTION,
+  DATA_SCIENCE_DIRECTION,
+  FRONTEND_DIRECTION,
+  ML_ENGINEER_DIRECTION,
+  PYTHON_DIRECTION,
+} from "../../app/courseNavigation";
 import { FreeCoursesBanner } from "../shared/FreeCoursesBanner";
 import { HomeFaqSection } from "../../app/components/HomeFaqSection";
 import { HomeLeadSection } from "../../app/components/HomeLeadSection";
@@ -12,7 +18,6 @@ import { HomeCoursesLink, HomePricePanel } from "../../app/components/HomeCommer
 export { MainScreenMobileHeader } from "../shared/MobileSiteHeader";
 import { MainScreenMobileTeachersSection } from "../shared/MobileTeachersSection";
 export { MainScreenMobileTeachersSection } from "../shared/MobileTeachersSection";
-import { SiteFooterContent } from "../../app/components/SiteFooterContent";
 import svgPaths from "./svg-paths";
 import imgGain from "../MainScreenDesktop/home-background.opt.webp";
 import imgCourseDataScience from "../MainScreenDesktop/course-data-analyst-desktop.webp";
@@ -499,7 +504,7 @@ function Frame186() {
 function Frame15() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 text-white w-[350px]">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[32px] w-full">Data Science</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[32px] w-full">{DATA_SCIENCE_DIRECTION.label}</h3>
       <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[18px] relative shrink-0 text-[16px] tracking-[0.48px] w-full">Научитесь работать с данными, Python, статистикой и моделями ИИ, чтобы находить закономерности и решать бизнес-задачи</p>
     </div>
   );
@@ -568,7 +573,7 @@ function Frame187() {
 function Frame20() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 text-white w-[350px]">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[30px] whitespace-nowrap w-full">Фронтенд разработчик</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[30px] w-full">{FRONTEND_DIRECTION.label}</h3>
       <div className="font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[16px] tracking-[0.48px] w-full">
         <p className="leading-[18px] mb-0">Освойте современную фронтенд-разработку, React, TypeScript и работу</p>
         <p className="leading-[18px] mb-0">с API, чтобы создавать полноценные</p>
@@ -641,7 +646,7 @@ function Frame188() {
 function Frame25() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 text-white w-[350px]">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[32px] w-full">Data-аналитик</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[32px] w-full">{DATA_ANALYST_DIRECTION.label}</h3>
       <div className="font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[16px] tracking-[0.48px] w-full">
         <p className="leading-[18px] mb-0">Освойте анализ данных, SQL, Python, BI-отчеты и визуализацию,</p>
         <p className="leading-[18px] mb-0">чтобы находить закономерности</p>
@@ -999,7 +1004,7 @@ function Frame193() {
 function Frame50() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 text-white w-[350px]">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[32px] w-full">ML-инженер</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[32px] w-full">{ML_ENGINEER_DIRECTION.label}</h3>
       <div className="font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[16px] tracking-[0.48px] w-full">
         <p className="leading-[18px] mb-0">Разберитесь в машинном обучении</p>
         <p className="leading-[18px] mb-0">и нейросетях, научитесь обучать модели</p>
@@ -1289,8 +1294,8 @@ function Frame152() {
   return (
     <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0">
       <Frame151 />
-      <div className="h-[201px] relative shrink-0 w-[349px] site-smooth-photo site-smooth-photo--24" data-name="image 119">
-        <LazyAutoplayVideo className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage119} />
+      <div className="relative shrink-0 w-[349px] site-smooth-photo site-smooth-photo--24 aspect-[8/5]" data-name="image 119">
+        <LazyAutoplayVideo className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgImage119} />
       </div>
     </div>
   );
@@ -1929,7 +1934,7 @@ function Frame161() {
 
 function Component2() {
   return (
-    <div className="bg-gradient-to-b from-[rgba(156,120,255,0.8)] min-h-[373px] relative rounded-tl-[40px] rounded-tr-[40px] shrink-0 to-[rgba(112,60,255,0.8)] w-full" data-name="документы">
+    <div data-site-band="documents" className="min-h-[373px] relative shrink-0 w-full" data-name="документы">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col items-center px-[20px] py-[40px] relative size-full">
           <Frame161 />
@@ -2230,7 +2235,7 @@ function Frame167() {
 
 function Frame168() {
   return (
-    <div className="bg-[#464a6a] relative rounded-bl-[40px] rounded-br-[40px] shrink-0 w-full">
+    <div data-site-band="navy" className="relative shrink-0 w-full">
       <div className="content-stretch flex flex-col gap-[40px] items-start px-[20px] py-[40px] relative size-full">
         <Frame69 />
         <Frame167 />
@@ -2491,19 +2496,6 @@ function Frame180() {
   );
 }
 
-function Component4() {
-  return <HomeLeadSection />;
-}
-
-function Frame182() {
-  return (
-    <div className="content-stretch flex flex-col items-start relative shrink-0 w-[390px]">
-      <Component4 />
-      <SiteFooterContent landmark />
-    </div>
-  );
-}
-
 function Frame176() {
   return (
     <div className="content-stretch flex flex-col gap-[80px] items-center relative shrink-0 w-[390px]">
@@ -2512,7 +2504,7 @@ function Frame176() {
       <Frame180 />
       <FreeTrialSection compact />
       <HomeFaqSection compact />
-      <Frame182 />
+      <HomeLeadSection />
     </div>
   );
 }
@@ -2546,9 +2538,9 @@ export default function Component({ beforeCourses }: { beforeCourses?: ReactNode
   return (
     <div className="w-full" data-name="гланый экран М">
       <div className="relative" style={{ height: MOBILE_NEXT_SECTIONS_TOP }}>
-        <div className="absolute bg-[#464a6a] left-0 rounded-bl-[40px] rounded-br-[40px] w-[390px]" style={{ height: MOBILE_PLATFORM_HEIGHT, top: MOBILE_PLATFORM_TOP }} />
+        <div data-site-band="navy" className="absolute left-0 w-[390px]" style={{ height: MOBILE_PLATFORM_HEIGHT, top: MOBILE_PLATFORM_TOP }} />
         <Frame194 />
-        <div className="absolute bg-[#9c78ff] left-0 w-[390px]" style={{ height: MOBILE_FEATURES_BG_HEIGHT, top: MOBILE_FEATURES_BG_TOP }} />
+        <div data-site-band="purple" className="absolute left-0 w-[390px]" style={{ height: MOBILE_FEATURES_BG_HEIGHT, top: MOBILE_FEATURES_BG_TOP }} />
         <Frame145 />
         <Frame147 />
         <div className="absolute h-[410px] left-[-57px] top-[330px] w-[490px]" data-name="IMG_2949 1">

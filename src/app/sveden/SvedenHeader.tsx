@@ -1,5 +1,7 @@
 "use client";
 
+import { getLandingScale } from "../landingScale";
+
 import React, { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { SiteHeader } from "../components/ResponsiveSiteHeader";
 import { ADULT_NAV_LINKS, CHILD_COURSE_LINKS, ABOUT_SITE_LINKS, CONTACTS_LINK } from "../courseNavigation";
@@ -35,7 +37,7 @@ export function SvedenHeader({ waitsForFirstPaint = false }: { waitsForFirstPain
     getServerViewportSnapshot,
   ));
   const isMobile = viewportWidth < MOBILE_BREAKPOINT;
-  const headerScale = viewportWidth / (isMobile ? MOBILE_DESIGN_WIDTH : DESKTOP_DESIGN_WIDTH);
+  const headerScale = getLandingScale(viewportWidth, isMobile ? MOBILE_DESIGN_WIDTH : DESKTOP_DESIGN_WIDTH, isMobile);
   const toggleGroup = (group: Exclude<MenuGroup, null>) => {
     setOpenGroup((current) => (current === group ? null : group));
   };
@@ -104,7 +106,7 @@ export function SvedenHeader({ waitsForFirstPaint = false }: { waitsForFirstPain
 
       <nav ref={menuRef} hidden={!menuOpen} aria-label="Мобильное меню" className="site-mobile-menu site-mobile-menu--open sveden-mobile-menu">
           <div className="site-mobile-menu__top">
-            <a aria-label="На главную" className="site-mobile-menu__logo" href="/"><img alt="ИННОПРОГ Education" src="/logo-mobile-menu.png" loading="lazy" /></a>
+            <a aria-label="На главную" className="site-mobile-menu__logo" href="/"><img alt="ИННОПРОГ Education" src="/logo-innoprog-on-dark.svg" loading="lazy" /></a>
             <button aria-label="Закрыть меню" className="site-mobile-menu__close" onClick={() => setMenuOpen(false)} type="button"><span aria-hidden="true" /></button>
           </div>
           <div className="site-mobile-menu__links">

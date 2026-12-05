@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { STUDENT_REVIEWS, type StudentReview } from "./studentReviewsData";
-import { childrenCourseNavigation } from "./children/courses/course-paths";
+import { childrenCourseLinks } from "./children/courses/course-paths";
 import { teachers, type TeacherRole } from "../imports/shared/teacherData";
 import { coursePlans } from "../imports/shared/standardCoursePricing";
 import { FREE_COURSES_LINK } from "./courseNavigation";
@@ -212,7 +212,7 @@ export const KEY_SITE_LINKS = [
   ...COURSE_SEO_ITEMS,
   { name: FREE_COURSES_LINK.label, path: FREE_COURSES_LINK.href, description: "Бесплатные онлайн-курсы программирования с нуля" },
   { name: "Программирование для детей", path: "/children", description: "Индивидуальные онлайн-занятия программированием для детей 9–17 лет" },
-  ...childrenCourseNavigation.map(({ label, href }) => ({ name: label, path: href, description: `${label}: индивидуальные онлайн-занятия для школьников` })),
+  ...childrenCourseLinks.map(({ label, href }) => ({ name: label, path: href, description: `${label}: индивидуальные онлайн-занятия для школьников` })),
   {
     name: "Стоимость обучения",
     path: "/tariffs",

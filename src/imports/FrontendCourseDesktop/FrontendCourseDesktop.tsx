@@ -1,4 +1,5 @@
 import { courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
+import { FRONTEND_DIRECTION } from "../../app/courseNavigation";
 import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiLearningShowcase";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
@@ -344,7 +345,7 @@ function Frame165() {
         <Frame67 />
       </div>
       <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Manrope:Regular',sans-serif] font-normal leading-[42px] relative shrink-0 text-[40px] translate-x-[4px]">Курс</p>
-      <h1 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[97px] relative shrink-0 text-[96px] w-full">Frontend- разработчик</h1>
+      <h1 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[88px] relative shrink-0 text-[84px] w-full">{FRONTEND_DIRECTION.label}</h1>
     </div>
   );
 }
@@ -1553,7 +1554,7 @@ function Frame125() {
 
 function Component3() {
   return (
-    <div className="site-course-structure bg-[#9c78ff] content-stretch flex gap-[24px] items-start min-h-[3805px] p-[80px] relative rounded-[80px] shrink-0" data-name="структура курса">
+    <div data-site-band="purple" className="site-course-structure content-stretch flex gap-[24px] items-start min-h-[3805px] p-[80px] relative shrink-0" data-name="структура курса">
       <div className="site-course-structure__clip-bg" aria-hidden="true">
         <div className="absolute bg-[#9c78ff] inset-0" />
       </div>
@@ -1782,7 +1783,7 @@ function Frame99() {
 
 function Frame84() {
   return (
-    <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full site-carousel site-course-projects-carousel" data-carousel="python-projects">
+    <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full site-carousel site-course-projects-carousel" data-carousel="python-projects" data-carousel-loop="true" tabIndex={0}>
       {frontendProjects.map((project, index) => (
         <FrontendProjectCard index={index} key={project.title} project={project} />
       ))}
@@ -1886,7 +1887,7 @@ function Frame44() {
 
 function Component4() {
   return (
-    <div className="bg-gradient-to-b content-stretch flex flex-col from-[rgba(156,120,255,0.8)] gap-[80px] items-center mb-[-40px] pb-[144px] pt-[104px] px-[80px] relative rounded-tl-[40px] rounded-tr-[40px] shrink-0 to-[rgba(112,60,255,0.8)] w-[1440px]" data-name="документы">
+    <div data-site-band="documents" className="content-stretch flex flex-col gap-[80px] items-center mb-[-40px] pb-[144px] pt-[104px] px-[80px] relative shrink-0 w-[1440px]" data-name="документы">
       <Frame42 />
       <Frame44 />
     </div>
@@ -2340,7 +2341,7 @@ function Frame110() {
 
 function Component6() {
   return (
-    <div id="course-section-program" className="bg-[#464a6a] content-stretch flex flex-col gap-[80px] items-center overflow-hidden py-[80px] relative rounded-[40px] shrink-0 w-full site-course-render-section site-course-program-section" data-name="программа">
+    <div data-site-band="navy" id="course-section-program" className="content-stretch flex flex-col gap-[80px] items-center py-[80px] relative shrink-0 w-full site-course-render-section site-course-program-section" data-name="программа">
       <div className="absolute flex h-[2579.243px] items-center justify-center left-[-228px] pointer-events-none top-[-849px] w-[2601.092px] site-course-program-star-wrap">
         <div className="-rotate-30 flex-none">
           <div
@@ -2581,7 +2582,7 @@ function CourseTeachersCarouselBlock() {
 
 function Component7() {
   return (
-    <div className="bg-[#464a6a] content-stretch flex flex-col gap-[80px] items-center py-[80px] relative rounded-[40px] shrink-0 w-[1440px] site-course-render-section site-course-teachers-section" data-name="преподаватели">
+    <div data-site-band="navy" className="content-stretch flex flex-col gap-[80px] items-center py-[80px] relative shrink-0 w-[1440px] site-course-render-section site-course-teachers-section" data-name="преподаватели">
       <h2 className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Raleway:Bold',sans-serif] font-bold leading-[0] relative shrink-0 text-[96px] text-center text-white uppercase w-[1280px] site-course-teachers-title">
         <span className="leading-[97px] text-[rgba(255,255,255,0.4)]">наши</span>
         <span className="leading-[97px]">{` преподаватели`}</span>
@@ -2987,7 +2988,7 @@ function Frame22() {
 
 function Component9() {
   return (
-    <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full site-carousel site-course-reviews-carousel" data-carousel="python-reviews" data-name="сами отзывы">
+    <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full site-carousel site-course-reviews-carousel" data-carousel="python-reviews" data-carousel-loop="true" tabIndex={0} data-name="сами отзывы">
       <CourseReviewCard className="bg-white cursor-pointer no-underline relative rounded-[40px] shrink-0 text-inherit w-[465px]" direction="frontend" index={0} />
       <CourseReviewCard className="bg-white content-stretch cursor-pointer flex flex-col items-end no-underline p-[32px] relative rounded-[40px] shrink-0 text-inherit w-[465px]" direction="frontend" index={1} />
       <CourseReviewCard className="bg-white cursor-pointer no-underline relative rounded-[40px] shrink-0 text-inherit w-[465px]" direction="frontend" index={2} />
@@ -3030,7 +3031,7 @@ function Frame66() {
 
 function Component8() {
   return (
-    <div id="course-section-reviews" className="bg-[#9c78ff] content-stretch flex flex-col gap-[80px] items-start py-[80px] relative rounded-[40px] shrink-0 w-[1440px] site-course-render-section site-course-reviews-section" data-name="отзывы">
+    <div data-site-band="purple" id="course-section-reviews" className="content-stretch flex flex-col gap-[80px] items-start py-[80px] relative shrink-0 w-[1440px] site-course-render-section site-course-reviews-section" data-name="отзывы">
       <div className="absolute flex h-[1305.563px] items-center justify-center left-[-318px] top-[-150px] w-[2187.149px] site-course-reviews-bg">
         <div className="flex-none rotate-[-100.48deg]">
           <div className="h-[2048.76px] relative w-[948.755px]" data-name="Cloned_Circles_2">
@@ -3607,7 +3608,7 @@ function CourseTopBackground() {
 
 function CourseTopSurface() {
   return (
-    <section className="site-python-course-top-surface">
+    <section className="site-python-course-top-surface" data-site-band="purple">
       <CourseTopBackground />
       <div className="site-python-course-top-surface__content">
         <Frame230 />

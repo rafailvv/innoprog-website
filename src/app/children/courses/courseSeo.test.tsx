@@ -6,7 +6,7 @@ import { childrenCourses, childrenCoursePath } from "./course-data";
 import { getChildrenCourseFaq } from "./course-faq";
 import { childrenCoursePaths, childrenExamSlugs } from "./course-paths";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => null }));
 
 describe("children course search content", () => {
   it.each(childrenCourses)("renders factual unique FAQ and synchronized JSON-LD for $slug", async course => {
@@ -31,7 +31,13 @@ describe("children course search content", () => {
     expect(childrenCourses.some(other => childrenCoursePath(other.slug) === link.href)).toBe(true);
     expect(link.href).not.toBe(childrenCoursePath(course.slug));
     expect(document.querySelectorAll("h1")).toHaveLength(1);
-    expect(document.querySelector("h1")!.textContent).toBe(course.title);
+    const heading = document.querySelector("h1")!;
+    if (course.asset === "ai") {
+      expect(heading.textContent).toBe("Нейросети Искусственный интеллект");
+      expect(heading.querySelector("br")).not.toBeNull();
+    } else {
+      expect(heading.textContent).toBe(course.title);
+    }
     expect(document.querySelector('a[href="#application"]')).not.toBeNull();
     const metadata = await generateMetadata({ params: Promise.resolve({ slug: course.slug }) });
     expect(metadata.alternates?.canonical).toContain(childrenCoursePath(course.slug));

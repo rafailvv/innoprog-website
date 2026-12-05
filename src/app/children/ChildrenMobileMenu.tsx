@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ADULT_NAV_LINKS, ABOUT_SITE_LINKS } from "../courseNavigation";
 import { childrenCourseNavigation } from "./courses/course-paths";
-import { CourseSectionLinks } from "../../imports/shared/CourseSectionNav";
+import { CourseSectionLinks, MobileCourseMenu } from "../../imports/shared/CourseSectionNav";
 
 export default function ChildrenMobileMenu({ open, onOpenChange, onApplication, applicationHref = "#application", courseNavigation = false }: {
   open: boolean;
@@ -51,12 +51,15 @@ export default function ChildrenMobileMenu({ open, onOpenChange, onApplication, 
         }}>
           <Dialog.Title style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>Мобильное меню</Dialog.Title>
           <div className="site-mobile-menu__top">
-            <a aria-label="На главную" className="site-mobile-menu__logo" href="/" onClick={close}><img alt="ИННОПРОГ Education" title="ИННОПРОГ Education" src="/logo-mobile-menu.png" /></a>
+            <a aria-label="На главную" className="site-mobile-menu__logo" href="/children" onClick={close}><img alt="ИННОПРОГ Education" title="ИННОПРОГ Education" src="/logo-innoprog-on-dark.svg" /></a>
             <Dialog.Close aria-label="Закрыть меню" className="site-mobile-menu__close"><span aria-hidden="true" /></Dialog.Close>
           </div>
           <nav className={`site-mobile-menu__links${courseNavigation ? " site-mobile-menu__course-links" : ""}`} aria-label={courseNavigation ? "Разделы курса" : "Навигация"}>
             {courseNavigation ? (
-              <CourseSectionLinks audience="children" onClick={close} />
+              <>
+                <MobileCourseMenu audience="children" menuOpen={open} onNavigate={close} />
+                <CourseSectionLinks audience="children" onClick={close} />
+              </>
             ) : (
               <>
                 {renderGroup(groups[0])}

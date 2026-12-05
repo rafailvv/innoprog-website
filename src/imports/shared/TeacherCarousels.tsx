@@ -117,7 +117,7 @@ export function MobileTeacherCarousel({ preferredRole }: { preferredRole?: Teach
   const orderedTeachers = getOrderedTeachers(preferredRole);
 
   return (
-    <div className="grid auto-cols-[167px] grid-rows-[auto_auto] gap-[16px] items-start relative shrink-0 w-[350px] site-carousel site-mobile-teachers-carousel" data-carousel="mobile-teachers" data-carousel-loop="true">
+    <div className="grid auto-cols-[167px] grid-rows-[auto_auto] gap-[16px] items-start relative shrink-0 w-[350px] site-carousel site-mobile-teachers-carousel" data-carousel="mobile-teachers" data-carousel-loop="true" tabIndex={0}>
       {orderedTeachers.map((teacher, index) => {
         const group = Math.floor(index / 4);
         const position = index % 4;

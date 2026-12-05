@@ -2,25 +2,11 @@
   position: relative;
   width: 100%;
   padding: 48px clamp(24px, 5.55vw, 80px) 36px;
-  border-radius: 48px 48px 0 0;
   background: #464a6a;
   color: #fff;
   font-family: var(--font-manrope), Arial, sans-serif;
   font-size: 15px;
   line-height: 1.5;
-}
-
-@supports (zoom: 1) {
-  :global(.site-canvas) > * .footer {
-    width: 100vw;
-    zoom: calc(1 / var(--home-canvas-scale, 1));
-  }
-}
-
-@supports not (zoom: 1) {
-  :global(.site-canvas) > * .footer {
-    width: calc(100vw / var(--home-canvas-scale, 1));
-  }
 }
 
 .main,
@@ -85,14 +71,19 @@
   list-style: none;
 }
 
+.contacts {
+  container-type: inline-size;
+}
+
 .contacts > a:not(.trial) {
   display: block;
   width: fit-content;
 }
 
 .phone {
-  font-size: 21px;
+  font-size: clamp(16px, 9.5cqi, 21px);
   font-weight: 750;
+  white-space: nowrap;
 }
 
 .messengers {
@@ -145,14 +136,19 @@
   min-height: 50px;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: clamp(6px, 4cqi, 14px);
   margin-top: 17px;
-  padding: 11px 17px;
+  padding: 11px clamp(8px, 5cqi, 17px);
   border-radius: 999px;
   background: #9c78ff;
   color: #fff;
-  font-size: 20px;
+  font-size: clamp(14px, 8cqi, 20px);
   font-weight: 800;
+  white-space: nowrap;
+}
+
+.trial svg {
+  flex-shrink: 0;
 }
 
 .footer .trial:hover {
@@ -182,7 +178,6 @@
 @media (max-width: 767px) {
   .footer {
     padding: 34px 20px 30px;
-    border-radius: 0;
   }
 
   .main,

@@ -18,6 +18,7 @@
 
 .block > .title {
   margin: 0;
+  color: var(--children-trial-title-color, var(--school-heading));
   font-size: 46px;
   font-weight: 800;
   line-height: 1.12;

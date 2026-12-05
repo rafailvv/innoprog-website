@@ -62,11 +62,21 @@ describe("deferred course video", () => {
     [{ effectiveType: "3g", downlink: 5 }, "/videos/course-ai-lite-v1.mp4"],
     [{ effectiveType: "4g", downlink: 10, saveData: true }, "/videos/course-ai-lite-v1.mp4"],
     [{ effectiveType: "4g", downlink: 2 }, "/videos/course-ai-standard-v1.mp4"],
-    [{ effectiveType: "4g", downlink: 10 }, src],
+    [{ effectiveType: "4g", downlink: 10 }, "/videos/course-ai-high-v2.mp4"],
   ])("picks one source for connection %j", (connection, expected) => {
     vi.stubGlobal("navigator", { connection });
     vi.stubGlobal("IntersectionObserver", undefined);
     const { container } = render(<LazyAutoplayVideo className="ai-video" src={src} courseAutoplay />);
+    expect(container.querySelector("video")?.getAttribute("src")).toBe(expected);
+  });
+
+  it.each([
+    [{ effectiveType: "3g", saveData: true }, "/videos/personal-mentor-960-v1.mp4"],
+    [{ effectiveType: "4g", downlink: 10 }, "/videos/personal-mentor-hd-v1.mp4"],
+  ])("keeps the mentor recording readable for connection %j", (connection, expected) => {
+    vi.stubGlobal("navigator", { connection });
+    vi.stubGlobal("IntersectionObserver", undefined);
+    const { container } = render(<LazyAutoplayVideo className="mentor-video" src="/videos/personal-mentor-hq.mp4" />);
     expect(container.querySelector("video")?.getAttribute("src")).toBe(expected);
   });
 

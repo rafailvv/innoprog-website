@@ -1,14 +1,22 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import {
+  Box, Braces, BrainCircuit, Check, ClipboardCheck, Code2, Database, FileSearch,
+  Gamepad2, GitBranch, Image, ListChecks, MonitorSmartphone, Network, PanelsTopLeft,
+  Play, Settings2, Sparkles, Table2, Timer, type LucideIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import ProgramAccordion from "../ProgramAccordion";
+import ChildrenCourseHero from "../ChildrenCourseHero";
+import CoursePracticeCarousel from "../CoursePracticeCarousel";
 import CourseArrow from "../CourseArrow";
-import { childrenCoursePaths } from "../course-paths";
+import { childrenCoursePaths, childrenExamSlugs } from "../course-paths";
 import { getChildrenCourseFaq, type ChildrenCourseFaq } from "../course-faq";
 import ChildrenShell from "../../ChildrenShell";
 import ChildrenFaq from "../../ChildrenFaq";
 import ChildrenTrialIntro from "../../ChildrenTrialIntro";
 import LeadForm from "../../school/LeadForm";
+import ChildrenTeachers from "../../school/ChildrenTeachers";
 import source from "../../school/source-data.json";
 import {
   childrenCourses,
@@ -30,6 +38,45 @@ const monthlyDiscount = 27;
 const olympiadMonthlyPrice = 9990;
 const regularOlympiadMonthlyPrice = Math.round(olympiadMonthlyPrice / (1 - monthlyDiscount / 100));
 const currencyAmount = new Intl.NumberFormat("ru-RU");
+
+type SkillStyle = readonly [icon: LucideIcon, tone: "blue" | "mint" | "amber" | "lavender"];
+
+const skillStyles: Partial<Record<string, readonly SkillStyle[]>> = {
+  python: [[Braces, "blue"], [GitBranch, "mint"], [ListChecks, "amber"], [PanelsTopLeft, "lavender"]],
+  "web-development": [[Code2, "lavender"], [Image, "amber"], [Play, "blue"], [MonitorSmartphone, "mint"]],
+  "informatics-exams": [[FileSearch, "mint"], [GitBranch, "blue"], [ListChecks, "lavender"], [Timer, "amber"]],
+  [childrenExamSlugs.oge]: [[GitBranch, "amber"], [Table2, "mint"], [Code2, "lavender"], [Timer, "blue"]],
+  [childrenExamSlugs.ege]: [[Network, "blue"], [GitBranch, "lavender"], [Table2, "mint"], [Timer, "amber"]],
+  "olympiad-programming": [[FileSearch, "amber"], [Timer, "blue"], [Database, "lavender"], [ClipboardCheck, "mint"]],
+  "neural-networks": [[BrainCircuit, "lavender"], [Database, "blue"], [Settings2, "mint"], [Sparkles, "amber"]],
+  "game-development": [[Gamepad2, "mint"], [Box, "lavender"], [Network, "amber"], [ClipboardCheck, "blue"]],
+};
+
+const olympiadLogos = [
+  { name: "Ломоносов", file: "lomonosov", width: 240, height: 230 },
+  { name: "Высшая проба", file: "vysshaya-proba", width: 400, height: 245 },
+  { name: "Innopolis Open", file: "innopolis-open", width: 400, height: 225 },
+  { name: "Олимпиада «Физтех» (МФТИ)", file: "phystech", width: 200, height: 200 },
+  { name: "Технокубок", file: "technocup", width: 400, height: 214 },
+  { name: "ВсОШ — Всероссийская олимпиада школьников", file: "vsosh", width: 538, height: 76 },
+];
+
+const olympiadPreparation = [
+  "Подготовка к ВсОШ по информатике",
+  "Задачи олимпиад из перечня Минобрнауки",
+  "Разбор алгоритмов и тренировочные контесты",
+  "Для опытных участников — задачи уровня международных олимпиад",
+];
+
+function storyExcerpt(text: string) {
+  const limit = 220;
+  if (text.length <= limit) return text;
+
+  const sentenceEnd = text.slice(0, limit + 30).lastIndexOf(". ");
+  const boundary = sentenceEnd >= limit - 40 ? sentenceEnd : text.lastIndexOf(" ", limit);
+  const excerpt = boundary > 0 ? text.slice(0, boundary) : text.split(/\s/, 1)[0];
+  return `${excerpt.replace(/[\s,;:–—]+$/, "")}…`;
+}
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
@@ -59,23 +106,19 @@ export default async function Page({ params }: Props) {
   const course = getChildrenCourse(slug);
   if (!course) notFound();
   const path = childrenCoursePath(slug);
+  const isPython = slug === "python";
   const isOlympiad = path === childrenCoursePaths.olympiad;
+  const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;
   const applicationCourse = `Запись на курс «${course.title}»`;
-  const artwork = `/children/school/course-icon-${course.asset}`;
-  const artworkCandidates = `${artwork}-420.webp 420w, ${artwork}-480.webp 480w, ${artwork}-800.webp 800w`;
-  const artworkSizes = "(max-width: 1100px) 240px, max(300px, 20.84vw)";
   const waitsForFirstPaint = slug === "game-development" || course.asset === "exam";
   const faq = getChildrenCourseFaq(course);
   const story = course.story
     ? source.reviews[["amir", "eldar", "almaz"].indexOf(course.story)]
     : null;
   return (
-    <ChildrenShell className={styles.shell} courseNavigation waitsForFirstPaint={waitsForFirstPaint}>
-      {waitsForFirstPaint && (
-        <link rel="preload" as="image" data-first-paint-preload="" imageSrcSet={artworkCandidates} imageSizes={artworkSizes} media="(width < 768px)" fetchPriority="high" />
-      )}
+    <ChildrenShell className={`${styles.shell} ${styles.courseShell}${isPython ? ` ${styles.pythonShell}` : ""}`} compactHeader courseNavigation waitsForFirstPaint={waitsForFirstPaint}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -137,98 +180,75 @@ export default async function Page({ params }: Props) {
         })}
       />
       <main className={styles.main}>
-        <section className={styles.hero}>
+        <ChildrenCourseHero course={course} applicationCourse={applicationCourse} waitsForFirstPaint={waitsForFirstPaint} />
+        <div className={styles.courseIntro}>
           <div className={school.container}>
-            <nav className={styles.breadcrumb} aria-label="Хлебные крошки">
-              <Link href="/children">Для детей</Link>
-              <span aria-hidden="true">/</span>
-              <span>{course.title}</span>
-            </nav>
-            <span className={styles.eyebrow}>Курс для детей {course.age}</span>
-            <h1>{course.title}</h1>
-            <div className={styles.heroCard}>
-              <div>
-                <div className={styles.tags}>
-                  <span>Индивидуально с преподавателем</span>
-                  <span>Онлайн</span>
-                  <span>Практика и свои проекты</span>
-                </div>
-                <p>{course.lead.replace(/\.$/, "")}</p>
-                <div className={styles.heroActions}>
-                  <a className={`${school.button} ${styles.cta}`} href="#application" data-site-trial data-child-course-trial data-application-course={applicationCourse} aria-haspopup="dialog">
-                    Записаться на бесплатное занятие <CourseArrow />
-                  </a>
-                  <a className={`${school.button} ${styles.cta} ${styles.programLink}`} href="#program">
-                    Посмотреть программу <CourseArrow />
-                  </a>
-                </div>
-                <a className={styles.license} href="/license">
-                  Образовательная лицензия № Л035-01272-16/01064358
-                </a>
+            <section className={isOlympiad ? `${styles.section} ${styles.olympiadAudience}` : styles.section}>
+              <div className={styles.sectionHeading}>
+                <h2 className={styles.sectionTitle}>
+                  Кому подойдёт
+                  <br />
+                  этот курс
+                </h2>
+                {isOlympiad && (
+                  <ul className={styles.olympiadLogos} aria-label="Олимпиады, к которым готовим">
+                    {olympiadLogos.map(({ name, file, width, height }) => (
+                      <li key={file} data-olympiad={file}>
+                        <img src={`/children/olympiads/${file}.webp`} alt={name} width={width} height={height} loading="lazy" decoding="async" />
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-              <img
-                src={`${artwork}-800.webp`}
-                srcSet={artworkCandidates}
-                sizes={artworkSizes}
-                data-course-first-paint={waitsForFirstPaint ? "" : undefined}
-                decoding={waitsForFirstPaint ? "sync" : undefined}
-                alt={course.title}
-                width={800}
-                height={1200}
-                fetchPriority="high"
-              />
-            </div>
+              {isOlympiad ? (
+                <div className={styles.olympiadAudienceCopy}>
+                  <p>
+                    Курс подойдёт тем, кто <strong>планирует поступать в ведущие вузы</strong> и хочет
+                    участвовать в олимпиадах по информатике. {course.audience}
+                  </p>
+                  <div className={styles.olympiadPreparation}>
+                    <h3>Как готовимся</h3>
+                    <ul>
+                      {olympiadPreparation.map((item) => (
+                        <li key={item}><Check aria-hidden="true" size={16} /><span>{item}</span></li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ) : (
+                <div className={styles.audience}>
+                  <p>{course.audience.replace(/\.$/, "")}</p>
+                  {course.audienceTrial && (
+                    <div>
+                      <b>{course.audienceTrial.title}</b>
+                      <p>{course.audienceTrial.description}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+            <section className={styles.skillsSection} id="course-section-skills">
+              <div className={styles.sectionHeading}>
+                <h2 className={styles.sectionTitle}>Чему научится ваш ребёнок</h2>
+              </div>
+              <div className={styles.skills}>
+                {course.skills.map((skill, index) => {
+                  const [Icon, tone] = skillStyles[slug]?.[index] ?? [Code2, "blue"];
+                  return (
+                    <article key={skill} data-tone={tone}>
+                      <span className={styles.skillIcon}><Icon aria-hidden="true" /></span>
+                      <h3>{skill}</h3>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
           </div>
-        </section>
-        <div className={school.container}>
-          <section className={styles.section}>
-            <div className={styles.sectionHeading}>
-              <span>01 / Знакомство</span>
-              <h2 className={styles.sectionTitle}>
-                Кому подойдёт
-                <br />
-                этот курс
-              </h2>
-            </div>
-            <div className={styles.audience}>
-              <p>{course.audience.replace(/\.$/, "")}</p>
-              <div>
-                <b>Начнём с ребёнка, а не с шаблона</b>
-                <p>
-                  На бесплатном вводном занятии узнаем об интересах, посмотрим
-                  на текущие навыки и выберем подходящий маршрут
-                </p>
-              </div>
-            </div>
-          </section>
-          <section className={styles.skillsSection} id="course-section-skills">
-            <div className={styles.sectionHeading}>
-              <span>02 / Навыки</span>
-              <h2 className={styles.sectionTitle}>
-                Чему научится
-                <br />
-                ваш ребёнок
-              </h2>
-            </div>
-            <div className={styles.skills}>
-              {course.skills.map((skill, i) => (
-                <article key={skill}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{skill}</h3>
-                </article>
-              ))}
-            </div>
-          </section>
         </div>
         <section className={styles.program} id="program">
           <div className={school.container}>
             <div className={styles.sectionHeading}>
-              <span>03 / Шаг за шагом</span>
-              <h2 className={styles.sectionTitle}>
-                Программа
-                <br />
-                обучения
-              </h2>
+              <h2 className={styles.sectionTitle}>Программа обучения</h2>
             </div>
             <p className={styles.programIntro}>
               Основные темы направления. Глубину, порядок и темп прохождения
@@ -240,21 +260,18 @@ export default async function Page({ params }: Props) {
         <div className={school.container}>
           <section className={styles.practice}>
             <div className={styles.sectionHeading}>
-              <span>04 / Практика</span>
-              <h2 className={styles.sectionTitle}>
-                {course.asset === "exam" || slug === "olympiad-programming"
-                  ? "Как будем практиковаться"
-                  : "Что можно создать"}
-              </h2>
+              <h2 className={styles.sectionTitle}>{practiceTitle}</h2>
             </div>
-            <div className={styles.examples}>
-              {course.examples.map((example, i) => (
-                <article key={example.title}>
-                  <span className={styles.exampleNumber}>({i + 1})</span>
-                  <h3>{example.title}</h3>
-                  <p>{example.description.replace(/\.$/, "")}</p>
-                </article>
-              ))}
+            <div className={styles.practiceGrid}>
+              <CoursePracticeCarousel key={slug} examples={course.examples} label={isPython ? "Примеры проектов на Python" : practiceTitle} />
+              <div className={styles.examples}>
+                {course.examples.map((example) => (
+                  <article key={example.title}>
+                    <h3>{example.title}</h3>
+                    <p>{example.description.replace(/\.$/, "")}</p>
+                  </article>
+                ))}
+              </div>
             </div>
             <p className={styles.note}>
               Конкретные задания и проекты преподаватель подбирает по подготовке
@@ -263,17 +280,14 @@ export default async function Page({ params }: Props) {
           </section>
           <section className={styles.format} id="course-section-format">
             <div>
-              <span className={styles.label}>
-                05 / Поддержка на каждом шаге
-              </span>
               <h2 className={styles.sectionTitle}>
-                Учиться легче,
+                Учиться легче
                 <br />
-                когда вы не одни
+                с опытными преподавателями
               </h2>
               <p>
                 Ребёнок занимается с{" "}
-                <a className="text-inherit hover:underline focus-visible:underline underline-offset-4" href="/children#teachers">преподавателем</a>{" "}
+                <a className="text-inherit hover:underline focus-visible:underline underline-offset-4" href="#course-section-teachers">преподавателем</a>{" "}
                 один на один, сразу задаёт вопросы и получает обратную связь по своей работе
               </p>
               <ul>
@@ -291,9 +305,9 @@ export default async function Page({ params }: Props) {
               decoding="async"
             />
           </section>
+          <ChildrenTeachers id="course-section-teachers" />
           <section className={styles.result}>
             <div>
-              <span className={styles.label}>06 / Результат</span>
               <h2 className={styles.sectionTitle}>
                 Знания, которые
                 <br />
@@ -322,9 +336,9 @@ export default async function Page({ params }: Props) {
                 decoding="async"
               />
               <div>
-                <span className={styles.label}>История ученика</span>
+                <span className={styles.label}>Истории учеников</span>
                 <h2 className={styles.sectionTitle}>{story.name}</h2>
-                <p>{story.text.slice(0, 220)}…</p>
+                <p>{storyExcerpt(story.text)}</p>
                 <Link className={`${school.button} ${styles.cta}`} href={`/children/stories/${course.story}`}>
                   Читать историю и смотреть фотографии <CourseArrow />
                 </Link>
@@ -342,8 +356,9 @@ export default async function Page({ params }: Props) {
           <ChildrenTrialIntro />
         </div>
         <section className={styles.application} id="application">
+          <span id="course-section-price" className={styles.applicationAnchor} aria-hidden="true" />
           <div className={school.container}>
-            <div>
+            <div className={styles.applicationSummary}>
               <span className={styles.label}>
                 Начните с бесплатного занятия
               </span>
@@ -358,7 +373,7 @@ export default async function Page({ params }: Props) {
                 Оставьте заявку на курс «{course.title}». Обсудим ваши цели,
                 познакомимся с ребёнком и подберём удобное время
               </p>
-              <div className={styles.price} id="course-section-price">
+              <div className={styles.price}>
                 <span>Стоимость обучения</span>
                 <del>{currencyAmount.format(regularMonthlyPrice)}&nbsp;руб</del>
                 <b><span>от</span> {currencyAmount.format(monthlyPrice)} <span>руб в месяц</span></b>

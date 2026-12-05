@@ -723,7 +723,7 @@
   align-self: stretch;
   box-sizing: border-box;
   display: flex !important;
-  min-height: 360px;
+  min-height: 437px;
   overflow: hidden;
   padding: 0 !important;
 }
@@ -756,7 +756,7 @@
   align-items: center;
   display: grid;
   gap: 14px;
-  grid-template-columns: 54px 1fr auto;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
 }
 
 .site-course-direction-review-card__avatar {
@@ -811,6 +811,8 @@
   border-radius: 999px;
   color: #59418a;
   display: inline-flex;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 8px 14px;
   width: fit-content;
 }
@@ -1418,7 +1420,7 @@
   box-sizing: border-box;
   max-width: 100%;
   overflow-x: auto;
-  touch-action: pan-x pan-y;
+  touch-action: manipulation;
   scroll-behavior: smooth;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
@@ -1452,14 +1454,14 @@
 
 .site-course-mobile-project-copy {
   display: grid;
-  grid-template-rows: 84px 96px;
+  grid-template-rows: minmax(84px, auto) auto;
   gap: 12px;
 }
 
 .site-course-mobile-project-title,
 .site-course-mobile-project-description {
   margin: 0;
-  overflow: hidden;
+  overflow-wrap: anywhere;
   width: 100%;
 }
 
@@ -1473,7 +1475,7 @@
 
 .site-course-teachers-carousel {
   overscroll-behavior: auto;
-  touch-action: pan-x pan-y;
+  touch-action: manipulation;
 }
 
 @media (max-width: 767px) {
@@ -1907,6 +1909,7 @@
 
 .site-about-scale-shell {
   width: 1440px;
+  margin-inline: auto;
   background: #ffffff;
   transform-origin: top left;
 }
@@ -2272,7 +2275,8 @@
 }
 
 .site-tariffs-page__content-canvas {
-  transform-origin: top left;
+  margin-inline: auto;
+  transform-origin: top center;
 }
 
 .site-tariffs-page__inner {
@@ -2347,10 +2351,12 @@
 .site-python-course-top-surface {
   position: relative;
   width: 1440px;
-  overflow: hidden;
-  border-bottom-right-radius: 40px;
-  border-bottom-left-radius: 40px;
-  background: #9c78ff;
+}
+
+.site-python-course-top-surface,
+.site-course-program-section,
+.site-course-structure {
+  clip-path: inset(0 calc(-1 * var(--site-band-outset, 0px)));
 }
 
 .site-python-course-top-surface__content {
@@ -2375,7 +2381,6 @@
   min-height: 3805px;
   isolation: isolate;
   overflow: visible !important;
-  clip-path: inset(0 round 80px);
 }
 
 .site-course-structure__clip-bg {
@@ -3271,9 +3276,11 @@
     margin-left: auto;
   }
 
-  .site-python-course-page__content-canvas {
-    margin-right: auto;
-    margin-left: auto;
+  :is(.site-python-course-page__content-canvas, .site-tariffs-page__content-canvas) {
+    position: relative;
+    left: 50%;
+    translate: -50% 0;
+    margin-inline: 0;
     transform-origin: top center;
   }
 
@@ -3643,7 +3650,6 @@
   margin: 104px auto 0;
   overflow: hidden;
   padding: 0;
-  border-radius: 48px 48px 0 0;
 }
 
 .site-about-scale-shell .site-review-page__footer-logo {
@@ -3711,7 +3717,6 @@
     min-height: 0;
     margin-top: 48px;
     padding: 52px 22px 34px;
-    border-radius: 34px 34px 0 0;
   }
 
   .site-about-scale-shell .site-review-page__footer-logo {
@@ -3985,11 +3990,5 @@
 
   .site-lead-modal:not(.site-lead-modal--closed) .site-lead-modal__card {
     animation: none;
-  }
-}
-
-@media (width < 390px) {
-  .site-shell--mobile .site-python-course-page__content-canvas {
-    margin-inline: calc((100vw - 390px) / 2) 0;
   }
 }

@@ -13,7 +13,7 @@ type VideoVariants = Record<VideoQuality, string>;
 
 const adaptiveVideos: Partial<Record<string, VideoVariants>> = {
   "/videos/personal-mentor-hq.mp4": {
-    lite: "/videos/personal-mentor-lite-v1.mp4",
+    lite: "/videos/personal-mentor-960-v1.mp4",
     standard: "/videos/personal-mentor-hd-v1.mp4",
     high: "/videos/personal-mentor-hd-v1.mp4",
   },
@@ -55,7 +55,7 @@ const adaptiveVideos: Partial<Record<string, VideoVariants>> = {
   "/videos/course-ai-autoplay.mp4": {
     lite: "/videos/course-ai-lite-v1.mp4",
     standard: "/videos/course-ai-standard-v1.mp4",
-    high: "/videos/course-ai-autoplay.mp4",
+    high: "/videos/course-ai-high-v2.mp4",
   },
 };
 

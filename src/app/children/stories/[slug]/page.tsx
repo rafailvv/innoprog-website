@@ -8,7 +8,7 @@ import {
   breadcrumbJsonLd,
   absoluteUrl,
 } from "../../../seo";
-import { storySlugs, storyTitles, storySeo } from "../story-data";
+import { storySlugs, storyTitles, storySeo, storyOgVersions } from "../story-data";
 const slugs: readonly string[] = storySlugs;
 export function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
@@ -26,7 +26,7 @@ export async function generateMetadata({
     title: storySeo[index].title,
     description: storySeo[index].description,
     path: `/children/stories/${slug}`,
-    ogImage: `/og/children-story-${slug}-v1.png`,
+    ogImage: `/og/children-story-${slug}-v${storyOgVersions[storySlugs[index]]}.png`,
     ogImageAlt: storyTitles[index],
     ogImageSize: { width: 1200, height: 630 },
   });

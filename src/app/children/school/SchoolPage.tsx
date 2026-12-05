@@ -1,11 +1,13 @@
 "use client";
+
+import { getLandingScale } from "../../landingScale";
 import ChildrenMobileMenu from "../ChildrenMobileMenu";
 import ChildrenFaq from "../ChildrenFaq";
 import ChildrenTrialIntro from "../ChildrenTrialIntro";
 import { childrenLessonPrice } from "../lesson-price";
-import { childrenCourseNavigation } from "../courses/course-paths";
+import { childrenCourseNavigation, childrenCoursePaths } from "../courses/course-paths";
 
-import { useRef, useState, useSyncExternalStore, type MouseEvent, type CSSProperties } from "react";
+import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import Link from "next/link";
 import { CalendarDays, CalendarOff, CodeXml, Compass, GraduationCap, Laptop, Layers, Trophy, UserRound, UsersRound, WalletCards, Workflow } from "lucide-react";
 import mobileHomePaths from "../../../imports/MainScreenMobile/svg-paths";
@@ -18,8 +20,7 @@ import { heroPhoto, mobileHeroMedia, mobileHeroPhoto } from "./hero-image";
 import LeadForm from "./LeadForm";
 import SchoolComparison from "./SchoolComparison";
 import NearViewportImage from "../../components/NearViewportImage";
-import { childrenTeachers as teachers } from "./teacher-data";
-import { childrenCoursePaths } from "../courses/course-paths";
+import ChildrenTeachers from "./ChildrenTeachers";
 
 function CtaArrow() {
   return (
@@ -80,7 +81,7 @@ const courses = [
   },
   {
     id: "ai",
-    titleLines: ["нейросети", "искусственный интеллект"],
+    titleLines: ["нейросети и", "искусственный интеллект"],
     age: "12–17 лет",
     level: "beginner",
     bullets: [
@@ -91,7 +92,7 @@ const courses = [
   },
   {
     id: "games",
-    titleLines: ["создание", "игр 3D"],
+    titleLines: ["создание", "3D игр"],
     age: "10–17 лет",
     level: "beginner",
     bullets: [
@@ -174,7 +175,7 @@ export default function SchoolPage() {
     serverViewport,
   );
   const isMobile = width < 768;
-  const scale = width / (isMobile ? 390 : 1440);
+  const scale = getLandingScale(width, isMobile ? 390 : 1440, isMobile);
   const [menuOpen, setMenuOpen] = useState(false);
   const [application, setApplication] = useState({
     title: "",
@@ -213,7 +214,7 @@ export default function SchoolPage() {
     }
   };
   return (
-    <div className={styles.page} style={{ "--children-desktop-scale": Math.max(1, scale) } as CSSProperties}>
+    <div className={styles.page}>
       <div className={`${styles.header} ${styles.schoolHeader}`}>
         <SiteHeader
           childrenActive
@@ -361,17 +362,28 @@ export default function SchoolPage() {
                         fetchPriority="low"
                       />
                     </div>
-                    <Link
-                      className={`${styles.button} ${styles.detailLink}`}
-                      href={childrenCoursePaths[id]}
-                    >
-                      подробнее
-                      <span className={styles.srOnly}>
-                        {" "}
-                        о курсе «{titleLines.join(" ")}»
-                      </span>
-                      <CtaArrow />
-                    </Link>
+                    {id === "exam" ? (
+                      <div className={styles.examDetailLinks}>
+                        <Link className={`${styles.button} ${styles.detailLink}`} href={childrenCoursePaths.oge}>
+                          <span>подробнее ОГЭ</span> <CtaArrow />
+                        </Link>
+                        <Link className={`${styles.button} ${styles.detailLink}`} href={childrenCoursePaths.ege}>
+                          <span>подробнее ЕГЭ</span> <CtaArrow />
+                        </Link>
+                      </div>
+                    ) : (
+                      <Link
+                        className={`${styles.button} ${styles.detailLink}`}
+                        href={childrenCoursePaths[id]}
+                      >
+                        подробнее
+                        <span className={styles.srOnly}>
+                          {" "}
+                          о курсе «{titleLines.join(" ")}»
+                        </span>
+                        <CtaArrow />
+                      </Link>
+                    )}
                   </div>
                 </article>
               ))}
@@ -491,35 +503,7 @@ export default function SchoolPage() {
               ))}
             </div>
           </section>
-          <section
-            className={`${styles.container} ${styles.teachers}`}
-            id="teachers"
-          >
-            <h2>Преподаватели</h2>
-            <div className={styles.teacherGrid}>
-              {teachers.map((teacher) => (
-                <article key={teacher.name}>
-                  <div className={styles.teacherPortrait}>
-                    <img
-                      loading="lazy" decoding="async"
-                      src={teacher.image}
-                      alt={teacher.name}
-                      width={380}
-                      height={320}
-                    />
-                  </div>
-                  <div className={styles.teacherCard}>
-                    <h3>{teacher.name}</h3>
-                    <ul>
-                      {teacher.bullets.map((text) => (
-                        <li key={text}>{text}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
+          <ChildrenTeachers className={styles.container} />
         </div>
         <section
           className={`${styles.container} ${styles.section} ${styles.innopolis}`}

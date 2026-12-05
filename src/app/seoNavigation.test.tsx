@@ -7,7 +7,10 @@ import App from "./App";
 import { CHILD_COURSE_LINKS, STUDENT_STORIES_LINK } from "./courseNavigation";
 import sitemap from "./sitemap";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), back: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), back: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
+  usePathname: () => null,
+}));
 
 function renderReadyHtml(element: React.ReactElement): Promise<string> {
   return new Promise((resolve, reject) => {

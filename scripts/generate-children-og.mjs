@@ -23,12 +23,12 @@ async function loadTypedData(file) {
   return import(await typedModuleUrl(file));
 }
 const { childrenCourses } = await loadTypedData("src/app/children/courses/course-data.ts");
-const { storySlugs, storySeo } = await loadTypedData("src/app/children/stories/story-data.ts");
+const { storySlugs, storySeo, storyOgVersions } = await loadTypedData("src/app/children/stories/story-data.ts");
 const source = JSON.parse(await fs.readFile(path.join(root, "src/app/children/school/source-data.json"), "utf8"));
 const cards = [
   { file: "children-school-v1.png", title: "Программирование для детей", badge: "9–17 лет · Онлайн с преподавателем", image: source.assets["hero-mobile"] },
   ...childrenCourses.map(course => ({ file: `children-${course.slug}-v1.png`, title: course.title, badge: `${course.age} · Индивидуальные занятия`, image: source.assets[course.asset], icon: true })),
-  ...storySlugs.map((slug, index) => ({ file: `children-story-${slug}-v1.png`, title: storySeo[index].title, badge: "История ученика · ИННОПРОГ", image: source.reviews[index].image })),
+  ...storySlugs.map((slug, index) => ({ file: `children-story-${slug}-v${storyOgVersions[slug]}.png`, title: storySeo[index].title, badge: "История ученика · ИННОПРОГ", image: source.reviews[index].image })),
 ];
 const escape = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 function lines(text) {

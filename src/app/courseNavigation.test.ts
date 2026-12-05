@@ -15,7 +15,8 @@ describe("course configuration contracts", () => {
     expect(CHILD_COURSE_LINKS.map(({ href }) => href)).toEqual([
       "/children/courses/python",
       "/children/courses/web-development",
-      "/children/courses/informatics-exams",
+      "/children/courses/oge-informatics",
+      "/children/courses/ege-informatics",
       "/children/courses/olympiad-programming",
       "/children/courses/neural-networks",
       "/children/courses/game-development",
@@ -23,8 +24,7 @@ describe("course configuration contracts", () => {
     for (const { label, href } of CHILD_COURSE_LINKS) {
       const course = getChildrenCourse(href.split("/").at(-1)!);
       expect(course, `${label} must resolve to an existing child course`).toBeDefined();
-      const expectedTitle = href === "/children/courses/game-development" ? "Создание 3D игр" : label;
-      expect(course?.title).toBe(expectedTitle);
+      expect(label).toBe(course?.exam ? `Информатика ${course.exam}` : course?.title);
     }
   });
 

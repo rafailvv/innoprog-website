@@ -33,6 +33,8 @@ export function SiteHeader({
   renderBoth?: boolean;
   scale: number;
 }) {
+  const logoHref = childrenActive || courseAudience === "children" ? "/children" : "/";
+
   if (renderBoth) {
     return (
       <>
@@ -40,6 +42,7 @@ export function SiteHeader({
           childrenActive={childrenActive}
           childrenHref={childrenHref}
           childrenLinks={childrenLinks}
+          logoHref={logoHref}
           courseAudience={courseAudience}
           applicationHref={applicationHref}
           onClickCapture={onClickCapture}
@@ -47,6 +50,7 @@ export function SiteHeader({
           responsive
         />
         <MobileHeaderSurface
+          logoHref={logoHref}
           courseAudience={courseAudience}
           applicationHref={mobileApplicationHref}
           menuOpen={mobileMenuOpen}
@@ -60,6 +64,7 @@ export function SiteHeader({
 
   return isMobile ? (
     <MobileHeaderSurface
+      logoHref={logoHref}
       courseAudience={courseAudience}
       applicationHref={mobileApplicationHref}
       menuOpen={mobileMenuOpen}
@@ -71,6 +76,7 @@ export function SiteHeader({
       childrenActive={childrenActive}
       childrenHref={childrenHref}
       childrenLinks={childrenLinks}
+      logoHref={logoHref}
       courseAudience={courseAudience}
       applicationHref={applicationHref}
       onClickCapture={onClickCapture}
@@ -80,6 +86,7 @@ export function SiteHeader({
 }
 
 function MobileHeaderSurface({
+  logoHref,
   courseAudience,
   applicationHref,
   menuOpen,
@@ -87,6 +94,7 @@ function MobileHeaderSurface({
   responsive = false,
   scale,
 }: {
+  logoHref: string;
   courseAudience?: CourseAudience;
   applicationHref?: string;
   menuOpen: boolean;
@@ -100,23 +108,23 @@ function MobileHeaderSurface({
     <header
       className={`site-main-header-surface site-main-header-surface--mobile${responsive ? " site-responsive-header--mobile" : ""}`}
       onClickCapture={onClickCapture}
-      style={{ height: `${Math.ceil(height * scale)}px` }}
+      style={{ "--mobile-header-height": `${height}px`, "--mobile-header-scale": scale } as CSSProperties}
     >
       <div
         className="site-main-header-surface__mobile-canvas"
         style={{
           height: `${height}px`,
-          transform: `scale(${scale})`,
           width: `${MOBILE_WIDTH}px`,
         }}
       >
-        <MainScreenMobileHeader menuOpen={menuOpen} applicationHref={applicationHref} courseAudience={courseAudience} />
+        <MainScreenMobileHeader logoHref={logoHref} menuOpen={menuOpen} applicationHref={applicationHref} courseAudience={courseAudience} />
       </div>
     </header>
   );
 }
 
 function DesktopHeaderSurface({
+  logoHref,
   childrenActive,
   childrenHref,
   childrenLinks,
@@ -126,6 +134,7 @@ function DesktopHeaderSurface({
   responsive = false,
   scale,
 }: {
+  logoHref: string;
   childrenActive?: boolean;
   childrenHref?: string;
   childrenLinks?: readonly { label: string; href: string }[];
@@ -147,6 +156,7 @@ function DesktopHeaderSurface({
       style={surfaceStyle}
     >
       <MainScreenDesktopHeader
+        logoHref={logoHref}
         childrenActive={childrenActive}
         childrenHref={childrenHref}
         childrenLinks={childrenLinks}

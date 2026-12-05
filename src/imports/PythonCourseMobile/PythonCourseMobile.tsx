@@ -178,8 +178,7 @@ function scrollCourseCarousel(id: string, direction: number) {
 
   const isCenterAligned = carousel.dataset.carouselAlign === "center";
   const paddingLeft = getCarouselStartInset(carousel);
-  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2
-    : carousel.classList.contains("site-course-projects-carousel") ? paddingLeft : 0;
+  const activeAnchor = isCenterAligned ? carousel.clientWidth / 2 : paddingLeft;
   const activeIndex = items.reduce((nearestIndex, item, index) => {
     const itemAnchor = isCenterAligned
       ? item.offsetLeft + (item.offsetWidth / 2) - carousel.scrollLeft
@@ -226,7 +225,7 @@ function handleCourseCarouselClick(
 }
 
 function Frame180() {
-  return <div className="absolute inset-0 bg-[#9c78ff] rounded-b-[40px]" />;
+  return <div data-site-band="purple" className="absolute inset-0" />;
 }
 
 function Group1() {
@@ -1425,7 +1424,7 @@ function Frame242() {
 
 function Frame112() {
   return (
-    <div className="bg-[#9c78ff] min-h-[2324px] relative rounded-[40px] shrink-0 w-full">
+    <div data-site-band="purple" className="min-h-[2324px] relative shrink-0 w-full">
       <div className="overflow-clip rounded-[inherit] w-full">
         <div className="site-course-structure-mobile-stage content-stretch flex flex-col gap-[16px] items-start px-[20px] py-[32px] relative w-full">
           <h2 className="site-course-structure-mobile-title [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] font-['Raleway:Bold',sans-serif] font-bold leading-[43px] min-w-full relative shrink-0 text-[#464a6a] text-[40px] uppercase w-[min-content]">
@@ -1651,7 +1650,7 @@ function Frame82() {
 
 function Frame197() {
   return (
-    <div className="content-stretch flex gap-[20px] items-start relative shrink-0 w-full site-carousel site-course-projects-carousel" data-carousel="python-mobile-projects">
+    <div className="content-stretch flex gap-[20px] items-start relative shrink-0 w-full site-carousel site-course-projects-carousel" data-carousel="python-mobile-projects" data-carousel-loop="true" tabIndex={0}>
       {mobileProjectCards.map((project, index) => (
         <MobileProjectCard index={index} key={project.title} />
       ))}
@@ -1771,7 +1770,7 @@ function Frame179() {
 
 function Component1() {
   return (
-    <div className="bg-gradient-to-b from-[rgba(156,120,255,0.8)] h-[413px] mb-[-40px] overflow-hidden relative rounded-tl-[40px] rounded-tr-[40px] shrink-0 to-[rgba(112,60,255,0.8)] w-[390px]" data-name="документы">
+    <div data-site-band="documents" className="h-[413px] mb-[-40px] overflow-hidden relative shrink-0 w-[390px]" data-name="документы">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col items-center px-[20px] py-[40px] relative size-full">
           <Frame179 />
@@ -2213,7 +2212,7 @@ function Frame201() {
 
 function Frame203() {
   return (
-    <div id="course-section-program" className="bg-[#464a6a] content-stretch flex flex-col gap-[40px] items-center py-[40px] relative rounded-[24px] shrink-0 w-[390px] z-10">
+    <div data-site-band="navy" id="course-section-program" className="content-stretch flex flex-col gap-[40px] items-center py-[40px] relative shrink-0 w-[390px] z-10">
       <Frame202 />
       <Frame201 />
     </div>
@@ -2445,7 +2444,7 @@ function Frame175() {
 
 function Frame244() {
   return (
-    <div className="bg-[#464a6a] content-stretch flex flex-col gap-[40px] items-center py-[40px] relative rounded-[40px] shrink-0 w-[390px]">
+    <div data-site-band="navy" className="content-stretch flex flex-col gap-[40px] items-center py-[40px] relative shrink-0 w-[390px]">
       <Component2 />
       <Frame175 />
     </div>
@@ -2936,7 +2935,7 @@ function Frame15() {
 
 function Frame248() {
   return (
-    <div className="content-stretch flex gap-[16px] items-center relative shrink-0 w-full site-carousel site-course-reviews-carousel" data-carousel="python-mobile-reviews">
+    <div className="content-stretch flex gap-[16px] items-center relative shrink-0 w-full site-carousel site-course-reviews-carousel" data-carousel="python-mobile-reviews" data-carousel-loop="true" tabIndex={0}>
       <CourseReviewCard className="bg-white cursor-pointer no-underline relative rounded-[32px] shrink-0 text-inherit w-[258px]" direction="python" index={0} />
       <CourseReviewCard className="bg-white cursor-pointer no-underline relative rounded-[32px] shrink-0 text-inherit w-[258px]" direction="python" index={1} />
       <CourseReviewCard className="bg-white cursor-pointer no-underline relative rounded-[32px] shrink-0 text-inherit w-[258px]" direction="python" index={2} />
@@ -2990,7 +2989,7 @@ function Frame252() {
 
 function Frame251() {
   return (
-    <div id="course-section-reviews" className="bg-[#9c78ff] content-stretch flex flex-col gap-[40px] items-start px-[20px] py-[40px] relative rounded-[40px] shrink-0 w-[390px]">
+    <div data-site-band="purple" id="course-section-reviews" className="content-stretch flex flex-col gap-[40px] items-start px-[20px] py-[40px] relative shrink-0 w-[390px]">
       <Frame222 />
       <Frame252 />
     </div>
@@ -3112,7 +3111,7 @@ function Frame52() {
 
 function Frame209() {
   return (
-    <div className="bg-[#464a6a] relative rounded-[24px] shrink-0 w-full" id="course-section-application" data-name="заявка">
+    <div data-site-band="navy" className="relative shrink-0 w-full" id="course-section-application" data-name="заявка">
       <div className="flex flex-col items-center size-full">
         <div className="content-stretch flex flex-col gap-[40px] items-center px-[20px] py-[40px] relative size-full">
           <Frame48 />

@@ -18,7 +18,7 @@ import {
   YandexSmartCaptcha,
   type YandexSmartCaptchaHandle,
 } from "../../components/YandexSmartCaptcha";
-import { childrenCourseNavigation } from "../courses/course-paths";
+import { childrenCourseLinks } from "../courses/course-paths";
 import styles from "./school.module.css";
 import formStyles from "./form.module.css";
 
@@ -149,7 +149,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
               {course ? <input name="direction" value={course.replace(/^Запись на курс\s*/, "")} readOnly /> : (
                 <select name="direction" defaultValue="Помогите подобрать курс" disabled={pending}>
                   <option>Помогите подобрать курс</option>
-                  {childrenCourseNavigation.map((item) => <option key={item.href}>{item.label}</option>)}
+                  {childrenCourseLinks.map((item) => <option key={item.href}>{item.label}</option>)}
                 </select>
               )}
             </label>

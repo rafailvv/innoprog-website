@@ -1,6 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { SiteFooterContent } from "../app/components/SiteFooterContent";
 import MainScreenDesktop from "./MainScreenDesktop/MainScreenDesktop";
 import MainScreenMobile from "./MainScreenMobile/MainScreenMobile";
 
@@ -45,22 +46,26 @@ function publishedLandingPeriods(html: string) {
 }
 
 describe("main screen server markup", () => {
+  it("renders the centralized footer with legal navigation", () => {
+    const footer = renderToStaticMarkup(<SiteFooterContent landmark />);
+    expect(footer).toContain('href="/sveden/common"');
+    expect(footer).toContain('href="/privacy"');
+    expect(footer).toContain('href="/oferta"');
+    expect(footer).toContain('href="/software-operation-manual"');
+    expect(footer).toContain('href="/functional-characteristics"');
+    expect(footer).toContain("Сведения об образовательной организации");
+    expect(footer).toContain('href="tel:+79586067980">+7 (958) 606-79-80</a>');
+    expect(footer).toContain('href="mailto:education@innoprog.ru">Email: education@innoprog.ru</a>');
+  });
+
   it.each([
     ["desktop", MainScreenDesktop],
     ["mobile", MainScreenMobile],
-  ] as const)("renders the complete %s screen with centralized legal navigation", (_name, Screen) => {
+  ] as const)("renders the complete %s screen", (_name, Screen) => {
     const html = renderToStaticMarkup(<Screen />);
 
-    expect(html).toContain('href="/sveden/common"');
-    expect(html).toContain('href="/privacy"');
-    expect(html).toContain('href="/oferta"');
-    expect(html).toContain('href="/software-operation-manual"');
-    expect(html).toContain('href="/functional-characteristics"');
-    expect(html).toContain("Сведения об образовательной организации");
     expect(html).toContain("Лучшим ученикам после обучения — возможность стажировки по условиям тарифов «Расширенный» и «Персональный»");
     expect(html).toContain("По окончании обучения вы сможете оформить налоговый вычет и вернуть 13% от стоимости обучения");
-    expect(html).toContain('href="tel:+79586067980">Тел: +7 (958) 606-79-80</a>');
-    expect(html).toContain('href="mailto:education@innoprog.ru">Email: education@innoprog.ru</a>');
     const landingPeriods = publishedLandingPeriods(html);
     expect(landingPeriods).toEqual(
       Array.from(

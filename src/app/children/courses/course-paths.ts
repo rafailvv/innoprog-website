@@ -1,3 +1,5 @@
+export const childrenPythonStartPath = "/children/courses/python-start";
+
 export const childrenExamSlugs = {
   oge: "oge-informatics",
   ege: "ege-informatics",
@@ -14,11 +16,25 @@ export const childrenCoursePaths = {
   games: "/children/courses/game-development",
 } as const;
 
-export const childrenCourseNavigation = [
+export const childrenCourseTitles = {
+  ai: "Нейросети и искусственный интеллект",
+  games: "Создание 3D игр",
+} as const;
+
+export const childrenCourseLinks = [
   { label: "Программирование на Python", href: childrenCoursePaths.python },
   { label: "Создание сайтов с нуля", href: childrenCoursePaths.web },
   { label: "Информатика ОГЭ/ЕГЭ", href: childrenCoursePaths.exam },
   { label: "Олимпиадное программирование", href: childrenCoursePaths.olympiad },
-  { label: "Разработка нейросетей", href: childrenCoursePaths.ai },
-  { label: "Игры своими руками", href: childrenCoursePaths.games },
+  { label: childrenCourseTitles.ai, href: childrenCoursePaths.ai },
+  { label: childrenCourseTitles.games, href: childrenCoursePaths.games },
 ] as const;
+
+export const childrenCourseNavigation = childrenCourseLinks.flatMap<{ label: string; href: string }>((course) =>
+  course.href === childrenCoursePaths.exam
+    ? [
+      { label: "Информатика ОГЭ", href: childrenCoursePaths.oge },
+      { label: "Информатика ЕГЭ", href: childrenCoursePaths.ege },
+    ]
+    : [course],
+);

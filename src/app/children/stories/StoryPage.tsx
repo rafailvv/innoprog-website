@@ -1,8 +1,10 @@
 "use client";
+
+import { getLandingScale } from "../../landingScale";
 import ChildrenMobileMenu from "../ChildrenMobileMenu";
 import { childrenCourseNavigation } from "../courses/course-paths";
 import Link from "next/link";
-import { useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useState, useSyncExternalStore } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { SiteHeader } from "../../components/ResponsiveSiteHeader";
 import { ResponsiveSiteFooter } from "../../components/ResponsiveSiteFooter";
@@ -27,12 +29,12 @@ export default function StoryPage({ index }: { index: number }) {
   const item = data.reviews[index];
   const width = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const isMobile = width < 768;
-  const scale = width / (isMobile ? 390 : 1440);
+  const scale = getLandingScale(width, isMobile ? 390 : 1440, isMobile);
   const [menu, setMenu] = useState(false);
   const [photo, setPhoto] = useState<number | null>(null);
   const paragraphs = item.text.split(/(?<=\.)\s+(?=[А-ЯЁ])/u);
   return (
-    <div className={school.page} style={{ "--children-desktop-scale": Math.max(1, scale) } as CSSProperties}>
+    <div className={school.page}>
       <div className={school.header}>
         <SiteHeader
           childrenActive
