@@ -129,7 +129,7 @@
   transform: rotate(4deg);
 }
 
-.heroVisual > img {
+.heroVisual > picture > img {
   display: block;
   width: 100%;
   height: auto;
@@ -279,7 +279,7 @@
   .heroVisual::before { inset: -6px 4px 35px 20px; }
   .heroNote { display: none; }
   .photoCredit { position: static; min-height: 36px; background: transparent; box-shadow: none; padding-inline: 5px; }
-  .heroVisual > img { border-width: 5px; border-radius: 25px; }
+  .heroVisual > picture > img { border-width: 5px; border-radius: 25px; }
   .heroSparkle { right: 0; top: -10px; width: 36px; height: 36px; }
   .facts { grid-template-columns: minmax(0, 1fr); padding: 4px 12px; border-radius: 18px; }
   .facts li { padding: 7px 0; }

@@ -15,3 +15,9 @@ export const galleryPreviews: Record<string, string> = {
   "/children/school/review-3-gallery-5.jpg": "/children/school/review-3-gallery-5-672.webp",
   "/children/school/review-3-gallery-6.jpg": "/children/school/review-3-gallery-6-672.webp",
 };
+
+
+export function galleryAvifSrcSet(source: string) {
+  const base = source.replace(/\.jpg$/, "");
+  return `${base}-v1-672.avif 672w, ${base}-v1-1024.avif 1024w`;
+}

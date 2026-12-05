@@ -104,6 +104,12 @@ try {
     ["/children/school/hero-school-v5-1440.avif", "image/avif"],
     ["/children/school/hero-school-v5-720.webp", "image/webp"],
     ["/children/school/hero-school-v5-960.webp", "image/webp"],
+    ["/children/school/python-hero-laptop-v2-824.avif", "image/avif"],
+    ["/children/school/rafael-portrait-v1-480.webp", "image/webp"],
+    ["/children/school/review-1-gallery-1-v1-672.avif", "image/avif"],
+    ["/children/school/python-projects/quiz.webp", "image/webp"],
+    ["/children/school/python-projects/quiz-v2-640.avif", "image/avif"],
+    ["/children/school/course-practice/game-development/level-v2-1200.avif", "image/avif"],
     ["/children/school/review-1-gallery-1.jpg", "image/jpeg"],
     ["/children/school/laptop.svg", "image/svg+xml"],
     ["/skill-icons/python.svg", "image/svg+xml"],
@@ -111,7 +117,7 @@ try {
     const asset = await request(route);
     assert.equal(asset.status, 200, route);
     assert.ok((asset.headers.get("content-type") || "").startsWith(mime), route);
-    const expectedCache = route.includes("/hero-school-v")
+    const expectedCache = /-v\d+-\d+\.(?:avif|webp)$/.test(route)
       ? "public, max-age=31536000, immutable"
       : "public, max-age=0, must-revalidate";
     assert.equal(asset.headers.get("cache-control"), expectedCache, route);

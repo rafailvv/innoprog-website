@@ -42,16 +42,23 @@ export default function CoursePracticeCarousel({ examples, label }: { examples: 
       <CarouselContent className={styles.practiceTrack}>
         {examples.map(({ title, image }, index) => (
           <CarouselItem key={title} aria-label={title} aria-roledescription="слайд" aria-hidden={index !== activeIndex}>
-            <img
-              className={styles.practiceImage}
-              src={image.src}
-              alt={image.alt}
-              width={1200}
-              height={800}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet={`${image.src.replace(/\.webp$/, "-v2-640.avif")} 640w, ${image.src.replace(/\.webp$/, "-v2-1200.avif")} 1200w`}
+                sizes="(max-width: 899px) calc(100vw - 32px), 45vw"
+              />
+              <img
+                className={styles.practiceImage}
+                src={image.src}
+                alt={image.alt}
+                width={1200}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
+            </picture>
           </CarouselItem>
         ))}
       </CarouselContent>

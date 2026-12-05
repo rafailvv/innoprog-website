@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import NearViewportImage from "../../../components/NearViewportImage";
 import {
   Box, Braces, BrainCircuit, Check, ClipboardCheck, Code2, Database, FileSearch,
   Gamepad2, GitBranch, Image, ListChecks, MonitorSmartphone, Network, PanelsTopLeft,
@@ -112,13 +113,12 @@ export default async function Page({ params }: Props) {
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;
   const applicationCourse = `Запись на курс «${course.title}»`;
-  const waitsForFirstPaint = slug === "game-development" || course.asset === "exam";
   const faq = getChildrenCourseFaq(course);
   const story = course.story
     ? source.reviews[["amir", "eldar", "almaz"].indexOf(course.story)]
     : null;
   return (
-    <ChildrenShell className={`${styles.shell} ${styles.courseShell}${isPython ? ` ${styles.pythonShell}` : ""}`} compactHeader courseNavigation waitsForFirstPaint={waitsForFirstPaint}>
+    <ChildrenShell className={`${styles.shell} ${styles.courseShell}${isPython ? ` ${styles.pythonShell}` : ""}`} compactHeader courseNavigation waitsForFirstPaint>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -180,7 +180,7 @@ export default async function Page({ params }: Props) {
         })}
       />
       <main className={styles.main}>
-        <ChildrenCourseHero course={course} applicationCourse={applicationCourse} waitsForFirstPaint={waitsForFirstPaint} />
+        <ChildrenCourseHero course={course} applicationCourse={applicationCourse} />
         <div className={styles.courseIntro}>
           <div className={school.container}>
             <section className={isOlympiad ? `${styles.section} ${styles.olympiadAudience}` : styles.section}>
@@ -194,7 +194,7 @@ export default async function Page({ params }: Props) {
                   <ul className={styles.olympiadLogos} aria-label="Олимпиады, к которым готовим">
                     {olympiadLogos.map(({ name, file, width, height }) => (
                       <li key={file} data-olympiad={file}>
-                        <img src={`/children/olympiads/${file}.webp`} alt={name} width={width} height={height} loading="lazy" decoding="async" />
+                        <NearViewportImage src={`/children/olympiads/${file}.webp`} alt={name} width={width} height={height} fetchPriority="low" decoding="async" />
                       </li>
                     ))}
                   </ul>
@@ -339,7 +339,7 @@ export default async function Page({ params }: Props) {
                 <span className={styles.label}>Истории учеников</span>
                 <h2 className={styles.sectionTitle}>{story.name}</h2>
                 <p>{storyExcerpt(story.text)}</p>
-                <Link className={`${school.button} ${styles.cta}`} href={`/children/stories/${course.story}`}>
+                <Link prefetch={false} className={`${school.button} ${styles.cta}`} href={`/children/stories/${course.story}`}>
                   Читать историю и смотреть фотографии <CourseArrow />
                 </Link>
               </div>
@@ -399,10 +399,10 @@ export default async function Page({ params }: Props) {
               Для подготовки к экзамену выберите ОГЭ или ЕГЭ.
             </p>
             <div>
-              <Link className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.oge}>
+              <Link prefetch={false} className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.oge}>
                 Подробнее об ОГЭ <CourseArrow />
               </Link>
-              <Link className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.ege}>
+              <Link prefetch={false} className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.ege}>
                 Подробнее о ЕГЭ <CourseArrow />
               </Link>
             </div>
@@ -414,7 +414,7 @@ export default async function Page({ params }: Props) {
             {childrenCourses
               .filter((c) => c.slug !== slug && !c.exam)
               .map((c) => (
-                <Link className={`${school.button} ${styles.cta}`} href={childrenCoursePath(c.slug)} key={c.slug}>
+                <Link prefetch={false} className={`${school.button} ${styles.cta}`} href={childrenCoursePath(c.slug)} key={c.slug}>
                   {c.title} <CourseArrow />
                 </Link>
               ))}
@@ -437,7 +437,7 @@ function FaqAnswer({ item }: { item: ChildrenCourseFaq }) {
   for (const link of matches) {
     if (link.index < cursor) continue;
     parts.push(text.slice(cursor, link.index));
-    parts.push(<Link key={`${link.href}-${link.index}`} className="text-inherit underline underline-offset-4" href={link.href}>{link.label}</Link>);
+    parts.push(<Link prefetch={false} key={`${link.href}-${link.index}`} className="text-inherit underline underline-offset-4" href={link.href}>{link.label}</Link>);
     cursor = link.index + link.label.length;
   }
   parts.push(text.slice(cursor));

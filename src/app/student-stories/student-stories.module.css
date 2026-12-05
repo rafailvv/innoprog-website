@@ -84,8 +84,11 @@
   mask: url("../../imports/MainScreenDesktop/review-story-collaboration.webp") center / cover no-repeat;
 }
 
-.illustration img {
-  object-fit: cover;
+.illustration::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../imports/MainScreenDesktop/review-story-collaboration.webp") center / cover no-repeat;
   mix-blend-mode: color-burn;
   opacity: 0.42;
 }

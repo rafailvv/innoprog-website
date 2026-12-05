@@ -1,9 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import kirillPhoto from "../../imports/MainScreenDesktop/review-story-kirill-hero.webp";
-import anastasiaPhoto from "../../imports/MainScreenDesktop/review-anastasia-high.webp";
-import mikhailPhoto from "../../imports/MainScreenDesktop/review-mikhail-high.webp";
-import storyIllustration from "../../imports/MainScreenDesktop/review-story-collaboration.webp";
+import kirillPhoto from "../../imports/MainScreenDesktop/review-story-kirill-hero-420.webp";
+import anastasiaPhoto from "../../imports/MainScreenDesktop/review-anastasia-high-420.webp";
+import mikhailPhoto from "../../imports/MainScreenDesktop/review-mikhail-high-420.webp";
 import schoolData from "../children/school/source-data.json";
 import { storySlugs } from "../children/stories/story-data";
 import { ResponsiveSiteFooter } from "../components/ResponsiveSiteFooter";
@@ -73,9 +72,7 @@ export default function StudentStoriesPage() {
               <h1>Истории <span>учеников</span></h1>
               <p>{introLead}{" "}<br className={styles.desktopBreak} />{introResult}</p>
             </div>
-            <div className={styles.illustration}>
-              <Image src={storyIllustration} alt="" fill priority unoptimized />
-            </div>
+            <div className={styles.illustration} aria-hidden="true" />
           </div>
         </div>
 

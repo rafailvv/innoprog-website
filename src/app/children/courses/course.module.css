@@ -3,9 +3,6 @@
   /* Keep the header seam purple without changing the white footer spacing. */
   background: linear-gradient(#9c78ff 0 160px, #fff 160px 100%);
 }
-.shell > div:first-child {
-  background: #9c78ff;
-}
 .shell :global(.site-main-header--desktop) {
   background: #fff;
   padding: 12px 24px;
@@ -697,10 +694,6 @@
     height: auto;
   }
 
-  .shell :global(.site-main-header--course-mobile) {
-    background: #fff;
-  }
-
   .shell :global(.site-main-header__brand-logo) {
     justify-self: start;
     zoom: .78;
@@ -792,10 +785,6 @@
 .courseShell {
   --children-header-background: #fff;
   background: #fff;
-}
-
-.courseShell > div:first-child {
-  background: var(--children-header-background);
 }
 
 .courseShell .main {
@@ -1178,6 +1167,11 @@
   flex: 0 0 100%;
   min-width: 0;
   padding: 0;
+}
+
+.practiceTrack picture {
+  display: block;
+  height: 100%;
 }
 
 .practiceImage {

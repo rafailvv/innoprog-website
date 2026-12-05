@@ -1385,11 +1385,12 @@
   }
   .schoolHeader {
     height: auto;
+    background: transparent;
   }
   .schoolHeader :global(.site-main-header--mobile) {
     align-items: center;
     width: 358px;
-    padding-inline: 0;
+    padding-inline: 8px;
   }
   .schoolHeader :global(.site-main-header__brand-logo) {
     zoom: .88;
@@ -1841,6 +1842,7 @@
   .header.compactHeader {
     position: relative;
     height: auto;
+    background: transparent;
   }
 
   .compactHeader > :global(.site-main-header-surface--mobile),
@@ -1857,13 +1859,11 @@
   .compactHeader :global(.site-main-header.site-main-header--mobile) {
     display: flex;
     align-items: center;
-    inset: 0 16px;
-    top: 0 !important;
+    inset: 6px 12px;
+    top: 6px !important;
     width: auto;
-    height: 100%;
-    padding: 0;
-    background: transparent;
-    border-radius: 0;
+    height: auto;
+    padding: 0 8px;
   }
 
   .compactHeader :global(.site-header-contacts--mobile) {

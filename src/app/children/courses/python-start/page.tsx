@@ -1,3 +1,4 @@
+import { storyPortraitSrcSet } from "../../stories/story-data";
 import { ArrowDown, ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, Clock3, Gift, Laptop, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { absoluteUrl, breadcrumbJsonLd, createPageMetadata, faqPageJsonLd, JsonLd, SITE_URL, webPageJsonLd } from "../../../seo";
@@ -84,7 +85,7 @@ export default function PythonStartPage() {
           <section className={styles.hero} aria-labelledby="course-title">
             <div className={styles.container}>
               <nav className={styles.breadcrumb} aria-label="Хлебные крошки">
-                <Link href="/children">Программирование для детей</Link>
+                <Link prefetch={false} href="/children">Программирование для детей</Link>
                 <ChevronRight size={14} aria-hidden="true" />
                 <span aria-current="page">{courseName}</span>
               </nav>
@@ -99,8 +100,11 @@ export default function PythonStartPage() {
                   </div>
                 </div>
                 <div className={styles.heroVisual}>
-                  <img src={photoPath + "/review-2.webp"} alt="Эльдар улыбается на прогулке" width={995} height={559} fetchPriority="high" />
-                  <Link className={styles.photoCredit} href="/children/stories/eldar">Эльдар, ученик ИННОПРОГ <ArrowRight size={14} aria-hidden="true" /></Link>
+                  <picture>
+                    <source type="image/avif" srcSet={storyPortraitSrcSet(1)} sizes="(max-width: 767px) calc(100vw - 40px), min(48vw, 650px)" />
+                    <img src={photoPath + "/review-2.webp"} alt="Эльдар улыбается на прогулке" width={995} height={559} fetchPriority="high" />
+                  </picture>
+                  <Link prefetch={false} className={styles.photoCredit} href="/children/stories/eldar">Эльдар, ученик ИННОПРОГ <ArrowRight size={14} aria-hidden="true" /></Link>
                   <div className={styles.heroNote} aria-hidden="true"><span><Check size={18} strokeWidth={3} /></span><code>print("Привет!")</code></div>
                   <Sparkles className={styles.heroSparkle} aria-hidden="true" size={48} strokeWidth={1.6} />
                 </div>
@@ -149,7 +153,7 @@ export default function PythonStartPage() {
           <section className={`${styles.container} ${styles.section} ${styles.startSteps}`} aria-labelledby="steps-title">
             <figure>
               <img src={photoPath + "/review-1.webp"} alt="Амир за компьютером" width={700} height={393} loading="lazy" decoding="async" />
-              <figcaption><Link href="/children/stories/amir">Амир, ученик ИННОПРОГ <ArrowRight size={15} aria-hidden="true" /></Link></figcaption>
+              <figcaption><Link prefetch={false} href="/children/stories/amir">Амир, ученик ИННОПРОГ <ArrowRight size={15} aria-hidden="true" /></Link></figcaption>
             </figure>
             <div>
               <h2 id="steps-title">Как начать заниматься</h2>
@@ -167,7 +171,7 @@ export default function PythonStartPage() {
               {questions.map(({ question, answer, link }) => (
                 <details key={question}>
                   <summary>{question}<ChevronDown size={20} aria-hidden="true" /></summary>
-                  <p>{answer}{link && <><br /><Link href={childrenCoursePaths.python}>Посмотреть программу с преподавателем</Link></>}</p>
+                  <p>{answer}{link && <><br /><Link prefetch={false} href={childrenCoursePaths.python}>Посмотреть программу с преподавателем</Link></>}</p>
                 </details>
               ))}
             </div>

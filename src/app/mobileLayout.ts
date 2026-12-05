@@ -1,6 +1,6 @@
 export const MOBILE_DESIGN_WIDTH = 390;
 
-export const MOBILE_HERO_ACTIONS_HEIGHT = 80;
+export const MOBILE_HERO_ACTIONS_HEIGHT = 28;
 export const MOBILE_FEATURES_BG_TOP = 701;
 export const MOBILE_PLATFORM_TOP = 2216 + MOBILE_HERO_ACTIONS_HEIGHT;
 // Paint the purple background over the top of the platform without moving its content or bottom edge.
@@ -14,10 +14,10 @@ export const MOBILE_SCROLL_TARGETS = {
   adults: MOBILE_NEXT_SECTIONS_TOP,
   children: MOBILE_NEXT_SECTIONS_TOP,
   directions: MOBILE_NEXT_SECTIONS_TOP,
-  mentor: 3468,
-  teachers: 4150,
-  support: 4970,
-  reviews: 7283,
-  about: 8899,
-  form: 9392,
+  mentor: 3388 + MOBILE_HERO_ACTIONS_HEIGHT,
+  teachers: 4070 + MOBILE_HERO_ACTIONS_HEIGHT,
+  support: 4890 + MOBILE_HERO_ACTIONS_HEIGHT,
+  reviews: 7203 + MOBILE_HERO_ACTIONS_HEIGHT,
+  about: 8819 + MOBILE_HERO_ACTIONS_HEIGHT,
+  form: 9312 + MOBILE_HERO_ACTIONS_HEIGHT,
 };

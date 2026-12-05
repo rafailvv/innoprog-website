@@ -32,7 +32,7 @@ import { ResultsBackground } from "../shared/ResultsBackground";
 import { CourseTopGlows } from "../shared/CourseTopGlows";
 import imgGroup6821 from "../MainScreenDesktop/bced4fe251202675be6f268fb651a981a420eb8a.opt.webp";
 import imgDiplomProf1 from "../MainScreenDesktop/diplom-prof.opt.webp";
-import imgContraBluestar1 from "../CppCourseDesktop/8f9d493ec8bd19b806c3ba56b61df7f250ca9d00.png";
+import imgContraBluestar1 from "../CppCourseDesktop/8f9d493ec8bd19b806c3ba56b61df7f250ca9d00.webp";
 import imgRectangle40082 from "../CppCourseMobile/100b51f7b19a210b3de8eadf6abcf10392a9da09.opt.webp";
 import imgRectangle40083 from "../CppCourseMobile/9fd4f9c316d21dbd728b3436e79074f22de66286.opt.webp";
 import imgRectangle40084 from "../CppCourseDesktop/7acb4e33ed51de43d739015d7960455a7f71dbc8.opt.webp";

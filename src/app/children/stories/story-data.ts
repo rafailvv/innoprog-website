@@ -11,3 +11,9 @@ export const storySeo = [
 ] as const;
 
 export const storyOgVersions = { amir: 1, eldar: 2, almaz: 1 } as const;
+
+
+export function storyPortraitSrcSet(index: number) {
+  const base = `/children/school/review-${index + 1}-photo-v1`;
+  return `${base}-480.avif 480w, ${base}-700.avif 700w` + (index === 1 ? `, ${base}-995.avif 995w` : "");
+}

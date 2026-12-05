@@ -11,10 +11,11 @@ import { ResponsiveSiteFooter } from "../../components/ResponsiveSiteFooter";
 import data from "../school/source-data.json";
 import school from "../school/school.module.css";
 import styles from "./story.module.css";
-import { storySlugs, storyTitles } from "./story-data";
-import { galleryPreviews } from "./galleryPreviews";
+import { storyPortraitSrcSet, storySlugs, storyTitles } from "./story-data";
+import { galleryAvifSrcSet, galleryPreviews } from "./galleryPreviews";
 const slugs = storySlugs;
 const titles = storyTitles;
+const gallerySizes = "(max-width: 767px) min(calc(100vw - 32px), 440px), (max-width: 1100px) 264px, min(30vw, 430px)";
 function subscribe(callback: () => void) {
   window.addEventListener("resize", callback);
   return () => window.removeEventListener("resize", callback);
@@ -56,7 +57,7 @@ export default function StoryPage({ index }: { index: number }) {
       <main className={styles.main}>
         <div className={school.container}>
           <nav className={styles.breadcrumb} aria-label="Хлебные крошки">
-            <Link href="/children">Школа программирования</Link>
+            <Link prefetch={false} href="/children">Школа программирования</Link>
             <span aria-hidden="true">/</span>
             <span>Истории учеников</span>
           </nav>
@@ -67,13 +68,14 @@ export default function StoryPage({ index }: { index: number }) {
               <p className={styles.name}>{item.name}</p>
               <p>История ученика ИННОПРОГ</p>
             </div>
-            <img
-              src={item.image}
-              alt={item.name}
-              width={620}
-              height={430}
-              fetchPriority="high"
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcSet={storyPortraitSrcSet(index)}
+                sizes="(max-width: 767px) calc(100vw - 32px), min(47vw, 620px)"
+              />
+              <img src={item.image} alt={item.name} width={620} height={430} fetchPriority="high" />
+            </picture>
           </section>
           <section className={styles.story}>
             <div>
@@ -98,16 +100,19 @@ export default function StoryPage({ index }: { index: number }) {
                   onClick={() => setPhoto(i)}
                   aria-label={`Открыть фотографию ${i + 1} из истории ${item.name}`}
                 >
-                  <img
-                    src={src}
-                    srcSet={galleryPreviews[src] ? `${galleryPreviews[src]} 672w, ${src} 1024w` : undefined}
-                    sizes="(max-width: 767px) min(calc(100vw - 32px), 440px), (max-width: 1100px) 264px, 30vw"
-                    alt={`${item.name}: фотография ${i + 1}`}
-                    width={600}
-                    height={450}
-                    decoding="async"
-                    loading="lazy"
-                  />
+                  <picture>
+                    {galleryPreviews[src] && <source type="image/avif" srcSet={galleryAvifSrcSet(src)} sizes={gallerySizes} />}
+                    <img
+                      src={src}
+                      srcSet={galleryPreviews[src] ? `${galleryPreviews[src]} 672w, ${src} 1024w` : undefined}
+                      sizes={gallerySizes}
+                      alt={`${item.name}: фотография ${i + 1}`}
+                      width={600}
+                      height={450}
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </picture>
                   <span>{String(i + 1).padStart(2, "0")} ↗</span>
                 </button>
               ))}
@@ -123,7 +128,7 @@ export default function StoryPage({ index }: { index: number }) {
                 Познакомимся, выберем интересное направление и начнём создавать
               </p>
             </div>
-            <Link className={school.button} href="/children#tariff" data-site-trial aria-haspopup="dialog">
+            <Link prefetch={false} className={school.button} href="/children#tariff" data-site-trial aria-haspopup="dialog">
               <span>Записаться на бесплатное занятие</span>
               <span className={styles.ctaArrow} aria-hidden="true">↗</span>
             </Link>
@@ -133,7 +138,7 @@ export default function StoryPage({ index }: { index: number }) {
             <div>
               {data.reviews.map((r, i) =>
                 i === index ? null : (
-                  <Link key={r.name} href={`/children/stories/${slugs[i]}`}>
+                  <Link prefetch={false} key={r.name} href={`/children/stories/${slugs[i]}`}>
                     <img
                       src={r.image}
                       alt={r.name}
@@ -149,7 +154,7 @@ export default function StoryPage({ index }: { index: number }) {
               )}
             </div>
           </section>
-          <Link className={styles.back} href="/children#reviews">
+          <Link prefetch={false} className={styles.back} href="/children#reviews">
             ← Все отзывы и курсы для детей
           </Link>
         </div>

@@ -278,20 +278,6 @@ body:has(> .site-shell--course-tariffs-route) {
   will-change: transform;
 }
 
-.site-shell--python-course-route .site-main-header::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-}
-@media (max-width: 767px) {
-  .site-shell--python-course-route .site-main-header::before {
-    background: rgba(156, 120, 255, 0.92);
-  }
-}
-
 .site-has-scrolled .site-main-header {
   box-shadow: 0 12px 36px rgba(70, 74, 106, 0.12);
 }
@@ -543,7 +529,6 @@ body:has(> .site-shell--course-tariffs-route) {
 .site-shell--mobile.site-shell--python-course-route .site-main-header--mobile {
   position: fixed !important;
   padding: 8px 10px;
-  background: transparent;
   border-radius: 18px;
 }
 

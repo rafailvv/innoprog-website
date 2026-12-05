@@ -57,30 +57,30 @@ const studentByDirection: Partial<Record<ChildrenCourse["asset"], keyof typeof p
 export default function ChildrenCourseHero({
   course,
   applicationCourse,
-  waitsForFirstPaint,
 }: {
   course: ChildrenCourse;
   applicationCourse: string;
-  waitsForFirstPaint: boolean;
 }) {
   const student = studentByDirection[course.asset] ?? "almaz";
   const coursePhoto = coursePhotos[course.slug];
   const { source, height, alt } = coursePhoto ?? photos[student];
   const caption = coursePhoto?.caption ?? schoolData.reviews[storySlugs.indexOf(student)].name;
   const photo = `/children/school/${source}.webp`;
-  const srcSet = `/children/school/${source}-560.webp 560w, ${photo} 1120w`;
+  const fallbackSrcSet = `/children/school/${source}-560.webp 560w, ${photo} 1120w`;
+  const versionedPhoto = source.replace(/-v1$/, "-v2");
+  const avifSrcSet = [560, 824, 1120]
+    .map((width) => `/children/school/${versionedPhoto}-${width}.avif ${width}w`)
+    .join(", ");
   const stickers: Stickers = course.asset === "exam"
     ? [[course.exam ?? "ОГЭ и ЕГЭ", BookOpen], ["Таблицы", Table2], ["Код", Code2], ["Пробные\nварианты", ClipboardCheck]]
     : stickersByDirection[course.asset];
 
   return (
     <section className={styles.hero}>
-      {waitsForFirstPaint && (
-        <link rel="preload" as="image" data-first-paint-preload="" imageSrcSet={srcSet} imageSizes={photoSizes} media="(width < 768px)" fetchPriority="high" />
-      )}
+      <link rel="preload" as="image" data-first-paint-preload="" type="image/avif" imageSrcSet={avifSrcSet} imageSizes={photoSizes} media="(width < 768px)" fetchPriority="high" />
       <div className={school.container}>
         <nav className={styles.breadcrumb} aria-label="Хлебные крошки">
-          <Link href="/children">Для детей</Link>
+          <Link href="/children" prefetch={false}>Для детей</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{course.exam ? `Информатика для ${course.exam}` : course.title}</span>
         </nav>
@@ -109,17 +109,18 @@ export default function ChildrenCourseHero({
           </div>
           <figure className={styles.heroPhoto}>
             <div className={course.asset === "ai" ? `${styles.heroArtwork} ${styles.aiArtwork}` : styles.heroArtwork}>
-              <img
-                src={photo}
-                srcSet={srcSet}
-                sizes={photoSizes}
-                alt={alt}
-                width={1120}
-                height={height}
-                data-course-first-paint={waitsForFirstPaint ? "" : undefined}
-                decoding={waitsForFirstPaint ? "sync" : undefined}
-                fetchPriority="high"
-              />
+              <picture data-course-first-paint="">
+                <source type="image/avif" srcSet={avifSrcSet} sizes={photoSizes} />
+                <img
+                  src={photo}
+                  srcSet={fallbackSrcSet}
+                  sizes={photoSizes}
+                  alt={alt}
+                  width={1120}
+                  height={height}
+                  fetchPriority="high"
+                />
+              </picture>
               <ul className={styles.heroStickers} aria-hidden="true">
                 {stickers.map(([label, Icon], index) => (
                   <li className={stickerPositions[index]} key={label}><Icon /><span>{label}</span></li>
