@@ -428,6 +428,19 @@
   font-weight: 700;
   text-decoration: none;
 }
+.examLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  gap: 8px;
+  margin-top: auto;
+}
+.examLinks .detailLink {
+  flex: 1 1 170px;
+  margin: 0;
+  font-size: 16px;
+  white-space: nowrap;
+}
 .courseAdvice {
   grid-column: 1 / -1;
   display: grid;

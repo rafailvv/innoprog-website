@@ -53,10 +53,6 @@ export default function LeadForm({ course, formId, context, presentation = "inli
       setError("Укажите ваше имя и имя ребёнка — не меньше двух букв.");
       return;
     }
-    if (!/^\d{1,2}$/.test(age) || Number(age) < 10 || Number(age) > 18) {
-      setError("Укажите возраст ребёнка от 10 до 18 лет.");
-      return;
-    }
     if (!isCompleteLeadPhone(normalizedPhone)) {
       setError("Проверьте номер телефона. Укажите российский номер с кодом +7.");
       return;
@@ -135,7 +131,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
         </label>
         <label className={formStyles.field}>
           <span>Возраст ребёнка <span aria-hidden="true">*</span></span>
-          <input name="child_age" type="number" min={10} max={18} step={1} placeholder="От 10 до 18 лет" inputMode="numeric" required disabled={pending} />
+          <input name="child_age" type="number" step="any" placeholder="От 9 до 17 лет" inputMode="numeric" required disabled={pending} />
         </label>
         <label className={formStyles.field}>
           <span>Номер телефона <span aria-hidden="true">*</span></span>

@@ -58,25 +58,14 @@ const courses = [
     ],
   },
   {
-    id: "oge",
-    titleLines: ["информатика", "ОГЭ"],
-    age: "14–16 лет",
+    id: "exam",
+    titleLines: ["информатика", "ОГЭ/ЕГЭ"],
+    age: "14–17 лет",
     level: "beginner",
     bullets: [
-      "Разберём задания обеих частей ОГЭ",
-      "Потренируемся работать с таблицами и писать код",
-      "Решим пробные варианты на время",
-    ],
-  },
-  {
-    id: "ege",
-    titleLines: ["информатика", "ЕГЭ"],
-    age: "15–17 лет",
-    level: "beginner",
-    bullets: [
-      "Проверим знания и составим план подготовки",
-      "Разберём сложные задания по алгоритмам",
-      "Решим полный вариант ЕГЭ на время",
+      "Разберём темы, на которых теряются баллы",
+      "Закроем пробелы и подтянем слабые знания",
+      "Выведем результат на нужный балл",
     ],
   },
   {
@@ -344,7 +333,7 @@ export default function SchoolPage() {
             </header>
             <div className={styles.courseGrid}>
               {courses.map(({ id, titleLines, age, level, bullets }) => (
-                <article className={styles.course} key={id} id={id === "oge" ? "exam" : id}>
+                <article className={styles.course} key={id} id={id}>
                   <div className={styles.courseContent}>
                     <div className={styles.courseMeta}>
                       <div className={styles.courseBadges}>
@@ -364,7 +353,7 @@ export default function SchoolPage() {
                       </ul>
                       <NearViewportImage
                         className={styles.courseIcon}
-                        src={`/children/school/catalog-icon-${id === "oge" || id === "ege" ? "exam" : id}.webp`}
+                        src={`/children/school/catalog-icon-${id}.webp`}
                         alt=""
                         width={240}
                         height={360}
@@ -373,17 +362,30 @@ export default function SchoolPage() {
                         fetchPriority="low"
                       />
                     </div>
-                    <Link
-                      className={`${styles.button} ${styles.detailLink}`}
-                      href={childrenCoursePaths[id]}
-                    >
-                      подробнее
-                      <span className={styles.srOnly}>
-                        {" "}
-                        о курсе «{titleLines.join(" ")}»
-                      </span>
-                      <CtaArrow />
-                    </Link>
+                    {id === "exam" ? (
+                      <div className={styles.examLinks}>
+                        <Link className={`${styles.button} ${styles.detailLink}`} href={childrenCoursePaths.oge}>
+                          Подробнее об ОГЭ
+                          <CtaArrow />
+                        </Link>
+                        <Link className={`${styles.button} ${styles.detailLink}`} href={childrenCoursePaths.ege}>
+                          Подробнее о ЕГЭ
+                          <CtaArrow />
+                        </Link>
+                      </div>
+                    ) : (
+                      <Link
+                        className={`${styles.button} ${styles.detailLink}`}
+                        href={childrenCoursePaths[id]}
+                      >
+                        подробнее
+                        <span className={styles.srOnly}>
+                          {" "}
+                          о курсе «{titleLines.join(" ")}»
+                        </span>
+                        <CtaArrow />
+                      </Link>
+                    )}
                   </div>
                 </article>
               ))}

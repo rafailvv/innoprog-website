@@ -88,6 +88,21 @@ describe("children lead submission", () => {
     expect(JSON.parse(String(fetch.mock.calls[0][1]?.body)).question)
       .toContain(`Запись на бесплатное занятие\n${course}\n`);
   });
+  it.each([
+    { age: "8", presentation: "inline" },
+    { age: "19", presentation: "modal" },
+  ] as const)("sends age $age from the $presentation form", async ({ age, presentation }) => {
+    const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ ok: true }));
+    render(<LeadForm presentation={presentation} />);
+    fill();
+    const ageField = screen.getByPlaceholderText("От 9 до 17 лет") as HTMLInputElement;
+    fireEvent.change(ageField, { target: { value: age } });
+    expect(ageField.checkValidity()).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Отправить" }));
+    await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    expect(JSON.parse(String(fetch.mock.calls[0][1]?.body)).question)
+      .toContain(`Возраст ребёнка: ${age}`);
+  });
   it("keeps entered values and offers retry when the backend fails", async () => {
     const track = vi.spyOn(analytics, "rememberApplicationSuccess");
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
@@ -138,15 +153,11 @@ describe("children phone formatting and validation", () => {
     expect(field.value).toBe("");
     expect(field.closest("[data-lead-phone]")).toHaveTextContent("+7");
   });
-  it.each([
-    ["Возраст ребёнка", "9", "от 10 до 18 лет"],
-    ["Возраст ребёнка", "19", "возраст ребёнка"],
-    ["Номер телефона", "+799912345678", "номер телефона"],
-  ])("rejects invalid %s before sending", async (label, value, message) => {
+  it("rejects an invalid phone before sending", () => {
     const fetch = vi.spyOn(globalThis, "fetch"); render(<LeadForm />); fill();
-    fireEvent.change(screen.getByLabelText(new RegExp(label)), { target: { value } });
+    fireEvent.change(screen.getByLabelText(/Номер телефона/), { target: { value: "+799912345678" } });
     fireEvent.submit(screen.getByRole("form"));
-    expect(screen.getByRole("alert").textContent).toContain(message);
+    expect(screen.getByRole("alert")).toHaveTextContent("номер телефона");
     expect(fetch).not.toHaveBeenCalled();
   });
   it("sends the inline direction, notes and callback preference", async () => {
