@@ -265,6 +265,7 @@
 }
 .result {
   background: #f3edff;
+  border-radius: clamp(18px, 2vw, 24px);
   padding: 40px;
   display: grid;
   grid-template-columns: 1.3fr 1fr;
