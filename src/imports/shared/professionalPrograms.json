@@ -1,0 +1,128 @@
+{
+  "python": {
+    "junior": {
+      "title": "Python-разработчик Junior",
+      "months": 10,
+      "hours": 800,
+      "fileName": "python_developer_junior.pdf"
+    },
+    "middle": {
+      "title": "Python-разработчик Middle",
+      "months": 14,
+      "hours": 1120,
+      "fileName": "python_developer_middle.pdf"
+    }
+  },
+  "dataScience": {
+    "junior": {
+      "title": "Data Science Junior",
+      "months": 12,
+      "hours": 960,
+      "fileName": "data_science_junior.pdf"
+    },
+    "middle": {
+      "title": "Data Science Middle",
+      "months": 16,
+      "hours": 1280,
+      "fileName": "data_science_middle.pdf"
+    }
+  },
+  "frontend": {
+    "junior": {
+      "title": "Frontend-разработчик Junior",
+      "months": 9,
+      "hours": 720,
+      "fileName": "frontend_developer_junior.pdf"
+    },
+    "middle": {
+      "title": "Frontend-разработчик Middle",
+      "months": 13,
+      "hours": 1040,
+      "fileName": "frontend_developer_middle.pdf"
+    }
+  },
+  "dataAnalyst": {
+    "junior": {
+      "title": "Data-аналитик Junior",
+      "months": 8,
+      "hours": 640,
+      "fileName": "data_analyst_junior.pdf"
+    },
+    "middle": {
+      "title": "Data-аналитик Middle",
+      "months": 12,
+      "hours": 960,
+      "fileName": "data_analyst_middle.pdf"
+    }
+  },
+  "cpp": {
+    "junior": {
+      "title": "C++ разработчик Junior",
+      "months": 9,
+      "hours": 720,
+      "fileName": "cpp_developer_junior.pdf"
+    },
+    "middle": {
+      "title": "C++ разработчик Middle",
+      "months": 13,
+      "hours": 1040,
+      "fileName": "cpp_developer_middle.pdf"
+    }
+  },
+  "mobileDeveloper": {
+    "junior": {
+      "title": "Мобильный разработчик Junior",
+      "months": 10,
+      "hours": 800,
+      "fileName": "mobile_developer_junior.pdf"
+    },
+    "middle": {
+      "title": "Мобильный разработчик Middle",
+      "months": 14,
+      "hours": 1120,
+      "fileName": "mobile_developer_middle.pdf"
+    }
+  },
+  "unrealEngine": {
+    "junior": {
+      "title": "Unreal Engine Junior",
+      "months": 10,
+      "hours": 800,
+      "fileName": "unreal_engine_junior.pdf"
+    },
+    "middle": {
+      "title": "Unreal Engine Middle",
+      "months": 14,
+      "hours": 1120,
+      "fileName": "unreal_engine_middle.pdf"
+    }
+  },
+  "java": {
+    "junior": {
+      "title": "Java-разработчик Junior",
+      "months": 10,
+      "hours": 800,
+      "fileName": "java_developer_junior.pdf"
+    },
+    "middle": {
+      "title": "Java-разработчик Middle",
+      "months": 14,
+      "hours": 1120,
+      "fileName": "java_developer_middle.pdf"
+    }
+  },
+  "mlEngineer": {
+    "junior": {
+      "title": "ML-инженер Junior",
+      "months": 11,
+      "hours": 880,
+      "fileName": "ml_engineer_junior.pdf"
+    },
+    "middle": {
+      "title": "ML-инженер Middle",
+      "months": 15,
+      "hours": 1200,
+      "fileName": "ml_engineer_middle.pdf"
+    }
+  }
+}

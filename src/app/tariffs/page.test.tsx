@@ -1,3 +1,4 @@
+import professionalPrograms from "../../imports/shared/professionalPrograms.json";
 import React from "react";
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -118,9 +119,9 @@ describe("tariffs contact details", () => {
     for (const extension of adultCoursePrices[course].extensions) {
       expect(within(cards[1]).getByText(extension).closest("li")?.querySelector("svg.lucide-check")).toBeTruthy();
     }
-    for (const card of cards) {
+    for (const [index, card] of cards.entries()) {
       expect(within(card).getByText("Возможность стажировки во время обучения").closest("li")?.querySelector("svg.lucide-check")).toBeTruthy();
-      expect(card.querySelector('ul[aria-label^="Что входит"] strong:first-of-type')?.textContent).toMatch(/обучения$/);
+      expect(card.querySelector('ul[aria-label^="Что входит"] strong:first-of-type')?.textContent).toContain(`обучения, ${professionalPrograms[course][index === 0 ? "junior" : "middle"].hours} ак. ч.`);
       expect(within(card).getByText("4 индивидуальных занятия в месяц").tagName).toBe("STRONG");
       expect(within(card).getByText(/одним платежом$/).textContent).toMatch(/одним платежом$/);
     }

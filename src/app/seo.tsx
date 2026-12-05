@@ -1,3 +1,4 @@
+import professionalPrograms from "../imports/shared/professionalPrograms.json";
 import type { Metadata } from "next";
 import { STUDENT_REVIEWS, type StudentReview } from "./studentReviewsData";
 import { childrenCourseLinks } from "./children/courses/course-paths";
@@ -570,7 +571,7 @@ export const pythonCourseJsonLd = {
   inLanguage: "ru-RU",
   educationalLevel: "beginner",
   isAccessibleForFree: false,
-  timeRequired: "P12M",
+  timeRequired: `P${professionalPrograms.python.junior.months}M`,
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
@@ -607,7 +608,7 @@ export const pythonCourseJsonLd = {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/python-course#course-instance`,
     courseMode: "online",
-    courseWorkload: "960 академических часов",
+    courseWorkload: `${professionalPrograms.python.junior.hours} академических часов`,
     inLanguage: "ru-RU",
     instructor: courseInstructorsJsonLd("Python-разработчик"),
   },
@@ -630,7 +631,7 @@ export const dataScienceCourseJsonLd = {
   inLanguage: "ru-RU",
   educationalLevel: "beginner",
   isAccessibleForFree: false,
-  timeRequired: "P12M",
+  timeRequired: `P${professionalPrograms.dataScience.junior.months}M`,
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
@@ -663,7 +664,7 @@ export const dataScienceCourseJsonLd = {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/data-science-course#course-instance`,
     courseMode: "online",
-    courseWorkload: "960 академических часов",
+    courseWorkload: `${professionalPrograms.dataScience.junior.hours} академических часов`,
     inLanguage: "ru-RU",
     instructor: courseInstructorsJsonLd("Data Scientist"),
   },
@@ -686,7 +687,7 @@ export const frontendCourseJsonLd = {
   inLanguage: "ru-RU",
   educationalLevel: "beginner",
   isAccessibleForFree: false,
-  timeRequired: "P10M",
+  timeRequired: `P${professionalPrograms.frontend.junior.months}M`,
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
@@ -722,7 +723,7 @@ export const frontendCourseJsonLd = {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/frontend-developer-course#course-instance`,
     courseMode: "online",
-    courseWorkload: "800 академических часов",
+    courseWorkload: `${professionalPrograms.frontend.junior.hours} академических часов`,
     inLanguage: "ru-RU",
   },
 };
@@ -744,7 +745,7 @@ export const dataAnalystCourseJsonLd = {
   inLanguage: "ru-RU",
   educationalLevel: "beginner",
   isAccessibleForFree: false,
-  timeRequired: "P10M",
+  timeRequired: `P${professionalPrograms.dataAnalyst.junior.months}M`,
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
@@ -779,7 +780,7 @@ export const dataAnalystCourseJsonLd = {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/data-analyst-course#course-instance`,
     courseMode: "online",
-    courseWorkload: "800 академических часов",
+    courseWorkload: `${professionalPrograms.dataAnalyst.junior.hours} академических часов`,
     inLanguage: "ru-RU",
     instructor: courseInstructorsJsonLd("Data-аналитик"),
   },
@@ -802,7 +803,7 @@ export const cppCourseJsonLd = {
   inLanguage: "ru-RU",
   educationalLevel: "beginner",
   isAccessibleForFree: false,
-  timeRequired: "P12M",
+  timeRequired: `P${professionalPrograms.cpp.junior.months}M`,
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
@@ -837,7 +838,7 @@ export const cppCourseJsonLd = {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/cpp-developer-course#course-instance`,
     courseMode: "online",
-    courseWorkload: "960 академических часов",
+    courseWorkload: `${professionalPrograms.cpp.junior.hours} академических часов`,
     inLanguage: "ru-RU",
     instructor: courseInstructorsJsonLd("C++ разработчик"),
   },
@@ -860,7 +861,7 @@ export const mobileDeveloperCourseJsonLd = {
   inLanguage: "ru-RU",
   educationalLevel: "beginner",
   isAccessibleForFree: false,
-  timeRequired: "P10M",
+  timeRequired: `P${professionalPrograms.mobileDeveloper.junior.months}M`,
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
@@ -896,7 +897,7 @@ export const mobileDeveloperCourseJsonLd = {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/mobile-developer-course#course-instance`,
     courseMode: "online",
-    courseWorkload: "800 академических часов",
+    courseWorkload: `${professionalPrograms.mobileDeveloper.junior.hours} академических часов`,
     inLanguage: "ru-RU",
   },
 };
@@ -918,7 +919,7 @@ export const unrealEngineCourseJsonLd = {
   inLanguage: "ru-RU",
   educationalLevel: "beginner",
   isAccessibleForFree: false,
-  timeRequired: "P10M",
+  timeRequired: `P${professionalPrograms.unrealEngine.junior.months}M`,
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
@@ -954,7 +955,7 @@ export const unrealEngineCourseJsonLd = {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/unreal-engine-course#course-instance`,
     courseMode: "online",
-    courseWorkload: "800 академических часов",
+    courseWorkload: `${professionalPrograms.unrealEngine.junior.hours} академических часов`,
     inLanguage: "ru-RU",
     instructor: courseInstructorsJsonLd("Unreal Engine разработчик"),
   },
@@ -977,7 +978,7 @@ export const javaCourseJsonLd = {
   inLanguage: "ru-RU",
   educationalLevel: "beginner",
   isAccessibleForFree: false,
-  timeRequired: "P12M",
+  timeRequired: `P${professionalPrograms.java.junior.months}M`,
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
@@ -1013,7 +1014,7 @@ export const javaCourseJsonLd = {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/java-developer-course#course-instance`,
     courseMode: "online",
-    courseWorkload: "960 академических часов",
+    courseWorkload: `${professionalPrograms.java.junior.hours} академических часов`,
     inLanguage: "ru-RU",
     instructor: courseInstructorsJsonLd("Java-разработчик"),
   },
@@ -1036,7 +1037,7 @@ export const mlEngineerCourseJsonLd = {
   inLanguage: "ru-RU",
   educationalLevel: "beginner",
   isAccessibleForFree: false,
-  timeRequired: "P12M",
+  timeRequired: `P${professionalPrograms.mlEngineer.junior.months}M`,
   audience: {
     "@type": "EducationalAudience",
     educationalRole: "student",
@@ -1074,7 +1075,7 @@ export const mlEngineerCourseJsonLd = {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/ml-engineer-course#course-instance`,
     courseMode: "online",
-    courseWorkload: "960 академических часов",
+    courseWorkload: `${professionalPrograms.mlEngineer.junior.hours} академических часов`,
     inLanguage: "ru-RU",
   },
 };

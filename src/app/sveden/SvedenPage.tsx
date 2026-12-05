@@ -7,6 +7,9 @@ import {
   EDUCATION_PROGRAMS,
   EDUCATION_TOTALS,
   EDUCATION_UPDATED_AT,
+  PREVIOUS_PROFESSIONAL_PROGRAMS,
+  PROFESSIONAL_VACANCY_LIMIT,
+  PROFESSIONAL_VACANCY_UPDATED_AT,
   STUDENT_COUNT_AS_OF,
   STUDENT_COUNT_PDF,
   STUDENT_COUNTS,
@@ -180,6 +183,10 @@ function DocumentSection() {
   const localActs = sectionDocuments.filter(
     ({ title }) => !title.includes("самообследования"),
   );
+  const professionalOrders = [
+    ...getSectionDocuments("education").filter(({ sourceName }) => sourceName.startsWith("INNOPROG_OBR-18_")),
+    ...getSectionDocuments("vacant").filter(({ sourceName }) => sourceName.startsWith("INNOPROG_OBR-19_")),
+  ];
   const eLearningPolicyTitle = "Положение об электронном обучении и дистанционных образовательных технологиях";
   const eLearningOrderTitle = "Приказ № ОБР-12 об организации образовательной деятельности с применением электронного обучения и дистанционных образовательных технологий";
   const orderedLocalActs = [...localActs];
@@ -202,6 +209,7 @@ function DocumentSection() {
         heading="Локальные нормативные акты по основным вопросам организации и осуществления образовательной деятельности"
         purpose="Нормативное регулирование образовательной деятельности"
       />
+      <DocumentList documents={professionalOrders} heading="Утверждение программ и мест приёма" purpose="Приказ" />
       <DocumentList documents={selfInspectionDocuments} heading="Самообследование" purpose="Отчётность образовательной организации" />
     </>
   );
@@ -285,6 +293,8 @@ function EducationSection() {
         </table>
       </ScrollableTableRegion>
       <DocumentList documents={documents} />
+      <p>Для ранее зачисленных слушателей действуют редакции, указанные при зачислении.</p>
+      <DocumentList documents={PREVIOUS_PROFESSIONAL_PROGRAMS} heading="Предыдущие редакции программ профессиональной переподготовки" />
     </>
   );
 }
@@ -503,8 +513,10 @@ function BudgetSection() {
 function VacantSection() {
   return (
     <>
-      <h3>Количество вакантных мест по состоянию на {VACANT_UPDATED_AT}</h3>
-      <p>Платные места финансируются по договорам об образовании за счёт средств физических и (или) юридических лиц. По утверждённым сведениям предусмотрено {VACANT_PROGRAMS.filter(({ kind }) => kind === "ДО").reduce((sum, { paid }) => sum + paid, 0)} платных мест по дополнительным общеобразовательным программам и {VACANT_PROGRAMS.reduce((sum, { paid }) => sum + paid, 0)} по всем программам.</p>
+      <h3>Количество вакантных мест</h3>
+      <p>Платные места финансируются по договорам об образовании за счёт средств физических и (или) юридических лиц.</p>
+      <p>По дополнительным общеобразовательным программам приведены сведения по состоянию на {VACANT_UPDATED_AT}.</p>
+      <p>Приказом № ОБР-19 от {PROFESSIONAL_VACANCY_UPDATED_AT} установлено по {PROFESSIONAL_VACANCY_LIMIT} платных мест на каждую из {EDUCATION_TOTALS.professionalPrograms} программ профессиональной переподготовки. Всего предусмотрено {PROFESSIONAL_VACANCY_LIMIT * EDUCATION_TOTALS.professionalPrograms} мест. До открытия приёма по новым программам доступно 0 мест.</p>
       <ScrollableTableRegion ariaLabel="Вакантные места по образовательным программам" className={styles.tableScroll}>
         <table role="table" className={`${styles.dataTable} ${styles.vacancyTable}`}>
           <thead role="rowgroup"><tr role="row"><th role="columnheader">Программа</th><th role="columnheader">Федеральный бюджет</th><th role="columnheader">Региональный бюджет</th><th role="columnheader">Местный бюджет</th><th role="columnheader">Платные места</th></tr></thead>
@@ -616,9 +628,9 @@ export function SvedenPage({ section }: { section: SvedenSectionSlug }) {
   const updatedAt = section === "education"
     ? EDUCATION_UPDATED_AT
     : section === "vacant"
-      ? VACANT_UPDATED_AT
+      ? PROFESSIONAL_VACANCY_UPDATED_AT
       : SVEDEN_UPDATED_AT;
-  const updatedAtIso = section === "education" ? "2026-11-08" : section === "vacant" ? "2026-09-01" : "2026-08-01";
+  const updatedAtIso = updatedAt.split(".").reverse().join("-");
   return (
     <div className={styles.page} itemScope itemType="https://schema.org/EducationalOrganization">
       <SvedenHeader />

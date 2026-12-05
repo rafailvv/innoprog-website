@@ -21,12 +21,12 @@ import {
 describe("educational disclosure contracts", () => {
   it("publishes all mandatory sections and approved PDF files", () => {
     expect(SVEDEN_SECTION_SLUGS).toHaveLength(14);
-    expect(SVEDEN_DOCUMENTS).toHaveLength(123);
+    expect(SVEDEN_DOCUMENTS).toHaveLength(143);
     expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "legal")).toHaveLength(4);
     expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "technical")).toHaveLength(2);
-    expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "archive")).toHaveLength(2);
-    expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "section" || category === "program")).toHaveLength(115);
-    expect(new Set(SVEDEN_DOCUMENTS.map(({ storageKey }) => storageKey)).size).toBe(123);
+    expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "archive")).toHaveLength(11);
+    expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "section" || category === "program")).toHaveLength(126);
+    expect(new Set(SVEDEN_DOCUMENTS.map(({ storageKey }) => storageKey)).size).toBe(143);
     expect(SVEDEN_DOCUMENTS.some(({ storageKey }) => storageKey === "site-public/legal/consent-representative.pdf")).toBe(true);
     expect(SVEDEN_DOCUMENTS.every(({ storageKey }) => storageKey.startsWith("site-public/"))).toBe(true);
     expect(SVEDEN_DOCUMENTS.some(({ title }) => title === "Приказ № ОБР-8 об утверждении новых редакций локальных нормативных актов")).toBe(true);
@@ -50,21 +50,21 @@ describe("educational disclosure contracts", () => {
   });
 
   it("keeps the approved program and student totals", () => {
-    expect(EDUCATION_PROGRAMS).toHaveLength(64);
+    expect(EDUCATION_PROGRAMS).toHaveLength(73);
     expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДО")).toHaveLength(55);
-    expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДПО")).toHaveLength(9);
-    expect(EDUCATION_PROGRAMS.reduce((total, program) => total + (program.students ?? 0), 0)).toBe(81);
+    expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДПО")).toHaveLength(18);
+    expect(EDUCATION_PROGRAMS.reduce((total, program) => total + (program.students ?? 0), 0)).toBe(74);
     expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДО").reduce((total, program) => total + (program.students ?? 0), 0)).toBe(74);
-    expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДПО").reduce((total, program) => total + (program.students ?? 0), 0)).toBe(7);
-    expect(EDUCATION_TOTALS).toMatchObject({ programs: 64, generalPrograms: 55, professionalPrograms: 9, students: 81, generalStudents: 74, professionalStudents: 7 });
-    expect(VACANT_PROGRAMS).toHaveLength(64);
+    expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДПО").reduce((total, program) => total + (program.students ?? 0), 0)).toBe(0);
+    expect(EDUCATION_TOTALS).toMatchObject({ programs: 73, generalPrograms: 55, professionalPrograms: 18, students: 81, generalStudents: 74, professionalStudents: 7 });
+    expect(VACANT_PROGRAMS).toHaveLength(73);
     expect(VACANT_PROGRAMS.every(({ federal, regional, municipal }) => federal === 0 && regional === 0 && municipal === 0)).toBe(true);
     expect(VACANT_PROGRAMS.filter(({ kind }) => kind === "ДО").reduce((total, program) => total + program.paid, 0)).toBe(620);
-    expect(VACANT_PROGRAMS.filter(({ kind }) => kind === "ДПО").reduce((total, program) => total + program.paid, 0)).toBe(100);
-    expect(VACANT_PROGRAMS.map(({ paid }) => paid)).toEqual([
+    expect(VACANT_PROGRAMS.filter(({ kind }) => kind === "ДПО").reduce((total, program) => total + program.paid, 0)).toBe(0);
+    expect(VACANT_PROGRAMS.filter(({ kind }) => kind === "ДО").map(({ paid }) => paid)).toEqual([
       5, 5, 12, 12, 5, 15, 5, 5, 5, 25, 20, 5, 8, 5, 8, 5, 12, 10, 5,
       10, 8, 8, 5, 5, 12, 10, 5, 10, 10, 5, 5, 5, 5, 5, 5, 5, 5, 5,
-      20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 0, 10, 15, 15, 10, 10, 5, 25, 5, 5,
+      20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 0,
     ]);
     expect(EDUCATION_PROGRAMS.every(({ code }) => code === "Код и шифр образовательной программе не присвоены")).toBe(true);
     expect(EDUCATION_PROGRAMS.every(({ educationLevel }) => !educationLevel.includes("ДО"))).toBe(true);
@@ -112,7 +112,7 @@ describe("educational disclosure contracts", () => {
     }
   });
 
-  it("uses the nine professional program revisions approved on 02.08.2026", () => {
+  it("retains links and hashes for the nine previous professional program revisions", () => {
     const approvedHashes = new Map([
       ["C++ разработчик программа обучения.pdf", "f8875a162ff8d229de870164196523101e1e990a8db883fa31ed94426aa926fe"],
       ["Data Science программа обучения.pdf", "431a6def2c509dce7990594cbfecd06d7fb199433ffb360dabecf8b00524d68e"],
@@ -125,7 +125,7 @@ describe("educational disclosure contracts", () => {
       ["Мобильный разработчик программа обучения.pdf", "8b9ecd1ff4f22ff7c4c9c3c7b908c3eaca0230b1b326a2593ed946f4d5f64287"],
     ]);
     const professionalDocuments = SVEDEN_DOCUMENTS.filter(
-      ({ category, storageKey }) => category === "program" && storageKey.includes("/professional/"),
+      ({ category, storageKey }) => category === "archive" && storageKey.includes("/professional/"),
     );
 
     expect(professionalDocuments).toHaveLength(9);
@@ -147,8 +147,8 @@ describe("educational disclosure contracts", () => {
       ["Мобильный разработчик", mobileDeveloperCourseJsonLd],
     ]);
 
-    for (const program of EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДПО")) {
-      const schema = courseSchemaByProgram.get(program.name);
+    for (const program of EDUCATION_PROGRAMS.filter(({ kind, name }) => kind === "ДПО" && name.endsWith(" Junior"))) {
+      const schema = courseSchemaByProgram.get(program.name.replace(/ Junior$/, ""));
       const hours = Number.parseInt(program.volume, 10);
       const months = Number.parseInt(program.term.match(/(\d+) месяцев/)?.[1] ?? "", 10);
 
@@ -159,10 +159,20 @@ describe("educational disclosure contracts", () => {
     }
   });
 
-  it("publishes the Data analyst duration as exactly ten months", () => {
+  it("publishes the 18 signed programs and preserves the general Data analyst duration", () => {
+    const currentPrograms = EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДПО");
+    expect(currentPrograms).toHaveLength(18);
+    for (const { document } of currentPrograms) {
+      expect(document.storageKey).toContain("/professional/obr-18/");
+      expect(document.sha256).toBe(document.sourceSha256);
+    }
+    const junior = currentPrograms.find(({ name }) => name === "Data-аналитик Junior");
+    const middle = currentPrograms.find(({ name }) => name === "Data-аналитик Middle");
+    expect(junior).toMatchObject({ volume: "640 академических часов", term: expect.stringMatching(/^8 месяцев/) });
+    expect(middle).toMatchObject({ volume: "960 академических часов", term: expect.stringMatching(/^12 месяцев/) });
     const programs = EDUCATION_PROGRAMS.filter(({ name }) => name === "Data-аналитик");
 
-    expect(programs).toHaveLength(2);
+    expect(programs).toHaveLength(1);
     for (const program of programs) {
       expect(program.term).toBe("10 месяцев");
     }

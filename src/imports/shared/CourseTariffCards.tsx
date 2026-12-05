@@ -10,6 +10,7 @@ import {
   courseTariffName, courseTaxBenefitLabel, formatRubles, INSTALLMENT_MONTHS, LESSONS_PER_MONTH, lowestInstallmentCourse, trainingDuration,
   type CoursePaymentMode, type CoursePlanKey, type CourseTariffKey,
 } from "./standardCoursePricing";
+import professionalPrograms from "./professionalPrograms.json";
 import { useCoursePromoDate } from "./useCoursePromoDate";
 import styles from "./CoursePricing.module.css";
 
@@ -138,7 +139,7 @@ function TariffCard({ course, plan, payment, promoThrough }: {
           <a className={styles.freeOnLight} href={FREE_COURSES_LINK.href} data-tariff-free-course>Попробовать бесплатно</a>
         </div>
         <ul className={styles.features} aria-label={`Что входит в ${name}`}>
-          {course && <TariffFeature text={`${trainingDuration(price.months)} обучения`} emphasized />}
+          {course && <TariffFeature text={`${trainingDuration(price.months)} обучения, ${professionalPrograms[course][plan].hours} ак. ч.`} emphasized />}
           <TariffFeature text={`${LESSONS_PER_MONTH} индивидуальных занятия в месяц`} emphasized />
           {standardFeatures.map((text) => <TariffFeature text={text} key={text} />)}
           <TariffFeature text={COURSE_INTERNSHIP_LABEL} />

@@ -17,7 +17,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Требования к практическим работам и репозиторию",
       "Входная диагностика и выбор проектной траектории",
     ],
-    tags: ["12 академических часов", "Старт обучения", "Входной контроль"],
+    tags: ["10 академических часов", "Старт обучения", "Входной контроль"],
   },
   {
     title: "Python Начальный",
@@ -31,7 +31,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Циклы while и for, функции и декомпозиция программы",
       "Модули math и random, мини-программы и учебные задачи",
     ],
-    tags: ["80 академических часов", "Консольные программы", "Практические задания"],
+    tags: ["67 академических часов", "Консольные программы", "Практические задания"],
   },
   {
     title: "Python Продвинутый",
@@ -45,7 +45,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Функции высшего порядка, декораторы и контекстные менеджеры",
       "Виртуальные окружения, зависимости, типизация, dataclasses и pytest",
     ],
-    tags: ["80 академических часов", "Поддерживаемые приложения", "Тестирование"],
+    tags: ["66 академических часов", "Поддерживаемые приложения", "Тестирование"],
   },
   {
     title: "ООП в Python",
@@ -59,7 +59,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Магические методы, протоколы и пользовательские коллекции",
       "Рефакторинг процедурного кода в объектную модель",
     ],
-    tags: ["40 академических часов", "Архитектура кода", "Практическая работа"],
+    tags: ["34 академических часа", "Архитектура кода", "Практическая работа"],
   },
   {
     title: "Git",
@@ -73,7 +73,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Pull, push и взаимодействие с удаленным хранилищем",
       "Оформление репозитория итогового проекта",
     ],
-    tags: ["24 академических часа", "Командная разработка", "GitHub"],
+    tags: ["20 академических часов", "Командная разработка", "GitHub"],
   },
   {
     title: "Linux",
@@ -87,7 +87,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Bash-сценарии и диагностика сетевых подключений",
       "Запуск и сопровождение Python-приложения на сервере",
     ],
-    tags: ["48 академических часов", "Серверная среда", "Диагностика"],
+    tags: ["40 академических часов", "Серверная среда", "Диагностика"],
   },
   {
     title: "Алгоритмы и структуры данных",
@@ -101,7 +101,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Реализация алгоритмов на Python",
       "Тестирование решений и объяснение выбранного подхода",
     ],
-    tags: ["48 академических часов", "Алгоритмическое мышление", "Практика на Python"],
+    tags: ["40 академических часов", "Алгоритмическое мышление", "Практика на Python"],
   },
   {
     title: "Основы SQL",
@@ -115,7 +115,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Соединения таблиц и подзапросы",
       "Целостность данных и проектирование простой схемы",
     ],
-    tags: ["32 академических часа", "Базы данных", "SQL-запросы"],
+    tags: ["26 академических часов", "Базы данных", "SQL-запросы"],
   },
   {
     title: "PostgreSQL",
@@ -129,7 +129,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Роли, права и резервное копирование",
       "Подключение PostgreSQL к Python-приложению",
     ],
-    tags: ["56 академических часов", "PostgreSQL", "Транзакции и индексы"],
+    tags: ["47 академических часов", "PostgreSQL", "Транзакции и индексы"],
   },
   {
     title: "Основы HTML, CSS и JavaScript",
@@ -143,7 +143,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Получение JSON через Fetch API",
       "Связь frontend-интерфейса с backend-приложением",
     ],
-    tags: ["32 академических часа", "Веб-интерфейсы", "Работа с API"],
+    tags: ["27 академических часов", "Веб-интерфейсы", "Работа с API"],
   },
   {
     title: "HTTP, REST API и асинхронный Python",
@@ -157,7 +157,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Ограничение конкурентности и обработка ошибок",
       "Тестирование асинхронного HTTP-клиента",
     ],
-    tags: ["48 академических часов", "HTTP и REST", "asyncio"],
+    tags: ["40 академических часов", "HTTP и REST", "asyncio"],
   },
   {
     title: "Django",
@@ -171,7 +171,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Class-based views, middleware и безопасность",
       "JsonResponse и интеграция с PostgreSQL",
     ],
-    tags: ["72 академических часа", "Django-проект", "Web-приложение"],
+    tags: ["60 академических часов", "Django-проект", "Web-приложение"],
   },
   {
     title: "Redis, Celery и очереди сообщений",
@@ -185,7 +185,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Повторные попытки, идемпотентность и обработка ошибок",
       "Мониторинг фоновых задач и интеграция с Django",
     ],
-    tags: ["40 академических часов", "Redis и Celery", "Фоновые задачи"],
+    tags: ["33 академических часа", "Redis и Celery", "Фоновые задачи"],
   },
   {
     title: "Создание Telegram-бота",
@@ -199,7 +199,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Конфигурация, защита токена и обработка ошибок",
       "Redis, база данных и внешние API",
     ],
-    tags: ["32 академических часа", "Telegram-бот", "aiogram"],
+    tags: ["27 академических часов", "Telegram-бот", "aiogram"],
   },
   {
     title: "FastAPI",
@@ -213,7 +213,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Аутентификация, авторизация и безопасность API",
       "Тестирование HTTP-сценариев с HTTPX",
     ],
-    tags: ["80 академических часов", "FastAPI", "REST API"],
+    tags: ["66 академических часов", "FastAPI", "REST API"],
   },
   {
     title: "Тестирование",
@@ -227,7 +227,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Django Client, RequestFactory и force_login",
       "HTTPX и асинхронные тесты FastAPI",
     ],
-    tags: ["64 академических часа", "pytest", "Интеграционные тесты"],
+    tags: ["54 академических часа", "pytest", "Интеграционные тесты"],
   },
   {
     title: "Docker",
@@ -241,7 +241,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Docker Compose для приложения, PostgreSQL и Redis",
       "Диагностика сборки и запуска контейнеров",
     ],
-    tags: ["64 академических часа", "Docker Compose", "Воспроизводимый запуск"],
+    tags: ["53 академических часа", "Docker Compose", "Воспроизводимый запуск"],
   },
   {
     title: "CI/CD",
@@ -255,7 +255,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Развёртывание и smoke-проверка",
       "Версионирование выпуска и сценарий отката",
     ],
-    tags: ["40 академических часов", "Автоматизация выпуска", "Деплой и откат"],
+    tags: ["33 академических часа", "Автоматизация выпуска", "Деплой и откат"],
   },
   {
     title: "Проектная практика и консультации",
@@ -267,7 +267,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Интеграция Python, API, базы данных и тестов",
       "Подготовка репозитория, README и демонстрации",
     ],
-    tags: ["36 академических часов", "Итоговый проект", "Подготовка к защите"],
+    tags: ["30 академических часов", "Итоговый проект", "Подготовка к защите"],
   },
   {
     title: "Итоговая аттестация",
@@ -279,7 +279,7 @@ export const pythonCourseProgramModules: CourseProgramModule[] = [
       "Объяснение архитектуры, данных и тестирования",
       "Ответы на вопросы комиссии и фиксация результата",
     ],
-    tags: ["32 академических часа", "Защита проекта", "Итоговая аттестация"],
+    tags: ["27 академических часов", "Защита проекта", "Итоговая аттестация"],
   },
 ];
 
@@ -467,7 +467,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Требования к репозиторию, README и сдаче работ",
       "Выбор направления итогового frontend-проекта",
     ],
-    tags: ["12 академических часов", "Старт обучения", "Индивидуальная траектория"],
+    tags: ["11 академических часов", "Старт обучения", "Индивидуальная траектория"],
   },
   {
     title: "HTML, CSS и адаптивная верстка",
@@ -482,7 +482,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Mobile-first, медиазапросы, адаптивные изображения и breakpoints",
       "БЭМ, Sass, CSS Modules, Tailwind CSS, токены и базовая доступность",
     ],
-    tags: ["104 академических часа", "HTML и CSS", "Адаптивная верстка"],
+    tags: ["93 академических часа", "HTML и CSS", "Адаптивная верстка"],
   },
   {
     title: "JavaScript и TypeScript для frontend-разработки",
@@ -497,7 +497,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Promise, async/await, fetch, состояния загрузки и обработка ошибок",
       "TypeScript: типы, интерфейсы, union-типы, generics и строгий режим",
     ],
-    tags: ["124 академических часа", "JavaScript", "TypeScript"],
+    tags: ["112 академических часов", "JavaScript", "TypeScript"],
   },
   {
     title: "Git, командная разработка и качество кода",
@@ -511,7 +511,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Naming, структура проекта, линтеры, форматирование и документация",
       "README, скриншоты, чек-лист проверки и исправление замечаний",
     ],
-    tags: ["56 академических часов", "Git и code review", "Качество кода"],
+    tags: ["50 академических часов", "Git и code review", "Качество кода"],
   },
   {
     title: "Инструменты разработки, сборка и Linux",
@@ -525,7 +525,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Базовые Linux-команды, файловая система и терминал",
       "Статический хостинг, Nginx, Docker-окружение для проверки и элементы CI/CD",
     ],
-    tags: ["56 академических часов", "Vite и Node.js", "Linux и деплой"],
+    tags: ["51 академический час", "Vite и Node.js", "Linux и деплой"],
   },
   {
     title: "React и компонентная архитектура",
@@ -539,7 +539,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Декомпозиция компонентов, composition, children и переиспользование логики",
       "Типизация props, моделей данных и состояний в React + TypeScript",
     ],
-    tags: ["148 академических часов", "React", "Компонентная архитектура"],
+    tags: ["133 академических часа", "React", "Компонентная архитектура"],
   },
   {
     title: "Маршрутизация, управление состоянием и работа с API",
@@ -553,7 +553,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Фильтры, поиск, пагинация и сохранение параметров в URL",
       "Авторизационные сценарии и защищенные маршруты",
     ],
-    tags: ["104 академических часа", "Routing", "State и API"],
+    tags: ["94 академических часа", "Routing", "State и API"],
   },
   {
     title: "Тестирование, доступность, производительность и безопасность",
@@ -567,7 +567,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Безопасная работа с пользовательским вводом, токенами и env",
       "Поиск дефектов, оформление чек-листа и исправление замечаний",
     ],
-    tags: ["68 академических часов", "Тесты", "A11y и performance"],
+    tags: ["61 академический час", "Тесты", "A11y и performance"],
   },
   {
     title: "Дизайн-системы, UI-kit и командная frontend-практика",
@@ -581,7 +581,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Storybook-сценарии или аналогичная витрина компонентов",
       "Командная практика, code review и согласование интерфейсных решений",
     ],
-    tags: ["36 академических часов", "UI-kit", "Дизайн-система"],
+    tags: ["32 академических часа", "UI-kit", "Дизайн-система"],
   },
   {
     title: "Проектная практика и консультации",
@@ -595,7 +595,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Тестирование, доступность, производительность и исправление дефектов",
       "README, скриншоты, деплой и подготовка к защите",
     ],
-    tags: ["56 академических часов", "Портфолио", "Итоговый проект"],
+    tags: ["51 академический час", "Портфолио", "Итоговый проект"],
   },
   {
     title: "Итоговая аттестация",
@@ -609,7 +609,7 @@ export const frontendCourseProgramModules: CourseProgramModule[] = [
       "Оформление репозитория, README и демонстрационных материалов",
       "Защита проекта, ответы на вопросы и оценочный лист",
     ],
-    tags: ["36 академических часов", "Защита проекта", "Итоговая аттестация"],
+    tags: ["32 академических часа", "Защита проекта", "Итоговая аттестация"],
   },
 ];
 
@@ -622,7 +622,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Работа на платформе, контрольные точки и итоговый проект",
       "Этика, конфиденциальность и академическая добросовестность",
     ],
-    tags: ["12 академических часов", "Старт обучения", "Входной контроль"],
+    tags: ["10 академических часов", "Старт обучения", "Входной контроль"],
   },
   {
     title: "Excel, Google Таблицы и Power Query для аналитика данных",
@@ -632,7 +632,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Сводные таблицы, визуализация и совместная работа",
       "Power Query, модель данных и обновляемый отчет",
     ],
-    tags: ["40 академических часов", "Excel и Google Таблицы", "Power Query"],
+    tags: ["32 академических часа", "Excel и Google Таблицы", "Power Query"],
   },
   {
     title: "Python Начальный",
@@ -642,7 +642,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Строки, коллекции и циклы",
       "Функции, стандартные модули и отладка",
     ],
-    tags: ["80 академических часов", "Python", "Практические задания"],
+    tags: ["64 академических часа", "Python", "Практические задания"],
   },
   {
     title: "Python Продвинутый",
@@ -652,7 +652,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Исключения, файлы, контекстные менеджеры и логирование",
       "Пакеты, окружение, типизация и базовое тестирование",
     ],
-    tags: ["56 академических часов", "Продвинутый Python", "Тестирование"],
+    tags: ["44 академических часа", "Продвинутый Python", "Тестирование"],
   },
   {
     title: "Git",
@@ -662,7 +662,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Ветки, слияние и разрешение конфликтов",
       "Удаленный репозиторий и совместная работа",
     ],
-    tags: ["24 академических часа", "Git", "Репозиторий проекта"],
+    tags: ["20 академических часов", "Git", "Репозиторий проекта"],
   },
   {
     title: "Основы SQL",
@@ -672,7 +672,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Фильтрация, агрегаты, GROUP BY и HAVING",
       "JOIN, подзапросы, ограничения и проектирование",
     ],
-    tags: ["24 академических часа", "SQL", "Реляционные базы данных"],
+    tags: ["19 академических часов", "SQL", "Реляционные базы данных"],
   },
   {
     title: "PostgreSQL",
@@ -682,7 +682,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "JOIN, CTE, оконные функции, индексы и оптимизация",
       "Подключение из Python, SQLAlchemy и аналитическое хранилище",
     ],
-    tags: ["48 академических часов", "PostgreSQL", "Оптимизация запросов"],
+    tags: ["38 академических часов", "PostgreSQL", "Оптимизация запросов"],
   },
   {
     title: "SQL для аналитика: сложные запросы и оконные функции",
@@ -692,7 +692,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Оконные функции, ранжирование и временные ряды",
       "Воронки, повторные покупки и проверка плана выполнения",
     ],
-    tags: ["48 академических часов", "Оконные функции", "Аналитический SQL"],
+    tags: ["39 академических часов", "Оконные функции", "Аналитический SQL"],
   },
   {
     title: "Data Analysis",
@@ -702,7 +702,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "pandas: типы, очистка, преобразование и объединение",
       "EDA, группировки, визуализация и интерпретация",
     ],
-    tags: ["80 академических часов", "NumPy и pandas", "EDA"],
+    tags: ["64 академических часа", "NumPy и pandas", "EDA"],
   },
   {
     title: "Источники, API и качество данных",
@@ -712,7 +712,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Авторизация, пагинация, ограничения частоты и возобновление",
       "Схема, измерения качества и контроль конвейера",
     ],
-    tags: ["40 академических часов", "REST API", "Качество данных"],
+    tags: ["32 академических часа", "REST API", "Качество данных"],
   },
   {
     title: "Прикладная статистика для аналитика",
@@ -722,7 +722,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Стандартная ошибка, интервалы и проверка гипотез",
       "Размер эффекта, мощность, бутстреп, корреляция и регрессия",
     ],
-    tags: ["48 академических часов", "Статистика", "Проверка гипотез"],
+    tags: ["38 академических часов", "Статистика", "Проверка гипотез"],
   },
   {
     title: "BI и дашборды в Power BI",
@@ -732,7 +732,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "DAX, контекст фильтра, календарь и бизнес-метрики",
       "Визуальный дизайн, взаимодействия, публикация и RLS",
     ],
-    tags: ["72 академических часа", "Power BI", "DAX и дашборды"],
+    tags: ["58 академических часов", "Power BI", "DAX и дашборды"],
   },
   {
     title: "Бизнес- и продуктовая аналитика",
@@ -742,7 +742,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Воронки, когорты, retention и сегментный анализ",
       "Юнит-экономика, декомпозиция изменений и рекомендации",
     ],
-    tags: ["48 академических часов", "Продуктовые метрики", "Юнит-экономика"],
+    tags: ["38 академических часов", "Продуктовые метрики", "Юнит-экономика"],
     relatedArticle: {
       text: "Как посчитать воронку и прочитать A/B-тест",
       href: "/blog/produktovaya-analitika-metriki-ab-testy",
@@ -756,7 +756,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Дизайн, размер выборки, A/A-тест и SRM",
       "Оценка эффекта, мониторинг и решение о запуске",
     ],
-    tags: ["32 академических часа", "A/B-тесты", "Эксперименты"],
+    tags: ["26 академических часов", "A/B-тесты", "Эксперименты"],
   },
   {
     title: "Аналитические витрины и Data Engineering для аналитика",
@@ -766,7 +766,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Полная и инкрементальная загрузка, идемпотентность и история",
       "Контроль качества, журналирование и публикация витрины",
     ],
-    tags: ["32 академических часа", "Витрины данных", "Data Engineering"],
+    tags: ["25 академических часов", "Витрины данных", "Data Engineering"],
   },
   {
     title: "Проектная практика",
@@ -777,7 +777,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Независимая сверка показателей и исправление расхождений",
       "Документация воспроизводимости, рецензирование и предзащита",
     ],
-    tags: ["60 академических часов", "Сквозной проект", "Портфолио"],
+    tags: ["48 академических часов", "Сквозной проект", "Портфолио"],
   },
   {
     title: "Карьерная подготовка",
@@ -787,7 +787,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Резюме, портфолио и описание проектов",
       "Тестовые задания, интервью и разбор обратной связи",
     ],
-    tags: ["24 академических часа", "Резюме и портфолио", "Интервью"],
+    tags: ["19 академических часов", "Резюме и портфолио", "Интервью"],
   },
   {
     title: "Итоговая аттестация",
@@ -797,7 +797,7 @@ export const dataAnalystCourseProgramModules: CourseProgramModule[] = [
       "Публичная демонстрация аналитического результата",
       "Ответы на вопросы и фиксация итоговой оценки",
     ],
-    tags: ["32 академических часа", "Защита проекта", "Итоговая аттестация"],
+    tags: ["26 академических часов", "Защита проекта", "Итоговая аттестация"],
   },
 ];
 
@@ -814,7 +814,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Настройка редактора, компилятора и базовой среды",
       "Выбор предварительной темы проектной работы",
     ],
-    tags: ["12 академических часов", "Старт обучения", "Настройка среды"],
+    tags: ["9 академических часов", "Старт обучения", "Настройка среды"],
   },
   {
     title: "Основы программирования на C++",
@@ -828,7 +828,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Обработка ошибок ввода и проверка данных",
       "Набор консольных программ с понятным выводом результата",
     ],
-    tags: ["144 академических часа", "C++", "Консольные программы"],
+    tags: ["108 академических часов", "C++", "Консольные программы"],
   },
   {
     title: "Алгоритмы и структуры данных на C++",
@@ -842,7 +842,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Разбор ошибок и тестирование алгоритмических решений",
       "Мини-проект с применением выбранной структуры данных",
     ],
-    tags: ["112 академических часов", "Алгоритмы", "Структуры данных"],
+    tags: ["84 академических часа", "Алгоритмы", "Структуры данных"],
   },
   {
     title: "Современный C++ и стандартная библиотека",
@@ -856,7 +856,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Модульная структура библиотеки",
       "C++ библиотека с тестовыми сценариями",
     ],
-    tags: ["128 академических часов", "STL", "Современный C++"],
+    tags: ["96 академических часов", "STL", "Современный C++"],
   },
   {
     title: "Объектно-ориентированное программирование и архитектура C++ приложений",
@@ -870,7 +870,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Разделение заголовочных и исходных файлов",
       "ООП-приложение с документацией архитектуры",
     ],
-    tags: ["128 академических часов", "ООП", "Архитектура"],
+    tags: ["96 академических часов", "ООП", "Архитектура"],
   },
   {
     title: "Инструменты разработки, Git, CMake и отладка",
@@ -884,7 +884,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Диагностика дефектов и исправление ошибок",
       "README, инструкция сборки и сценарии проверки",
     ],
-    tags: ["96 академических часов", "Git и CMake", "Отладка"],
+    tags: ["72 академических часа", "Git и CMake", "Отладка"],
   },
   {
     title: "SQL и PostgreSQL для C++ разработчика",
@@ -898,7 +898,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Безопасная работа с параметрами подключения",
       "C++ приложение с хранением данных и SQL-скриптами",
     ],
-    tags: ["72 академических часа", "SQL", "PostgreSQL"],
+    tags: ["54 академических часа", "SQL", "PostgreSQL"],
   },
   {
     title: "Linux, системное окружение и эксплуатация C++ приложений",
@@ -912,7 +912,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Bash-скрипты для запуска и проверки",
       "Инструкция эксплуатации учебного приложения",
     ],
-    tags: ["88 академических часов", "Linux", "Эксплуатация"],
+    tags: ["66 академических часов", "Linux", "Эксплуатация"],
   },
   {
     title: "Тестирование, качество и безопасная разработка на C++",
@@ -926,7 +926,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Безопасность C++: ввод, память и обработка данных",
       "Отчет о найденных дефектах и исправлениях",
     ],
-    tags: ["84 академических часа", "Тесты", "Безопасность"],
+    tags: ["63 академических часа", "Тесты", "Безопасность"],
   },
   {
     title: "Проектная практика",
@@ -940,7 +940,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Оформление репозитория и документации",
       "Предзащита, обратная связь и доработка",
     ],
-    tags: ["64 академических часа", "Проектная практика", "Портфолио"],
+    tags: ["48 академических часов", "Проектная практика", "Портфолио"],
   },
   {
     title: "Итоговая аттестация",
@@ -954,7 +954,7 @@ export const cppCourseProgramModules: CourseProgramModule[] = [
       "Фиксация итоговой оценки",
       "Итоговая защита выпускного проекта",
     ],
-    tags: ["32 академических часа", "Защита проекта", "Итоговая аттестация"],
+    tags: ["24 академических часа", "Защита проекта", "Итоговая аттестация"],
   },
 ];
 
@@ -1354,7 +1354,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Требования к практическим работам и защите",
       "Выбор проектной траектории",
     ],
-    tags: ["12 академических часов", "Старт обучения", "JDK"],
+    tags: ["10 академических часов", "Старт обучения", "JDK"],
   },
   {
     title: "Java Core",
@@ -1367,7 +1367,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Условия, циклы, массивы и методы",
       "Строки, StringBuilder, stacktrace и мини-проект Java Core",
     ],
-    tags: ["128 академических часов", "Java Core", "Консольные программы"],
+    tags: ["107 академических часов", "Java Core", "Консольные программы"],
   },
   {
     title: "Объектно-ориентированное программирование на Java",
@@ -1380,7 +1380,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Пакеты, слои приложения и архитектура проекта",
       "Диаграмма классов и объектный мини-проект",
     ],
-    tags: ["88 академических часов", "ООП", "Архитектура"],
+    tags: ["73 академических часа", "ООП", "Архитектура"],
   },
   {
     title: "Коллекции, обобщения, исключения и Stream API",
@@ -1393,7 +1393,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Stream API: фильтрация, сортировка и преобразования",
       "Файловое хранение и практическое приложение",
     ],
-    tags: ["72 академических часа", "Collections", "Stream API"],
+    tags: ["60 академических часов", "Collections", "Stream API"],
   },
   {
     title: "Инструменты Java-разработчика: Git, Maven, Gradle и отладка",
@@ -1406,7 +1406,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Gradle: задачи, плагины и сборка проекта",
       "Breakpoints, watch expressions, codestyle и README",
     ],
-    tags: ["40 академических часов", "Git", "Maven/Gradle"],
+    tags: ["33 академических часа", "Git", "Maven/Gradle"],
   },
   {
     title: "Основы SQL",
@@ -1419,7 +1419,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Группировка, агрегаты и HAVING",
       "INSERT, UPDATE, DELETE и простая схема данных",
     ],
-    tags: ["40 академических часов", "SQL", "Реляционные БД"],
+    tags: ["34 академических часа", "SQL", "Реляционные БД"],
   },
   {
     title: "Алгоритмы и структуры данных",
@@ -1432,7 +1432,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Собственные структуры данных",
       "Тестовые наборы и объяснение решения",
     ],
-    tags: ["72 академических часа", "Алгоритмы", "Структуры данных"],
+    tags: ["60 академических часов", "Алгоритмы", "Структуры данных"],
   },
   {
     title: "Web-основы, HTTP, JSON и клиентская часть",
@@ -1445,7 +1445,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Основы HTML, CSS и JavaScript для backend",
       "Проектирование REST API и интеграция клиента с сервисом",
     ],
-    tags: ["56 академических часов", "HTTP/JSON", "REST API"],
+    tags: ["46 академических часов", "HTTP/JSON", "REST API"],
   },
   {
     title: "Linux и среда исполнения Java-приложений",
@@ -1458,7 +1458,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Логи и диагностика запуска",
       "Dockerfile или compose-сценарий на базовом уровне",
     ],
-    tags: ["64 академических часа", "Linux", "Deploy basics"],
+    tags: ["54 академических часа", "Linux", "Deploy basics"],
   },
   {
     title: "PostgreSQL, JDBC, JPA и Hibernate",
@@ -1471,7 +1471,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "DAO и repository-подход",
       "JPA, Hibernate, связи, транзакции и миграции",
     ],
-    tags: ["88 академических часов", "PostgreSQL", "JPA/Hibernate"],
+    tags: ["73 академических часа", "PostgreSQL", "JPA/Hibernate"],
   },
   {
     title: "Spring Framework и Spring Boot: REST API и архитектура backend-приложений",
@@ -1484,7 +1484,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Сервисный слой, обработка ошибок и конфигурация",
       "Интеграция с PostgreSQL через Spring Data JPA",
     ],
-    tags: ["112 академических часов", "Spring Boot", "REST API и backend"],
+    tags: ["93 академических часа", "Spring Boot", "REST API и backend"],
   },
   {
     title: "Тестирование, Docker, CI/CD и эксплуатация Java-приложений",
@@ -1497,7 +1497,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Основы CI/CD для автоматических проверок проекта",
       "Логи, конфигурация, эксплуатация и инструкция запуска",
     ],
-    tags: ["80 академических часов", "Тестирование", "Docker и CI/CD"],
+    tags: ["67 академических часов", "Тестирование", "Docker и CI/CD"],
   },
   {
     title: "Проектная практика и консультации",
@@ -1510,7 +1510,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Исправление замечаний предзащиты",
       "Подготовка демонстрации и материалов портфолио",
     ],
-    tags: ["76 академических часов", "Практика", "Портфолио"],
+    tags: ["63 академических часа", "Практика", "Портфолио"],
   },
   {
     title: "Итоговая аттестация",
@@ -1523,7 +1523,7 @@ export const javaCourseProgramModules: CourseProgramModule[] = [
       "Объяснение архитектуры, БД, тестов и ключевого кода",
       "Ответы на вопросы и экспертная оценка результата",
     ],
-    tags: ["32 академических часа", "Защита", "Итоговый проект"],
+    tags: ["27 академических часов", "Защита", "Итоговый проект"],
   },
 ];
 
@@ -1538,7 +1538,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Требования к проектам, данным, отчетам и защите",
       "Входная диагностика по Python, математике и ML-мышлению",
     ],
-    tags: ["12 академических часов", "Старт обучения", "Портфолио"],
+    tags: ["11 академических часов", "Старт обучения", "Портфолио"],
   },
   {
     title: "Python для инженерии машинного обучения",
@@ -1550,7 +1550,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Загрузка, очистка и первичный анализ данных",
       "Визуализация, расчет показателей и первый baseline-прогноз",
     ],
-    tags: ["84 академических часа", "Python", "pandas"],
+    tags: ["77 академических часов", "Python", "pandas"],
   },
   {
     title: "Продвинутый Python, ООП и структура ML-проекта",
@@ -1562,7 +1562,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Логирование, обработка ошибок и CLI-сценарии",
       "Тесты для preprocessing и расчетных функций",
     ],
-    tags: ["64 академических часа", "ООП", "Тесты"],
+    tags: ["59 академических часов", "ООП", "Тесты"],
   },
   {
     title: "Git, Linux и воспроизводимая ML-среда",
@@ -1574,7 +1574,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Зависимости, виртуальные окружения и requirements",
       "Docker или воспроизводимая инструкция запуска",
     ],
-    tags: ["40 академических часов", "Git", "Linux"],
+    tags: ["36 академических часов", "Git", "Linux"],
   },
   {
     title: "SQL и PostgreSQL для ML-задач",
@@ -1586,7 +1586,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Оконные функции и подготовка выборок",
       "Контроль дублей, пропусков, типов данных и утечек",
     ],
-    tags: ["76 академических часов", "SQL", "PostgreSQL"],
+    tags: ["70 академических часов", "SQL", "PostgreSQL"],
   },
   {
     title: "Математические основы ML и метрики моделей",
@@ -1598,7 +1598,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Метрики классификации, регрессии и ранжирования",
       "Baseline, критерии успеха и интерпретация результата",
     ],
-    tags: ["88 академических часов", "Статистика", "Метрики"],
+    tags: ["81 академический час", "Статистика", "Метрики"],
   },
   {
     title: "Подготовка данных, feature engineering и контроль качества",
@@ -1610,7 +1610,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Кодирование категорий, даты, тексты и числовые признаки",
       "Проверка утечек и воспроизводимый preprocessing",
     ],
-    tags: ["96 академических часов", "EDA", "Feature engineering"],
+    tags: ["88 академических часов", "EDA", "Feature engineering"],
   },
   {
     title: "Машинное обучение и валидация моделей",
@@ -1622,7 +1622,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Подбор гиперпараметров и настройка порога",
       "Анализ ошибок, важность признаков и интерпретация",
     ],
-    tags: ["136 академических часов", "scikit-learn", "Валидация"],
+    tags: ["124 академических часа", "scikit-learn", "Валидация"],
   },
   {
     title: "Глубокое обучение, NLP, компьютерное зрение и генеративный ИИ",
@@ -1634,7 +1634,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Computer Vision, аугментации и transfer learning",
       "Генеративные сценарии, ограничения и этика",
     ],
-    tags: ["124 академических часа", "NLP", "Computer Vision"],
+    tags: ["114 академических часов", "NLP", "Computer Vision"],
   },
   {
     title: "MLOps, ML API, деплой и мониторинг моделей",
@@ -1646,7 +1646,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Docker, README и контейнерный запуск",
       "Мониторинг дрейфа данных, качества и план переобучения",
     ],
-    tags: ["64 академических часа", "MLOps", "FastAPI"],
+    tags: ["59 академических часов", "MLOps", "FastAPI"],
   },
   {
     title: "Проектная практика ML-инженера и портфолио",
@@ -1658,7 +1658,7 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Улучшение модели, анализ ошибок и model card",
       "Отчет, README, презентация, предзащита и доработка",
     ],
-    tags: ["136 академических часов", "Проектная практика", "Портфолио"],
+    tags: ["124 академических часа", "Проектная практика", "Портфолио"],
   },
   {
     title: "Итоговая аттестация",
@@ -1670,6 +1670,6 @@ export const mlEngineerCourseProgramModules: CourseProgramModule[] = [
       "Публичная защита, вопросы комиссии и разбор решений",
       "Оформление решения комиссии и итоговой ведомости",
     ],
-    tags: ["40 академических часов", "Защита проекта", "Диплом"],
+    tags: ["37 академических часов", "Защита проекта", "Диплом"],
   },
 ];

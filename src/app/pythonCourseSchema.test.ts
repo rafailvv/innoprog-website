@@ -24,8 +24,8 @@ describe("Python course structured learning outcomes", () => {
   });
 
   it("preserves the approved duration and monthly payment unit", () => {
-    expect(pythonCourseJsonLd.timeRequired).toBe("P12M");
-    expect(pythonCourseJsonLd.hasCourseInstance.courseWorkload).toBe("960 академических часов");
+    expect(pythonCourseJsonLd.timeRequired).toBe("P10M");
+    expect(pythonCourseJsonLd.hasCourseInstance.courseWorkload).toBe("800 академических часов");
     expect(pythonCourseJsonLd.offers.priceSpecification).toMatchObject({
       "@type": "UnitPriceSpecification",
       price: "11990",

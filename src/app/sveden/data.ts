@@ -1,6 +1,12 @@
 import manifestData from "./documents.generated.json";
 import snapshot from "./november-disclosure.json";
 import generalProgramModules from "./general-program-modules.json";
+import professionalPrograms from "../../imports/shared/professionalPrograms.json";
+import professionalSubjects from "./professional-program-subjects.json";
+
+export const PROFESSIONAL_VACANCY_LIMIT = 10;
+const subjectsByProfessionalFile: Record<string, string[]> = professionalSubjects;
+
 
 export const SVEDEN_UPDATED_AT = "01.08.2026";
 export const STUDENT_COUNT_AS_OF = snapshot.date;
@@ -13,7 +19,8 @@ function headcountProgramName(kind: string, name: string, fileName: string) {
     ? "Unreal Engine (дети от 12 лет и взрослые)"
     : name;
 }
-export const EDUCATION_UPDATED_AT = "08.11.2026";
+export const EDUCATION_UPDATED_AT = "05.12.2026";
+export const PROFESSIONAL_VACANCY_UPDATED_AT = "05.12.2026";
 export const VACANT_UPDATED_AT = "01.09.2026";
 
 export const SVEDEN_SECTION_SLUGS = [
@@ -137,59 +144,6 @@ export function getSectionDocuments(section: SvedenSectionSlug) {
   );
 }
 
-const DPO_MODULES: Record<string, string[]> = {
-  "C++ разработчик": [
-    "Введение в профессию", "Основы C++", "Алгоритмы и структуры данных", "Современный C++ и стандартная библиотека",
-    "Объектно-ориентированное программирование", "Git, CMake и отладка", "SQL и PostgreSQL", "Linux",
-    "Тестирование и безопасная разработка", "Проектная практика", "Итоговая аттестация",
-  ],
-  "Data Science": [
-    "Введение в профессию", "Python для анализа данных", "Продвинутый Python и ООП", "Git и Linux", "SQL и PostgreSQL",
-    "Математика и статистика", "Подготовка и исследование данных", "Машинное обучение", "Глубокое обучение, NLP и компьютерное зрение",
-    "MLOps и деплой", "Проектная практика", "Итоговая аттестация",
-  ],
-  "Data-аналитик": [
-    "Введение в профессию и организация обучения", "Excel, Google Таблицы и Power Query для аналитика данных",
-    "Python Начальный", "Python Продвинутый", "Git", "Основы SQL", "PostgreSQL",
-    "SQL для аналитика: сложные запросы и оконные функции", "Data Analysis", "Источники, API и качество данных",
-    "Прикладная статистика для аналитика", "BI и дашборды в Power BI", "Бизнес- и продуктовая аналитика",
-    "A/B-тестирование и экспериментальная аналитика", "Аналитические витрины и Data Engineering для аналитика",
-    "Проектная практика", "Карьерная подготовка", "Итоговая аттестация",
-  ],
-  "Frontend-разработчик": [
-    "Введение в профессию", "HTML, CSS и адаптивная вёрстка", "JavaScript и TypeScript", "Git и качество кода",
-    "Инструменты разработки и Linux", "React", "Маршрутизация, состояние и API", "Тестирование, доступность и производительность",
-    "Дизайн-системы", "Проектная практика",
-  ],
-  "Java-разработчик": [
-    "Введение в профессию", "Java Core", "Объектно-ориентированное программирование", "Коллекции, обобщения и Stream API",
-    "Git, Maven и Gradle", "Основы SQL", "Алгоритмы и структуры данных", "HTTP и JSON", "Linux", "PostgreSQL, JDBC, JPA и Hibernate",
-    "Spring Framework и Spring Boot", "Тестирование, Docker и CI/CD", "Проектная практика", "Итоговая аттестация",
-  ],
-  "ML-инженер": [
-    "Введение в профессию", "Python для машинного обучения", "Продвинутый Python и ООП", "Git и Linux", "SQL и PostgreSQL",
-    "Математические основы ML", "Подготовка данных и feature engineering", "Машинное обучение", "Глубокое обучение, NLP и компьютерное зрение",
-    "MLOps, API и мониторинг", "Проектная практика", "Итоговая аттестация",
-  ],
-  "Python-разработчик": [
-    "Введение в обучение и профессию", "Python Начальный", "Python Продвинутый", "ООП в Python", "Git", "Linux", "Алгоритмы и структуры данных",
-    "Основы SQL", "PostgreSQL", "Основы HTML, CSS и JavaScript", "HTTP, REST API и асинхронный Python", "Django",
-    "Redis, Celery и очереди сообщений", "Создание Telegram-бота", "FastAPI", "Тестирование", "Docker", "CI/CD",
-    "Проектная практика и консультации", "Итоговая аттестация",
-  ],
-  "Unreal Engine": [
-    "Принципы создания игр", "Unreal Engine 5", "Blueprint", "Базовые игровые механики", "Моделирование и материалы",
-    "Персонажи и анимация", "Коллизии и взаимодействие", "Игровой искусственный интеллект", "UMG и интерфейсы",
-    "Профилирование и оптимизация", "Проект Collect the coin", "Проект шутера", "Проектная практика", "Итоговая аттестация",
-  ],
-  "Мобильный разработчик": [
-    "Введение в профессию", "Dart и алгоритмизация", "ООП и асинхронное программирование", "Git и командная разработка",
-    "SQL и моделирование данных", "Flutter и адаптивные интерфейсы", "Навигация и архитектура", "API, JSON и HTTP",
-    "Локальное хранение и offline-first", "Нативные возможности", "Тестирование и безопасность", "Сборка и публикация",
-    "Проектная практика", "Итоговая аттестация",
-  ],
-};
-
 const GENERAL_PROGRAM_MODULES: Record<string, string[]> = generalProgramModules;
 
 const CHILD_PROGRAM_MODULES: Record<string, string[]> = {
@@ -250,7 +204,7 @@ const CHILD_PROGRAM_MODULES: Record<string, string[]> = {
   ],
 };
 
-const PROGRAM_ROWS = [
+const GENERAL_PROGRAM_ROWS = [
   ["ДО", "CI/CD", "80 академических часов", "8 учебных недель", 0, "CI-CD программа обучения.pdf"],
   ["ДО", "Dart и Flutter", "80 академических часов", "8 учебных недель", 0, "Dart и Flutter программа обучения.pdf"],
   ["ДО", "Data Analysis", "80 академических часов", "8 учебных недель", 1, "Data Analysis программа обучения.pdf"],
@@ -306,15 +260,6 @@ const PROGRAM_ROWS = [
   ["ДО", "Python-разработчик", "800 академических часов", "10 месяцев (40 учебных недель), рекомендуемая нагрузка 20 академических часов в неделю", null, "Python-разработчик программа обучения для детей от 12 лет и взрослых.pdf"],
   ["ДО", "Unreal Engine", "800 академических часов", "10 месяцев (40 учебных недель), рекомендуемая нагрузка 20 академических часов в неделю", null, "Unreal Engine программа обучения для детей от 12 лет и взрослых.pdf"],
   ["ДО", "Мобильный разработчик", "800 академических часов", "10 месяцев (40 учебных недель), рекомендуемая нагрузка 20 академических часов в неделю", null, "Мобильный разработчик программа обучения для детей от 12 лет и взрослых.pdf"],
-  ["ДПО", "C++ разработчик", "960 академических часов", "12 месяцев (48 учебных недель), нагрузка 20 академических часов в неделю", 0, "C++ разработчик программа обучения.pdf"],
-  ["ДПО", "Data Science", "960 академических часов", "12 месяцев (48 учебных недель), нагрузка 20 академических часов в неделю", 1, "Data Science программа обучения.pdf"],
-  ["ДПО", "Data-аналитик", "800 академических часов", "10 месяцев", 1, "Data-аналитик программа обучения.pdf"],
-  ["ДПО", "Frontend-разработчик", "800 академических часов", "10 месяцев (40 учебных недель), нагрузка 20 академических часов в неделю", 0, "Frontend-разработчик программа обучения.pdf"],
-  ["ДПО", "Java-разработчик", "960 академических часов", "12 месяцев (48 учебных недель), нагрузка 20 академических часов в неделю", 0, "Java-разработчик программа обучения.pdf"],
-  ["ДПО", "ML-инженер", "960 академических часов", "12 месяцев (48 учебных недель), нагрузка 20 академических часов в неделю", 0, "ML-инженер программа обучения.pdf"],
-  ["ДПО", "Python-разработчик", "960 академических часов", "12 месяцев (48 учебных недель), нагрузка 20 академических часов в неделю", 2, "Python-разработчик программа обучения.pdf"],
-  ["ДПО", "Unreal Engine", "800 академических часов", "10 месяцев (40 учебных недель), нагрузка 20 академических часов в неделю", 0, "Unreal Engine программа обучения.pdf"],
-  ["ДПО", "Мобильный разработчик", "800 академических часов", "10 месяцев (40 учебных недель), нагрузка 20 академических часов в неделю", 0, "Мобильный разработчик программа обучения.pdf"],
 ] as const;
 
 export type EducationProgram = {
@@ -334,6 +279,25 @@ export type EducationProgram = {
   practice: string;
   document: SvedenDocument;
 };
+
+type ProgramRow = readonly [EducationProgram["kind"], string, string, string, number | null, string];
+
+const professionalProgramRows = Object.values(professionalPrograms)
+  .flatMap(({ junior, middle }) => [junior, middle])
+  .map(({ title, months, hours, fileName }): ProgramRow => [
+    "ДПО",
+    title,
+    `${hours} академических часов`,
+    `${months} месяцев (${months * 4} учебных недель), рекомендуемая нагрузка 20 академических часов в неделю`,
+    null,
+    fileName,
+  ]);
+
+const PROGRAM_ROWS: readonly ProgramRow[] = [...GENERAL_PROGRAM_ROWS, ...professionalProgramRows];
+
+export const PREVIOUS_PROFESSIONAL_PROGRAMS = SVEDEN_DOCUMENTS.filter(
+  ({ category, storageKey }) => category === "archive" && storageKey.includes("/professional/"),
+);
 
 export const EDUCATION_PROGRAMS: EducationProgram[] = PROGRAM_ROWS.map(
   ([kind, name, volume, term, , fileName]) => {
@@ -363,7 +327,7 @@ export const EDUCATION_PROGRAMS: EducationProgram[] = PROGRAM_ROWS.map(
       form: "Очная форма обучения с применением электронного обучения и дистанционных образовательных технологий",
       language: "русский",
       subjects: kind === "ДПО"
-        ? DPO_MODULES[name] || [name]
+        ? subjectsByProfessionalFile[fileName]
         : fileName.includes("для детей от 12 лет и взрослых")
           ? GENERAL_PROGRAM_MODULES[fileName] || [name]
           : CHILD_PROGRAM_MODULES[name] || [`Учебный курс «${name}»`],
@@ -424,18 +388,6 @@ const GENERAL_VACANT_PLACES = {
   "Разработчик игр на Unreal Engine для детей": 20,
 } as const;
 
-const PROFESSIONAL_VACANT_PLACES = {
-  "C++ разработчик": 10,
-  "Data Science": 15,
-  "Data-аналитик": 15,
-  "Frontend-разработчик": 10,
-  "Java-разработчик": 10,
-  "ML-инженер": 5,
-  "Python-разработчик": 25,
-  "Unreal Engine": 5,
-  "Мобильный разработчик": 5,
-} as const;
-
 const OBR_16_PAID_VACANCY_PROGRAMS = new Set([
   "C++ разработчик",
   "Data Science",
@@ -451,9 +403,10 @@ function getPaidVacantPlaces(program: EducationProgram): number {
   if (program.kind === "ДО" && program.fileName.includes("для детей от 12 лет и взрослых")) {
     return OBR_16_PAID_VACANCY_PROGRAMS.has(program.name) ? 20 : 0;
   }
-  const places = program.kind === "ДО"
-    ? GENERAL_VACANT_PLACES[program.name as keyof typeof GENERAL_VACANT_PLACES]
-    : PROFESSIONAL_VACANT_PLACES[program.name as keyof typeof PROFESSIONAL_VACANT_PLACES];
+  if (program.kind === "ДПО") {
+    return 0;
+  }
+  const places = GENERAL_VACANT_PLACES[program.name as keyof typeof GENERAL_VACANT_PLACES];
   if (places === undefined) {
     throw new Error(`Missing vacant places for program: ${program.kind} ${program.name}`);
   }
