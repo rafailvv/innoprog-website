@@ -19,9 +19,9 @@ const courseFaqItems = getCourseFaqItems("dataAnalyst");
 
 export const metadata = createPageMetadata({
   title:
-    "Курс аналитика данных: SQL, Python и Power BI - ИННОПРОГ",
+    "Курс аналитика данных: SQL, Python и DataLens - ИННОПРОГ",
   description:
-    `Курс аналитика данных с нуля: SQL, Python, Excel, Power BI, статистика и A/B-тестирование. Индивидуальные онлайн-занятия с наставником. Обучение ${minimumCourseDuration("dataAnalyst")}.`,
+    `Курс аналитика данных с нуля: SQL, Python, Excel, DataLens, статистика и A/B-тестирование. Индивидуальные онлайн-занятия с наставником. Обучение ${minimumCourseDuration("dataAnalyst")}.`,
   absoluteTitle: true,
   path: "/data-analyst-course",
   keywords: DATA_ANALYST_COURSE_KEYWORDS,
