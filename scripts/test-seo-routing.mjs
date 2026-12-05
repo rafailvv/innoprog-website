@@ -10,6 +10,18 @@ import { setTimeout as delay } from "node:timers/promises";
 import { JSDOM } from "jsdom";
 
 const origin = "https://innoprog.ru";
+const approvedCourseWorkloads = {
+  "/python-course": [10, 800],
+  "/data-science-course": [12, 960],
+  "/frontend-developer-course": [9, 720],
+  "/data-analyst-course": [8, 640],
+  "/cpp-developer-course": [9, 720],
+  "/mobile-developer-course": [10, 800],
+  "/unreal-engine-course": [10, 800],
+  "/java-developer-course": [10, 800],
+  "/ml-engineer-course": [11, 880],
+};
+
 const argument = process.argv.find((value) => value.startsWith("--base-url="));
 let baseUrl = argument?.slice("--base-url=".length).replace(/\/$/, "");
 let server;
@@ -332,7 +344,10 @@ try {
               assert.ok(!review.reviewRating, `${route}: no additional rating claims`);
             }
           }
-          assert.match(course.hasCourseInstance.courseWorkload, /^(800|960) академических часов$/, `${route}: approved academic workload`);
+          const [months, hours] = approvedCourseWorkloads[route];
+          assert.equal(course.timeRequired, `P${months}M`, `${route}: approved duration`);
+          assert.equal(course.hasCourseInstance.courseWorkload, `${hours} академических часов`, `${route}: approved academic workload`);
+          assert.match(bodyText, new RegExp(`от ${hours}\\s*академических часов`), `${route}: visible minimum academic workload`);
           for (const person of course.hasCourseInstance.instructor || []) {
             assert.equal(person["@type"], "Person", `${route}: instructor must be a person`);
             assert.ok(bodyText.includes(normalizeText(person.name)), `${route}: instructor must be published on this page`);
