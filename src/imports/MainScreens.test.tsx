@@ -61,8 +61,24 @@ describe("main screen server markup", () => {
   it.each([
     ["desktop", MainScreenDesktop],
     ["mobile", MainScreenMobile],
-  ] as const)("renders the complete %s screen", (_name, Screen) => {
+  ] as const)("renders the complete %s screen", (name, Screen) => {
     const html = renderToStaticMarkup(<Screen />);
+    const page = new DOMParser().parseFromString(html, "text/html");
+    expect(page.querySelector('a[href="/java-developer-course"] h3')?.textContent)
+      .toBe("Java-разработчик + ИИ");
+    if (name === "desktop") {
+      const cards = [...page.querySelectorAll('.site-desktop-direction-card[href$="-course"]:has(h3)')];
+      const aiCards = cards.filter(card => card.querySelector("h3")?.textContent?.endsWith(" + ИИ"));
+      expect(aiCards.map(card => card.getAttribute("href"))).toEqual([
+        "/python-course", "/data-science-course", "/frontend-developer-course",
+        "/data-analyst-course", "/java-developer-course", "/ml-engineer-course",
+      ]);
+      for (const card of cards) {
+        const labels = [...card.querySelectorAll(".site-desktop-direction-hover__tag-row:last-child span")]
+          .map(tag => tag.textContent);
+        expect(labels).toEqual(aiCards.includes(card) ? ["Стажировка", "+ ИИ"] : ["Стажировка"]);
+      }
+    }
 
     expect(html).toContain("Лучшим ученикам после обучения — возможность стажировки по условиям тарифов «Расширенный» и «Персональный»");
     expect(html).toContain("По окончании обучения вы сможете оформить налоговый вычет и вернуть 13% от стоимости обучения");

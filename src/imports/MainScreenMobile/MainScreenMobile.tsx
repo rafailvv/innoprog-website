@@ -7,6 +7,7 @@ import {
   DATA_ANALYST_DIRECTION,
   DATA_SCIENCE_DIRECTION,
   FRONTEND_DIRECTION,
+  JAVA_DIRECTION,
   ML_ENGINEER_DIRECTION,
   PYTHON_DIRECTION,
 } from "../../app/courseNavigation";
@@ -932,7 +933,7 @@ function Frame192() {
 function Frame45() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 text-white w-[350px]">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[32px] w-full">Java разработчик</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] relative shrink-0 text-[32px] w-full">{JAVA_DIRECTION.label}</h3>
       <div className="font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[16px] tracking-[0.48px] w-full whitespace-pre-wrap">
         <p className="leading-[18px] mb-0">{`Изучите Java, ООП и backend-разработку, чтобы создавать приложения, сервисы `}</p>
         <p className="leading-[18px]">и надежную логику проектов на сервере</p>
@@ -1090,7 +1091,7 @@ function Frame184() {
         </a>
       </div>
       <div className="flex flex-row items-center self-stretch">
-        <a className="bg-[#9c78ff] block h-full overflow-clip relative rounded-[40px] shrink-0 text-white no-underline w-[390px]" href="/java-developer-course">
+        <a className="bg-[#9c78ff] block h-full overflow-clip relative rounded-[40px] shrink-0 text-white no-underline w-[390px]" href={JAVA_DIRECTION.href}>
           <CourseCardImage index={7} />
           <div className="flex flex-col justify-center size-full">
             <div className="content-stretch flex flex-col items-start justify-between px-[20px] py-[24px] relative size-full">

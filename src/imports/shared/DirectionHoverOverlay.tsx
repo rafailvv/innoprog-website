@@ -5,7 +5,10 @@ export function DirectionHoverOverlay({
   description,
   period,
   showArrow = false,
-  tagRows = period ? [[period, "С наставником"], ["Стажировка"]] : [],
+  tagRows = period ? [
+    [period, "С наставником"],
+    title.endsWith(" + ИИ") ? ["Стажировка", "+ ИИ"] : ["Стажировка"],
+  ] : [],
   wrapTags = false,
   action = "подробнее",
 }: {

@@ -6,6 +6,7 @@ export const PYTHON_DIRECTION = { label: "Python-разработчик + ИИ",
 export const DATA_SCIENCE_DIRECTION = { label: "Data Science + ИИ", href: "/data-science-course" } as const;
 export const FRONTEND_DIRECTION = { label: "Frontend-разработчик + ИИ", href: "/frontend-developer-course" } as const;
 export const DATA_ANALYST_DIRECTION = { label: "Data-аналитик + ИИ", href: "/data-analyst-course" } as const;
+export const JAVA_DIRECTION = { label: "Java-разработчик + ИИ", href: "/java-developer-course" } as const;
 export const ML_ENGINEER_DIRECTION = { label: "ML-инженер + ИИ", href: "/ml-engineer-course" } as const;
 
 export const ADULT_COURSE_LINKS = [
@@ -16,7 +17,7 @@ export const ADULT_COURSE_LINKS = [
   { label: "C++ разработчик", href: "/cpp-developer-course" },
   { label: "Мобильный разработчик", href: "/mobile-developer-course" },
   { label: "Unreal Engine", href: "/unreal-engine-course" },
-  { label: "Java-разработчик", href: "/java-developer-course" },
+  JAVA_DIRECTION,
   ML_ENGINEER_DIRECTION,
 ] as const;
 

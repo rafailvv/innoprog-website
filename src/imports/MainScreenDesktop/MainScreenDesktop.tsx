@@ -7,6 +7,7 @@ import {
   DATA_ANALYST_DIRECTION,
   DATA_SCIENCE_DIRECTION,
   FRONTEND_DIRECTION,
+  JAVA_DIRECTION,
   ML_ENGINEER_DIRECTION,
   PYTHON_DIRECTION,
 } from "../../app/courseNavigation";
@@ -481,7 +482,7 @@ function Frame11() {
 function Frame12() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center relative shrink-0 text-white w-full">
-      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">Java разработчик</h3>
+      <h3 className="font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[38px] relative shrink-0 text-[36px] w-full">{JAVA_DIRECTION.label}</h3>
       <p className="font-['Manrope:Regular',sans-serif] font-normal leading-[22px] relative shrink-0 text-[20px] w-full">Изучите Java, ООП и backend-разработку, чтобы создавать приложения, сервисы и надежную логику проектов на сервере</p>
     </div>
   );
@@ -522,7 +523,7 @@ function Frame15() {
           description="Освойте разработку игр и 3D-миров на Unreal Engine, работая с визуальной логикой, объектами и игровыми механиками"
         />
       </a>
-      <a className="site-desktop-direction-card bg-[#9c78ff] content-stretch flex flex-col h-[452px] items-end justify-between overflow-clip p-[24px] relative rounded-[40px] shrink-0 text-white no-underline w-[410.667px]" href="/java-developer-course" data-name="курсы">
+      <a className="site-desktop-direction-card bg-[#9c78ff] content-stretch flex flex-col h-[452px] items-end justify-between overflow-clip p-[24px] relative rounded-[40px] shrink-0 text-white no-underline w-[410.667px]" href={JAVA_DIRECTION.href} data-name="курсы">
         <div className="bg-white content-stretch flex flex-col items-center justify-center p-[12px] relative rounded-[32px] shrink-0 size-[44px]">
           <div aria-hidden="true" className="absolute border border-solid border-white inset-0 pointer-events-none rounded-[32px]" />
           <div className="flex-[1_0_0] min-h-px relative w-full">
@@ -539,7 +540,7 @@ function Frame15() {
         </div>
         <DirectionHoverOverlay
           period={minimumCourseDuration("java")}
-          title="Java разработчик"
+          title={JAVA_DIRECTION.label}
           description="Изучите Java, ООП и backend-разработку, чтобы создавать приложения, сервисы и надежную логику проектов на сервере"
         />
       </a>
