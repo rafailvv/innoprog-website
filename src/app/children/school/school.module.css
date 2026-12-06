@@ -639,6 +639,23 @@
 .teacherCarousel .teacherCard li {
   white-space: pre-line;
 }
+.teacherCard [data-responsive-bullets] li {
+  text-wrap: balance;
+}
+.teacherCard [data-responsive-bullets] li > span:last-child {
+  display: none;
+}
+@media (max-width: 1279px) {
+  .teacherCard [data-responsive-bullets] li {
+    max-inline-size: 18.5em;
+  }
+  .teacherCard [data-responsive-bullets] li > span:first-child {
+    display: none;
+  }
+  .teacherCard [data-responsive-bullets] li > span:last-child {
+    display: inline;
+  }
+}
 .teacherMetrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -715,6 +732,10 @@
 .teacherPortrait[data-portrait-size="largeRaised"] {
   --teacher-portrait-scale: 1.22;
   --teacher-portrait-offset: 2px;
+}
+.teacherPortrait[data-portrait-size="closerLower"] {
+  --teacher-portrait-scale: 1.06;
+  --teacher-portrait-offset: 7px;
 }
 .teacherPortrait[data-portrait-size] img {
   transform: translateY(var(--teacher-portrait-offset)) scale(var(--teacher-portrait-scale));

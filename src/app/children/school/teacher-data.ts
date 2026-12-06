@@ -1,3 +1,5 @@
+import alanPortrait from "../../../imports/shared/teachers/alan-aguzarov-cutout.webp";
+import danilAfonchikovPortrait from "../../../imports/shared/teachers/danil-afonchikov-cutout.webp";
 import dzhambulatPortrait from "../../../imports/shared/teachers/dzhambulat-tadzhidinov-cutout.webp";
 import danilaPortrait from "../../../imports/shared/teachers/danila-drobyshev-cutout.webp";
 import sergeyPortrait from "../../../imports/shared/teachers/sergey-popkovich-cutout.webp";
@@ -9,7 +11,8 @@ export type TeacherCardData = {
   name: string;
   image: string;
   bullets: string[];
-  portraitSize?: "large" | "largeRaised";
+  compactBullets?: [string, string, string];
+  portraitSize?: "large" | "largeRaised" | "closerLower";
   metrics: [TeacherMetric, TeacherMetric];
 };
 
@@ -132,6 +135,47 @@ const gameTeachers: TeacherCardData[] = [
   },
 ];
 
-export const childrenTeachers = [...existingTeachers, ...gameTeachers];
-export const gameDevelopmentTeachers = [...gameTeachers, ...existingTeachers];
+const aiTeachers: TeacherCardData[] = [
+  {
+    name: "Афончиков Данил",
+    image: danilAfonchikovPortrait,
+    portraitSize: "closerLower",
+    bullets: [
+      "В Иннополисе разрабатывал модели ИИ для медицинских задач",
+      "Работает с большими языковыми моделями (LLM) для анализа текста",
+      "Учит создавать ИИ-помощников для работы с текстом и документами",
+    ],
+    compactBullets: [
+      "Работал над ИИ для медицины в Иннополисе",
+      "Работает с LLM для анализа документов",
+      "Учит собирать ИИ-помощников для текстов",
+    ],
+    metrics: [
+      { value: "5", label: "лет в Data Science" },
+      { value: "70+", label: "учеников выпустил" },
+    ],
+  },
+  {
+    name: "Агузаров Алан",
+    image: alanPortrait,
+    bullets: [
+      "Ex-Data Scientist в Сбере. Глубокое обучение и классический ML",
+      "Показывает, как модели находят закономерности и делают прогнозы",
+      "Учит обучать нейросети на Python и проверять точность моделей",
+    ],
+    compactBullets: [
+      "Ex-Data Scientist в Сбере, работает с ML",
+      "Показывает, как модели делают прогнозы",
+      "Учит обучать глубокие нейросети на Python",
+    ],
+    metrics: [
+      { value: "5", label: "лет в Data Science" },
+      { value: "85+", label: "учеников выпустил" },
+    ],
+  },
+];
+
+export const childrenTeachers = [...existingTeachers, ...gameTeachers, ...aiTeachers];
+export const gameDevelopmentTeachers = [...gameTeachers, ...existingTeachers, ...aiTeachers];
+export const neuralNetworksTeachers = [...aiTeachers, ...existingTeachers, ...gameTeachers];
 export const olympiadTeachers = [pavelKrotov, ...childrenTeachers.filter((teacher) => teacher !== pavelKrotov)];

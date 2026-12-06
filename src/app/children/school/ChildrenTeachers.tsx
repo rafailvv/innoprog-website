@@ -17,6 +17,7 @@ function TeacherCard({
   name,
   image,
   bullets,
+  compactBullets,
   metrics,
   portraitSize,
 }: TeacherCardData) {
@@ -36,8 +37,17 @@ function TeacherCard({
       </div>
       <div className={styles.teacherCard}>
         <h3>{name}</h3>
-        <ul>
-          {bullets.map((text) => <li key={text}>{text}</li>)}
+        <ul data-responsive-bullets={compactBullets ? true : undefined}>
+          {bullets.map((text, index) => (
+            <li key={text}>
+              {compactBullets ? (
+                <>
+                  <span>{text}</span>
+                  <span>{compactBullets[index]}</span>
+                </>
+              ) : text}
+            </li>
+          ))}
         </ul>
         <dl className={styles.teacherMetrics}>
           {metrics.map(({ value, label }) => (

@@ -28,6 +28,11 @@ const adaptiveVideos: Partial<Record<string, VideoVariants>> = {
     standard: "/videos/children-unreal-lesson-hd-v1.mp4",
     high: "/videos/children-unreal-lesson-hd-v1.mp4",
   },
+  "/videos/children-neural-networks-lesson-hd-v1.mp4": {
+    lite: "/videos/children-neural-networks-lesson-lite-v1.mp4",
+    standard: "/videos/children-neural-networks-lesson-hd-v1.mp4",
+    high: "/videos/children-neural-networks-lesson-hd-v1.mp4",
+  },
   "/videos/children-olympiad-lesson-hd-v1.mp4": {
     lite: "/videos/children-olympiad-lesson-lite-v1.mp4",
     standard: "/videos/children-olympiad-lesson-hd-v1.mp4",

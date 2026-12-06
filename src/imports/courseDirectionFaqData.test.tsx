@@ -100,12 +100,21 @@ describe("individual course FAQ integration", () => {
     const olympiadLead = "Кротов Павел";
     const sharedTeachers = ["Попкович Сергей", "Мягчилов Павел", olympiadLead, "Чепель Григорий", "Венедиктов Рафаил", "Караева Полина"];
     const gameTeachers = ["Таджидинов Джамбулат", "Дробышев Данила"];
-    const expectedTeachers = slug === "game-development"
-      ? [...gameTeachers, ...sharedTeachers]
-      : slug === "olympiad-programming"
-        ? [olympiadLead, ...sharedTeachers.filter((name) => name !== olympiadLead), ...gameTeachers]
-        : [...sharedTeachers, ...gameTeachers];
-    expect(teacherNames).toEqual(expectedTeachers);
+    const aiTeachers = ["Афончиков Данил", "Агузаров Алан"];
+    const courseTeacherOrder: Record<string, string[]> = {
+      "game-development": [...gameTeachers, ...sharedTeachers, ...aiTeachers],
+      "neural-networks": [...aiTeachers, ...sharedTeachers, ...gameTeachers],
+      "olympiad-programming": [olympiadLead, ...sharedTeachers.filter((name) => name !== olympiadLead), ...gameTeachers, ...aiTeachers],
+    };
+    expect(teacherNames).toEqual(courseTeacherOrder[slug] ?? [...sharedTeachers, ...gameTeachers, ...aiTeachers]);
+    const preview = container.querySelector("#course-section-format video");
+    const aiPoster = "/videos/children-neural-networks-lesson-poster-v1.webp";
+    if (slug === "neural-networks") {
+      expect(preview?.getAttribute("poster")).toBe(aiPoster);
+      expect(preview?.closest("figure")?.querySelector("figcaption")?.textContent).toBe("Монтаж фрагментов занятий");
+    } else {
+      expect(preview?.getAttribute("poster")).not.toBe(aiPoster);
+    }
     const course = [...container.querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent!)).find((item) => item["@type"] === "Course");
     expect(course.hasCourseInstance.instructor).toBeUndefined();
   });

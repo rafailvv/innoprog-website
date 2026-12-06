@@ -20,7 +20,7 @@ import LeadForm from "../../school/LeadForm";
 import { LazyAutoplayVideo } from "../../../components/LazyAutoplayVideo";
 import { childrenPaymentNote } from "../../lesson-price";
 import ChildrenTeachers from "../../school/ChildrenTeachers";
-import { gameDevelopmentTeachers, olympiadTeachers } from "../../school/teacher-data";
+import { gameDevelopmentTeachers, neuralNetworksTeachers, olympiadTeachers } from "../../school/teacher-data";
 import source from "../../school/source-data.json";
 import {
   childrenCourses,
@@ -108,9 +108,13 @@ export default async function Page({ params }: Props) {
   const isPython = slug === "python";
   const isOlympiad = path === childrenCoursePaths.olympiad;
   const isGames = path === childrenCoursePaths.games;
+  const isNeuralNetworks = path === childrenCoursePaths.ai;
   const lessonVideo = isOlympiad
     ? source.assets.olympiadLesson
     : isGames ? source.assets.unrealLesson : source.assets.lesson;
+  const teachers = isNeuralNetworks
+    ? neuralNetworksTeachers
+    : isOlympiad ? olympiadTeachers : isGames ? gameDevelopmentTeachers : undefined;
   const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;
@@ -284,14 +288,21 @@ export default async function Page({ params }: Props) {
                 <li>Делимся с родителями результатами и прогрессом ребенка</li>
               </ul>
             </div>
-            <LazyAutoplayVideo
-              className={isOlympiad ? `${styles.lessonVideo} ${styles.olympiadLessonVideo}` : styles.lessonVideo}
-              {...lessonVideo}
-            />
+            {isNeuralNetworks ? (
+              <figure className={styles.lessonPreview}>
+                <LazyAutoplayVideo className={styles.lessonVideo} {...source.assets.neuralNetworksLesson} courseAutoplay />
+                <figcaption>Монтаж фрагментов занятий</figcaption>
+              </figure>
+            ) : (
+              <LazyAutoplayVideo
+                className={isOlympiad ? `${styles.lessonVideo} ${styles.olympiadLessonVideo}` : styles.lessonVideo}
+                {...lessonVideo}
+              />
+            )}
           </section>
           <ChildrenTeachers
             id="course-section-teachers"
-            teachers={isOlympiad ? olympiadTeachers : isGames ? gameDevelopmentTeachers : undefined}
+            teachers={teachers}
           />
           <section className={styles.result}>
             <div>
