@@ -400,6 +400,9 @@
   border-radius: 6px;
   object-fit: contain;
 }
+.webLessonVideo {
+  aspect-ratio: 200 / 119;
+}
 .olympiadLessonVideo {
   border: 1px solid #000;
 }

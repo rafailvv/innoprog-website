@@ -106,13 +106,17 @@ export default async function Page({ params }: Props) {
   if (!course) notFound();
   const path = childrenCoursePath(slug);
   const isPython = slug === "python";
+  const isWeb = path === childrenCoursePaths.web;
   const isOlympiad = path === childrenCoursePaths.olympiad;
   const isGames = path === childrenCoursePaths.games;
   const isNeuralNetworks = path === childrenCoursePaths.ai;
   const diplomaTitle = isGames ? "Разработка 3D-игр" : isNeuralNetworks ? "Нейросети и ИИ" : course.title;
   const lessonVideo = isNeuralNetworks
     ? source.assets.neuralNetworksLesson
-    : isOlympiad ? source.assets.olympiadLesson : isGames ? source.assets.unrealLesson : source.assets.lesson;
+    : isOlympiad ? source.assets.olympiadLesson
+    : isGames ? source.assets.unrealLesson
+    : isWeb ? source.assets.webLesson
+    : source.assets.lesson;
   const teachers = isNeuralNetworks
     ? neuralNetworksTeachers
     : isOlympiad ? olympiadTeachers : isGames ? gameDevelopmentTeachers : undefined;
@@ -290,9 +294,9 @@ export default async function Page({ params }: Props) {
               </ul>
             </div>
             <LazyAutoplayVideo
-              className={isOlympiad ? `${styles.lessonVideo} ${styles.olympiadLessonVideo}` : styles.lessonVideo}
+              className={`${styles.lessonVideo}${isOlympiad ? ` ${styles.olympiadLessonVideo}` : ""}${isWeb ? ` ${styles.webLessonVideo}` : ""}`}
               {...lessonVideo}
-              courseAutoplay={isNeuralNetworks}
+              courseAutoplay={isNeuralNetworks || isWeb}
             />
           </section>
           <ChildrenTeachers
