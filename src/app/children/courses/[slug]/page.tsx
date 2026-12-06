@@ -293,8 +293,8 @@ export default async function Page({ params }: Props) {
               <p>После успешного окончания ИТ-курса — диплом ИННОПРОГ</p>
             </div>
             <img
-              src={source.assets.certificate}
-              alt="Диплом ИННОПРОГ об успешном окончании курса"
+              src={`/children/school/diplomas/${course.slug}.webp`}
+              alt={`Образец диплома ИННОПРОГ по направлению «${course.title}»`}
               width={420}
               height={360}
               loading="lazy"

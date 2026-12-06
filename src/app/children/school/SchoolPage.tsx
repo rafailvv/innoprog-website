@@ -426,7 +426,7 @@ export default function SchoolPage() {
             <img
               loading="lazy" decoding="async"
               src={a.certificate}
-              alt="Образец диплома ИННОПРОГ по курсу программирования на Python"
+              alt="Образец диплома ИННОПРОГ об успешном окончании курса"
               width={1020}
               height={840}
             />
