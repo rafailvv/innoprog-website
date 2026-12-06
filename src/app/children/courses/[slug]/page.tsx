@@ -20,7 +20,7 @@ import LeadForm from "../../school/LeadForm";
 import { LazyAutoplayVideo } from "../../../components/LazyAutoplayVideo";
 import { childrenPaymentNote } from "../../lesson-price";
 import ChildrenTeachers from "../../school/ChildrenTeachers";
-import { gameDevelopmentTeachers, neuralNetworksTeachers, olympiadTeachers } from "../../school/teacher-data";
+import { gameDevelopmentTeachers, neuralNetworksTeachers, olympiadTeachers, webDevelopmentTeachers } from "../../school/teacher-data";
 import source from "../../school/source-data.json";
 import {
   childrenCourses,
@@ -119,7 +119,9 @@ export default async function Page({ params }: Props) {
     : source.assets.lesson;
   const teachers = isNeuralNetworks
     ? neuralNetworksTeachers
-    : isOlympiad ? olympiadTeachers : isGames ? gameDevelopmentTeachers : undefined;
+    : isOlympiad ? olympiadTeachers
+    : isGames ? gameDevelopmentTeachers
+    : isWeb ? webDevelopmentTeachers : undefined;
   const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;

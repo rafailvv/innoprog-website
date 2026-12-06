@@ -5,6 +5,7 @@ import danilaPortrait from "../../../imports/shared/teachers/danila-drobyshev-cu
 import sergeyPortrait from "../../../imports/shared/teachers/sergey-popkovich-cutout.webp";
 import pavelPortrait from "../../../imports/shared/teachers/pavel-myagchilov-cutout.webp";
 import polinaPortrait from "../../../imports/shared/teachers/polina-karaeva-cutout.webp";
+import ivanMurzinPortrait from "../../../imports/shared/teachers/ivan-murzin-cutout.webp";
 import data from "./source-data.json";
 const a = data.assets;
 export type TeacherCardData = {
@@ -32,6 +33,21 @@ const pavelKrotov: TeacherCardData = {
   metrics: [
     { value: "96", label: "баллов на ЕГЭ по информатике" },
     { value: "80+", label: "учеников подготовил к экзаменам и олимпиадам" },
+  ],
+};
+
+const grigoryChepel: TeacherCardData = {
+  name: "Чепель Григорий",
+  image: a.grigory,
+  portraitSize: "large",
+  bullets: [
+    "Python-разработчик, работает с CircuitPython и Raspberry Pi",
+    "Показывает, как считывать данные с датчиков и управлять устройствами",
+    "Готовит школьников к олимпиадам\nи ИТ-конференциям",
+  ],
+  metrics: [
+    { value: "5", label: "лет в Python-разработке" },
+    { value: "80+", label: "учеников выпустил" },
   ],
 };
 
@@ -63,20 +79,7 @@ const existingTeachers: TeacherCardData[] = [
     ],
   },
   pavelKrotov,
-  {
-    name: "Чепель Григорий",
-    image: a.grigory,
-    portraitSize: "large",
-    bullets: [
-      "Python-разработчик, работает с CircuitPython и Raspberry Pi",
-      "Показывает, как считывать данные с датчиков и управлять устройствами",
-      "Готовит школьников к олимпиадам\nи ИТ-конференциям",
-    ],
-    metrics: [
-      { value: "5", label: "лет в Python-разработке" },
-      { value: "80+", label: "учеников выпустил" },
-    ],
-  },
+  grigoryChepel,
   {
     name: "Венедиктов Рафаил",
     image: a.rafael,
@@ -175,7 +178,31 @@ const aiTeachers: TeacherCardData[] = [
   },
 ];
 
-export const childrenTeachers = [...existingTeachers, ...gameTeachers, ...aiTeachers];
-export const gameDevelopmentTeachers = [...gameTeachers, ...existingTeachers, ...aiTeachers];
-export const neuralNetworksTeachers = [...aiTeachers, ...existingTeachers, ...gameTeachers];
+const ivanMurzin: TeacherCardData = {
+  name: "Мурзин Иван",
+  image: ivanMurzinPortrait,
+  bullets: [
+    "Веб-разработчик, создаёт сайты и приложения на React и TypeScript",
+    "Учит делать сайты, которые удобно открывать на любом экране",
+    "Помогает собрать первый сайт с нуля и опубликовать его в интернете",
+  ],
+  compactBullets: [
+    "Создаёт веб-проекты на React и TypeScript",
+    "Учит делать сайты для разных экранов",
+    "Помогает собрать и опубликовать сайт",
+  ],
+  metrics: [
+    { value: "4", label: "года во фронтенд-разработке" },
+    { value: "40+", label: "учеников выпустил" },
+  ],
+};
+
+export const childrenTeachers = [...existingTeachers, ...gameTeachers, ...aiTeachers, ivanMurzin];
+export const gameDevelopmentTeachers = [...gameTeachers, ...existingTeachers, ...aiTeachers, ivanMurzin];
+export const neuralNetworksTeachers = [...aiTeachers, ...existingTeachers, ...gameTeachers, ivanMurzin];
 export const olympiadTeachers = [pavelKrotov, ...childrenTeachers.filter((teacher) => teacher !== pavelKrotov)];
+export const webDevelopmentTeachers = [
+  ivanMurzin,
+  grigoryChepel,
+  ...childrenTeachers.filter((teacher) => teacher !== ivanMurzin && teacher !== grigoryChepel),
+];
