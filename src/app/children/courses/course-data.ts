@@ -380,21 +380,21 @@ export const childrenCourses: ChildrenCourse[] = [
         image: practiceImage("olympiad-programming/codeforces-way-too-long-words", "Условие задачи «Слишком длинные слова» на Codeforces"),
         studentPhoto: practiceStudent("artem-13", "Артём, 13 лет"),
         description:
-          "Читаем условие, разбираем примеры и ограничения. Определяем, какие данные получаем и какой ответ должна выдать программа.",
+          "Смотрим на примеры и ограничения.",
       },
       {
-        title: "Выбираем алгоритм и пишем код",
+        title: "Выбираем алгоритм",
         image: practiceImage("olympiad-programming/codechef-sum-of-digits", "Условие задачи Sum of Digits на CodeChef и пример решения на C++"),
         studentPhoto: practiceStudent("maxim-12", "Максим, 12 лет"),
         description:
-          "Сравниваем алгоритмы по времени работы и расходу памяти. Выбираем подходящий, записываем его по шагам и пишем код.",
+          "Оцениваем сложность и пишем код.",
       },
       {
-        title: "Проверяем решения и тренируемся на время",
+        title: "Тренируемся на время",
         image: practiceImage("olympiad-programming/atcoder-cross", "Условие задачи Cross из AtCoder Beginner Contest 300 и пример сетки"),
         studentPhoto: practiceStudent("alexey-13", "Алексей, 13 лет"),
         description:
-          "Запускаем код на примерах и пограничных случаях. Решаем задачи с ограничением по времени и разбираем ошибки с преподавателем.",
+          "Тестируем код и разбираем ошибки.",
       },
     ],
     story: "amir",

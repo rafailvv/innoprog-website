@@ -20,7 +20,7 @@ import LeadForm from "../../school/LeadForm";
 import { LazyAutoplayVideo } from "../../../components/LazyAutoplayVideo";
 import { childrenPaymentNote } from "../../lesson-price";
 import ChildrenTeachers from "../../school/ChildrenTeachers";
-import { gameDevelopmentTeachers } from "../../school/teacher-data";
+import { gameDevelopmentTeachers, olympiadTeachers } from "../../school/teacher-data";
 import source from "../../school/source-data.json";
 import {
   childrenCourses,
@@ -107,7 +107,8 @@ export default async function Page({ params }: Props) {
   const path = childrenCoursePath(slug);
   const isPython = slug === "python";
   const isOlympiad = path === childrenCoursePaths.olympiad;
-  const lessonVideo = path === childrenCoursePaths.games ? source.assets.unrealLesson : source.assets.lesson;
+  const isGames = path === childrenCoursePaths.games;
+  const lessonVideo = isGames ? source.assets.unrealLesson : source.assets.lesson;
   const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;
@@ -285,7 +286,7 @@ export default async function Page({ params }: Props) {
           </section>
           <ChildrenTeachers
             id="course-section-teachers"
-            teachers={path === childrenCoursePaths.games ? gameDevelopmentTeachers : undefined}
+            teachers={isOlympiad ? olympiadTeachers : isGames ? gameDevelopmentTeachers : undefined}
           />
           <section className={styles.result}>
             <div>

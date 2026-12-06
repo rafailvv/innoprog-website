@@ -18,6 +18,20 @@ type TeacherMetric = {
   label: string;
 };
 
+const pavelKrotov: TeacherCardData = {
+  name: "Кротов Павел",
+  image: a.pavel,
+  bullets: [
+    "Python-разработчик в «Купере», полуфиналист ICPC в 2024 и 2025 годах",
+    "Готовит школьников к ОГЭ, ЕГЭ и олимпиадам по информатике",
+    "Учит сравнивать алгоритмы и объяснять, как работает решение",
+  ],
+  metrics: [
+    { value: "96", label: "баллов на ЕГЭ по информатике" },
+    { value: "80+", label: "учеников подготовил к экзаменам и олимпиадам" },
+  ],
+};
+
 const existingTeachers: TeacherCardData[] = [
   {
     name: "Попкович Сергей",
@@ -45,19 +59,7 @@ const existingTeachers: TeacherCardData[] = [
       { value: "100+", label: "учеников выпустил" },
     ],
   },
-  {
-    name: "Кротов Павел",
-    image: a.pavel,
-    bullets: [
-      "Python-разработчик в «Купере», полуфиналист ICPC в 2024 и 2025 годах",
-      "Готовит школьников к ОГЭ, ЕГЭ и олимпиадам по информатике",
-      "Учит сравнивать алгоритмы и объяснять, как работает решение",
-    ],
-    metrics: [
-      { value: "96", label: "баллов на ЕГЭ по информатике" },
-      { value: "80+", label: "учеников подготовил к экзаменам и олимпиадам" },
-    ],
-  },
+  pavelKrotov,
   {
     name: "Чепель Григорий",
     image: a.grigory,
@@ -132,3 +134,4 @@ const gameTeachers: TeacherCardData[] = [
 
 export const childrenTeachers = [...existingTeachers, ...gameTeachers];
 export const gameDevelopmentTeachers = [...gameTeachers, ...existingTeachers];
+export const olympiadTeachers = [pavelKrotov, ...childrenTeachers.filter((teacher) => teacher !== pavelKrotov)];
