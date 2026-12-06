@@ -103,7 +103,7 @@ export default function ChildrenCourseHero({
         ) : course.exam ? (
           <h1 className={styles.examTitle}>Индивидуальные занятия <span>по информатике для <span className={styles.titleHighlight}>{course.exam}</span></span></h1>
         ) : (
-          <h1>{course.asset === "python" ? <>Программирование <span className={styles.pythonTitleSubject}>на <span className={styles.titleHighlight}>Python</span></span></> : <HighlightedTitle title={course.title} keyword={titleKeywords[course.asset]} />}</h1>
+          <h1 className={course.asset === "olympiad" ? styles.olympiadTitle : undefined}>{course.asset === "python" ? <>Программирование <span className={styles.pythonTitleSubject}>на <span className={styles.titleHighlight}>Python</span></span></> : <HighlightedTitle title={course.title} keyword={titleKeywords[course.asset]} />}</h1>
         )}
         <div className={styles.heroCard}>
           <div>

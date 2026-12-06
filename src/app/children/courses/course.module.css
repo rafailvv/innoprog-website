@@ -952,6 +952,13 @@
   margin: 13px 0 24px !important;
 }
 
+@media (min-width: 768px) {
+  .courseShell .hero .olympiadTitle {
+    max-width: none;
+    font-size: min(4.6vw, 66px);
+  }
+}
+
 .courseShell .heroCard {
   grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
   padding-block: clamp(24px, 2.25vw, 32px);
