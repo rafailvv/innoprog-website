@@ -194,7 +194,7 @@ export default async function Page({ params }: Props) {
                 })}
               </ul>
               {isOlympiad && (
-                <ul className={styles.olympiadLogos} aria-label="Олимпиады, к которым готовим">
+                <ul className={styles.olympiadLogos} role="list" aria-label="Олимпиады, к которым готовим" tabIndex={0}>
                   {olympiadLogos.map(({ name, file, width, height }) => (
                     <li key={file} data-olympiad={file}>
                       <NearViewportImage src={`/children/olympiads/${file}.webp`} alt={name} width={width} height={height} fetchPriority="low" decoding="async" />

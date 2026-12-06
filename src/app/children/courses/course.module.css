@@ -1128,56 +1128,39 @@
 
 .olympiadLogos {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: center;
-  justify-items: center;
-  row-gap: 8px;
-  max-width: 430px;
-  margin: 20px 0 0;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .olympiadLogos li {
-  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(64px, 9vw, 104px);
 }
 
 .olympiadLogos img {
   display: block;
   width: 100%;
-  height: auto;
-}
-
-.olympiadLogos [data-olympiad="lomonosov"] {
-  grid-column: 2 / span 3;
-  transform: translateY(9px);
-}
-
-.olympiadLogos [data-olympiad="vysshaya-proba"] {
-  grid-column: 6 / span 7;
-}
-
-.olympiadLogos [data-olympiad="innopolis-open"] {
-  grid-column: 1 / span 5;
-}
-
-.olympiadLogos [data-olympiad="phystech"] {
-  grid-column: 6 / span 2;
-  transform: translate(-5px, -16px);
-}
-
-.olympiadLogos [data-olympiad="technocup"] {
-  grid-column: 8 / span 5;
-  transform: translateY(12px);
+  height: 100%;
+  object-fit: contain;
 }
 
 .olympiadLogos [data-olympiad="technocup"] img {
+  height: auto;
+  aspect-ratio: 2.35;
+  object-fit: cover;
   border-radius: clamp(8px, 1vw, 14px);
 }
 
-.olympiadLogos [data-olympiad="vsosh"] {
-  grid-column: 2 / span 9;
-  margin-top: 6px;
+@media (max-width: 767px) {
+  .olympiadLogos {
+    grid-template-columns: repeat(6, minmax(100px, 1fr));
+    overflow-x: auto;
+  }
 }
 
 .olympiadLogos :is([data-olympiad="lomonosov"], [data-olympiad="innopolis-open"], [data-olympiad="phystech"], [data-olympiad="vsosh"]) {
@@ -1520,10 +1503,6 @@
   .courseShell :global(.site-main-header__cta-content p) {
     font-size: 19px;
     line-height: 1.3;
-  }
-
-  .courseShell .hero > div {
-    width: calc(100% * 1232 / 1440);
   }
 }
 
