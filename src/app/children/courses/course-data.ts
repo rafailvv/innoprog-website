@@ -164,16 +164,19 @@ export const childrenCourses: ChildrenCourse[] = [
       {
         title: "Интернет-магазин TechShop",
         image: practiceImage("web-development/techshop", "Экран входа в учебный интернет-магазин TechShop"),
+        studentPhoto: practiceStudent("liza-14", "Елизавета, 14 лет"),
         description: "Оформляют экран входа и панель поддержки для интернет-магазина.",
       },
       {
         title: "Сайт турнира Pixel Arena",
         image: practiceImage("web-development/pixel-arena", "Страница турнира Pixel Arena с правилами, расписанием и карточками призов"),
+        studentPhoto: practiceStudent("ilya-9", "Илья, 9 лет"),
         description: "Верстают сайт турнира с расписанием, карточками призов и формой регистрации.",
       },
       {
         title: "Игра «Поймай шарик»",
         image: practiceImage("web-development/catch-the-ball", "Игровое поле с красным шариком, счётом и таймером"),
+        studentPhoto: practiceStudent("alisa-11", "Алиса, 11 лет"),
         description: "Пишут игру на JavaScript, в которой нужно ловить шарики на время и набирать очки.",
       },
     ],
