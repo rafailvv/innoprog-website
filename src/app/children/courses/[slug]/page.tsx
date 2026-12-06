@@ -123,6 +123,7 @@ export default async function Page({ params }: Props) {
     : isGames ? gameDevelopmentTeachers
     : isWeb ? webDevelopmentTeachers : undefined;
   const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
+  const multilinePractice = isOlympiad || Boolean(course.exam);
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;
   const applicationCourse = `Запись на курс «${course.title}»`;
@@ -268,7 +269,7 @@ export default async function Page({ params }: Props) {
             </div>
             <div className={styles.practiceGrid}>
               <CoursePracticeCarousel key={slug} examples={course.examples} label={isPython ? "Примеры проектов на Python" : practiceTitle} />
-              <div className={isOlympiad ? `${styles.examples} ${styles.olympiadExamples}` : styles.examples}>
+              <div className={multilinePractice ? `${styles.examples} ${styles.multilinePracticeExamples}` : styles.examples}>
                 {course.examples.map((example) => example.description && (
                   <article key={example.title}>
                     <h3>{example.title}</h3>
@@ -278,7 +279,9 @@ export default async function Page({ params }: Props) {
               </div>
             </div>
             <p className={styles.note}>
-              Преподаватель может подбирать проекты с учётом интересов ученика
+              {course.exam
+                ? "Преподаватель подбирает задания под уровень ученика и помогает разобрать ошибки"
+                : "Преподаватель может подбирать проекты с учётом интересов ученика"}
             </p>
           </section>
           <section className={styles.format} id="course-section-format">

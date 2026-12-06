@@ -98,15 +98,19 @@ describe("individual course FAQ integration", () => {
     expect(teachers?.querySelector("h2")?.textContent).toBe("Преподаватели");
     const teacherNames = [...teachers!.querySelectorAll("article h3")].map((heading) => heading.textContent);
     const olympiadLead = "Кротов Павел";
-    const sharedTeachers = ["Попкович Сергей", "Мягчилов Павел", olympiadLead, "Чепель Григорий", "Венедиктов Рафаил", "Караева Полина"];
+    const webLead = "Мурзин Иван";
+    const webSecond = "Чепель Григорий";
+    const sharedTeachers = ["Попкович Сергей", "Мягчилов Павел", olympiadLead, webSecond, "Венедиктов Рафаил", "Караева Полина"];
     const gameTeachers = ["Таджидинов Джамбулат", "Дробышев Данила"];
     const aiTeachers = ["Афончиков Данил", "Агузаров Алан"];
+    const defaultTeacherOrder = [...sharedTeachers, ...gameTeachers, ...aiTeachers, webLead];
     const courseTeacherOrder: Record<string, string[]> = {
-      "game-development": [...gameTeachers, ...sharedTeachers, ...aiTeachers],
-      "neural-networks": [...aiTeachers, ...sharedTeachers, ...gameTeachers],
-      "olympiad-programming": [olympiadLead, ...sharedTeachers.filter((name) => name !== olympiadLead), ...gameTeachers, ...aiTeachers],
+      "game-development": [...gameTeachers, ...sharedTeachers, ...aiTeachers, webLead],
+      "neural-networks": [...aiTeachers, ...sharedTeachers, ...gameTeachers, webLead],
+      "olympiad-programming": [olympiadLead, ...defaultTeacherOrder.filter((name) => name !== olympiadLead)],
+      "web-development": [webLead, webSecond, ...defaultTeacherOrder.filter((name) => name !== webLead && name !== webSecond)],
     };
-    expect(teacherNames).toEqual(courseTeacherOrder[slug] ?? [...sharedTeachers, ...gameTeachers, ...aiTeachers]);
+    expect(teacherNames).toEqual(courseTeacherOrder[slug] ?? defaultTeacherOrder);
     const preview = container.querySelector("#course-section-format video");
     const aiPoster = "/videos/children-neural-networks-lesson-poster-v1.webp";
     if (slug === "neural-networks") {
