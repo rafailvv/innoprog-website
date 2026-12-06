@@ -376,25 +376,25 @@ export const childrenCourses: ChildrenCourse[] = [
       "Школьник расширит набор алгоритмических приёмов, научится обосновывать решения и получит практику олимпиадных задач. Подготовку адаптируем под выбранные соревнования.",
     examples: [
       {
-        title: "Задачи на алгоритмы",
-        image: practiceImage("olympiad-programming/binary-search-run", "Двоичный поиск в задаче AtCoder Counting 2: находим первое подходящее значение"),
+        title: "Сумма цифр на CodeChef",
+        image: practiceImage("olympiad-programming/codechef-sum-of-digits", "Условие задачи Sum of Digits на CodeChef и пример решения на C++"),
         studentPhoto: practiceStudent("maxim-12", "Максим, 12 лет"),
         description:
-          "На задаче Counting 2 из AtCoder ищем первое подходящее значение в отсортированном массиве.",
+          "Разбираем число на цифры, пишем решение на C++ и проверяем его на примерах.",
       },
       {
-        title: "Кратчайший путь в лабиринте",
-        image: practiceImage("olympiad-programming/library-run", "Условие задачи Labyrinth из CSES и найденный путь от A до B"),
+        title: "Кресты на сетке в AtCoder",
+        image: practiceImage("olympiad-programming/atcoder-cross", "Условие задачи Cross из AtCoder Beginner Contest 300 и пример сетки"),
         studentPhoto: practiceStudent("alexey-13", "Алексей, 13 лет"),
         description:
-          "На задаче Labyrinth из CSES разбираем поиск в ширину и восстанавливаем кратчайший маршрут.",
+          "В задаче Cross ищем кресты по диагоналям клеток и считаем, сколько крестов каждого размера есть в сетке.",
       },
       {
-        title: "Тренировочный контест",
-        image: practiceImage("olympiad-programming/contest-run", "Задача Traveling из AtCoder, код решения, таймер и результат пяти локальных тестов"),
+        title: "Длинные слова на Codeforces",
+        image: practiceImage("olympiad-programming/codeforces-way-too-long-words", "Условие задачи «Слишком длинные слова» на Codeforces"),
         studentPhoto: practiceStudent("artem-13", "Артём, 13 лет"),
         description:
-          "Решаем задачу Traveling из AtCoder на время и проверяем код на обычных и граничных случаях.",
+          "Сокращаем длинные слова по правилам задачи и проверяем решение на строках граничной длины.",
       },
     ],
     story: "amir",
