@@ -108,7 +108,9 @@ export default async function Page({ params }: Props) {
   const isPython = slug === "python";
   const isOlympiad = path === childrenCoursePaths.olympiad;
   const isGames = path === childrenCoursePaths.games;
-  const lessonVideo = isGames ? source.assets.unrealLesson : source.assets.lesson;
+  const lessonVideo = isOlympiad
+    ? source.assets.olympiadLesson
+    : isGames ? source.assets.unrealLesson : source.assets.lesson;
   const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;

@@ -21,6 +21,10 @@
       "src": "/videos/children-unreal-lesson-hd-v1.mp4",
       "poster": "/videos/children-unreal-lesson-poster-v1.webp"
     },
+    "olympiadLesson": {
+      "src": "/videos/children-olympiad-lesson-hd-v1.mp4",
+      "poster": "/videos/children-olympiad-lesson-poster-v1.webp"
+    },
     "rafael": "/children/school/rafael-960.webp",
     "grigory": "/children/school/grigory.webp",
     "pavel": "/children/school/pavel.webp",
