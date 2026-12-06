@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, Cloc
 import Link from "next/link";
 import { absoluteUrl, breadcrumbJsonLd, createPageMetadata, faqPageJsonLd, JsonLd, SITE_URL, webPageJsonLd } from "../../../seo";
 import { PYTHON_START_COURSE } from "../../../freeCourse";
+import ChildrenTeachers from "../../school/ChildrenTeachers";
 import ChildrenShell from "../../ChildrenShell";
 import { childrenCoursePaths, childrenPythonStartPath } from "../course-paths";
 import FirstProgram from "./FirstProgram";
@@ -164,6 +165,8 @@ export default function PythonStartPage() {
               </ol>
             </div>
           </section>
+
+          <ChildrenTeachers className={styles.container} />
 
           <section className={`${styles.container} ${styles.faq}`} aria-labelledby="faq-title">
             <h2 id="faq-title">Вопросы родителей</h2>

@@ -13,7 +13,10 @@
     "ai": "/children/school/ai.webp",
     "games": "/children/school/games.webp",
     "certificate": "/children/school/certificate.webp",
-    "lesson": "/children/school/lesson-1120.webp",
+    "lesson": {
+      "src": "/videos/children-lesson-hd-v2.mp4",
+      "poster": "/videos/children-lesson-poster-v2.webp"
+    },
     "rafael": "/children/school/rafael-960.webp",
     "grigory": "/children/school/grigory.webp",
     "pavel": "/children/school/pavel.webp",

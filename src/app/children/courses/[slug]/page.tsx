@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import NearViewportImage from "../../../components/NearViewportImage";
 import {
-  Box, Braces, BrainCircuit, Check, ClipboardCheck, Code2, Database, FileSearch,
+  Box, Braces, BrainCircuit, ClipboardCheck, Compass, Code2, Database, FileSearch,
   Gamepad2, GitBranch, Image, ListChecks, MonitorSmartphone, Network, PanelsTopLeft,
-  Play, Settings2, Sparkles, Table2, Timer, type LucideIcon,
+  Play, Settings2, Sparkles, Table2, Target, Timer, type LucideIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import ProgramAccordion from "../ProgramAccordion";
@@ -17,6 +17,8 @@ import ChildrenShell from "../../ChildrenShell";
 import ChildrenFaq from "../../ChildrenFaq";
 import ChildrenTrialIntro from "../../ChildrenTrialIntro";
 import LeadForm from "../../school/LeadForm";
+import { LazyAutoplayVideo } from "../../../components/LazyAutoplayVideo";
+import { childrenPaymentNote } from "../../lesson-price";
 import ChildrenTeachers from "../../school/ChildrenTeachers";
 import source from "../../school/source-data.json";
 import {
@@ -53,6 +55,8 @@ const skillStyles: Partial<Record<string, readonly SkillStyle[]>> = {
   "game-development": [[Gamepad2, "mint"], [Box, "lavender"], [Network, "amber"], [ClipboardCheck, "blue"]],
 };
 
+const audienceIcons = [Sparkles, Compass, Target];
+
 const olympiadLogos = [
   { name: "Ломоносов", file: "lomonosov", width: 240, height: 230 },
   { name: "Высшая проба", file: "vysshaya-proba", width: 400, height: 245 },
@@ -60,13 +64,6 @@ const olympiadLogos = [
   { name: "Олимпиада «Физтех» (МФТИ)", file: "phystech", width: 200, height: 200 },
   { name: "Технокубок", file: "technocup", width: 400, height: 214 },
   { name: "ВсОШ — Всероссийская олимпиада школьников", file: "vsosh", width: 538, height: 76 },
-];
-
-const olympiadPreparation = [
-  "Подготовка к ВсОШ по информатике",
-  "Задачи олимпиад из перечня Минобрнауки",
-  "Разбор алгоритмов и тренировочные контесты",
-  "Для опытных участников — задачи уровня международных олимпиад",
 ];
 
 function storyExcerpt(text: string) {
@@ -183,49 +180,40 @@ export default async function Page({ params }: Props) {
         <ChildrenCourseHero course={course} applicationCourse={applicationCourse} />
         <div className={styles.courseIntro}>
           <div className={school.container}>
-            <section className={isOlympiad ? `${styles.section} ${styles.olympiadAudience}` : styles.section}>
-              <div className={styles.sectionHeading}>
-                <h2 className={styles.sectionTitle}>
-                  Кому подойдёт
-                  <br />
-                  этот курс
-                </h2>
-                {isOlympiad && (
-                  <ul className={styles.olympiadLogos} aria-label="Олимпиады, к которым готовим">
-                    {olympiadLogos.map(({ name, file, width, height }) => (
-                      <li key={file} data-olympiad={file}>
-                        <NearViewportImage src={`/children/olympiads/${file}.webp`} alt={name} width={width} height={height} fetchPriority="low" decoding="async" />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-              {isOlympiad ? (
-                <div className={styles.olympiadAudienceCopy}>
-                  <p>
-                    Курс подойдёт тем, кто <strong>планирует поступать в ведущие вузы</strong> и хочет
-                    участвовать в олимпиадах по информатике. {course.audience}
-                  </p>
-                  <div className={styles.olympiadPreparation}>
-                    <h3>Как готовимся</h3>
-                    <ul>
-                      {olympiadPreparation.map((item) => (
-                        <li key={item}><Check aria-hidden="true" size={16} /><span>{item}</span></li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ) : (
-                <div className={styles.audience}>
-                  <p>{course.audience.replace(/\.$/, "")}</p>
-                  {course.audienceTrial && (
-                    <div>
-                      <b>{course.audienceTrial.title}</b>
-                      <p>{course.audienceTrial.description}</p>
-                    </div>
-                  )}
-                </div>
+            <section className={styles.audienceSection} id="course-section-audience" aria-labelledby="course-audience-title">
+              <h2 className={styles.sectionTitle} id="course-audience-title">Кому подойдёт это обучение</h2>
+              <ul className={styles.audienceCards} role="list">
+                {course.audience.cards.map(({ title, description }, index) => {
+                  const Icon = audienceIcons[index];
+                  return (
+                    <li key={title}>
+                      <h3><Icon size={20} aria-hidden="true" />{title}</h3>
+                      <p>{description.replace(/\.$/, "")}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+              {isOlympiad && (
+                <ul className={styles.olympiadLogos} aria-label="Олимпиады, к которым готовим">
+                  {olympiadLogos.map(({ name, file, width, height }) => (
+                    <li key={file} data-olympiad={file}>
+                      <NearViewportImage src={`/children/olympiads/${file}.webp`} alt={name} width={width} height={height} fetchPriority="low" decoding="async" />
+                    </li>
+                  ))}
+                </ul>
               )}
+              <div className={styles.audienceLesson}>
+                <div className={styles.audienceLessonCopy}>
+                  <h3>{course.audience.lesson.title}</h3>
+                  <p>{course.audience.lesson.description.replace(/\.$/, "")}</p>
+                  <a className={styles.audienceLessonLink} href="#application">
+                    записаться на занятие <CourseArrow />
+                  </a>
+                </div>
+                <div className={styles.audiencePortrait}>
+                  <img src="/children/school/audience-lesson-boy.webp" alt="" width={640} height={800} loading="lazy" decoding="async" />
+                </div>
+              </div>
             </section>
             <section className={styles.skillsSection} id="course-section-skills">
               <div className={styles.sectionHeading}>
@@ -258,7 +246,7 @@ export default async function Page({ params }: Props) {
           </div>
         </section>
         <div className={school.container}>
-          <section className={styles.practice}>
+          <section className={styles.practice} id="course-section-practice">
             <div className={styles.sectionHeading}>
               <h2 className={styles.sectionTitle}>{practiceTitle}</h2>
             </div>
@@ -274,36 +262,24 @@ export default async function Page({ params }: Props) {
               </div>
             </div>
             <p className={styles.note}>
-              Конкретные задания и проекты преподаватель подбирает по подготовке
-              и интересам ученика
+              Преподаватель может подбирать проекты с учётом интересов ученика
             </p>
           </section>
           <section className={styles.format} id="course-section-format">
+            <h2 className={styles.sectionTitle}>Учиться легче с опытными преподавателями</h2>
             <div>
-              <h2 className={styles.sectionTitle}>
-                Учиться легче
-                <br />
-                с опытными преподавателями
-              </h2>
               <p>
                 Ребёнок занимается с{" "}
                 <a className="text-inherit hover:underline focus-visible:underline underline-offset-4" href="#course-section-teachers">преподавателем</a>{" "}
                 один на один, сразу задаёт вопросы и получает обратную связь по своей работе
               </p>
               <ul>
-                <li>Расписание подстраиваем под школу и другие занятия</li>
-                <li>Закрепляем темы практикой и домашними заданиями</li>
-                <li>Делимся с родителями результатами и прогрессом</li>
+                <li>Расписание занятий подстраиваем под школу и другие кружки</li>
+                <li>Закрепляем темы на практике и домашними заданиями</li>
+                <li>Делимся с родителями результатами и прогрессом ребенка</li>
               </ul>
             </div>
-            <img
-              src={source.assets.lesson}
-              alt="Онлайн-занятие ребёнка с преподавателем"
-              width={560}
-              height={380}
-              loading="lazy"
-              decoding="async"
-            />
+            <LazyAutoplayVideo className={styles.lessonVideo} {...source.assets.lesson} />
           </section>
           <ChildrenTeachers id="course-section-teachers" />
           <section className={styles.result}>
@@ -378,11 +354,11 @@ export default async function Page({ params }: Props) {
                 <del>{currencyAmount.format(regularMonthlyPrice)}&nbsp;руб</del>
                 <b><span>от</span> {currencyAmount.format(monthlyPrice)} <span>руб в месяц</span></b>
                 <span className={school.discount}>−{monthlyDiscount}%</span>
+                <small className={styles.pricePaymentNote}>{childrenPaymentNote}</small>
               </div>
             </div>
             <div className={styles.formCard}>
               <h3>Заявка на курс</h3>
-              <p>{course.title}</p>
               <LeadForm
                 course={applicationCourse}
                 formId={`children-${course.slug}`}

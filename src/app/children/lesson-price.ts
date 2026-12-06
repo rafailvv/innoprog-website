@@ -9,3 +9,5 @@ export const childrenLessonPrice = {
   startingLabel: currencyAmount.format(starting).replace(/\u00a0/g, "\u202f"),
   regularLabel: currencyAmount.format(regular),
 };
+
+export const childrenPaymentNote = "без кредитов и рассрочек";

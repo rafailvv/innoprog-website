@@ -88,7 +88,7 @@ describe("individual course FAQ integration", () => {
     expect(new Set(directions.map((direction) => getCourseFaqItems(direction)[0].answer.join(" "))).size).toBe(9);
   });
 
-  it.each(childrenCourses)("links $slug to the actual shared teachers without an invented assignment", async ({ slug }) => {
+  it.each(childrenCourses)("links $slug to the teachers displayed on the course page", async ({ slug }) => {
     const container = document.createElement("div");
     container.innerHTML = renderToStaticMarkup(await ChildrenCoursePage({ params: Promise.resolve({ slug }) }));
     const link = container.querySelector('#course-section-format a[href="#course-section-teachers"]');
@@ -96,7 +96,8 @@ describe("individual course FAQ integration", () => {
     expect(normalize(link!.parentElement!.textContent!)).toBe("Ребёнок занимается с преподавателем один на один, сразу задаёт вопросы и получает обратную связь по своей работе");
     const teachers = container.querySelector(link!.getAttribute("href")!);
     expect(teachers?.querySelector("h2")?.textContent).toBe("Преподаватели");
-    expect(teachers?.querySelectorAll("article")).toHaveLength(3);
+    const teacherNames = [...teachers!.querySelectorAll("article h3")].map((heading) => heading.textContent);
+    expect(teacherNames).toEqual(["Попкович Сергей", "Мягчилов Павел", "Кротов Павел", "Чепель Григорий", "Венедиктов Рафаил", "Караева Полина"]);
     const course = [...container.querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent!)).find((item) => item["@type"] === "Course");
     expect(course.hasCourseInstance.instructor).toBeUndefined();
   });

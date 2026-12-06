@@ -49,6 +49,19 @@ const coursePhotos: Partial<Record<string, {
   [childrenExamSlugs.ege]: { source: "dima-course-hero-v1", height: 632, alt: "Дима за ноутбуком", caption: "Дима, 17 лет" },
 };
 
+const titleKeywords = {
+  web: "сайтов",
+  exam: "ОГЭ/ЕГЭ",
+  olympiad: "Олимпиадное",
+  games: "3D игр",
+} as const;
+
+function HighlightedTitle({ title, keyword }: { title: string; keyword: string }) {
+  const index = title.indexOf(keyword);
+  if (index < 0) return title;
+  return <>{title.slice(0, index)}<span className={styles.titleHighlight}>{keyword}</span>{title.slice(index + keyword.length)}</>;
+}
+
 const studentByDirection: Partial<Record<ChildrenCourse["asset"], keyof typeof photos>> = {
   games: "eldar",
   olympiad: "amir",
@@ -86,11 +99,11 @@ export default function ChildrenCourseHero({
         </nav>
         <span className={school.age}>курс для детей {course.age}</span>
         {course.asset === "ai" ? (
-          <h1 className={styles.aiTitle}>Нейросети <br />Искусственный интеллект</h1>
+          <h1 className={styles.aiTitle}><span className={styles.titleHighlight}>Нейросети</span> <br />Искусственный интеллект</h1>
         ) : course.exam ? (
-          <h1 className={styles.examTitle}>Индивидуальные занятия <span>по информатике для {course.exam}</span></h1>
+          <h1 className={styles.examTitle}>Индивидуальные занятия <span>по информатике для <span className={styles.titleHighlight}>{course.exam}</span></span></h1>
         ) : (
-          <h1>{course.asset === "python" ? <>Программирование <span className={styles.pythonTitleSubject}>на Python</span></> : course.title}</h1>
+          <h1>{course.asset === "python" ? <>Программирование <span className={styles.pythonTitleSubject}>на <span className={styles.titleHighlight}>Python</span></span></> : <HighlightedTitle title={course.title} keyword={titleKeywords[course.asset]} />}</h1>
         )}
         <div className={styles.heroCard}>
           <div>

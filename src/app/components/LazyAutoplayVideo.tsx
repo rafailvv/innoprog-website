@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 type LazyAutoplayVideoProps = {
   className: string;
   src: string;
+  poster?: string;
   courseAutoplay?: boolean;
 };
 
@@ -16,6 +17,11 @@ const adaptiveVideos: Partial<Record<string, VideoVariants>> = {
     lite: "/videos/personal-mentor-960-v1.mp4",
     standard: "/videos/personal-mentor-hd-v1.mp4",
     high: "/videos/personal-mentor-hd-v1.mp4",
+  },
+  "/videos/children-lesson-hd-v2.mp4": {
+    lite: "/videos/children-lesson-lite-v2.mp4",
+    standard: "/videos/children-lesson-hd-v2.mp4",
+    high: "/videos/children-lesson-hd-v2.mp4",
   },
   "/videos/frontend-mentor-hd-v2.mp4": {
     lite: "/videos/frontend-mentor-lite-v2.mp4",
@@ -73,7 +79,7 @@ function connectionQuality(): VideoQuality {
   return downlink !== undefined && downlink >= 4 ? "high" : "standard";
 }
 
-export function LazyAutoplayVideo({ className, src, courseAutoplay = false }: LazyAutoplayVideoProps) {
+export function LazyAutoplayVideo({ className, src, poster, courseAutoplay = false }: LazyAutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [quality, setQuality] = useState<VideoQuality>();
   const variants = adaptiveVideos[src];
@@ -120,6 +126,7 @@ export function LazyAutoplayVideo({ className, src, courseAutoplay = false }: La
         }
       } : undefined}
       playsInline
+      poster={poster}
       preload="none"
       ref={videoRef}
       src={quality ? (variants?.[quality] ?? src) : undefined}

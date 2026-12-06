@@ -48,6 +48,15 @@
   max-width: 1100px;
   overflow-wrap: break-word;
 }
+.titleHighlight {
+  display: inline-block;
+  padding: .08em .23em .1em;
+  border-radius: .24em;
+  background: #9c78ff;
+  color: #ffffff;
+  line-height: 1;
+}
+
 .heroCard {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
@@ -89,7 +98,7 @@
   align-items: flex-start;
   gap: 20px;
 }
-.cta {
+.main .cta {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -100,6 +109,9 @@
   font-size: 18px;
   text-align: left;
   text-decoration: none;
+}
+.heroActions .cta:is(:hover, :active) {
+  transform: none;
 }
 .courseArrow {
   --hero-cta-arrow-size: 36px;
@@ -117,7 +129,6 @@
   font-size: 13px;
   color: #7c708d;
 }
-.section,
 .skillsSection,
 .practice,
 .format,
@@ -125,11 +136,6 @@
 .story,
 .faq {
   padding-block: 60px;
-}
-.section {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 80px;
 }
 .label {
   display: block;
@@ -147,25 +153,147 @@
   letter-spacing: -1.6px;
   line-height: 1.13;
 }
-.audience > p {
-  font-size: 23px;
-  line-height: 1.6;
-  margin: 0 0 30px;
+.audienceSection {
+  --audience-copy-size: clamp(17px, 1.45vw, 20px);
+  padding-block: clamp(42px, 5vw, 72px);
 }
-.audience > div {
-  background: #f4efff;
-  padding: 25px 28px;
-  border-radius: 25px;
+.audienceCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.2vw, 26px);
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
 }
-.audience b {
-  font-size: 21px;
-  color: #8052db;
+.audienceCards > li {
+  --audience-tint: color-mix(in srgb, #9c78ff 20%, #fff);
+  --audience-ink: #392955;
+  padding: 10px 10px 0;
+  border: 1px solid color-mix(in srgb, var(--audience-ink) 18%, #fff);
+  border-radius: clamp(22px, 2.65vw, 32px);
+  background: #fff;
+  box-shadow: 0 4px 10px rgb(46 34 73 / 7%), 0 13px 26px rgb(46 34 73 / 9%);
 }
-.audience > div p {
-  font-size: 20px;
-  line-height: 1.5;
-  margin: 14px 0 0;
+.audienceCards > li:nth-child(2) {
+  --audience-tint: var(--school-mint);
+  --audience-ink: var(--school-mint-ink);
 }
+.audienceCards > li:nth-child(3) {
+  --audience-tint: var(--school-amber);
+  --audience-ink: var(--school-amber-ink);
+}
+.audienceCards h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--audience-tint);
+  color: var(--audience-ink);
+  font-size: clamp(16px, 1.55vw, 22px);
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+}
+.audienceCards h3 svg {
+  flex: none;
+}
+.audienceCards p,
+.audienceLessonCopy p {
+  color: #393548;
+  font-size: var(--audience-copy-size);
+  line-height: 1.55;
+}
+.audienceCards p {
+  margin: 0;
+  padding: clamp(16px, 2vw, 24px) clamp(10px, 1.55vw, 20px) clamp(20px, 2.4vw, 32px);
+}
+.audienceLesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 33%);
+  align-items: center;
+  margin-top: clamp(24px, 3.2vw, 42px);
+  border-radius: clamp(22px, 2.65vw, 32px);
+  background: linear-gradient(110deg, #f3edff 20%, #e0d1ff 100%);
+}
+.audienceLessonCopy {
+  padding: clamp(24px, 3.4vw, 46px);
+}
+.audienceLessonCopy h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.7vw, 36px);
+  font-weight: 750;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.audienceLessonCopy p {
+  max-width: 62ch;
+  margin: 13px 0 20px;
+}
+.audiencePortrait {
+  --portrait-lift: 24px;
+  position: relative;
+  height: clamp(210px, 23vw, 325px);
+  align-self: end;
+  background: radial-gradient(circle clamp(70px, 8.5vw, 116px) at 48% 49%, color-mix(in srgb, #9c78ff 40%, transparent) 98%, transparent);
+}
+.audiencePortrait img {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: calc(100% + var(--portrait-lift));
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center bottom;
+}
+.audienceLessonLink {
+  --hero-cta-arrow-size: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px 8px 18px;
+  border-radius: 999px;
+  background: #464a6a;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pythonShell .audienceLessonLink {
+  font-size: var(--audience-copy-size);
+}
+.audienceLessonLink:hover {
+  background: #353954;
+}
+.audienceLessonLink:focus-visible {
+  outline: 2px solid #464a6a;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .audienceCards,
+  .audienceLesson {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .audienceCards h3 {
+    font-size: 18px;
+  }
+  .audiencePortrait {
+    --portrait-lift: 12px;
+    height: clamp(180px, 54vw, 245px);
+  }
+  .audienceLessonCopy {
+    padding-bottom: 12px;
+  }
+}
+
 .skillsSection {
   padding-top: 0;
 }
@@ -236,9 +364,17 @@
 .format {
   padding-top: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 65px;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  align-items: start;
+  gap: clamp(16px, 1.8vw, 26px) clamp(24px, 3.2vw, 46px);
+}
+.main .format .sectionTitle {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: clamp(25px, 3.25vw, 46px);
+}
+.main .format p {
+  margin-block-start: 0;
 }
 .format p,
 .result p {
@@ -257,11 +393,12 @@
 .format li::marker {
   color: #9c78ff;
 }
-.format img {
+.lessonVideo {
+  display: block;
   width: 100%;
-  height: 360px;
-  border-radius: 30px;
-  object-fit: cover;
+  aspect-ratio: 2560 / 1376;
+  border-radius: 6px;
+  object-fit: contain;
 }
 .result {
   background: #f3edff;
@@ -365,6 +502,12 @@
   display: inline-block;
   font-size: 0.625em;
 }
+.pricePaymentNote {
+  grid-column: 1 / -1;
+  color: #d1cbdc;
+  font-size: 15px;
+  line-height: 1.4;
+}
 .formCard {
   background: #fff;
   border-radius: 30px;
@@ -373,12 +516,6 @@
 }
 .formCard > h3 {
   font-size: 31px;
-}
-.formCard > p {
-  font-size: 18px;
-  line-height: 1.5;
-  color: #82738e;
-  margin: 15px 0 0;
 }
 .related {
   padding-block: 65px 0;
@@ -407,23 +544,11 @@
   .main .sectionTitle {
     font-size: 36px;
   }
-  .section {
-    gap: 35px;
-  }
-  .audience > p {
-    font-size: 20px;
-  }
   .skills article {
     padding: 23px;
   }
   .skills h3 {
     font-size: 21px;
-  }
-  .format {
-    gap: 35px;
-  }
-  .format img {
-    height: 320px;
   }
   .result {
     padding: 30px;
@@ -488,7 +613,7 @@
     align-items: stretch;
     gap: 18px;
   }
-  .cta {
+  .main .cta {
     font-size: 16px;
   }
   .courseArrow {
@@ -499,16 +624,11 @@
     font-size: 11px;
     text-align: center;
   }
-  .section,
   .practice,
   .format,
   .story,
   .faq {
     padding-block: 42px;
-  }
-  .section {
-    grid-template-columns: 1fr;
-    gap: 25px;
   }
   .main .sectionTitle {
     font-size: 30px;
@@ -519,20 +639,6 @@
     font-size: 11px;
     letter-spacing: 0.8px;
     margin-bottom: 16px;
-  }
-  .audience > p {
-    font-size: 18px;
-    line-height: 1.55;
-  }
-  .audience > div {
-    padding: 23px;
-    border-radius: 23px;
-  }
-  .audience b {
-    font-size: 19px;
-  }
-  .audience > div p {
-    font-size: 18px;
   }
   .skillsSection {
     padding: 5px 0 42px;
@@ -573,10 +679,11 @@
   .format ul {
     font-size: 18px;
   }
-  .format img {
-    height: auto;
-    aspect-ratio: 1.5;
-    border-radius: 23px;
+  .lessonVideo {
+    grid-row: 2;
+    width: calc(100% + 16px);
+    max-width: none;
+    margin-inline: -8px;
   }
   .result {
     grid-template-columns: 1fr;
@@ -783,13 +890,17 @@
   .modules :global(.site-course-program-toggle) { transition: none; }
 }
 
+:global(html):has(.courseShell) {
+  scrollbar-gutter: stable;
+}
+
 .courseShell {
   --children-header-background: #fff;
   background: #fff;
 }
 
 .courseShell .main {
-  --children-trial-title-color: var(--ink);
+  --children-trial-title-color: var(--school-heading);
   background: #fff;
 }
 
@@ -797,8 +908,14 @@
   word-spacing: .07em;
 }
 
+.courseShell :where(.main h1, .main h2, .main h3),
 .courseShell .faq :is(h2, button) {
-  color: var(--ink);
+  color: var(--school-heading);
+}
+
+.courseShell :is(.program, .application) .sectionTitle,
+.courseShell .modules :global(.site-course-program-heading) {
+  color: #fff;
 }
 
 .courseShell .hero {
@@ -1008,9 +1125,6 @@
   background: linear-gradient(180deg, var(--school-surface), #fff 86%);
 }
 
-.olympiadAudience {
-  gap: clamp(24px, 5vw, 72px);
-}
 
 .olympiadLogos {
   display: grid;
@@ -1068,48 +1182,6 @@
 
 .olympiadLogos :is([data-olympiad="lomonosov"], [data-olympiad="innopolis-open"], [data-olympiad="phystech"], [data-olympiad="vsosh"]) {
   mix-blend-mode: multiply;
-}
-
-.olympiadAudienceCopy > p {
-  margin: 0 0 20px;
-  font-size: clamp(18px, 2vw, 23px);
-  line-height: 1.5;
-}
-
-.olympiadPreparation {
-  padding: clamp(16px, 2.4vw, 28px);
-  border: 1px solid var(--school-line);
-  border-radius: 22px;
-  background: var(--school-surface);
-}
-
-.olympiadPreparation h3 {
-  font-size: 21px;
-}
-
-.olympiadPreparation ul {
-  display: grid;
-  gap: 12px;
-  margin: 16px 0 0;
-  padding: 0;
-  font-size: clamp(16px, 1.7vw, 19px);
-  list-style: none;
-}
-
-.olympiadPreparation li {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  align-items: start;
-  gap: 10px;
-}
-
-.olympiadPreparation svg {
-  box-sizing: content-box;
-  margin-top: 1px;
-  padding: 3px;
-  border-radius: 50%;
-  background: #9c78ff;
-  color: #fff;
 }
 
 .heroFacts {
@@ -1182,6 +1254,52 @@
   object-fit: contain;
 }
 
+.practiceCarousel:has(.practiceStudentPhoto) {
+  container-type: inline-size;
+}
+
+.practiceTrack > [data-slot="carousel-item"]:has(.practiceStudentPhoto, .practiceMiniApp) {
+  position: relative;
+}
+
+.practiceTrack > [data-slot="carousel-item"]:has(.practiceMiniApp) picture {
+  position: absolute;
+  inset: 0;
+  height: auto;
+}
+
+.practiceTrack > [data-slot="carousel-item"]:has(.practiceMiniApp) .practiceImage {
+  object-fit: contain;
+  filter: brightness(.92);
+}
+
+.practiceMiniApp {
+  position: absolute;
+  inset-block-start: 41%;
+  inset-inline-start: 13%;
+  width: 58%;
+  height: auto;
+  max-height: 84%;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 5px 14px rgb(22 33 46 / 30%));
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.practiceStudentPhoto {
+  position: absolute;
+  inset-block-start: clamp(8px, 2cqi, 14px);
+  inset-inline-end: clamp(8px, 2cqi, 14px);
+  width: clamp(108px, 31cqi, 208px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 2px solid #fff;
+  border-radius: clamp(8px, 1.8cqi, 14px);
+  box-shadow: 0 4px 14px rgb(46 34 73 / 20%);
+  object-fit: cover;
+  pointer-events: none;
+}
+
 .practiceCarousel :is(.practicePrevious, .practiceNext) {
   position: absolute;
   top: 50%;
@@ -1219,6 +1337,113 @@
 
 .practiceNext {
   right: 8px;
+}
+
+.practiceMedia {
+  display: contents;
+}
+
+.practiceGrid:has(.practiceMedia) {
+  grid-template-areas:
+    "practice-viewport"
+    "practice-progress"
+    "practice-examples";
+  row-gap: 8px;
+}
+
+.practiceViewport {
+  grid-area: practice-viewport;
+  min-width: 0;
+}
+
+.practiceGrid:has(.practiceMedia) .examples {
+  grid-area: practice-examples;
+}
+
+@media (min-width: 900px) {
+  .practiceGrid:has(.practiceMedia) {
+    grid-template-areas:
+      "practice-viewport practice-examples"
+      "practice-progress .";
+  }
+
+  .practiceGrid:has(.practiceMedia) .examples {
+    contain: size;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .practiceGrid:has(.practiceMedia) .examples article {
+    padding-block: clamp(8px, 1vw, 14px);
+  }
+}
+
+.practiceProgress {
+  grid-area: practice-progress;
+  align-self: start;
+  display: flex;
+  width: min(100%, 136px);
+  margin: 0 auto;
+  gap: 7px;
+}
+
+.practiceProgress button {
+  position: relative;
+  min-width: 0;
+  min-height: 28px;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.practiceProgress button::before,
+.practiceProgress button > span {
+  position: absolute;
+  inset: 12px 0 auto;
+  height: 4px;
+  border-radius: 999px;
+}
+
+.practiceProgress button::before {
+  content: "";
+  background: #e6deef;
+}
+
+.practiceProgress button > span {
+  background: #9c78ff;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.practiceProgress button[data-completed="true"] > span {
+  transform: scaleX(1);
+}
+
+.practiceProgress button[aria-current="true"]::before {
+  background: #d3bfff;
+}
+
+.practiceProgress button[aria-current="true"] > span {
+  animation: practice-progress 3.5s linear both;
+  animation-play-state: paused;
+}
+
+.practiceMedia[data-playing="true"] .practiceProgress button[aria-current="true"] > span {
+  animation-play-state: running;
+}
+
+.practiceMedia[data-playing="true"]:has(:focus-visible) .practiceProgress button[aria-current="true"] > span {
+  animation-play-state: paused;
+}
+
+@keyframes practice-progress {
+  to { transform: scaleX(1); }
+}
+
+.practiceProgress button:focus-visible {
+  outline: 2px solid #464a6a;
+  outline-offset: 2px;
 }
 
 .practiceGrid .examples {

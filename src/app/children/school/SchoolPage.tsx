@@ -4,7 +4,7 @@ import { getLandingScale } from "../../landingScale";
 import ChildrenMobileMenu from "../ChildrenMobileMenu";
 import ChildrenFaq from "../ChildrenFaq";
 import ChildrenTrialIntro from "../ChildrenTrialIntro";
-import { childrenLessonPrice } from "../lesson-price";
+import { childrenLessonPrice, childrenPaymentNote } from "../lesson-price";
 import { childrenCourseLinks, childrenCoursePaths } from "../courses/course-paths";
 
 import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
@@ -20,6 +20,7 @@ import { heroPhoto, mobileHeroMedia, mobileHeroPhoto } from "./hero-image";
 import LeadForm from "./LeadForm";
 import SchoolComparison from "./SchoolComparison";
 import NearViewportImage from "../../components/NearViewportImage";
+import { LazyAutoplayVideo } from "../../components/LazyAutoplayVideo";
 import ChildrenTeachers from "./ChildrenTeachers";
 
 function CtaArrow() {
@@ -110,7 +111,7 @@ const courseLevelLabels = {
 const steps = [
   [
     "Индивидуальные занятия",
-    "Индивидуальные занятия с преподавателями помогут ребёнку справиться с любыми задачами и получить ценные знания",
+    "Ребёнок занимается один на один с преподавателем в своём темпе. Вместе они разбирают сложные темы, пишут код и обсуждают, как улучшить решение",
   ],
   [
     "Пошаговое обучение",
@@ -493,13 +494,7 @@ export default function SchoolPage() {
                   <h3>{title}</h3>
                   <p>{text}</p>
                   {i === 0 ? (
-                    <img
-                      src={a.lesson}
-                      alt="Индивидуальный онлайн-урок с преподавателем"
-                      loading="lazy" decoding="async"
-                      width={530}
-                      height={350}
-                    />
+                    <LazyAutoplayVideo className={styles.lessonVideo} {...a.lesson} />
                   ) : null}
                 </article>
               ))}
@@ -645,6 +640,7 @@ export default function SchoolPage() {
                 <span className={styles.discount}>−{childrenLessonPrice.discount}%</span>
                 <del>{childrenLessonPrice.regularLabel}&nbsp;руб</del>
                 <p><span>от</span> {childrenLessonPrice.startingLabel} <span>руб за занятие</span></p>
+                <small className={styles.pricePaymentNote}>{childrenPaymentNote}</small>
               </div>
               <ul className={styles.priceBenefits}>
                 <li>

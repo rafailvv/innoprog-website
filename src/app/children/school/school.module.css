@@ -514,7 +514,7 @@
 }
 .steps {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   grid-template-rows: repeat(4, auto);
   gap: 16px;
   margin-top: 50px;
@@ -554,25 +554,23 @@
 .mainStep {
   grid-column: 1;
   grid-row: 1/4;
-  background: var(--purple);
+  background: color-mix(in srgb, var(--purple) 18%, transparent);
   color: #241638;
 }
 .mainStep h3 {
-  color: #fff;
-}
-.mainStep p {
-  color: #fff;
+  color: var(--school-heading);
 }
 .mainStep .stepNumber {
   background: #fff;
   color: var(--purple);
 }
-.mainStep img {
+.lessonVideo {
+  display: block;
   margin-top: 24px;
   width: 100%;
-  height: 350px;
-  object-fit: cover;
-  border-radius: 20px;
+  aspect-ratio: 2560 / 1376;
+  object-fit: contain;
+  border-radius: 6px;
 }
 .step:nth-child(5) {
   grid-column: 1;
@@ -592,11 +590,109 @@
   font-weight: 750;
   text-transform: uppercase;
 }
-.teacherGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 36px;
+.teacherCarousel {
+  --teacher-gap: 36px;
+  min-width: 0;
   margin-top: 25px;
+}
+.teacherCarousel [data-slot="carousel-content"] {
+  overflow: visible;
+  margin: -18px -12px 0;
+  padding: 18px 12px;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.teacherCarousel [data-slot="carousel-content"]:active {
+  cursor: grabbing;
+}
+.teacherCarousel .teacherPortrait img {
+  pointer-events: none;
+}
+.teacherCarousel [data-slot="carousel-content"] > div {
+  display: grid;
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--teacher-gap)) / 3);
+  column-gap: var(--teacher-gap);
+  margin-left: 0;
+  touch-action: pan-y pinch-zoom;
+}
+.teacherCarousel :is([data-slot="carousel-item"], article, .teacherCard, .teacherCard ul) {
+  display: grid;
+  grid-template-rows: subgrid;
+}
+.teacherCarousel [data-slot="carousel-item"] {
+  grid-row: span 6;
+  padding-left: 0;
+}
+.teacherCarousel article {
+  grid-row: span 6;
+  min-width: 0;
+}
+.teacherCarousel .teacherCard {
+  grid-row: span 5;
+}
+.teacherCarousel .teacherCard ul {
+  grid-row: span 3;
+}
+.teacherCarousel .teacherCard li {
+  white-space: pre-line;
+}
+.teacherMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--school-line);
+}
+.teacherMetrics > div {
+  display: flex;
+  flex-direction: column;
+}
+.teacherMetrics dt {
+  color: var(--school-heading);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.teacherMetrics dd {
+  order: -1;
+  margin: 0 0 4px;
+  color: var(--school-heading);
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.teacherCarouselNav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.teacherCarouselNav button {
+  position: static;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  translate: none;
+  transform: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--school-line);
+  border-radius: 50%;
+  color: var(--school-heading);
+  background: #fff;
+}
+.teacherCarouselNav button:enabled:hover {
+  background: #9c78ff;
+  color: #fff;
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  .teacherCarousel [data-slot="carousel-content"] > div {
+    grid-auto-columns: calc((100% - var(--teacher-gap)) / 2);
+  }
 }
 .teacherPortrait {
   height: 280px;
@@ -610,6 +706,19 @@
   width: 100%;
   object-fit: contain;
   object-position: bottom;
+}
+.teacherPortrait[data-portrait-size] {
+  --teacher-portrait-scale: 1.19;
+  --teacher-portrait-offset: 6px;
+  overflow: clip;
+}
+.teacherPortrait[data-portrait-size="largeRaised"] {
+  --teacher-portrait-scale: 1.22;
+  --teacher-portrait-offset: 2px;
+}
+.teacherPortrait[data-portrait-size] img {
+  transform: translateY(var(--teacher-portrait-offset)) scale(var(--teacher-portrait-scale));
+  transform-origin: center top;
 }
 .teacherCard {
   border: 1px solid var(--school-line);
@@ -1117,6 +1226,12 @@
   display: inline-block;
   font-size: 0.625em;
 }
+.pricePaymentNote {
+  grid-column: 1 / -1;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.4;
+}
 .discount {
   grid-area: 2 / 2 / span 2;
   width: var(--discount-size);
@@ -1306,8 +1421,8 @@
     font-size: 18px;
     padding-inline: 12px;
   }
-  .teacherGrid {
-    gap: 16px;
+  .teacherCarousel {
+    --teacher-gap: 16px;
   }
   .teacherCard {
     padding: 23px 14px;
@@ -1333,9 +1448,6 @@
   }
   .step p {
     font-size: 18px;
-  }
-  .mainStep img {
-    height: 310px;
   }
   .trial {
     gap: 35px;
@@ -1536,17 +1648,17 @@
     background: var(--purple);
     color: #241638;
   }
-  .step:nth-child(odd) :is(h3, p) {
+  .step:nth-child(odd):not(.mainStep) :is(h3, p) {
     color: #fff;
   }
   .step:nth-child(odd) .stepNumber {
     background: #fff;
     color: var(--purple);
   }
-  .mainStep img {
-    height: auto;
-    aspect-ratio: 1.5;
-    object-fit: cover;
+  .lessonVideo {
+    width: calc(100% + 20px);
+    max-width: none;
+    margin-inline: -10px;
     margin-top: 20px;
   }
   .teachers {
@@ -1556,10 +1668,12 @@
     text-align: center;
     font-size: 35px;
   }
-  .teacherGrid {
-    grid-template-columns: 1fr;
-    gap: 30px;
+  .teacherCarousel {
+    --teacher-gap: 16px;
     margin-top: 35px;
+  }
+  .teacherCarousel [data-slot="carousel-content"] > div {
+    grid-auto-columns: 100%;
   }
   .teacherPortrait {
     height: 265px;
