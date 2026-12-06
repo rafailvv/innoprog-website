@@ -401,7 +401,8 @@
   object-fit: contain;
 }
 .webLessonVideo {
-  aspect-ratio: 200 / 119;
+  aspect-ratio: 599 / 416;
+  object-fit: cover;
 }
 .olympiadLessonVideo {
   border: 1px solid #000;
