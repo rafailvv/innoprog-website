@@ -162,24 +162,19 @@ export const childrenCourses: ChildrenCourse[] = [
       "Ребёнок создаст три сайта для портфолио, поймёт связь между дизайном и кодом и научится самостоятельно изменять внешний вид страниц.",
     examples: [
       {
-        title: "Личная страница",
-        image: practiceImage("web-development/portfolio-run", "Личная страница с рисунками и фильтром работ"),
-        studentPhoto: practiceStudent("liza-14", "Елизавета, 14 лет"),
-        description: "Сайт о себе, любимом увлечении или школьном проекте.",
+        title: "Интернет-магазин TechShop",
+        image: practiceImage("web-development/techshop", "Экран входа в учебный интернет-магазин TechShop"),
+        description: "Оформляют экран входа и панель поддержки для интернет-магазина.",
       },
       {
-        title: "Сайт-витрина",
-        image: practiceImage("web-development/bookshop-run", "Личный сайт-каталог книг с фильтром по жанру"),
-        studentPhoto: practiceStudent("ilya-9", "Илья, 9 лет"),
-        description:
-          "Карточки, изображения и навигация для небольшой коллекции или каталога.",
+        title: "Сайт турнира Pixel Arena",
+        image: practiceImage("web-development/pixel-arena", "Страница турнира Pixel Arena с правилами, расписанием и карточками призов"),
+        description: "Верстают сайт турнира с расписанием, карточками призов и формой регистрации.",
       },
       {
-        title: "Интерактивный сайт",
-        image: practiceImage("web-development/palette-run", "Палитра, которая меняет оформление кнопки на странице"),
-        studentPhoto: practiceStudent("alisa-11", "Алиса, 11 лет"),
-        description:
-          "Адаптивная страница с анимациями и простыми действиями на JavaScript.",
+        title: "Игра «Поймай шарик»",
+        image: practiceImage("web-development/catch-the-ball", "Игровое поле с красным шариком, счётом и таймером"),
+        description: "Пишут игру на JavaScript, в которой нужно ловить шарики на время и набирать очки.",
       },
     ],
   },
