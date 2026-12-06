@@ -204,7 +204,7 @@ export default async function Page({ params }: Props) {
                   return (
                     <li key={title}>
                       <h3><Icon size={20} aria-hidden="true" />{title}</h3>
-                      <p>{isNeuralNetworks ? description : description.replace(/\.$/, "")}</p>
+                      <p>{description.replace(/\.$/, "")}</p>
                     </li>
                   );
                 })}
