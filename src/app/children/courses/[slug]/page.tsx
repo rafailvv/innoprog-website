@@ -110,9 +110,9 @@ export default async function Page({ params }: Props) {
   const isGames = path === childrenCoursePaths.games;
   const isNeuralNetworks = path === childrenCoursePaths.ai;
   const diplomaTitle = isGames ? "Разработка 3D-игр" : isNeuralNetworks ? "Нейросети и ИИ" : course.title;
-  const lessonVideo = isOlympiad
-    ? source.assets.olympiadLesson
-    : isGames ? source.assets.unrealLesson : source.assets.lesson;
+  const lessonVideo = isNeuralNetworks
+    ? source.assets.neuralNetworksLesson
+    : isOlympiad ? source.assets.olympiadLesson : isGames ? source.assets.unrealLesson : source.assets.lesson;
   const teachers = isNeuralNetworks
     ? neuralNetworksTeachers
     : isOlympiad ? olympiadTeachers : isGames ? gameDevelopmentTeachers : undefined;
@@ -289,17 +289,11 @@ export default async function Page({ params }: Props) {
                 <li>Делимся с родителями результатами и прогрессом ребенка</li>
               </ul>
             </div>
-            {isNeuralNetworks ? (
-              <figure className={styles.lessonPreview}>
-                <LazyAutoplayVideo className={styles.lessonVideo} {...source.assets.neuralNetworksLesson} courseAutoplay />
-                <figcaption>Монтаж фрагментов занятий</figcaption>
-              </figure>
-            ) : (
-              <LazyAutoplayVideo
-                className={isOlympiad ? `${styles.lessonVideo} ${styles.olympiadLessonVideo}` : styles.lessonVideo}
-                {...lessonVideo}
-              />
-            )}
+            <LazyAutoplayVideo
+              className={isOlympiad ? `${styles.lessonVideo} ${styles.olympiadLessonVideo}` : styles.lessonVideo}
+              {...lessonVideo}
+              courseAutoplay={isNeuralNetworks}
+            />
           </section>
           <ChildrenTeachers
             id="course-section-teachers"

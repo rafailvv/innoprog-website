@@ -400,15 +400,6 @@
   border-radius: 6px;
   object-fit: contain;
 }
-.lessonPreview {
-  margin: 0;
-  min-width: 0;
-}
-.lessonPreview figcaption {
-  margin-top: 8px;
-  color: #5e526e;
-  font-size: 13px;
-}
 .olympiadLessonVideo {
   border: 1px solid #000;
 }
@@ -690,9 +681,6 @@
   }
   .format ul {
     font-size: 18px;
-  }
-  .lessonPreview {
-    grid-row: 2;
   }
   .lessonVideo {
     grid-row: 2;

@@ -111,7 +111,7 @@ describe("individual course FAQ integration", () => {
     const aiPoster = "/videos/children-neural-networks-lesson-poster-v1.webp";
     if (slug === "neural-networks") {
       expect(preview?.getAttribute("poster")).toBe(aiPoster);
-      expect(preview?.closest("figure")?.querySelector("figcaption")?.textContent).toBe("Монтаж фрагментов занятий");
+      expect(preview?.getAttribute("data-course-autoplay-video")).toBe("true");
     } else {
       expect(preview?.getAttribute("poster")).not.toBe(aiPoster);
     }
