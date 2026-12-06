@@ -1242,7 +1242,7 @@
 
 .practiceGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
   align-items: stretch;
   gap: 22px;
   margin-top: clamp(18px, 3vw, 35px);
@@ -1409,12 +1409,6 @@
   }
 
   .practiceGrid:has(.practiceMedia) .examples {
-    contain: size;
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-  }
-
-  .practiceGrid:has(.practiceMedia) .multilinePracticeExamples {
-    contain: none;
     grid-template-rows: repeat(3, minmax(min-content, 1fr));
   }
 
@@ -1426,7 +1420,6 @@
   }
 
   .practiceGrid:has(.practiceCarousel[data-animated="true"]) .examples {
-    contain: none;
     grid-template-rows: none;
     grid-auto-rows: 1fr;
   }
@@ -1519,23 +1512,31 @@
   padding: clamp(14px, 2vw, 23px);
   padding-block: clamp(12px, 1.3vw, 20px);
   justify-content: center;
+  container-type: inline-size;
   border: 1px solid var(--school-line);
   border-radius: 19px;
   background: #f8f6fc;
 }
 
 .practiceGrid .examples h3 {
-  font-size: clamp(18px, 2.2vw, 25px);
+  font-size: clamp(18px, 5.7cqi, 25px);
 }
 
 .practiceGrid .examples p {
   margin: 5px 0 0;
-  font-size: clamp(15px, 1.5vw, 19px);
+  font-size: clamp(15px, 4.45cqi, 22px);
   line-height: 1.5;
+  white-space: pre-line;
 }
 
-.practiceGrid .multilinePracticeExamples p {
-  white-space: pre-line;
+@media (max-width: 359px) {
+  .practiceGrid .examples article {
+    padding-inline: 10px;
+  }
+
+  .practiceGrid .examples p {
+    font-size: 14px;
+  }
 }
 
 @media (min-width: 768px) {

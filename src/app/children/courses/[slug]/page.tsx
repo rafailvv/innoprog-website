@@ -123,7 +123,6 @@ export default async function Page({ params }: Props) {
     : isGames ? gameDevelopmentTeachers
     : isWeb ? webDevelopmentTeachers : undefined;
   const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
-  const multilinePractice = isOlympiad || Boolean(course.exam);
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;
   const applicationCourse = `Запись на курс «${course.title}»`;
@@ -269,17 +268,17 @@ export default async function Page({ params }: Props) {
             </div>
             <div className={styles.practiceGrid}>
               <CoursePracticeCarousel key={slug} examples={course.examples} label={isPython ? "Примеры проектов на Python" : practiceTitle} />
-              <div className={multilinePractice ? `${styles.examples} ${styles.multilinePracticeExamples}` : styles.examples}>
+              <div className={styles.examples}>
                 {course.examples.map((example) => example.description && (
                   <article key={example.title}>
                     <h3>{example.title}</h3>
-                    <p>{example.description.replace(/\.$/, "")}</p>
+                    <p>{example.description}</p>
                   </article>
                 ))}
               </div>
             </div>
             <p className={styles.note}>
-              {course.exam
+              {course.practiceTitle
                 ? "Преподаватель подбирает задания под уровень ученика и помогает разобрать ошибки"
                 : "Преподаватель может подбирать проекты с учётом интересов ученика"}
             </p>

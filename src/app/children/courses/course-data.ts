@@ -101,21 +101,19 @@ export const childrenCourses: ChildrenCourse[] = [
       "Ребёнок понимает базовую логику программирования, пишет собственный код и получает основу для дальнейшего развития в разработке, анализе данных или олимпиадных задачах.",
     examples: [
       {
-        title: "Игра-викторина",
+        title: "Словарная викторина",
         image: { src: "/children/school/python-projects/quiz.webp", alt: "Викторина с полем для перевода слова и счётом" },
         studentPhoto: { src: "/children/school/python-projects/quiz-student.webp", alt: "София, 14 лет" },
-        description:
-          "Вопросы, проверка ответов и подсчёт очков — практика условий и циклов.",
+        description: "Проверяет перевод английских слов.\nНачисляет очки за верные ответы.",
       },
       {
-        title: "Полезный помощник",
+        title: "Планировщик задач",
         image: { src: "/children/school/python-projects/task-board.webp", alt: "Доска «Мои задачи» с колонками «На сегодня», «В работе» и «Готово»" },
         studentPhoto: { src: "/children/school/python-projects/task-helper-student.webp", alt: "Артём, 13 лет" },
-        description:
-          "Небольшое приложение для заметок, учёта или повседневных задач.",
+        description: "Хранит дела на доске с колонками.\nМеняет статус задач на доске.",
       },
       {
-        title: "Первый Telegram-бот",
+        title: "Бот для заказа еды",
         image: { src: "/children/school/python-projects/telegram-chat-ru.webp", alt: "Чат Telegram: бот предлагает открыть меню и выбрать блюда" },
         miniApp: {
           src: "/children/school/python-projects/food-order-mini-app.webp",
@@ -124,8 +122,7 @@ export const childrenCourses: ChildrenCourse[] = [
           height: 667,
         },
         studentPhoto: { src: "/children/school/python-projects/telegram-bot-student.webp", alt: "Илья, 13 лет" },
-        description:
-          "Возможный следующий проект после освоения основ — бот с простыми командами.",
+        description: "Показывает меню в Telegram.\nСобирает заказ и считает сумму.",
       },
     ],
     story: "almaz",
@@ -162,22 +159,22 @@ export const childrenCourses: ChildrenCourse[] = [
       "Ребёнок создаст три сайта для портфолио, поймёт связь между дизайном и кодом и научится самостоятельно изменять внешний вид страниц.",
     examples: [
       {
-        title: "Интернет-магазин TechShop",
+        title: "Магазин TechShop",
         image: practiceImage("web-development/techshop", "Экран входа в учебный интернет-магазин TechShop"),
         studentPhoto: practiceStudent("liza-14", "Елизавета, 14 лет"),
-        description: "Оформляют экран входа и панель поддержки для интернет-магазина.",
+        description: "Показывает форму входа в аккаунт.\nДаёт обратиться в службу поддержки.",
       },
       {
         title: "Сайт турнира Pixel Arena",
         image: practiceImage("web-development/pixel-arena", "Страница турнира Pixel Arena с правилами, расписанием и карточками призов"),
         studentPhoto: practiceStudent("ilya-9", "Илья, 9 лет"),
-        description: "Верстают сайт турнира с расписанием, карточками призов и формой регистрации.",
+        description: "Показывает расписание игр и призы.\nПринимает заявки на участие.",
       },
       {
         title: "Игра «Поймай шарик»",
         image: practiceImage("web-development/catch-the-ball", "Игровое поле с красным шариком, счётом и таймером"),
         studentPhoto: practiceStudent("alisa-11", "Алиса, 11 лет"),
-        description: "Пишут игру на JavaScript, в которой нужно ловить шарики на время и набирать очки.",
+        description: "Запускает таймер на игровой раунд.\nНачисляет очки за пойманные шарики.",
       },
     ],
   },
@@ -214,25 +211,22 @@ export const childrenCourses: ChildrenCourse[] = [
       "У школьника появится индивидуальный план подготовки, понимание сложных тем и практика решения задач. Темп и акценты преподаватель корректирует по результатам занятий.",
     examples: [
       {
-        title: "Разбор слабых тем",
+        title: "Разбираем сложные темы",
         image: practiceImage("informatics-exams/diagnostics-run", "Отчёт тренажёра с темами для повторения"),
         studentPhoto: practiceStudent("kirill-11", "Кирилл, 11 лет"),
-        description:
-          "Подбираем задания под конкретные пробелы, а не проходим всё с одной скоростью.",
+        description: "Смотрим результаты первых заданий.\nПодбираем задания для повторения.",
       },
       {
-        title: "Самостоятельная практика",
+        title: "Решаем задачи сами",
         image: practiceImage("informatics-exams/flow-chart-run", "Задание на трассировку алгоритма и проверенный ответ"),
         studentPhoto: practiceStudent("artem-16", "Артём, 16 лет"),
-        description:
-          "Закрепляем способы решения и проверяем понимание без подсказок.",
+        description: "Прослеживаем работу алгоритма.\nПроверяем ответ без подсказок.",
       },
       {
-        title: "Пробная работа",
+        title: "Пишем пробный экзамен",
         image: practiceImage("informatics-exams/review-run", "Работа над ошибками в журнале пробного экзамена"),
         studentPhoto: practiceStudent("daniil-15-call", "Даниил, 15 лет"),
-        description:
-          "Оцениваем прогресс, разбираем ошибки и корректируем дальнейший план.",
+        description: "Решаем вариант за отведённое время.\nРазбираем ошибки после проверки.",
       },
     ],
     story: "almaz",
@@ -270,20 +264,20 @@ export const childrenCourses: ChildrenCourse[] = [
       "Школьник познакомится с форматом ОГЭ, отработает сложные темы и научится проверять решения на пробных вариантах.",
     examples: [
       {
-        title: "Пишем команды для Робота",
-        description: "Задаём маршрут и закраску клеток.\nПроверяем на разных полях.",
+        title: "Программируем Робота",
+        description: "Задаём маршрут по клеткам.\nПроверяем закрашенные клетки.",
         image: practiceImage("oge-informatics/kumir-robot", "Код в КуМире и поле Робота с закрашенными клетками"),
         studentPhoto: practiceStudent("sofia-14", "София, 14 лет"),
       },
       {
-        title: "Программируем на Python",
-        description: "Пишем программы с условиями.\nПроверяем их на примерах.",
+        title: "Пишем код на Python",
+        description: "Задаём условия для отбора чисел.\nСверяем подсчёт на примерах.",
         image: practiceImage("oge-informatics/python-solution", "Разбор задачи ОГЭ на подсчёт чисел по двум условиям и решение на Python"),
         studentPhoto: practiceStudent("maria-15", "Мария, 15 лет"),
       },
       {
         title: "Решаем задачи на графы",
-        description: "Читаем таблицу дорог.\nНаходим кратчайший маршрут.",
+        description: "Читаем таблицу дорог и расстояний.\nНаходим самый короткий маршрут.",
         image: practiceImage("oge-informatics/shortest-path", "Таблица расстояний и разбор кратчайшего маршрута в задании ОГЭ"),
         studentPhoto: practiceStudent("artem-16-room", "Артём, 16 лет"),
       },
@@ -322,20 +316,20 @@ export const childrenCourses: ChildrenCourse[] = [
       "Школьник освоит подходы к сложным задачам ЕГЭ, потренируется на полных вариантах и поймёт, какие темы ещё нужно повторить.",
     examples: [
       {
-        title: "Работаем с таблицами",
-        description: "Составляем и копируем формулы.\nПроверяем расчёты на примерах.",
+        title: "Считаем в Excel",
+        description: "Составляем и копируем формулы.\nСчитаем повторы числа в строке.",
         image: practiceImage("ege-informatics/excel-formula", "Таблица Excel с формулой СЧЁТЕСЛИ для подсчёта повторов в строке"),
         studentPhoto: practiceStudent("daniil-15", "Даниил, 15 лет"),
       },
       {
         title: "Разбираем логику",
-        description: "Строим таблицы истинности.\nНаходим порядок переменных.",
+        description: "Строим таблицу истинности.\nОпределяем порядок переменных.",
         image: practiceImage("ege-informatics/truth-table", "Логическое выражение, таблица истинности и разбор порядка переменных"),
         studentPhoto: practiceStudent("maxim-15", "Максим, 15 лет"),
       },
       {
-        title: "Работаем с Черепахой",
-        description: "Строим фигуры по командам.\nСчитаем точки на сетке.",
+        title: "Строим фигуры",
+        description: "Задаём команды для Черепахи.\nСчитаем точки внутри фигуры на сетке.",
         image: practiceImage("ege-informatics/turtle-solution", "Чертёж исполнителя Черепаха на клетчатой сетке и решение на КуМире и Python"),
         studentPhoto: practiceStudent("artem-17", "Артём, 17 лет"),
       },
@@ -374,25 +368,22 @@ export const childrenCourses: ChildrenCourse[] = [
       "Школьник расширит набор алгоритмических приёмов, научится обосновывать решения и получит практику олимпиадных задач. Подготовку адаптируем под выбранные соревнования.",
     examples: [
       {
-        title: "Разбираем условие",
+        title: "Читаем условие задачи",
         image: practiceImage("olympiad-programming/codeforces-way-too-long-words", "Условие задачи «Слишком длинные слова» на Codeforces"),
         studentPhoto: practiceStudent("artem-13", "Артём, 13 лет"),
-        description:
-          "Разбираем примеры и ограничения.\nОпределяем, что нужно найти.",
+        description: "Разбираем примеры и ограничения.\nУточняем, что вывести в ответе.",
       },
       {
-        title: "Изучаем алгоритмы",
+        title: "Подбираем алгоритм",
         image: practiceImage("olympiad-programming/codechef-sum-of-digits", "Условие задачи Sum of Digits на CodeChef и пример решения на C++"),
         studentPhoto: practiceStudent("maxim-12", "Максим, 12 лет"),
-        description:
-          "Оцениваем время и память.\nПишем и проверяем код.",
+        description: "Оцениваем затраты времени и памяти.\nПроверяем код на разных примерах.",
       },
       {
-        title: "Тренируемся на время",
+        title: "Решаем задачи на время",
         image: practiceImage("olympiad-programming/atcoder-cross", "Условие задачи Cross из AtCoder Beginner Contest 300 и пример сетки"),
         studentPhoto: practiceStudent("alexey-13", "Алексей, 13 лет"),
-        description:
-          "Решаем задачи с таймером.\nУчимся укладываться в лимит тура.",
+        description: "Ставим таймер на время тура.\nРешаем задачи до конца отсчёта.",
       },
     ],
     story: "amir",
@@ -438,22 +429,22 @@ export const childrenCourses: ChildrenCourse[] = [
       "Подросток поймёт полный путь от данных к модели, попробует обучение нейросетей и создаст собственный учебный ИИ-проект под руководством преподавателя.",
     examples: [
       {
-        title: "Нейросеть для сочинения мелодий",
+        title: "Генератор мелодий",
         image: practiceImage("neural-networks/melody-lstm", "Обучение нейросети LSTM на последовательностях MIDI-нот в Google Colab"),
-        description:
-          "Обучают нейросеть на MIDI-нотах и генерируют новые мелодии.",
+        studentPhoto: practiceStudent("maria-15", "Мария, 15 лет"),
+        description: "Учится на мелодиях в формате MIDI.\nСоздаёт новые мелодии по образцу.",
       },
       {
-        title: "Распознавание объектов на фото",
+        title: "Распознавание на фото",
         image: practiceImage("neural-networks/street-yolo", "YOLO выделяет на уличном фото автобус и прохожих цветными рамками"),
-        description:
-          "Модель YOLO находит на фото людей и транспорт и выделяет их рамками.",
+        studentPhoto: practiceStudent("daniil-15-call", "Даниил, 15 лет"),
+        description: "Находит на фото людей и транспорт.\nОбводит найденные объекты рамками.",
       },
       {
-        title: "Модель оценки стоимости квартир",
+        title: "Оценка стоимости квартир",
         image: practiceImage("neural-networks/apartment-price-model", "Графики разницы между прогнозом модели и ценой квартиры из исходных данных"),
-        description:
-          "Предсказывают цены квартир и по графикам разбирают ошибки модели.",
+        studentPhoto: practiceStudent("liza-14", "Елизавета, 14 лет"),
+        description: "Считает цену по данным о жилье.\nПоказывает ошибки на графике.",
       },
     ],
   },
@@ -489,16 +480,16 @@ export const childrenCourses: ChildrenCourse[] = [
       "Ребёнок создаст несколько игровых проектов, познакомится с геймдизайном и научится превращать свои идеи в работающие игры.",
     examples: [
       {
-        title: "Первый игровой уровень",
+        title: "Паркур с препятствиями",
         ...gameDemo("parkour", "Персонаж прыгает между платформами на испытательном уровне", 8000),
         studentPhoto: practiceStudent("matvey-10", "Матвей, 10 лет"),
-        description: "Полоса препятствий с платформами и прыжками разной длины.",
+        description: "Игрок прыгает по цепочке платформ.\nРассчитывает длину каждого прыжка.",
       },
       {
-        title: "Игровая механика",
+        title: "Уровень с ловушками",
         ...gameDemo("scene", "Персонаж перемещается по уровню с предметами и ловушками", 9870),
         studentPhoto: practiceStudent("artem-11", "Артём, 11 лет"),
-        description: "Сцена с игровыми объектами, препятствиями и управляемым персонажем.",
+        description: "Игрок ведёт героя по 3D-уровню.\nОбходит ловушки и берёт предметы.",
       },
       {
         title: "Собственный прототип",
@@ -506,10 +497,10 @@ export const childrenCourses: ChildrenCourse[] = [
         studentPhoto: practiceStudent("dmitry-11", "Дмитрий, 11 лет"),
       },
       {
-        title: "Игра на реакцию",
+        title: "Игра с огненной атакой",
         ...gameDemo("fire-game", "Персонаж движется по шестиугольным плиткам и выпускает пламя", 9940),
         studentPhoto: practiceStudent("artem-13-at-computer", "Артём, 13 лет"),
-        description: "Игра на время с огненной атакой и счётчиком собранных ядер.",
+        description: "Игрок перемещается по плиткам.\nВыпускает пламя и собирает ядра.",
       },
     ],
     story: "eldar",
