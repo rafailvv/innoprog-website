@@ -1127,9 +1127,10 @@
 
 
 .olympiadLogos {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(12px, 2vw, 28px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 24px);
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
@@ -1139,27 +1140,66 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: clamp(64px, 9vw, 104px);
+  flex: var(--logo-width) 1 0;
+  max-width: calc(var(--logo-width) * 1px);
+  min-width: 0;
+  overflow: clip;
 }
 
 .olympiadLogos img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  /* Match the visible mark to its slot, including whitespace in the artwork. */
+  flex: none;
+  width: var(--logo-image-width, 100%);
+  max-width: none;
+  height: auto;
+}
+
+.olympiadLogos [data-olympiad="lomonosov"] {
+  --logo-width: 92;
+  --logo-image-width: 116%;
+}
+
+.olympiadLogos [data-olympiad="vysshaya-proba"] {
+  --logo-width: 164;
+  --logo-image-width: 105%;
+}
+
+.olympiadLogos [data-olympiad="innopolis-open"] {
+  --logo-width: 126;
+  --logo-image-width: 155%;
+}
+
+.olympiadLogos [data-olympiad="phystech"] {
+  --logo-width: 92;
+  --logo-image-width: 126%;
+}
+
+.olympiadLogos [data-olympiad="technocup"] {
+  --logo-width: 176;
 }
 
 .olympiadLogos [data-olympiad="technocup"] img {
-  height: auto;
   aspect-ratio: 2.35;
   object-fit: cover;
   border-radius: clamp(8px, 1vw, 14px);
 }
 
+.olympiadLogos [data-olympiad="vsosh"] {
+  --logo-width: 174;
+  --logo-image-width: 104%;
+}
+
 @media (max-width: 767px) {
   .olympiadLogos {
-    grid-template-columns: repeat(6, minmax(100px, 1fr));
-    overflow-x: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  .olympiadLogos li {
+    width: min(94%, 118px);
+    max-width: none;
   }
 }
 
