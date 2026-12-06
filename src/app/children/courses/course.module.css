@@ -1406,6 +1406,11 @@
     grid-template-rows: repeat(3, minmax(0, 1fr));
   }
 
+  .practiceGrid:has(.practiceMedia) .olympiadExamples {
+    contain: none;
+    grid-template-rows: repeat(3, minmax(min-content, 1fr));
+  }
+
   .practiceGrid:has(.practiceCarousel[data-animated="true"]) {
     grid-template-areas:
       "practice-viewport practice-examples"
@@ -1520,6 +1525,10 @@
   margin: 5px 0 0;
   font-size: clamp(15px, 1.5vw, 19px);
   line-height: 1.5;
+}
+
+.practiceGrid .olympiadExamples p {
+  white-space: pre-line;
 }
 
 @media (min-width: 768px) {

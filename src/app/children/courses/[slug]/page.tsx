@@ -257,7 +257,7 @@ export default async function Page({ params }: Props) {
             </div>
             <div className={styles.practiceGrid}>
               <CoursePracticeCarousel key={slug} examples={course.examples} label={isPython ? "Примеры проектов на Python" : practiceTitle} />
-              <div className={styles.examples}>
+              <div className={isOlympiad ? `${styles.examples} ${styles.olympiadExamples}` : styles.examples}>
                 {course.examples.map((example) => example.description && (
                   <article key={example.title}>
                     <h3>{example.title}</h3>
