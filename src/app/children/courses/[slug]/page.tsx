@@ -109,6 +109,7 @@ export default async function Page({ params }: Props) {
   const isOlympiad = path === childrenCoursePaths.olympiad;
   const isGames = path === childrenCoursePaths.games;
   const isNeuralNetworks = path === childrenCoursePaths.ai;
+  const diplomaTitle = isGames ? "Разработка 3D-игр" : isNeuralNetworks ? "Нейросети и ИИ" : course.title;
   const lessonVideo = isOlympiad
     ? source.assets.olympiadLesson
     : isGames ? source.assets.unrealLesson : source.assets.lesson;
@@ -316,7 +317,7 @@ export default async function Page({ params }: Props) {
             </div>
             <img
               src={`/children/school/diplomas/${course.slug}.webp`}
-              alt={`Образец диплома ИННОПРОГ по направлению «${course.title}»`}
+              alt={`Образец диплома ИННОПРОГ по направлению «${diplomaTitle}»`}
               width={420}
               height={360}
               loading="lazy"
