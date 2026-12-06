@@ -1,3 +1,5 @@
+import dzhambulatPortrait from "../../../imports/shared/teachers/dzhambulat-tadzhidinov-cutout.webp";
+import danilaPortrait from "../../../imports/shared/teachers/danila-drobyshev-cutout.webp";
 import sergeyPortrait from "../../../imports/shared/teachers/sergey-popkovich-cutout.webp";
 import pavelPortrait from "../../../imports/shared/teachers/pavel-myagchilov-cutout.webp";
 import polinaPortrait from "../../../imports/shared/teachers/polina-karaeva-cutout.webp";
@@ -16,7 +18,7 @@ type TeacherMetric = {
   label: string;
 };
 
-export const childrenTeachers: TeacherCardData[] = [
+const existingTeachers: TeacherCardData[] = [
   {
     name: "Попкович Сергей",
     image: sergeyPortrait,
@@ -98,3 +100,35 @@ export const childrenTeachers: TeacherCardData[] = [
     ],
   },
 ];
+
+const gameTeachers: TeacherCardData[] = [
+  {
+    name: "Таджидинов Джамбулат",
+    image: dzhambulatPortrait,
+    bullets: [
+      "Разрабатывает игры на Unreal Engine и настраивает поведение персонажей",
+      "Учит создавать 3D-уровни и задавать правила игры в визуальном редакторе",
+      "На занятиях ученики собирают свою 3D-игру для ПК и учатся её тестировать",
+    ],
+    metrics: [
+      { value: "6", label: "лет в разработке игр" },
+      { value: "90+", label: "учеников выпустил" },
+    ],
+  },
+  {
+    name: "Дробышев Данила",
+    image: danilaPortrait,
+    bullets: [
+      "Разработчик на C++, работал над игровыми системами в Unreal Engine",
+      "Показывает, как реализовать в игре начисление очков и запуск событий",
+      "Учит проверять, работают ли правила игры, и исправлять ошибки в коде",
+    ],
+    metrics: [
+      { value: "5", label: "лет в C++ разработке" },
+      { value: "75+", label: "учеников выпустил" },
+    ],
+  },
+];
+
+export const childrenTeachers = [...existingTeachers, ...gameTeachers];
+export const gameDevelopmentTeachers = [...gameTeachers, ...existingTeachers];

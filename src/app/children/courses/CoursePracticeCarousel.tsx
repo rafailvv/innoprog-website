@@ -20,6 +20,7 @@ export default function CoursePracticeCarousel({ examples, label }: {
   const [activeIndex, setActiveIndex] = useState(0);
   const [allowsMotion, setAllowsMotion] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const [loadedAnimation, setLoadedAnimation] = useState<string>();
   const media = useRef<HTMLDivElement>(null);
   const showTimeline = examples.length > 1;
 
@@ -54,9 +55,14 @@ export default function CoursePracticeCarousel({ examples, label }: {
     };
   }, [api]);
 
+  const activeAnimation = examples[activeIndex]?.animation;
+  const canPlay = Boolean(api) && allowsMotion && isInView;
+  const canAdvance = canPlay && (!activeAnimation || loadedAnimation === activeAnimation.src);
+
   const carousel = (
     <Carousel
       className={styles.practiceCarousel}
+      data-animated={examples.some(({ animation }) => animation) || undefined}
       aria-label={label}
       aria-roledescription="карусель"
       opts={{ loop: examples.length > 1, breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }}
@@ -67,20 +73,29 @@ export default function CoursePracticeCarousel({ examples, label }: {
       }}
     >
       <CarouselContent className={styles.practiceTrack}>
-        {examples.map(({ title, image, studentPhoto, miniApp }, index) => (
+        {examples.map(({ title, image, animation, studentPhoto, miniApp }, index) => (
           <CarouselItem key={title} aria-label={title} aria-roledescription="слайд" aria-hidden={index !== activeIndex}>
             <picture>
-              <source
-                type="image/avif"
-                srcSet={`${image.src.replace(/\.webp$/, "-v2-640.avif")} 640w, ${image.src.replace(/\.webp$/, "-v2-1200.avif")} 1200w`}
-                sizes="(max-width: 899px) calc(100vw - 32px), 45vw"
-              />
+              {animation ? (
+                canPlay && index === activeIndex && (
+                  <source type="image/webp" srcSet={animation.src} />
+                )
+              ) : (
+                <source
+                  type="image/avif"
+                  srcSet={`${image.src.replace(/\.webp$/, "-v2-640.avif")} 640w, ${image.src.replace(/\.webp$/, "-v2-1200.avif")} 1200w`}
+                  sizes="(max-width: 899px) calc(100vw - 32px), 45vw"
+                />
+              )}
               <img
                 className={styles.practiceImage}
                 src={image.src}
                 alt={image.alt}
-                width={1200}
-                height={800}
+                width={animation ? 560 : 1200}
+                height={animation ? 315 : 800}
+                onLoad={animation && ((event) => {
+                  if (event.currentTarget.currentSrc.endsWith(animation.src)) setLoadedAnimation(animation.src);
+                })}
                 loading="lazy"
                 decoding="async"
                 draggable={false}
@@ -114,12 +129,11 @@ export default function CoursePracticeCarousel({ examples, label }: {
 
   if (!showTimeline) return carousel;
 
-  const canPlay = Boolean(api) && allowsMotion && isInView;
   return (
-    <div className={styles.practiceMedia} data-playing={canPlay}>
+    <div className={styles.practiceMedia} data-playing={canAdvance}>
       <div ref={media} className={styles.practiceViewport}>{carousel}</div>
       <div className={styles.practiceProgress} role="group" aria-label="Выбор слайда">
-        {examples.map(({ title }, index) => (
+        {examples.map(({ title, animation }, index) => (
           <button
             key={title}
             type="button"
@@ -131,6 +145,7 @@ export default function CoursePracticeCarousel({ examples, label }: {
           >
             <span
               aria-hidden="true"
+              style={animation && { animationDuration: `${animation.durationMs}ms` }}
               onAnimationEnd={index === activeIndex ? () => api?.scrollNext() : undefined}
             />
           </button>

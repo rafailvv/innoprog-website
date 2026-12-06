@@ -1259,6 +1259,10 @@
   border-radius: inherit;
 }
 
+.practiceCarousel[data-animated="true"] [data-slot="carousel-content"] {
+  aspect-ratio: 16 / 9;
+}
+
 .practiceTrack {
   display: flex;
   min-width: 0;
@@ -1400,6 +1404,19 @@
   .practiceGrid:has(.practiceMedia) .examples {
     contain: size;
     grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .practiceGrid:has(.practiceCarousel[data-animated="true"]) {
+    grid-template-areas:
+      "practice-viewport practice-examples"
+      "practice-progress practice-examples";
+    grid-template-rows: auto 1fr;
+  }
+
+  .practiceGrid:has(.practiceCarousel[data-animated="true"]) .examples {
+    contain: none;
+    grid-template-rows: none;
+    grid-auto-rows: 1fr;
   }
 
   .practiceGrid:has(.practiceMedia) .examples article {

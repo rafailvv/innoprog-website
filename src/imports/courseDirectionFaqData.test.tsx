@@ -97,7 +97,12 @@ describe("individual course FAQ integration", () => {
     const teachers = container.querySelector(link!.getAttribute("href")!);
     expect(teachers?.querySelector("h2")?.textContent).toBe("Преподаватели");
     const teacherNames = [...teachers!.querySelectorAll("article h3")].map((heading) => heading.textContent);
-    expect(teacherNames).toEqual(["Попкович Сергей", "Мягчилов Павел", "Кротов Павел", "Чепель Григорий", "Венедиктов Рафаил", "Караева Полина"]);
+    const sharedTeachers = ["Попкович Сергей", "Мягчилов Павел", "Кротов Павел", "Чепель Григорий", "Венедиктов Рафаил", "Караева Полина"];
+    const gameTeachers = ["Таджидинов Джамбулат", "Дробышев Данила"];
+    const expectedTeachers = slug === "game-development"
+      ? [...gameTeachers, ...sharedTeachers]
+      : [...sharedTeachers, ...gameTeachers];
+    expect(teacherNames).toEqual(expectedTeachers);
     const course = [...container.querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent!)).find((item) => item["@type"] === "Course");
     expect(course.hasCourseInstance.instructor).toBeUndefined();
   });

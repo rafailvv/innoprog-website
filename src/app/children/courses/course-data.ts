@@ -9,8 +9,9 @@ import { gamesProgram } from "./programs/game-development";
 
 export type CourseExample = {
   title: string;
-  description: string;
+  description?: string;
   image: { src: string; alt: string };
+  animation?: { src: string; durationMs: number };
   studentPhoto?: { src: string; alt: string };
   miniApp?: { src: string; alt: string; width: number; height: number };
 };
@@ -18,6 +19,14 @@ export type CourseExample = {
 const practiceImage = (file: string, alt: string) => ({
   src: `/children/school/course-practice/${file}.webp`,
   alt,
+});
+
+const gameDemo = (file: string, alt: string, durationMs: number) => ({
+  image: practiceImage(`game-development/${file}-poster`, alt),
+  animation: {
+    src: `/children/school/course-practice/game-development/${file}.webp`,
+    durationMs,
+  },
 });
 
 const practiceStudent = (file: string, alt: string) => ({
@@ -477,22 +486,26 @@ export const childrenCourses: ChildrenCourse[] = [
     examples: [
       {
         title: "Первый игровой уровень",
-        image: practiceImage("game-development/level-run", "Кадр из работающего 3D-уровня с переправой и воротами"),
+        ...gameDemo("parkour", "Персонаж прыгает между платформами на испытательном уровне", 8000),
         studentPhoto: practiceStudent("matvey-10", "Матвей, 10 лет"),
-        description: "Сцена с окружением, задачей для игрока и понятной целью.",
+        description: "Полоса препятствий с платформами и прыжками разной длины.",
       },
       {
         title: "Игровая механика",
-        image: practiceImage("game-development/door-run", "Кадр работающего игрового прототипа с открытым шлюзом"),
+        ...gameDemo("scene", "Персонаж перемещается по уровню с предметами и ловушками", 9870),
         studentPhoto: practiceStudent("artem-11", "Артём, 11 лет"),
-        description: "Настраиваем взаимодействие с объектами, например кнопку, которая открывает дверь.",
+        description: "Сцена с игровыми объектами, препятствиями и управляемым персонажем.",
       },
       {
         title: "Собственный прототип",
-        image: practiceImage("game-development/maze-run", "Кадр из запускаемого 3D-лабиринта"),
+        ...gameDemo("space-shooter", "Корабль уклоняется от снарядов и стреляет по противнику", 10000),
         studentPhoto: practiceStudent("dmitry-11", "Дмитрий, 11 лет"),
-        description:
-          "Небольшая игра с выбранными ребёнком правилами и атмосферой.",
+      },
+      {
+        title: "Игра на реакцию",
+        ...gameDemo("fire-game", "Персонаж движется по шестиугольным плиткам и выпускает пламя", 9940),
+        studentPhoto: practiceStudent("artem-13-at-computer", "Артём, 13 лет"),
+        description: "Игра на время с огненной атакой и счётчиком собранных ядер.",
       },
     ],
     story: "eldar",

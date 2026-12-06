@@ -55,9 +55,11 @@ function TeacherCard({
 export default function ChildrenTeachers({
   id = "teachers",
   className,
+  teachers = childrenTeachers,
 }: {
   id?: string;
   className?: string;
+  teachers?: TeacherCardData[];
 }) {
   const headingId = `${id}-title`;
 
@@ -75,7 +77,7 @@ export default function ChildrenTeachers({
         opts={{ align: "start", breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }}
       >
         <CarouselContent>
-          {childrenTeachers.map((teacher) => (
+          {teachers.map((teacher) => (
             <CarouselItem key={teacher.name} aria-roledescription="карточка">
               <TeacherCard {...teacher} />
             </CarouselItem>
