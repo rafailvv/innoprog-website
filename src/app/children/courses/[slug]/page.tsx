@@ -284,7 +284,10 @@ export default async function Page({ params }: Props) {
                 <li>Делимся с родителями результатами и прогрессом ребенка</li>
               </ul>
             </div>
-            <LazyAutoplayVideo className={styles.lessonVideo} {...lessonVideo} />
+            <LazyAutoplayVideo
+              className={isOlympiad ? `${styles.lessonVideo} ${styles.olympiadLessonVideo}` : styles.lessonVideo}
+              {...lessonVideo}
+            />
           </section>
           <ChildrenTeachers
             id="course-section-teachers"

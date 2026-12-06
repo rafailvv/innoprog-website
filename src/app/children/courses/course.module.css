@@ -400,6 +400,9 @@
   border-radius: 6px;
   object-fit: contain;
 }
+.olympiadLessonVideo {
+  border: 1px solid #000;
+}
 .result {
   background: #f3edff;
   border-radius: clamp(18px, 2vw, 24px);
