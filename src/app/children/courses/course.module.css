@@ -1531,11 +1531,11 @@
 
 @media (max-width: 359px) {
   .practiceGrid .examples article {
-    padding-inline: 10px;
+    padding-inline: 8px;
   }
 
   .practiceGrid .examples p {
-    font-size: 14px;
+    font-size: clamp(13.5px, 4.2vw, 14px);
   }
 }
 
