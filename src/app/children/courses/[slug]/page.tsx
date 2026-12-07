@@ -196,8 +196,10 @@ export default async function Page({ params }: Props) {
         <ChildrenCourseHero course={course} applicationCourse={applicationCourse} />
         <div className={styles.courseIntro}>
           <div className={school.container}>
-            <section className={styles.audienceSection} id="course-section-audience" aria-labelledby="course-audience-title">
-              <h2 className={styles.sectionTitle} id="course-audience-title">Кому подойдёт это обучение</h2>
+            <section className={isOlympiad ? `${styles.audienceSection} ${styles.olympiadAudience}` : styles.audienceSection} id="course-section-audience" aria-labelledby="course-audience-title">
+              <h2 className={styles.sectionTitle} id="course-audience-title">
+                {isPython ? "Кому подойдет обучение" : "Кому подойдёт это обучение"}
+              </h2>
               <ul className={styles.audienceCards} role="list">
                 {course.audience.cards.map(({ title, description }, index) => {
                   const Icon = audienceIcons[index];
@@ -249,18 +251,6 @@ export default async function Page({ params }: Props) {
             </section>
           </div>
         </div>
-        <section className={styles.program} id="program">
-          <div className={school.container}>
-            <div className={styles.sectionHeading}>
-              <h2 className={styles.sectionTitle}>Программа обучения</h2>
-            </div>
-            <p className={styles.programIntro}>
-              Основные темы направления. Глубину, порядок и темп прохождения
-              подбираем после вводного занятия под уровень ребёнка
-            </p>
-            <ProgramAccordion modules={course.modules} />
-          </div>
-        </section>
         <div className={school.container}>
           <section className={styles.practice} id="course-section-practice">
             <div className={styles.sectionHeading}>
@@ -284,12 +274,16 @@ export default async function Page({ params }: Props) {
             </p>
           </section>
           <section className={styles.format} id="course-section-format">
-            <h2 className={styles.sectionTitle}>Учиться легче с опытными преподавателями</h2>
+            <h2 className={`${styles.sectionTitle} ${styles.teacherSectionTitle}`}>Учиться легче с опытными преподавателями</h2>
             <div>
               <p>
-                Ребёнок занимается с{" "}
-                <a className="text-inherit hover:underline focus-visible:underline underline-offset-4" href="#course-section-teachers">преподавателем</a>{" "}
-                один на один, сразу задаёт вопросы и получает обратную связь по своей работе
+                {course.formatDescription ?? (
+                  <>
+                    Ребёнок занимается с{" "}
+                    <a className="text-inherit hover:underline focus-visible:underline underline-offset-4" href="#course-section-teachers">преподавателем</a>{" "}
+                    один на один, сразу задаёт вопросы и получает обратную связь по своей работе
+                  </>
+                )}
               </p>
               <ul>
                 <li>Расписание занятий подстраиваем под школу и другие кружки</li>
@@ -305,8 +299,23 @@ export default async function Page({ params }: Props) {
           </section>
           <ChildrenTeachers
             id="course-section-teachers"
+            headingClassName={`${styles.sectionTitle} ${styles.teacherSectionTitle}`}
             teachers={teachers}
           />
+        </div>
+        <section className={styles.program} id="program">
+          <div className={school.container}>
+            <div className={styles.sectionHeading}>
+              <h2 className={styles.sectionTitle}>Программа обучения</h2>
+            </div>
+            <p className={styles.programIntro}>
+              Основные темы направления. Глубину, порядок и темп прохождения
+              подбираем после вводного занятия под уровень ребёнка
+            </p>
+            <ProgramAccordion modules={course.modules} />
+          </div>
+        </section>
+        <div className={school.container}>
           <section className={styles.result}>
             <div>
               <h2 className={styles.sectionTitle}>

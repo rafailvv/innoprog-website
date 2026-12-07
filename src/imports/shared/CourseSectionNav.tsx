@@ -14,8 +14,8 @@ const courseLinks = {
   ],
   children: [
     { href: "#course-section-skills", label: "чему научится" },
-    { href: "#program", label: "программа" },
     { href: "#course-section-format", label: "о нас" },
+    { href: "#program", label: "программа" },
     { href: "#course-section-price", label: "стоимость" },
   ],
 } as const;

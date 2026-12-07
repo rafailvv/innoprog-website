@@ -88,13 +88,19 @@ describe("individual course FAQ integration", () => {
     expect(new Set(directions.map((direction) => getCourseFaqItems(direction)[0].answer.join(" "))).size).toBe(9);
   });
 
-  it.each(childrenCourses)("links $slug to the teachers displayed on the course page", async ({ slug }) => {
+  it.each(childrenCourses)("renders the lesson format and teachers for $slug", async ({ slug, formatDescription }) => {
     const container = document.createElement("div");
     container.innerHTML = renderToStaticMarkup(await ChildrenCoursePage({ params: Promise.resolve({ slug }) }));
     const link = container.querySelector('#course-section-format a[href="#course-section-teachers"]');
-    expect(link?.textContent).toBe("преподавателем");
-    expect(normalize(link!.parentElement!.textContent!)).toBe("Ребёнок занимается с преподавателем один на один, сразу задаёт вопросы и получает обратную связь по своей работе");
-    const teachers = container.querySelector(link!.getAttribute("href")!);
+    if (formatDescription) {
+      expect(link).toBeNull();
+      const description = container.querySelector("#course-section-format p");
+      expect(description?.textContent).toBe(formatDescription);
+    } else {
+      expect(link?.textContent).toBe("преподавателем");
+      expect(normalize(link!.parentElement!.textContent!)).toBe("Ребёнок занимается с преподавателем один на один, сразу задаёт вопросы и получает обратную связь по своей работе");
+    }
+    const teachers = container.querySelector("#course-section-teachers");
     expect(teachers?.querySelector("h2")?.textContent).toBe("Преподаватели");
     const teacherNames = [...teachers!.querySelectorAll("article h3")].map((heading) => heading.textContent);
     const olympiadLead = "Кротов Павел";

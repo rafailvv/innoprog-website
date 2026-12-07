@@ -211,6 +211,9 @@
   margin: 0;
   padding: clamp(16px, 2vw, 24px) clamp(10px, 1.55vw, 20px) clamp(20px, 2.4vw, 32px);
 }
+.olympiadAudience .audienceCards p {
+  hyphens: auto;
+}
 .audienceLesson {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(210px, 33%);
@@ -368,24 +371,24 @@
   align-items: start;
   gap: clamp(16px, 1.8vw, 26px) clamp(24px, 3.2vw, 46px);
 }
-.main .format .sectionTitle {
+.main .sectionTitle.teacherSectionTitle {
+  font-size: clamp(25px, 3.25vw, 46px);
+  text-align: start;
+}
+.main .format .teacherSectionTitle {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: clamp(25px, 3.25vw, 46px);
 }
 .main .format p {
   margin-block-start: 0;
 }
-.format p,
-.result p {
-  font-size: 21px;
+.format :is(p, ul) {
+  font-size: 19px;
   line-height: 1.6;
 }
 .format ul {
   list-style: disc;
   padding-left: 23px;
-  font-size: 19px;
-  line-height: 1.6;
 }
 .format li + li {
   margin-top: 12px;
@@ -408,6 +411,7 @@
   border: 1px solid #000;
 }
 .result {
+  margin-top: clamp(24px, 4vw, 48px);
   background: #f3edff;
   border-radius: clamp(18px, 2vw, 24px);
   padding: 40px;
@@ -421,6 +425,7 @@
 }
 .result p {
   font-size: 20px;
+  line-height: 1.6;
 }
 .result img {
   width: 100%;
@@ -678,13 +683,13 @@
     gap: 25px;
     padding-top: 0;
   }
-  .format p,
+  .format :is(p, ul),
   .result p {
     font-size: 18px;
-    line-height: 1.55;
   }
-  .format ul {
-    font-size: 18px;
+  .format p,
+  .result p {
+    line-height: 1.55;
   }
   .lessonVideo {
     grid-row: 2;

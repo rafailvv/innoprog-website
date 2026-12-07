@@ -65,10 +65,12 @@ function TeacherCard({
 export default function ChildrenTeachers({
   id = "teachers",
   className,
+  headingClassName,
   teachers = childrenTeachers,
 }: {
   id?: string;
   className?: string;
+  headingClassName?: string;
   teachers?: TeacherCardData[];
 }) {
   const headingId = `${id}-title`;
@@ -79,7 +81,7 @@ export default function ChildrenTeachers({
       id={id}
       aria-labelledby={headingId}
     >
-      <h2 id={headingId}>Преподаватели</h2>
+      <h2 id={headingId} className={headingClassName}>Преподаватели</h2>
       <Carousel
         className={styles.teacherCarousel}
         aria-label="Преподаватели ИННОПРОГ"
