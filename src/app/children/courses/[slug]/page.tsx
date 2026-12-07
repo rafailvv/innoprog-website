@@ -370,19 +370,10 @@ export default async function Page({ params }: Props) {
           <span id="course-section-price" className={styles.applicationAnchor} aria-hidden="true" />
           <div className={school.container}>
             <div className={styles.applicationSummary}>
-              <span className={styles.label}>
-                Начните с бесплатного занятия
-              </span>
-              <h2 className={styles.sectionTitle}>
-                Попробуйте
-                <br />
-                Разберитесь
-                <br />
-                <em>Выберите своё</em>
-              </h2>
+              <h2 className={styles.sectionTitle}>Приходите на <em>бесплатное занятие</em></h2>
               <p>
-                Оставьте заявку на курс «{course.title}». Обсудим ваши цели,
-                познакомимся с ребёнком и подберём удобное время
+                Вы можете выбрать направление сразу или определиться с решением после урока.
+                За час мы познакомимся, подберем курс под интересы ребенка и попробуем сферу на практике
               </p>
               <div className={styles.price}>
                 <span>Стоимость обучения</span>
@@ -393,7 +384,7 @@ export default async function Page({ params }: Props) {
               </div>
             </div>
             <div className={styles.formCard}>
-              <h3>Заявка на курс</h3>
+              <h3>Запись на бесплатное занятие</h3>
               <LeadForm
                 course={applicationCourse}
                 formId={`children-${course.slug}`}

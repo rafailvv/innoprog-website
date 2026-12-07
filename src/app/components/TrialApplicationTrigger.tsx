@@ -33,9 +33,14 @@ function TrialApplicationForPage({ pathname }: { pathname: string | null }) {
   if (!pathname || !trigger) return null;
   const close = () => setTrigger(null);
   if (/^\/children(?:\/|$)/.test(pathname)) {
+    const isCourseSelection = trigger.dataset.applicationPurpose === "course-selection";
+    const description = !isCourseSelection && pathname.startsWith("/children/courses/")
+      ? "Оставьте заявку, и мы свяжемся с вами, чтобы договориться об удобном времени проведения первого бесплатного занятия"
+      : undefined;
     return (
       <ChildrenApplicationDialog
-        title={trigger.dataset.applicationPurpose === "course-selection" ? "Подобрать курс для ребёнка" : "Запись на бесплатное занятие"}
+        title={isCourseSelection ? "Подобрать курс для ребёнка" : "Запись на бесплатное занятие"}
+        description={description}
         course={trigger.dataset.applicationCourse}
         trigger={trigger}
         onClose={close}

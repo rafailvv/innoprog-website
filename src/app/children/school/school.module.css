@@ -1151,6 +1151,7 @@
 .applicationCard > p {
   font-size: 19px;
   margin: 12px 0 8px;
+  padding-bottom: 8px;
 }
 .applicationCard > form > p:first-child {
   margin-top: 0;

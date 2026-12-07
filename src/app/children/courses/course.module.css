@@ -528,6 +528,7 @@
 }
 .formCard > h3 {
   font-size: 31px;
+  padding-bottom: 20px;
 }
 .related {
   padding-block: 65px 0;
