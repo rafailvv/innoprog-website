@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { childrenCourses } from "../app/children/courses/course-data";
 
 const courses = [
   ["courseProjectVisualImages.ts", 15],
@@ -39,5 +40,19 @@ describe("course project image catalogue", () => {
     const hashes = files.map((file) => createHash("sha256").update(readFileSync(file)).digest("hex"));
     expect(new Set(files).size).toBe(files.length);
     expect(new Set(hashes).size).toBe(files.length);
+  });
+});
+
+describe("children's practice portraits", () => {
+  it("uses a separate portrait on every slide across all courses", () => {
+    const examples = childrenCourses.flatMap((course) => course.examples);
+    const photos = examples.flatMap((example) => example.studentPhoto ? [example.studentPhoto] : []);
+    expect(photos).toHaveLength(examples.length);
+    expect(new Set(photos.map((photo) => photo.src)).size).toBe(examples.length);
+
+    const hashes = photos.map(({ src }) => createHash("sha256")
+      .update(readFileSync(resolve("public", src.slice(1))))
+      .digest("hex"));
+    expect(new Set(hashes).size).toBe(examples.length);
   });
 });

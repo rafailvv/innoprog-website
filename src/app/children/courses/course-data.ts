@@ -109,7 +109,7 @@ export const childrenCourses: ChildrenCourse[] = [
       {
         title: "Планировщик задач",
         image: { src: "/children/school/python-projects/task-board.webp", alt: "Доска «Мои задачи» с колонками «На сегодня», «В работе» и «Готово»" },
-        studentPhoto: { src: "/children/school/python-projects/task-helper-student.webp", alt: "Артём, 13 лет" },
+        studentPhoto: { src: "/children/school/python-projects/telegram-bot-student.webp", alt: "Илья, 13 лет" },
         description: "В планировщике можно разложить дела\nпо колонкам и отметить выполненные",
       },
       {
@@ -121,7 +121,7 @@ export const childrenCourses: ChildrenCourse[] = [
           width: 800,
           height: 667,
         },
-        studentPhoto: { src: "/children/school/python-projects/telegram-bot-student.webp", alt: "Илья, 13 лет" },
+        studentPhoto: { src: "/children/school/python-hero-laptop-v1-560.webp", alt: "Алмаз за ноутбуком" },
         description: "В меню Telegram можно выбрать блюда,\nсложить их в корзину и оформить заказ",
       },
     ],
@@ -264,12 +264,6 @@ export const childrenCourses: ChildrenCourse[] = [
       "Школьник познакомится с форматом ОГЭ, отработает сложные темы и научится проверять решения на пробных вариантах.",
     examples: [
       {
-        title: "Программируем Робота",
-        description: "Ученик задаёт маршрут для Робота\nи проверяет, все ли клетки он закрасил",
-        image: practiceImage("oge-informatics/kumir-robot", "Код в КуМире и поле Робота с закрашенными клетками"),
-        studentPhoto: practiceStudent("sofia-14", "София, 14 лет"),
-      },
-      {
         title: "Пишем код на Python",
         description: "Ученик пишет программу, которая ищет\nчисла по условию и подсчитывает их",
         image: practiceImage("oge-informatics/python-solution", "Разбор задачи ОГЭ на подсчёт чисел по двум условиям и решение на Python"),
@@ -279,7 +273,13 @@ export const childrenCourses: ChildrenCourse[] = [
         title: "Решаем задачи на графы",
         description: "Ученик сравнивает расстояния в таблице\nи находит кратчайший путь по дорогам",
         image: practiceImage("oge-informatics/shortest-path", "Таблица расстояний и разбор кратчайшего маршрута в задании ОГЭ"),
-        studentPhoto: practiceStudent("artem-16-room", "Артём, 16 лет"),
+        studentPhoto: { src: "/children/school/future-2-480.webp", alt: "Ученик за компьютером" },
+      },
+      {
+        title: "Программируем в КуМире",
+        description: "Ученик пишет программу в КуМире,\nчтобы закрасить клетки по условию",
+        image: practiceImage("oge-informatics/kumir-robot", "Код в КуМире и закрашенные клетки на поле"),
+        studentPhoto: { src: "/children/school/sofa-course-hero-v1-560.webp", alt: "Софа за ноутбуком" },
       },
     ],
   },
@@ -319,7 +319,7 @@ export const childrenCourses: ChildrenCourse[] = [
         title: "Считаем в Excel",
         description: "Ученик составляет формулу в Excel,\nчтобы посчитать повторы числа в строке",
         image: practiceImage("ege-informatics/excel-formula", "Таблица Excel с формулой СЧЁТЕСЛИ для подсчёта повторов в строке"),
-        studentPhoto: practiceStudent("daniil-15", "Даниил, 15 лет"),
+        studentPhoto: { src: "/children/school/dima-course-hero-v1-560.webp", alt: "Дима за ноутбуком" },
       },
       {
         title: "Разбираем логику",
@@ -370,7 +370,7 @@ export const childrenCourses: ChildrenCourse[] = [
       {
         title: "Читаем условие задачи",
         image: practiceImage("olympiad-programming/codeforces-way-too-long-words", "Условие задачи «Слишком длинные слова» на Codeforces"),
-        studentPhoto: practiceStudent("artem-13", "Артём, 13 лет"),
+        studentPhoto: { src: "/children/school/amir-course-hero-v1-560.webp", alt: "Амир за ноутбуком" },
         description: "Ученик сверяет условие с примерами,\nчтобы понять, какой ответ ждёт проверка",
       },
       {
@@ -431,19 +431,19 @@ export const childrenCourses: ChildrenCourse[] = [
       {
         title: "Генератор мелодий",
         image: practiceImage("neural-networks/melody-lstm", "Обучение нейросети LSTM на последовательностях MIDI-нот в Google Colab"),
-        studentPhoto: practiceStudent("maria-15", "Мария, 15 лет"),
+        studentPhoto: { src: "/children/school/ai-course-hero-v1-560.webp", alt: "Карим за ноутбуком" },
         description: "Нейросеть учится на примерах мелодий\nи по этим нотам сочиняет новую музыку",
       },
       {
         title: "Распознавание на фото",
         image: practiceImage("neural-networks/street-yolo", "YOLO выделяет на уличном фото автобус и прохожих цветными рамками"),
-        studentPhoto: practiceStudent("daniil-15-call", "Даниил, 15 лет"),
+        studentPhoto: { src: "/children/school/future-1-480.webp", alt: "Ученик за ноутбуком" },
         description: "Нейросеть находит на снимке прохожих\nи транспорт, а затем обводит их рамками",
       },
       {
         title: "Оценка стоимости квартир",
         image: practiceImage("neural-networks/apartment-price-model", "Графики разницы между прогнозом модели и ценой квартиры из исходных данных"),
-        studentPhoto: practiceStudent("liza-14", "Елизавета, 14 лет"),
+        studentPhoto: { src: "/children/school/future-3-480.webp", alt: "Ученица за компьютером" },
         description: "Модель оценивает стоимость квартиры,\nа ученик сравнивает прогноз с её ценой",
       },
     ],
