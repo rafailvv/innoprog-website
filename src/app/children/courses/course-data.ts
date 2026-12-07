@@ -11,7 +11,7 @@ export type CourseExample = {
   title: string;
   description?: string;
   image: { src: string; alt: string };
-  animation?: { src: string; durationMs: number };
+  animation?: { src: string; video: string; durationMs: number };
   studentPhoto?: { src: string; alt: string };
   miniApp?: { src: string; alt: string; width: number; height: number };
 };
@@ -25,6 +25,7 @@ const gameDemo = (file: string, alt: string, durationMs: number) => ({
   image: practiceImage(`game-development/${file}-poster`, alt),
   animation: {
     src: `/children/school/course-practice/game-development/${file}.webp`,
+    video: `/videos/children-game-${file}-v1.mp4`,
     durationMs,
   },
 });

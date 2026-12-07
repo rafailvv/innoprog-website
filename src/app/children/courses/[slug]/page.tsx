@@ -229,7 +229,7 @@ export default async function Page({ params }: Props) {
                   </a>
                 </div>
                 <div className={styles.audiencePortrait}>
-                  <img src="/children/school/audience-lesson-boy.webp" alt="" width={640} height={800} loading="lazy" decoding="async" />
+                  <NearViewportImage showWithoutJavaScript src="/children/school/audience-lesson-boy.webp" alt="" width={640} height={800} loading="lazy" decoding="async" />
                 </div>
               </div>
             </section>
@@ -294,6 +294,7 @@ export default async function Page({ params }: Props) {
             <LazyAutoplayVideo
               className={`${styles.lessonVideo}${isOlympiad ? ` ${styles.olympiadLessonVideo}` : ""}${isWeb ? ` ${styles.webLessonVideo}` : ""}`}
               {...lessonVideo}
+              deferPoster
               courseAutoplay={isNeuralNetworks || isWeb}
             />
           </section>

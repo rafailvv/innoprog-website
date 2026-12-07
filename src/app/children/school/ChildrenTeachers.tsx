@@ -1,3 +1,4 @@
+import NearViewportImage from "../../components/NearViewportImage";
 import {
   Carousel,
   CarouselContent,
@@ -24,8 +25,8 @@ function TeacherCard({
   return (
     <article>
       <div className={styles.teacherPortrait} data-portrait-size={portraitSize}>
-        <img
-          loading="lazy"
+        <NearViewportImage
+          showWithoutJavaScript
           decoding="async"
           src={image}
           srcSet={portraitSrcSets[image]}

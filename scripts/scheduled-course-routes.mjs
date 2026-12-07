@@ -10,6 +10,7 @@ export const scheduledCourseRoutes = [
   "java-developer-course",
   "unreal-engine-course",
   "reviews/mikhail",
+  "children",
   "children/courses/python",
   "children/courses/web-development",
   "children/courses/informatics-exams",

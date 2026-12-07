@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -9,8 +9,42 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "../../components/ui/carousel";
+import NearViewportImage from "../../components/NearViewportImage";
 import styles from "./course.module.css";
 import type { CourseExample } from "./course-data";
+
+function PracticeVideo({ src, poster, onPlay, onFallback }: {
+  src: string;
+  poster: string;
+  onPlay: () => void;
+  onFallback: () => void;
+}) {
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    void video.current?.play().catch(() => {
+      if (mounted) onFallback();
+    });
+    return () => { mounted = false; };
+  }, [src, onFallback]);
+
+  return (
+    <video
+      aria-hidden="true"
+      className={styles.practiceVideo}
+      loop
+      muted
+      playsInline
+      poster={poster}
+      preload="none"
+      ref={video}
+      src={src}
+      onPlaying={onPlay}
+      onError={onFallback}
+    />
+  );
+}
 
 export default function CoursePracticeCarousel({ examples, label }: {
   examples: CourseExample[];
@@ -21,6 +55,7 @@ export default function CoursePracticeCarousel({ examples, label }: {
   const [allowsMotion, setAllowsMotion] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const [loadedAnimation, setLoadedAnimation] = useState<string>();
+  const [failedVideos, setFailedVideos] = useState<string[]>([]);
   const media = useRef<HTMLDivElement>(null);
   const showTimeline = examples.length > 1;
 
@@ -56,7 +91,16 @@ export default function CoursePracticeCarousel({ examples, label }: {
   }, [api]);
 
   const activeAnimation = examples[activeIndex]?.animation;
+  const fallbackToImage = useCallback(() => {
+    if (!activeAnimation) return;
+    setFailedVideos((current) => current.includes(activeAnimation.video)
+      ? current
+      : [...current, activeAnimation.video]);
+  }, [activeAnimation]);
   const canPlay = Boolean(api) && allowsMotion && isInView;
+  useEffect(() => {
+    if (!canPlay) setLoadedAnimation(undefined);
+  }, [canPlay]);
   const canAdvance = canPlay && (!activeAnimation || loadedAnimation === activeAnimation.src);
 
   const carousel = (
@@ -75,43 +119,53 @@ export default function CoursePracticeCarousel({ examples, label }: {
       <CarouselContent className={styles.practiceTrack}>
         {examples.map(({ title, image, animation, studentPhoto, miniApp }, index) => (
           <CarouselItem key={title} aria-label={title} aria-roledescription="слайд" aria-hidden={index !== activeIndex}>
-            <picture>
-              {animation ? (
-                canPlay && index === activeIndex && (
-                  <source type="image/webp" srcSet={animation.src} />
-                )
-              ) : (
-                <source
-                  type="image/avif"
-                  srcSet={`${image.src.replace(/\.webp$/, "-v2-640.avif")} 640w, ${image.src.replace(/\.webp$/, "-v2-1200.avif")} 1200w`}
-                  sizes="(max-width: 899px) calc(100vw - 32px), 45vw"
-                />
-              )}
-              <img
+            {animation ? (
+              <NearViewportImage
+                showWithoutJavaScript
                 className={styles.practiceImage}
-                src={image.src}
+                src={canPlay && index === activeIndex && failedVideos.includes(animation.video) ? animation.src : image.src}
                 alt={image.alt}
-                width={animation ? 560 : 1200}
-                height={animation ? 315 : 800}
-                onLoad={animation && ((event) => {
+                width={560}
+                height={315}
+                onLoad={(event) => {
                   if (event.currentTarget.currentSrc.endsWith(animation.src)) setLoadedAnimation(animation.src);
-                })}
-                loading="lazy"
+                }}
                 decoding="async"
                 draggable={false}
               />
-            </picture>
+            ) : (
+              <NearViewportImage
+                showWithoutJavaScript
+                className={styles.practiceImage}
+                src={image.src}
+                avifSrcSet={`${image.src.replace(/\.webp$/, "-v2-640.avif")} 640w, ${image.src.replace(/\.webp$/, "-v2-1200.avif")} 1200w`}
+                sizes="(max-width: 899px) calc(100vw - 32px), 45vw"
+                alt={image.alt}
+                width={1200}
+                height={800}
+                decoding="async"
+                draggable={false}
+              />
+            )}
+            {animation && canPlay && index === activeIndex && !failedVideos.includes(animation.video) && (
+              <PracticeVideo
+                src={animation.video}
+                poster={image.src}
+                onPlay={() => setLoadedAnimation(animation.src)}
+                onFallback={fallbackToImage}
+              />
+            )}
             {miniApp && (
-              <img className={styles.practiceMiniApp} {...miniApp} loading="lazy" decoding="async" draggable={false} />
+              <NearViewportImage showWithoutJavaScript className={styles.practiceMiniApp} {...miniApp} decoding="async" draggable={false} />
             )}
             {studentPhoto && (
-              <img
+              <NearViewportImage
+                showWithoutJavaScript
                 className={styles.practiceStudentPhoto}
                 src={studentPhoto.src}
                 alt={studentPhoto.alt}
                 width={480}
                 height={270}
-                loading="lazy"
                 decoding="async"
                 draggable={false}
               />

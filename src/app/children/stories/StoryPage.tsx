@@ -4,6 +4,7 @@ import { getLandingScale } from "../../landingScale";
 import ChildrenMobileMenu from "../ChildrenMobileMenu";
 import { childrenCourseLinks } from "../courses/course-paths";
 import Link from "next/link";
+import NearViewportImage from "../../components/NearViewportImage";
 import { useState, useSyncExternalStore } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { SiteHeader } from "../../components/ResponsiveSiteHeader";
@@ -100,19 +101,17 @@ export default function StoryPage({ index }: { index: number }) {
                   onClick={() => setPhoto(i)}
                   aria-label={`Открыть фотографию ${i + 1} из истории ${item.name}`}
                 >
-                  <picture>
-                    {galleryPreviews[src] && <source type="image/avif" srcSet={galleryAvifSrcSet(src)} sizes={gallerySizes} />}
-                    <img
-                      src={src}
-                      srcSet={galleryPreviews[src] ? `${galleryPreviews[src]} 672w, ${src} 1024w` : undefined}
-                      sizes={gallerySizes}
-                      alt={`${item.name}: фотография ${i + 1}`}
-                      width={600}
-                      height={450}
-                      decoding="async"
-                      loading="lazy"
-                    />
-                  </picture>
+                  <NearViewportImage
+                    showWithoutJavaScript
+                    src={src}
+                    srcSet={galleryPreviews[src] ? `${galleryPreviews[src]} 672w, ${src} 1024w` : undefined}
+                    avifSrcSet={galleryPreviews[src] ? galleryAvifSrcSet(src) : undefined}
+                    sizes={gallerySizes}
+                    alt={`${item.name}: фотография ${i + 1}`}
+                    width={600}
+                    height={450}
+                    decoding="async"
+                  />
                   <span>{String(i + 1).padStart(2, "0")} ↗</span>
                 </button>
               ))}
@@ -139,7 +138,8 @@ export default function StoryPage({ index }: { index: number }) {
               {data.reviews.map((r, i) =>
                 i === index ? null : (
                   <Link prefetch={false} key={r.name} href={`/children/stories/${slugs[i]}`}>
-                    <img
+                    <NearViewportImage
+                      showWithoutJavaScript
                       src={r.image}
                       alt={r.name}
                       width={380}

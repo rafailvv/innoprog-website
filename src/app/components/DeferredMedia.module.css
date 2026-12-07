@@ -1,0 +1,4 @@
+/* When scripting is enabled, the browser parses noscript contents as text. */
+:global([data-deferred-media]):has(+ .fallback img) {
+  display: none;
+}

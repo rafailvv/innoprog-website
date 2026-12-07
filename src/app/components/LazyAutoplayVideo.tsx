@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import styles from "./DeferredMedia.module.css";
 
 type LazyAutoplayVideoProps = {
   className: string;
   src: string;
   poster?: string;
+  deferPoster?: boolean;
   courseAutoplay?: boolean;
 };
 
@@ -99,7 +101,7 @@ function connectionQuality(): VideoQuality {
   return downlink !== undefined && downlink >= 4 ? "high" : "standard";
 }
 
-export function LazyAutoplayVideo({ className, src, poster, courseAutoplay = false }: LazyAutoplayVideoProps) {
+export function LazyAutoplayVideo({ className, src, poster, deferPoster = false, courseAutoplay = false }: LazyAutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [quality, setQuality] = useState<VideoQuality>();
   const variants = adaptiveVideos[src];
@@ -130,11 +132,13 @@ export function LazyAutoplayVideo({ className, src, poster, courseAutoplay = fal
     return () => observer.disconnect();
   }, [variants]);
 
-  return (
+  const posterFallback = deferPoster && poster;
+  const video = (
     <video
       aria-hidden={courseAutoplay ? undefined : true}
       autoPlay
       className={className}
+      data-deferred-media={posterFallback ? "" : undefined}
       data-course-autoplay-video={courseAutoplay ? true : undefined}
       loop
       muted
@@ -146,10 +150,21 @@ export function LazyAutoplayVideo({ className, src, poster, courseAutoplay = fal
         }
       } : undefined}
       playsInline
-      poster={poster}
+      poster={!deferPoster || quality ? poster : undefined}
       preload="none"
       ref={videoRef}
       src={quality ? (variants?.[quality] ?? src) : undefined}
     />
+  );
+
+  if (!posterFallback) return video;
+
+  return (
+    <>
+      {video}
+      <noscript className={styles.fallback}>
+        <img className={className} src={posterFallback} alt="" loading="lazy" />
+      </noscript>
+    </>
   );
 }

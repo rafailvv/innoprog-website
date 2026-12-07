@@ -1300,11 +1300,20 @@
   object-fit: contain;
 }
 
+.practiceVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
 .practiceCarousel:has(.practiceStudentPhoto) {
   container-type: inline-size;
 }
 
-.practiceTrack > [data-slot="carousel-item"]:has(.practiceStudentPhoto, .practiceMiniApp) {
+.practiceTrack > [data-slot="carousel-item"]:has(.practiceStudentPhoto, .practiceMiniApp, .practiceVideo) {
   position: relative;
 }
 

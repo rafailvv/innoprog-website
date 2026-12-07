@@ -7,7 +7,7 @@ import ChildrenTrialIntro from "../ChildrenTrialIntro";
 import { childrenLessonPrice, childrenPaymentNote } from "../lesson-price";
 import { childrenCourseLinks, childrenCoursePaths } from "../courses/course-paths";
 
-import { useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import Link from "next/link";
 import { CalendarDays, CalendarOff, CodeXml, Compass, GraduationCap, Laptop, Layers, Trophy, UserRound, UsersRound, WalletCards, Workflow } from "lucide-react";
 import mobileHomePaths from "../../../imports/MainScreenMobile/svg-paths";
@@ -178,6 +178,10 @@ export default function SchoolPage() {
   const isMobile = width < 768;
   const scale = getLandingScale(width, isMobile ? 390 : 1440, isMobile);
   const [menuOpen, setMenuOpen] = useState(false);
+  const shell = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    shell.current?.setAttribute("data-course-hydrated", "");
+  }, []);
   const [application, setApplication] = useState({
     title: "",
     description: defaultApplicationDescription,
@@ -215,7 +219,7 @@ export default function SchoolPage() {
     }
   };
   return (
-    <div className={styles.page}>
+    <div className={styles.page} ref={shell} data-paint-scheduled-shell="">
       <div className={`${styles.header} ${styles.schoolHeader}`}>
         <SiteHeader
           childrenActive
@@ -260,7 +264,7 @@ export default function SchoolPage() {
               <span>записаться на бесплатное занятие</span>
               <CtaArrow />
             </button>
-            <picture className={styles.heroPicture}>
+            <picture className={styles.heroPicture} data-course-first-paint="">
               <source media={mobileHeroMedia} type="image/avif" srcSet={mobileHeroPhoto.avif} sizes={mobileHeroPhoto.sizes} />
               <source type="image/avif" srcSet={heroPhoto.avif} sizes={heroPhoto.sizes} />
               <source media={mobileHeroMedia} srcSet={mobileHeroPhoto.webp} />
@@ -494,7 +498,7 @@ export default function SchoolPage() {
                   <h3>{title}</h3>
                   <p>{text}</p>
                   {i === 0 ? (
-                    <LazyAutoplayVideo className={styles.lessonVideo} {...a.lesson} />
+                    <LazyAutoplayVideo className={styles.lessonVideo} {...a.lesson} deferPoster />
                   ) : null}
                 </article>
               ))}

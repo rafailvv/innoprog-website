@@ -119,11 +119,12 @@ describe("individual course FAQ integration", () => {
     expect(teacherNames).toEqual(courseTeacherOrder[slug] ?? defaultTeacherOrder);
     const preview = container.querySelector("#course-section-format video");
     const aiPoster = "/videos/children-neural-networks-lesson-poster-v1.webp";
+    expect(preview?.hasAttribute("poster")).toBe(false);
     if (slug === "neural-networks") {
-      expect(preview?.getAttribute("poster")).toBe(aiPoster);
+      expect(preview?.nextElementSibling?.outerHTML).toContain(aiPoster);
       expect(preview?.getAttribute("data-course-autoplay-video")).toBe("true");
     } else {
-      expect(preview?.getAttribute("poster")).not.toBe(aiPoster);
+      expect(preview?.nextElementSibling?.outerHTML).not.toContain(aiPoster);
     }
     const course = [...container.querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent!)).find((item) => item["@type"] === "Course");
     expect(course.hasCourseInstance.instructor).toBeUndefined();
