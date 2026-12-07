@@ -29,5 +29,5 @@
 @media(max-width:767px) { .section { padding:56px 20px; --site-band-image:linear-gradient(180deg,#ae90ff,#8559ff); color:white; } .art { display:none; } .content { gap:32px; } .heading h2 { font-size:34px; line-height:1.02; } .heading p { font-size:17px; line-height:1.35; } .section p[data-captcha-notice] { color:white; } .section [role="checkbox"] > span:first-child { border-color:#d8c9f3; } }
 
 @media (max-width: 767px) {
-  .section :global(.site-consent-group) { color:#000; }
+  .section :global(.site-consent-group) { color:#fff; }
 }

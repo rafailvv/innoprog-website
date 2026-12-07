@@ -48,11 +48,12 @@ const schedule = `(() => {
     return;
   }
   for (const event of events) window.addEventListener(event, start, {capture: true, once: true});
-  // Menu and other action buttons can be tapped before React attaches handlers.
-  // Links, summaries and form submits keep their native behavior.
+  // Menu buttons and trial dialog triggers can be tapped before React attaches handlers.
+  // Ordinary links, summaries and form submits keep their native behavior.
   const hydrationAttribute = "data-course-hydrated";
   const replayEarlyAction = event => {
-    const button = event.target instanceof Element && event.target.closest('button[type="button"], [role="button"][tabindex]');
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const button = event.target instanceof Element && event.target.closest('button[type="button"], [role="button"][tabindex], [data-site-trial]');
     const shell = button && button.closest("[data-paint-scheduled-shell]");
     if (!shell || shell.hasAttribute(hydrationAttribute)) return;
     event.preventDefault();

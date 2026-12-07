@@ -40,7 +40,7 @@ describe("published commercial conditions", () => {
     expect(html).not.toContain("круглосуточная поддержка");
     expect(html).toContain("с наставником");
     expect(html).toContain(variant === "desktop" ? "для вопросов вне урока" : "вне урока");
-    expect(html).toContain("возможность стажировки по условиям тарифов");
+    expect(html).toContain("Уже во время обучения можно попасть на стажировку и поработать в команде над реальными задачами ИТ-компаний");
     expect(html).toContain("Условия тарифов");
   });
 });

@@ -187,8 +187,8 @@ function Frame74() {
   return (
     <div className="bg-[rgba(255,255,255,0.8)] h-[210px] relative rounded-[40px] shadow-[6px_9px_18.5px_0px_rgba(0,0,0,0.25)] shrink-0 w-full">
       <div className="content-stretch flex flex-col gap-[24px] items-start leading-[30px] px-[32px] pb-[40px] pt-[32px] relative size-full">
-        <p className="font-['Manrope:Bold',sans-serif] font-bold relative shrink-0 text-[#8058e8] text-[32px] w-full">Стажировка</p>
-        <p className="font-['Manrope:Regular',sans-serif] font-normal relative shrink-0 text-[24px] text-black w-full">Лучшим ученикам после обучения — возможность стажировки по условиям тарифов «Расширенный» и «Персональный»</p>
+        <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[30px] relative shrink-0 text-[#9c78ff] text-[32px] w-full">Стажировка</p>
+        <p className="font-['Manrope:Regular',sans-serif] font-normal relative shrink-0 text-[24px] text-black w-full">Уже во время обучения можно попасть на стажировку и поработать в команде над реальными задачами ИТ-компаний</p>
       </div>
     </div>
   );
@@ -236,7 +236,7 @@ function Frame75() {
   return (
     <div className="bg-[rgba(255,255,255,0.8)] h-[210px] relative rounded-[40px] shadow-[6px_9px_18.5px_0px_rgba(0,0,0,0.25)] shrink-0 w-full">
       <div className="content-stretch flex flex-col gap-[24px] items-start leading-[30px] px-[32px] pb-[40px] pt-[32px] relative size-full">
-        <p className="font-['Manrope:Bold',sans-serif] font-bold relative shrink-0 text-[#9c78ff] text-[32px] w-full">Налоговый вычет</p>
+        <p className="font-['Manrope:Bold',sans-serif] font-bold leading-[30px] relative shrink-0 text-[#9c78ff] text-[32px] w-full">Налоговый вычет</p>
         <p className="font-['Manrope:Regular',sans-serif] font-normal relative shrink-0 text-[24px] text-black w-full">По окончании обучения вы сможете оформить налоговый вычет и вернуть 13% от стоимости обучения</p>
       </div>
     </div>

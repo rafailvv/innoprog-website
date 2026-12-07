@@ -80,7 +80,7 @@ describe("main screen server markup", () => {
       }
     }
 
-    expect(html).toContain("Лучшим ученикам после обучения — возможность стажировки по условиям тарифов «Расширенный» и «Персональный»");
+    expect(html).toContain("Уже во время обучения можно попасть на стажировку и поработать в команде над реальными задачами ИТ-компаний");
     expect(html).toContain("По окончании обучения вы сможете оформить налоговый вычет и вернуть 13% от стоимости обучения");
     const landingPeriods = publishedLandingPeriods(html);
     expect(landingPeriods).toEqual(
