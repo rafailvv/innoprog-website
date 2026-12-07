@@ -1337,9 +1337,7 @@
   border: 2px solid #fff;
   border-radius: clamp(8px, 1.8cqi, 14px);
   box-shadow: 0 4px 14px rgb(46 34 73 / 20%);
-  background: #e8e4ed;
   object-fit: cover;
-  object-position: center top;
   pointer-events: none;
 }
 
