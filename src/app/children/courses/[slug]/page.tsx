@@ -9,6 +9,7 @@ import {
 import type { ReactNode } from "react";
 import ProgramAccordion from "../ProgramAccordion";
 import ChildrenCourseHero from "../ChildrenCourseHero";
+import ChildrenCourseBenefits from "../ChildrenCourseBenefits";
 import CoursePracticeCarousel from "../CoursePracticeCarousel";
 import CourseArrow from "../CourseArrow";
 import { childrenCourseLinks, childrenCoursePaths, childrenExamSlugs } from "../course-paths";
@@ -225,7 +226,7 @@ export default async function Page({ params }: Props) {
                   <h3>{course.audience.lesson.title}</h3>
                   <p>{course.audience.lesson.description.replace(/\.$/, "")}</p>
                   <a className={styles.audienceLessonLink} href="#application">
-                    записаться на занятие <CourseArrow />
+                    записаться на бесплатное занятие <CourseArrow />
                   </a>
                 </div>
                 <div className={styles.audiencePortrait}>
@@ -336,6 +337,7 @@ export default async function Page({ params }: Props) {
               decoding="async"
             />
           </section>
+          <ChildrenCourseBenefits />
           {story && course.story ? (
             <section className={styles.story}>
               <img
@@ -370,7 +372,7 @@ export default async function Page({ params }: Props) {
           <span id="course-section-price" className={styles.applicationAnchor} aria-hidden="true" />
           <div className={school.container}>
             <div className={styles.applicationSummary}>
-              <h2 className={styles.sectionTitle}>Приходите на <em>бесплатное занятие</em></h2>
+              <h2 className={styles.sectionTitle}>Приходите на <em>бесплатное занятие!</em></h2>
               <p>
                 Вы можете выбрать направление сразу или определиться с решением после урока.
                 За час мы познакомимся, подберем курс под интересы ребенка и попробуем сферу на практике

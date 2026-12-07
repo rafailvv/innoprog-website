@@ -98,7 +98,8 @@
   align-items: flex-start;
   gap: 20px;
 }
-.main .cta {
+.main .cta,
+.courseBenefits .cta {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -626,7 +627,8 @@
     align-items: stretch;
     gap: 18px;
   }
-  .main .cta {
+  .main .cta,
+  .courseBenefits .cta {
     font-size: 16px;
   }
   .courseArrow {
@@ -1619,5 +1621,81 @@
   .practiceGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+}
+
+.courseBenefits {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+.courseBenefits .cta {
+  width: min(100%, 440px);
+}
+
+.courseBenefits .sectionTitle {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.courseBenefitCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+  margin: clamp(20px, 3vw, 32px) 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.courseBenefitCards > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(16px, 1.6vw, 24px);
+  border: 1px solid var(--school-line);
+  border-radius: 22px;
+  background: #fff;
+}
+
+.courseBenefitIcon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 14px;
+  background: #9c78ff;
+  color: #fff;
+}
+
+.courseBenefits .courseBenefitCards h3 {
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 23px);
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.courseBenefits .courseBenefitCards p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .courseBenefitCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .courseBenefitCards {
+    grid-template-columns: 1fr;
   }
 }

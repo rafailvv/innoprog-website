@@ -113,7 +113,7 @@ export default function ChildrenCourseHero({
             <p>{course.lead.replace(/\.$/, "")}</p>
             <div className={styles.heroActions}>
               <a className={`${school.button} ${styles.cta}`} href="#application" data-site-trial data-child-course-trial data-application-course={applicationCourse} aria-haspopup="dialog">
-                Записаться на бесплатное занятие <CourseArrow />
+                записаться на бесплатное занятие <CourseArrow />
               </a>
             </div>
             <a className={styles.license} href="/license">

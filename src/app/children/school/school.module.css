@@ -868,9 +868,6 @@
   line-height: 1.6;
   margin: 12px 0 20px;
 }
-.faq {
-  padding-inline: 28px;
-}
 .faq h2 {
   color: var(--school-heading);
   font-weight: 750;
@@ -955,6 +952,9 @@
   color: #666;
   max-width: 1000px;
 }
+.trial .button {
+  width: min(100%, 440px);
+}
 .trial {
   display: grid;
   grid-template-columns: 1.8fr 1fr;
@@ -985,9 +985,16 @@
   color: #6544a9;
 }
 .trial .button {
-  width: 100%;
-  font-size: 23px;
-  text-transform: uppercase;
+  --hero-cta-arrow-size: 36px;
+  gap: 12px;
+  padding: 8px 10px 8px 18px;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: none;
+}
+.trial .heroCta > span:first-child {
+  font-size: inherit;
+  white-space: normal;
 }
 .trialPhoto {
   min-width: 0;
@@ -1477,9 +1484,6 @@
   .trial li {
     font-size: 17px;
   }
-  .trial .button {
-    font-size: 18px;
-  }
   .reviews {
     gap: 24px;
   }
@@ -1771,9 +1775,6 @@
     padding-inline: 9px;
     font-size: 14px;
   }
-  .faq {
-    padding-inline: 12px;
-  }
   .faq h2 {
     font-size: 24px;
     margin-bottom: 28px;
@@ -1819,8 +1820,8 @@
     max-width: 340px;
   }
   .trial .button {
-    font-size: 17px;
-    padding: 15px 10px;
+    --hero-cta-arrow-size: 32px;
+    font-size: 16px;
   }
   .pricing {
     padding: 24px 0;

@@ -22,6 +22,7 @@ import SchoolComparison from "./SchoolComparison";
 import NearViewportImage from "../../components/NearViewportImage";
 import { LazyAutoplayVideo } from "../../components/LazyAutoplayVideo";
 import ChildrenTeachers from "./ChildrenTeachers";
+import ChildrenCourseBenefits from "../courses/ChildrenCourseBenefits";
 
 function CtaArrow() {
   return (
@@ -507,6 +508,7 @@ export default function SchoolPage() {
           </section>
           <ChildrenTeachers className={styles.container} />
         </div>
+        <ChildrenCourseBenefits className={styles.container} opensDialog />
         <section
           className={`${styles.container} ${styles.section} ${styles.innopolis}`}
           id="innopolis"
@@ -525,12 +527,12 @@ export default function SchoolPage() {
               <p>
                 Наше сотрудничество с Иннополисом базируется на реализации
                 эффективного образовательного процесса{" "}
-                <strong>ИННОПРОГ.</strong>
+                <strong>ИННОПРОГ</strong>
               </p>
               <p>
                 Совместные усилия дают возможность для развития образовательной
                 платформы и её методических материалов, а также использования
-                современных методов обучения.
+                современных методов обучения
               </p>
               <div className={styles.partnerLogos}>
                 <img
@@ -622,10 +624,12 @@ export default function SchoolPage() {
               ))}
             </ul>
             <button
-              className={styles.button}
+              className={`${styles.button} ${styles.heroCta}`}
+              type="button"
               data-site-trial aria-haspopup="dialog"
             >
-              Записаться на пробное занятие
+              <span>записаться на бесплатное занятие</span>
+              <CtaArrow />
             </button>
           </div>
           <img
