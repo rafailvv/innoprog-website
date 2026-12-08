@@ -17,7 +17,7 @@ export function articleJsonLd(article: BlogArticle) {
     "@context": "https://schema.org", "@type": "BlogPosting", "@id": `${url}#article`, url,
     headline: article.title, description: article.description, inLanguage: "ru-RU", datePublished: article.publishedAt, dateModified: article.updatedAt ?? article.publishedAt,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${url}#webpage` },
-    image: { "@type": "ImageObject", url: absoluteUrl(article.hero.src), width: article.hero.width, height: article.hero.height },
+    image: { "@type": "ImageObject", url: absoluteUrl(article.hero.src) },
     author: { "@type": "Organization", name: `Редакция ${SITE_NAME}`, url: absoluteUrl("/about") },
     publisher: { "@id": `${SITE_URL}/#organization` }, articleSection: article.category,
     isPartOf: { "@type": "Blog", "@id": `${SITE_URL}/blog#blog`, name: "Блог ИННОПРОГ", url: absoluteUrl("/blog") },
