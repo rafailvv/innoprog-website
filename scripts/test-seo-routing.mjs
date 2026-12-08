@@ -260,7 +260,8 @@ try {
         assert.ok(main, `${route}: missing server-rendered main content`);
         if (route === "/blog") {
           const blog = structuredData.find((item) => item["@type"] === "Blog");
-          assert.equal(blog?.blogPost.length, 6, "Blog must expose all six articles");
+          const blogArticleUrls = urls.filter((url) => new URL(url).pathname.startsWith("/blog/"));
+          assert.deepEqual(blog?.blogPost.map((post) => post.url).sort(), blogArticleUrls.sort(), "Blog must expose all sitemap articles");
           for (const post of blog.blogPost) {
             const postPath = new URL(post.url).pathname;
             assert.ok(document.querySelector(`main a[href="${postPath}"]`), `Missing visible article link: ${postPath}`);
@@ -279,7 +280,8 @@ try {
           if (practical) assert.ok(main.querySelector("pre code"), `${route}: expected practical code example`);
           const faq = structuredData.find((item) => item["@type"] === "FAQPage");
           const answers = [...main.querySelectorAll("#article-faq ~ details")];
-          assert.equal(faq?.mainEntity.length, answers.length);
+          assert.equal(faq?.mainEntity.length ?? 0, answers.length);
+          assert.equal(Boolean(faq), answers.length > 0, `${route}: FAQ markup must match visible answers`);
           answers.forEach((detail, i) => {
             assert.equal(detail.querySelector("summary").textContent, faq.mainEntity[i].name);
             assert.equal(detail.querySelector("p").textContent, faq.mainEntity[i].acceptedAnswer.text);

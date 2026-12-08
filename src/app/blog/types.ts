@@ -1,5 +1,9 @@
+export type ArticleInline = string | { type: "link"; text: string; href: string } | { type: "strong" | "code"; text: string };
+
 export type ArticleBlock =
-  | { type: "paragraph"; text: string }
+  | { type: "paragraph"; text: string; inline?: ArticleInline[] }
+  | { type: "subheading"; text: string }
+  | { type: "figure"; src: string; alt: string; width: number; height: number; caption?: string }
   | { type: "links"; items: { text: string; href: string }[] }
   | { type: "list"; ordered?: boolean; items: string[] }
   | { type: "table"; caption: string; columns: string[]; rows: string[][] }

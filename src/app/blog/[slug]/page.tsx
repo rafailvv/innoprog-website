@@ -16,6 +16,7 @@ const articlesWithMobileHero = new Set([
   "produktovaya-analitika-metriki-ab-testy",
   "python-ili-frontend",
   "analitik-dannyh-ili-data-scientist",
+  "data-scientist-ili-ml-inzhener",
 ]);
 const mobileHeroSizes = "calc(100vw - 32px)";
 
@@ -48,7 +49,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <link rel="preload" as="image" type="image/avif" imageSrcSet={mobileHeroSrcSet} imageSizes={mobileHeroSizes} media="(width < 768px)" fetchPriority="high" />
     )}
     <JsonLd data={articleJsonLd(article)} />
-    <JsonLd data={articleFaqJsonLd(article)} />
+    {article.faq.length > 0 && <JsonLd data={articleFaqJsonLd(article)} />}
     <JsonLd data={webPageJsonLd({ path, name: article.title, description: article.description, primaryEntityId: `${absoluteUrl(path)}#article`, significantLinks: ["/blog", article.course.href, ...related.map((entry) => `/blog/${entry.slug}`)] })} />
     <JsonLd data={breadcrumbJsonLd([{ name: "Главная", path: "/" }, { name: "Блог", path: "/blog" }, { name: article.title, path }])} />
     <nav className={styles.breadcrumbs} aria-label="Хлебные крошки"><Link prefetch={false} href="/">Главная</Link><span aria-hidden="true">/</span><Link prefetch={false} href="/blog">Блог</Link><span aria-hidden="true">/</span><span aria-current="page">{article.category}</span></nav>
@@ -77,8 +78,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               {sectionIndex === trialAfterIndex && <BlogTrialBanner variant="article" />}
             </Fragment>
           ))}
-          <section className={styles.faq} aria-labelledby="article-faq"><h2 id="article-faq">Частые вопросы</h2>{article.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
-          <section className={styles.sources} aria-labelledby="article-sources"><h2 id="article-sources">Источники и документация</h2><ul>{article.sources.map((source) => <li key={source.url}><a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}<span aria-hidden="true"> ↗</span></a></li>)}</ul></section>
+          {article.faq.length > 0 && <section className={styles.faq} aria-labelledby="article-faq"><h2 id="article-faq">Частые вопросы</h2>{article.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}
+          {article.sources.length > 0 && <section className={styles.sources} aria-labelledby="article-sources"><h2 id="article-sources">Источники и документация</h2><ul>{article.sources.map((source) => <li key={source.url}><a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}<span aria-hidden="true"> ↗</span></a></li>)}</ul></section>}
           <aside className={styles.courseCta} id="article-course"><p>{article.course.description}</p><Link prefetch={false} className={styles.primaryLink} href={article.course.href}>{article.course.label}<span aria-hidden="true">↗</span></Link></aside>
         </div>
       </div>

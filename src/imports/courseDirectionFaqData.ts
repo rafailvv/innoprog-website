@@ -14,6 +14,7 @@ type DirectionAnswer = {
 
 const pythonOrFrontend = { text: "Python или frontend: сравнить первые проекты", href: "/blog/python-ili-frontend" };
 const analystOrDataScientist = { text: "Аналитик данных или дата-сайентист: сравнение задач", href: "/blog/analitik-dannyh-ili-data-scientist" };
+const dataScientistOrMlEngineer = { text: "Как Data Scientist и ML-инженер делают прогноз заказов", href: "/blog/data-scientist-ili-ml-inzhener" };
 
 // Program facts come from the corresponding arrays in courseProgramData.ts.
 // Keep the seven published question labels so collapsed accordion geometry stays unchanged.
@@ -50,6 +51,7 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     ],
     links: [
       analystOrDataScientist,
+      dataScientistOrMlEngineer,
       { text: "Сравнить с аналитикой данных", href: "/data-analyst-course" },
       { text: "Сравнить с ML-инженерией", href: "/ml-engineer-course" },
     ],
@@ -151,6 +153,7 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
       "Если интереснее таблицы, бизнес-метрики и отчёты, посмотрите аналитику данных. В программу входят Excel, DataLens и A/B-тестирование",
     ],
     links: [
+      dataScientistOrMlEngineer,
       { text: "Сравнить с Data Science", href: "/data-science-course" },
       { text: "Посмотреть аналитику данных", href: "/data-analyst-course" },
     ],

@@ -54,6 +54,11 @@
 .prose p { margin:0 0 22px; }
 .lead p:first-child { font-size:21px; line-height:1.65; font-weight:550; }
 .prose h2 { margin:0 0 24px; font-size:31px; line-height:1.25; font-weight:750; letter-spacing:-.025em; }
+.prose h3 { margin:30px 0 16px; font-size:1.2em; line-height:1.35; font-weight:700; }
+.articleSection p a { color:#5c3f94; text-decoration:underline; text-underline-offset:3px; }
+.articleFigure { margin:24px 0; }
+.articleFigure img { display:block; width:100%; height:auto; border-radius:16px; }
+.articleFigure figcaption { margin-top:8px; font-size:.85em; }
 .prose ul,.prose ol { margin:0 0 26px; padding-left:25px; }
 .prose li { padding-left:5px; margin-bottom:12px; }
 .prose li::marker { color:#6845b5; }

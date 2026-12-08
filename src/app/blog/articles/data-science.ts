@@ -57,6 +57,10 @@ export const dataScienceArticle: BlogArticle = {
         {
           type: "paragraph",
           text: "Во всех трёх направлениях встречаются Python, SQL и статистика. Различается основная задача: объяснить изменение показателей, проверить прогноз или обеспечить работу модели в сервисе."
+        },
+        {
+          type: "links",
+          items: [{ text: "Как Data Scientist и ML-инженер делают прогноз заказов", href: "/blog/data-scientist-ili-ml-inzhener" }]
         }
       ]
     },

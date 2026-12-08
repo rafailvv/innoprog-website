@@ -9,14 +9,14 @@ import ArticlePage from "./[slug]/page";
 import sitemap from "../sitemap";
 
 describe("published blog contracts", () => {
-  it("exposes six distinct articles and 52 canonical sitemap URLs", () => {
-    expect(BLOG_ARTICLES).toHaveLength(6);
+  it("exposes seven distinct articles and 53 canonical sitemap URLs", () => {
+    expect(BLOG_ARTICLES).toHaveLength(7);
     for (const field of ["slug", "seoTitle", "description"] as const) {
-      expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(6);
+      expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(BLOG_ARTICLES.length);
     }
     const routes = sitemap();
-    expect(routes).toHaveLength(52);
-    expect(new Set(routes.map(route => route.url)).size).toBe(52);
+    expect(routes).toHaveLength(53);
+    expect(new Set(routes.map(route => route.url)).size).toBe(routes.length);
     expect(routes.some(route => route.url.endsWith("/contacts"))).toBe(true);
     for (const article of BLOG_ARTICLES) {
       expect(routes.find(route => route.url.endsWith(`/blog/${article.slug}`))?.lastModified).toEqual(new Date(`${article.updatedAt ?? article.publishedAt}T00:00:00.000Z`));
@@ -39,8 +39,7 @@ describe("published blog contracts", () => {
       expect(article.faq.length).toBeGreaterThanOrEqual(3);
       expect(article.faq.length).toBeLessThanOrEqual(4);
       expect(article.ogImage).toBeTruthy();
-    } else {
-      expect(article.publishedAt).toBe("2026-10-16");
+    } else if (article.publishedAt === "2026-10-16") {
       expect(article.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(article.updatedAt! > article.publishedAt).toBe(true);
     }
@@ -54,6 +53,15 @@ describe("published blog contracts", () => {
     const html = renderToStaticMarkup(<ArticleBody block={{type:"links",items:[{text:"Сравнить направления",href:"/blog/python-ili-frontend"}]}} />);
     expect(html).toContain('href="/blog/python-ili-frontend"');
     expect(html).toContain("Сравнить направления");
+  });
+  it("renders the ML article with its teaching examples and course links", async () => {
+    const html = renderToStaticMarkup(await ArticlePage({ params: Promise.resolve({ slug: "data-scientist-ili-ml-inzhener" }) }));
+    expect(html).toContain("<h3>Как прогнать три входных сценария</h3>");
+    expect(html).toContain("Условная схема периода проверки.");
+    expect(html).toContain('href="/data-science-course">курсе Data Science ИННОПРОГ</a>');
+    expect(html).toContain('href="/ml-engineer-course">курс ML Engineering ИННОПРОГ</a>');
+    expect(html).not.toContain('id="article-faq"');
+    expect(html).not.toContain('id="article-sources"');
   });
   it.each([[1,"1 статья"],[3,"3 статьи"],[6,"6 статей"],[11,"11 статей"],[21,"21 статья"]])("declines article count %s", (count, label) => {
     expect(articleCountLabel(Number(count))).toBe(label);

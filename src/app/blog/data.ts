@@ -4,9 +4,10 @@ import { chooseProgrammingChildArticle } from "./articles/choose-programming-chi
 import { pythonArticle } from "./articles/python";
 import { dataScienceArticle } from "./articles/data-science";
 import { productAnalyticsArticle } from "./articles/product-analytics";
+import { dataScientistOrMlEngineerArticle } from "./articles/data-scientist-or-ml-engineer";
 import type { BlogArticle } from "./types";
 
-export const BLOG_ARTICLES: readonly BlogArticle[] = [pythonArticle, dataScienceArticle, productAnalyticsArticle, analystOrDataScientistArticle, pythonOrFrontendArticle, chooseProgrammingChildArticle];
+export const BLOG_ARTICLES: readonly BlogArticle[] = [dataScientistOrMlEngineerArticle, pythonArticle, dataScienceArticle, productAnalyticsArticle, analystOrDataScientistArticle, pythonOrFrontendArticle, chooseProgrammingChildArticle];
 export const BLOG_TITLE = "Программирование и работа с данными";
 export const BLOG_DESCRIPTION = "Статьи ИННОПРОГ о программировании и данных: Python, frontend, аналитика, Data Science, выбор курса взрослому и ребёнку, планы обучения и проекты.";
 
@@ -18,7 +19,8 @@ export function readingMinutes(article: BlogArticle) {
   const text = [
     ...article.introduction,
     ...article.sections.flatMap((section) => section.blocks.map((block) => {
-      if (block.type === "paragraph" || block.type === "note") return block.text;
+      if (block.type === "paragraph" || block.type === "note" || block.type === "subheading") return block.text;
+      if (block.type === "figure") return block.caption ?? "";
       if (block.type === "links") return block.items.map((item) => item.text).join(" ");
       if (block.type === "list") return block.items.join(" ");
       if (block.type === "table") return block.rows.flat().join(" ");

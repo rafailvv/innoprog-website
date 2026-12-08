@@ -21,7 +21,8 @@ export function articleJsonLd(article: BlogArticle) {
     author: { "@type": "Organization", name: `Редакция ${SITE_NAME}`, url: absoluteUrl("/about") },
     publisher: { "@id": `${SITE_URL}/#organization` }, articleSection: article.category,
     isPartOf: { "@type": "Blog", "@id": `${SITE_URL}/blog#blog`, name: "Блог ИННОПРОГ", url: absoluteUrl("/blog") },
-    citation: article.sources.map((source) => source.url), isAccessibleForFree: true,
+    ...(article.sources.length > 0 && { citation: article.sources.map((source) => source.url) }),
+    isAccessibleForFree: true,
   };
 }
 
