@@ -75,7 +75,7 @@ describe("individual course FAQ integration", () => {
     const related = [...rows[4].querySelectorAll("a")];
     expect(related.filter(anchor => /^\/[a-z-]+-course$/.test(anchor.getAttribute("href")!)).length).toBeGreaterThan(0);
     related.forEach((anchor) => {
-      expect(anchor.getAttribute("href")).toMatch(/^\/(?:[a-z-]+-course|blog\/(?:python-ili-frontend|analitik-dannyh-ili-data-scientist))$/);
+      expect(anchor.getAttribute("href")).toMatch(/^\/(?:[a-z-]+-course|blog\/(?:python-ili-frontend|analitik-dannyh-ili-data-scientist|data-scientist-ili-ml-inzhener))$/);
       expect(anchor.getAttribute("href")).not.toBe(path);
     });
     // Four shared conditions retain their complete base objects, including offer links.
