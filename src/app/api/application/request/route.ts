@@ -4,6 +4,7 @@ import { applicationOffer } from "../../../applicationSuccess";
 import { ADULT_COURSE_LINKS } from "../../../courseNavigation";
 import { REVIEW_ROUTE_TO_KEY } from "../../../seo";
 import { NextRequest, NextResponse } from "next/server";
+import { PROCPA_COOKIE, PROCPA_SOURCE, procpaClickId } from "../../../procpa";
 import { callbackNote, isCallbackWindow, isCallbackTimezone } from "../../../callbackTime";
 
 import { isCompleteLeadPhone, leadPhoneNumber, nationalLeadPhoneDigits } from "../../../leadPhone";
@@ -39,6 +40,8 @@ function normalizeSourcePage(rawValue: unknown, fallback: string) {
       return BOT_ALLOWED_ORIGIN;
     }
     url.hash = "";
+    url.searchParams.delete("click_id");
+    url.searchParams.delete("cpa");
     return url.toString();
   } catch {
     return BOT_ALLOWED_ORIGIN;
@@ -121,7 +124,9 @@ export async function POST(req: NextRequest) {
     const offer = !pricingNote && (body.offer_variant === "standard" || body.offer_variant === "course-enrollment" || body.offer_variant === "story-enrollment")
       ? applicationOffer(storyEnrollment ? "story-enrollment" : courseEnrollment ? "course-enrollment" : "enrollment")
       : null;
+    const clickId = procpaClickId(req.cookies.get(PROCPA_COOKIE)?.value);
     const payload = {
+      ...(clickId ? { cpa: PROCPA_SOURCE, click_id: clickId } : {}),
       name: String(body.name || "").trim(),
       phone: leadPhoneNumber(nationalLeadPhoneDigits(String(body.phone || ""))),
       email: String(body.email || "").trim(),
@@ -172,6 +177,9 @@ export async function POST(req: NextRequest) {
     }
     if (userAgent) headers["User-Agent"] = userAgent;
     const normalizedToken = BOT_APPLICATION_TOKEN.replace(/^Bearer\s+/i, "").trim();
+    if (clickId && !normalizedToken) {
+      return NextResponse.json({ ok: false, error: "attribution_auth_not_configured" }, { status: 503 });
+    }
     if (normalizedToken) {
       headers.Authorization = `Bearer ${normalizedToken}`;
     }

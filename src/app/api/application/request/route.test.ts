@@ -9,11 +9,12 @@ const validPayload = {
   captcha_token: "captcha-token",
 };
 
-function request(body: Record<string, unknown>) {
+function request(body: Record<string, unknown>, cookie = "") {
   return new NextRequest("https://innoprog.ru/api/application/request", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      ...(cookie ? { Cookie: cookie } : {}),
       "X-Forwarded-For": "203.0.113.7, 127.0.0.1",
       "X-Real-IP": "198.51.100.9",
       "User-Agent": "Mozilla/5.0 Consent Test",
@@ -25,6 +26,7 @@ function request(body: Record<string, unknown>) {
 
 afterEach(() => {
   delete process.env.SMARTCAPTCHA_SERVER_KEY;
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
   vi.resetModules();
 });
@@ -314,5 +316,45 @@ describe("course pricing application", () => {
     const response = await POST(request({ ...validPayload, form_id, pricing: { course: "python", payer: "company" }, ...overrides }));
     expect(response.status).toBe(400);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+
+describe("ProCPA site attribution", () => {
+  it("writes a 30-day server-only cookie on the partner landing page", async () => {
+    const { middleware } = await import("../../../../middleware");
+    const result = middleware(new NextRequest("https://innoprog.ru/children?cpa=procpa&click_id=affiliate-123"));
+    expect(result.headers.get("set-cookie")).toMatch(
+      /innoprog_procpa=affiliate-123; Path=\/; Expires=[^;]+; Max-Age=2592000; Secure; HttpOnly; SameSite=lax/i,
+    );
+    expect(result.headers.get("cache-control")).toBe("private, no-store");
+    expect(middleware(new NextRequest("https://innoprog.ru/?click_id=%00")).headers.get("set-cookie")).toBeNull();
+    expect(middleware(new NextRequest("https://innoprog.ru/?click_id=legacy-link")).headers.get("set-cookie")).toContain("innoprog_procpa=legacy-link");
+    expect(middleware(new NextRequest("https://innoprog.ru/?cpa=other&click_id=other-click")).headers.get("set-cookie")).toBeNull();
+    expect(middleware(new NextRequest("https://innoprog.ru/?cpa=procpa")).headers.get("set-cookie")).toBeNull();
+  });
+
+  it.each([
+    ["innoprog_procpa=affiliate-123", { cpa: "procpa", click_id: "affiliate-123" }],
+    ["", {}],
+    ["innoprog_procpa=%00", {}],
+  ])("forwards the valid landing cookie and ignores submitted attribution fields", async (cookie, attribution) => {
+    process.env.SMARTCAPTCHA_SERVER_KEY = "server-secret";
+    vi.stubEnv("APPLICATION_REQUEST_PROXY_TOKEN", "test-service-token");
+    const fetchMock = vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ status: "ok" }))
+      .mockResolvedValueOnce(Response.json({ ok: true }));
+    const { POST } = await import("./route");
+    const response = await POST(request({
+      ...validPayload,
+      source_page: "https://innoprog.ru/children?click_id=query-value&cpa=procpa&utm_source=example",
+      cpa: "procpa",
+      click_id: "forged-body",
+    }, cookie));
+
+    expect(response.ok).toBe(true);
+    const { cpa, click_id, source_page } = JSON.parse(String(fetchMock.mock.calls[1][1]?.body));
+    expect({ ...(cpa ? { cpa } : {}), ...(click_id ? { click_id } : {}) }).toEqual(attribution);
+    expect(source_page).toBe("https://innoprog.ru/children?utm_source=example");
   });
 });
