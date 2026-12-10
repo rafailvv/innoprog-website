@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { FREE_COURSES_LINK, STUDENT_STORIES_LINK } from "./courseNavigation";
-import { BLOG_ARTICLES } from "./blog/data";
+import { BLOG_ARTICLES, articleModifiedAt } from "./blog/data";
 import { REVIEW_ROUTE_TO_KEY, SITE_URL } from "./seo";
 import { childrenCoursePaths } from "./children/courses/course-paths";
 import { courseTariffHref, courseTariffKeys } from "../imports/shared/standardCoursePricing";
@@ -11,7 +11,7 @@ const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   ...Object.fromEntries(courseTariffKeys.map((course) => [courseTariffHref(course), "2026-12-11"])),
   "/tariffs": "2026-12-03",
   "/blog": BLOG_ARTICLES.map((article) => article.updatedAt ?? article.publishedAt).sort().at(-1)!,
-  ...Object.fromEntries(BLOG_ARTICLES.map((article) => [`/blog/${article.slug}`, article.updatedAt ?? article.publishedAt])),
+  ...Object.fromEntries(BLOG_ARTICLES.map((article) => [`/blog/${article.slug}`, articleModifiedAt(article)])),
   [FREE_COURSES_LINK.href]: "2026-11-14",
   [STUDENT_STORIES_LINK.href]: "2026-12-11",
   "/": "2026-10-19", "/python-course": "2026-10-19",

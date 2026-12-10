@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { BLOG_ARTICLES, articleCountLabel, readingMinutes } from "./data";
+import { BLOG_ARTICLES, articleCountLabel, articleModifiedAt, readingMinutes } from "./data";
 import { articleFaqJsonLd, articleJsonLd, articleMetadata } from "./metadata";
 import { ArticleBody } from "./ArticleBody";
 import BlogPage from "./page";
@@ -9,24 +9,30 @@ import ArticlePage from "./[slug]/page";
 import sitemap from "../sitemap";
 
 describe("published blog contracts", () => {
-  it("exposes seven distinct articles and 53 canonical sitemap URLs", () => {
+  it("exposes seven distinct articles and 48 canonical sitemap URLs", () => {
     expect(BLOG_ARTICLES).toHaveLength(7);
     for (const field of ["slug", "seoTitle", "description"] as const) {
       expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(BLOG_ARTICLES.length);
     }
     const routes = sitemap();
-    expect(routes).toHaveLength(53);
+    expect(routes).toHaveLength(48);
     expect(new Set(routes.map(route => route.url)).size).toBe(routes.length);
     expect(routes.some(route => route.url.endsWith("/contacts"))).toBe(true);
     for (const article of BLOG_ARTICLES) {
-      expect(routes.find(route => route.url.endsWith(`/blog/${article.slug}`))?.lastModified).toEqual(new Date(`${article.updatedAt ?? article.publishedAt}T00:00:00.000Z`));
+      expect(routes.find(route => route.url.endsWith(`/blog/${article.slug}`))?.lastModified).toEqual(new Date(`${articleModifiedAt(article)}T00:00:00.000Z`));
     }
   });
   it.each(BLOG_ARTICLES)("keeps dates, FAQ and OG consistent for $slug", article => {
     const schema = articleJsonLd(article);
     expect(schema.datePublished).toBe(article.publishedAt);
-    expect(schema.dateModified).toBe(article.updatedAt ?? article.publishedAt);
+    expect(schema.dateModified).toBe(articleModifiedAt(article));
+    expect(schema.author).toMatchObject({
+      "@type": "Person",
+      name: "Рафаил Венедиктов",
+      url: `https://innoprog.ru/blog/${article.slug}#article-author`,
+    });
     const metadata = articleMetadata(article);
+    expect(metadata.authors).toEqual([{ name: "Рафаил Венедиктов", url: schema.author.url }]);
     expect(metadata.openGraph).toMatchObject({publishedTime: article.publishedAt, modifiedTime: schema.dateModified});
     const faq = articleFaqJsonLd(article);
     expect(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text])).toEqual(article.faq.map(item => [item.question, item.answer]));
@@ -95,6 +101,8 @@ describe("published blog contracts", () => {
     expect(trialPos).toBeGreaterThan(beforePos);
     expect(afterPos).toBeGreaterThan(trialPos);
     expect(articleClosePos).toBeGreaterThan(trialPos);
+    expect(html).toContain('id="article-author"');
+    expect(html).toContain("Автор — Рафаил Венедиктов");
     expect(html).toContain('id="article-course"');
     expect(html).toContain('id="article-related"');
     expect(html).toContain('href="/application?type=trial"');

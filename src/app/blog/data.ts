@@ -11,6 +11,18 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [dataScientistOrMlEngineerA
 export const BLOG_TITLE = "Программирование и работа с данными";
 export const BLOG_DESCRIPTION = "Статьи ИННОПРОГ о программировании и данных: Python, frontend, аналитика, Data Science, выбор курса взрослому и ребёнку, планы обучения и проекты.";
 
+export const BLOG_AUTHOR = {
+  name: "Рафаил Венедиктов",
+  role: "основатель и преподаватель ИННОПРОГ",
+  background: "Ранее преподавал в Университете Иннополис. Магистр по бизнес-информатике.",
+  attributionUpdatedAt: "2026-12-11",
+} as const;
+
+export function articleModifiedAt(article: BlogArticle) {
+  const contentDate = article.updatedAt ?? article.publishedAt;
+  return contentDate > BLOG_AUTHOR.attributionUpdatedAt ? contentDate : BLOG_AUTHOR.attributionUpdatedAt;
+}
+
 export function findArticle(slug: string) {
   return BLOG_ARTICLES.find((article) => article.slug === slug);
 }

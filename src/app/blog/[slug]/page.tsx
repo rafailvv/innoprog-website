@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd, absoluteUrl, breadcrumbJsonLd, webPageJsonLd } from "../../seo";
-import { BLOG_ARTICLES, articleDate, findArticle, readingMinutes } from "../data";
+import { BLOG_ARTICLES, BLOG_AUTHOR, articleDate, findArticle, readingMinutes } from "../data";
 import { articleFaqJsonLd, articleJsonLd, articleMetadata } from "../metadata";
 import { BlogShell } from "../BlogShell";
 import { ArticleBody } from "../ArticleBody";
@@ -58,7 +58,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <span className={styles.tag}>{article.category}</span>
         <h1 id="article-title">{article.title}</h1>
         <p className={styles.articleExcerpt}>{article.excerpt}</p>
-        <div className={styles.byline}>Редакция ИННОПРОГ, <time dateTime={article.publishedAt}>{articleDate(article.publishedAt)}</time>, ~{readingMinutes(article)} мин чтения</div>
+        <div className={styles.byline} id="article-author">
+          <div><strong>Автор — {BLOG_AUTHOR.name}</strong>, {BLOG_AUTHOR.role}.</div>
+          <div>{BLOG_AUTHOR.background}</div>
+          <div><time dateTime={article.publishedAt}>{articleDate(article.publishedAt)}</time>, ~{readingMinutes(article)} мин чтения</div>
+        </div>
       </header>
       <figure className={styles.articleHero}>
         {mobileHeroSrcSet ? (

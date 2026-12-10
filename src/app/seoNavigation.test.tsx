@@ -51,10 +51,10 @@ describe("server-rendered navigation", () => {
     expect(menu?.hasAttribute("hidden")).toBe(true);
     expect(menu?.getAttribute("aria-hidden")).toBe("true");
   });
-  it("keeps document dates while dating changed course content explicitly", () => {
+  it("keeps public course dates and excludes education disclosures", () => {
     const entries = sitemap();
     expect(new Date(entries.find(x => x.url.endsWith("/python-course"))!.lastModified!).toISOString()).toBe("2026-10-19T00:00:00.000Z");
-    expect(new Date(entries.find(x => x.url.endsWith("/sveden/education"))!.lastModified!).toISOString()).toBe("2026-08-29T00:00:00.000Z");
+    expect(entries.some(({ url }) => new URL(url).pathname.startsWith("/sveden/"))).toBe(false);
     for (const entry of entries.filter(x => x.url.endsWith("/children") || x.url.includes("/children/courses/"))) {
       const isExamPage = [childrenCoursePaths.exam, childrenCoursePaths.oge, childrenCoursePaths.ege]
         .some(path => entry.url.endsWith(path));
