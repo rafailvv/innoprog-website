@@ -15,7 +15,9 @@ describe("sveden route boundaries", () => {
   it.each(SVEDEN_SECTION_SLUGS)("keeps %s accessible with its canonical URL", async (section) => {
     const params = Promise.resolve({ section });
     expect((await Page({ params })).props.section).toBe(section);
-    expect((await generateMetadata({ params })).alternates?.canonical).toBe(`https://innoprog.ru/sveden/${section}`);
+    const metadata = await generateMetadata({ params });
+    expect(metadata.alternates?.canonical).toBe(`https://innoprog.ru/sveden/${section}`);
+    expect(metadata.robots).toEqual({ index: false, follow: true });
   });
 
   it.each(["null", "undefined", "not-a-section", "constructor", "__proto__"])(

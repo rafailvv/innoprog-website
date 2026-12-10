@@ -27,6 +27,9 @@ async function readSectionHtml(section) {
 const report = [];
 for (const [section, requiredProperties] of Object.entries(contract)) {
   const html = await readSectionHtml(section);
+  if (!/<meta[^>]*name="robots"[^>]*content="noindex, follow"/i.test(html)) {
+    throw new Error(`${section}: expected noindex, follow on the public disclosure page`);
+  }
   // Check actual URL attributes, not nullable values in React's flight data.
   for (const [, value] of html.matchAll(/(?:href|src|action)="([^"]*)"/gi)) {
     if (/(?:^|\/)\s*(?:null|undefined)(?:[/?#]|$)/i.test(value)) {

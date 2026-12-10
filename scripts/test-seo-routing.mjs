@@ -185,11 +185,12 @@ try {
   const sitemap = await sitemapResponse.text();
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.equal(new Set(urls).size, urls.length, "Duplicate sitemap URLs");
+  assert.ok(urls.every((url) => !/^\/sveden(?:\/|$)/.test(new URL(url).pathname)),
+    "Disclosure pages marked noindex must stay outside the sitemap");
   for (const story of ["kirill", "anastasia", "mikhail"]) {
     assert.ok(urls.includes(`${origin}/reviews/${story}`), `Story missing from sitemap: ${story}`);
   }
   const titles = new Set();
-  const disclosureDescriptions = new Set();
   for (const url of urls) {
     assert.equal(new URL(url).origin, origin);
     const route = new URL(url).pathname;
@@ -208,11 +209,6 @@ try {
       titles.add(document.title);
       const description = document.querySelector('meta[name="description"]')?.content;
       assert.ok(description, `${route}: missing description`);
-      if (route.startsWith("/sveden/")) {
-        assert.ok(description.length >= 145 && description.length <= 165, `${route}: disclosure description length`);
-        assert.ok(!disclosureDescriptions.has(description), `${route}: duplicate disclosure description`);
-        disclosureDescriptions.add(description);
-      }
       for (const meta of document.querySelectorAll('meta[name="robots"], meta[name="bingbot"]')) {
         assert.doesNotMatch(meta.content, blockedRobotsDirectives, route);
       }

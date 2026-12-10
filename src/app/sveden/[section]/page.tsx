@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ section: 
       description: info.description,
       images: [absoluteUrl(DEFAULT_OG_IMAGE_PATH)],
     },
-    robots: { index: true, follow: true },
+    robots: { index: false, follow: true },
   };
 }
 

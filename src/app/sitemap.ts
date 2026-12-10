@@ -3,12 +3,10 @@ import { FREE_COURSES_LINK, STUDENT_STORIES_LINK } from "./courseNavigation";
 import { BLOG_ARTICLES } from "./blog/data";
 import { REVIEW_ROUTE_TO_KEY, SITE_URL } from "./seo";
 import { childrenCoursePaths } from "./children/courses/course-paths";
-import { SVEDEN_SECTION_SLUGS } from "./sveden/data";
 
 const SEO_UPDATED_AT = new Date("2026-10-14T00:00:00.000Z");
 // Dates represent substantial published changes, not the time of a request/build.
 const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
-  ...Object.fromEntries(SVEDEN_SECTION_SLUGS.map((section) => [`/sveden/${section}`, "2026-12-11"])),
   "/blog": BLOG_ARTICLES.map((article) => article.updatedAt ?? article.publishedAt).sort().at(-1)!,
   ...Object.fromEntries(BLOG_ARTICLES.map((article) => [`/blog/${article.slug}`, article.updatedAt ?? article.publishedAt])),
   [FREE_COURSES_LINK.href]: "2026-11-14",
@@ -79,11 +77,6 @@ const routes = [
     path: `/reviews/${story}`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
-  })),
-  ...SVEDEN_SECTION_SLUGS.map((section) => ({
-    path: `/sveden/${section}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.65,
   })),
 ];
 
