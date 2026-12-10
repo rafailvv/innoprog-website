@@ -14,6 +14,7 @@ RELEASE_ROOT="${RELEASE_ROOT:-/opt/innoprog/data/website-releases}"
 STATIC_TTL_DAYS="${STATIC_TTL_DAYS:-7}"
 HEALTH_PATH="${HEALTH_PATH:-/healthz}"
 HEALTH_ATTEMPTS="${HEALTH_ATTEMPTS:-60}"
+NGINX_DRAIN_TIMEOUT="${NGINX_DRAIN_TIMEOUT:-60}"
 RELEASE="${1:-}"
 MAINTENANCE_LOCK="/run/lock/innoprog/production-maintenance.lock"
 POST_DEPLOY_MAINTENANCE_REQUEST="/run/lock/innoprog/post-deploy-maintenance.requested"
@@ -60,6 +61,11 @@ if [[ -n "$(git -C "$APP_DIR" status --porcelain --untracked-files=normal)" ]]; 
 fi
 RELEASE="$head_release"
 
+if docker container inspect "$CANDIDATE_CONTAINER" >/dev/null 2>&1; then
+  echo "website candidate from a previous deployment still exists; inspect nginx workers before retiring it" >&2
+  exit 1
+fi
+
 IMAGE="${IMAGE_REPOSITORY}:${RELEASE}"
 previous_image_id="$(docker inspect -f '{{.Image}}' "$STABLE_CONTAINER" 2>/dev/null || true)"
 previous_release="$(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$STABLE_CONTAINER" 2>/dev/null || true)"
@@ -68,6 +74,8 @@ previous_runtime=""
 rollback_override=""
 switched=0
 stable_replaced=0
+candidate_routed=0
+nginx_draining_workers=""
 asset_container=""
 asset_temp=""
 build_context=""
@@ -224,13 +232,35 @@ smoke_release_html() {
 
 switch_upstream() {
   local port="$1"
-  local temp
-  temp="$(mktemp "${UPSTREAM_FILE}.XXXXXX")"
-  printf 'proxy_pass http://127.0.0.1:%s;\n' "$port" >"$temp"
-  chmod 0644 "$temp"
-  mv -f "$temp" "$UPSTREAM_FILE"
-  nginx -t
-  systemctl reload nginx
+  local temp master workers
+  master="$(systemctl show nginx --property=MainPID --value)" || return 1
+  [[ "$master" =~ ^[1-9][0-9]*$ ]] || return 1
+  workers="$(ps --ppid "$master" -o pid=,args=)" || return 1
+  nginx_draining_workers="$(awk '$2 == "nginx:" && $3 == "worker" { print $1 }' <<<"$workers")"
+  [[ -n "$nginx_draining_workers" ]] || return 1
+
+  temp="$(mktemp "${UPSTREAM_FILE}.XXXXXX")" || return 1
+  printf 'proxy_pass http://127.0.0.1:%s;\n' "$port" >"$temp" || return 1
+  chmod 0644 "$temp" || return 1
+  mv -f "$temp" "$UPSTREAM_FILE" || return 1
+  nginx -t && systemctl reload nginx
+}
+
+wait_for_nginx_workers() {
+  local worker deadline
+  deadline=$((SECONDS + NGINX_DRAIN_TIMEOUT))
+  # A graceful nginx reload can keep an HTTP/2 session on the old upstream.
+  # Keep that backend available until workers holding the old config exit.
+  for worker in $nginx_draining_workers; do
+    while kill -0 "$worker" 2>/dev/null; do
+      if ((SECONDS >= deadline)); then
+        echo "nginx worker $worker still holds the previous upstream configuration" >&2
+        return 1
+      fi
+      sleep 1
+    done
+  done
+  return 0
 }
 
 cleanup() {
@@ -241,7 +271,7 @@ cleanup() {
   if ((exit_code != 0)) && ((stable_replaced == 1)) && [[ -n "$previous_rollback_image" ]]; then
     # Keep serving the healthy candidate while the previous immutable image is
     # restored on the stable port, then atomically return traffic to stable.
-    if wait_healthy "$CANDIDATE_CONTAINER" "$CANDIDATE_PORT" && switch_upstream "$CANDIDATE_PORT"; then
+    if wait_healthy "$CANDIDATE_CONTAINER" "$CANDIDATE_PORT" && switch_upstream "$CANDIDATE_PORT" && wait_for_nginx_workers; then
       previous_revision="$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$previous_rollback_image" 2>/dev/null || true)"
       if IMAGE_TAG="${previous_rollback_image#${IMAGE_REPOSITORY}:}" \
         IMAGE_REVISION="${previous_revision:-$previous_release}" \
@@ -274,10 +304,13 @@ cleanup() {
   if [[ -n "${indexnow_sitemap_dir:-}" ]]; then
     rm -rf "$indexnow_sitemap_dir"
   fi
-  if ((exit_code == 0 || stable_replaced == 0 || rollback_ok == 1)); then
+  if ((rollback_ok == 1)) && wait_for_nginx_workers; then
+    candidate_routed=0
+  fi
+  if ((candidate_routed == 0)); then
     docker rm -f "$CANDIDATE_CONTAINER" >/dev/null 2>&1 || true
   else
-    echo "rollback failed; healthy candidate retained on port ${CANDIDATE_PORT}" >&2
+    echo "old nginx workers or the active upstream may still use the healthy candidate retained on port ${CANDIDATE_PORT}" >&2
   fi
   exit "$exit_code"
 }
@@ -348,7 +381,6 @@ python3 "$build_context/deploy/configure-static-compression.py" \
 rm -rf "$build_context"
 build_context=""
 
-docker rm -f "$CANDIDATE_CONTAINER" >/dev/null 2>&1 || true
 docker run -d \
   --name "$CANDIDATE_CONTAINER" \
   "${WEBSITE_RUNTIME_DOCKER_ARGS[@]}" \
@@ -368,8 +400,10 @@ smoke_sveden_routes "$CANDIDATE_CONTAINER"
 capture_release_assets "$IMAGE" "$RELEASE" 1
 capture_release_html "$RELEASE" "$CANDIDATE_PORT"
 
-switch_upstream "$CANDIDATE_PORT"
 switched=1
+candidate_routed=1
+switch_upstream "$CANDIDATE_PORT"
+wait_for_nginx_workers
 curl -fsS --max-time 10 -H 'Host: innoprog.ru' "http://127.0.0.1:${CANDIDATE_PORT}${HEALTH_PATH}" >/dev/null
 
 # Compose can stop or remove stable before returning an error. From this point
@@ -383,6 +417,8 @@ smoke_sveden_routes "$STABLE_CONTAINER"
 
 switch_upstream "$STABLE_PORT"
 switched=0
+wait_for_nginx_workers
+candidate_routed=0
 
 wait_public_header 'https://innoprog.ru/healthz' '^HTTP/.* 200' >/dev/null
 html_headers="$(wait_public_header 'https://innoprog.ru/' '^cache-control:.*no-store')"

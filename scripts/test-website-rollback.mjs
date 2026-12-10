@@ -22,7 +22,7 @@ for (const runtime of ["legacy-root-writable", "hardened-nonroot-readonly"]) {
       IMAGE_REPOSITORY=website previous_rollback_image=website:rollback
       previous_release=old previous_image_id=sha256:old
       previous_runtime="$TEST_RUNTIME" rollback_override=/snapshot/runtime.yml
-      stable_replaced=1 switched=1 asset_container= asset_temp= build_context=
+      stable_replaced=1 switched=1 candidate_routed=1 asset_container= asset_temp= build_context=
       docker() {
         case "$1" in
           image) printf '%s' old ;;
@@ -44,6 +44,7 @@ for (const runtime of ["legacy-root-writable", "hardened-nonroot-readonly"]) {
         [[ "$1" != stable || "$TEST_FAILURE" != health ]]
       }
       switch_upstream() { printf 'switch %s\\n' "$1" >&2; }
+      wait_for_nginx_workers() { return 0; }
       smoke_sveden_routes() {
         printf 'smoke %s\\n' "$1" >&2
         [[ "$TEST_FAILURE" != smoke ]]
@@ -71,7 +72,7 @@ for (const runtime of ["legacy-root-writable", "hardened-nonroot-readonly"]) {
 // Exercise the actual forward replacement and EXIT trap: Compose may remove
 // stable and then fail before returning. Candidate traffic must remain until
 // restoration passes, including when no previous rollback image is available.
-const replacementStart = deploy.indexOf('switch_upstream "$CANDIDATE_PORT"\nswitched=1');
+const replacementStart = deploy.indexOf('switched=1\ncandidate_routed=1\nswitch_upstream "$CANDIDATE_PORT"');
 const replacementEnd = deploy.indexOf('assert_runtime_hardening "$STABLE_CONTAINER"', replacementStart);
 assert.ok(replacementStart >= 0 && replacementEnd > replacementStart);
 const replacement = deploy.slice(replacementStart, replacementEnd);
@@ -84,7 +85,7 @@ for (const recovery of ["restored", "compose-fails", "no-previous-image"]) {
     IMAGE_REPOSITORY=website previous_rollback_image=website:rollback
     previous_release=old previous_image_id=sha256:old
     previous_runtime=old-runtime rollback_override=/snapshot/runtime.yml
-    stable_replaced=0 switched=0 asset_container= asset_temp= build_context=
+    stable_replaced=0 switched=0 candidate_routed=0 asset_container= asset_temp= build_context=
     RELEASE=new stable_available=1
     if [[ "$TEST_RECOVERY" == no-previous-image ]]; then previous_rollback_image=; fi
     docker() {
@@ -113,6 +114,7 @@ for (const recovery of ["restored", "compose-fails", "no-previous-image"]) {
       printf 'switch %s\\n' "$1" >&2
       [[ "$1" != 8082 || "$stable_available" == 1 ]]
     }
+    wait_for_nginx_workers() { return 0; }
     smoke_sveden_routes() { printf 'smoke %s\\n' "$1" >&2; }
     curl() { return 0; }
     rm() { return 0; }
@@ -130,6 +132,25 @@ for (const recovery of ["restored", "compose-fails", "no-previous-image"]) {
     assert.doesNotMatch(result.stderr, /switch 8082|remove candidate/);
     assert.match(result.stderr, /healthy candidate retained/);
   }
+}
+
+// Only retire the previous upstream after the actual nginx worker snapshot has drained.
+for (const state of ["exited", "finishes-after-wait", "still-alive"]) {
+  const drain = spawnSync("bash", ["-c", `
+    NGINX_DRAIN_TIMEOUT=0 nginx_draining_workers=42 checks=0
+    [[ "$TEST_STATE" != finishes-after-wait ]] || NGINX_DRAIN_TIMEOUT=15
+    kill() {
+      [[ "$1" == -0 && "$2" == 42 ]] || return 2
+      checks=$((checks + 1))
+      [[ "$TEST_STATE" == still-alive || ( "$TEST_STATE" == finishes-after-wait && "$checks" == 1 ) ]]
+    }
+    sleep() { printf 'waited\\n'; }
+    ${fn("wait_for_nginx_workers")}
+    wait_for_nginx_workers
+  `], { encoding: "utf8", env: { ...process.env, TEST_STATE: state } });
+  assert.equal(drain.status, state === "still-alive" ? 1 : 0, state);
+  if (state === "finishes-after-wait") assert.equal(drain.stdout, "waited\n");
+  if (state === "still-alive") assert.match(drain.stderr, /still holds the previous upstream/);
 }
 
 // A smoke called inside an && rollback chain cannot rely on Bash errexit.

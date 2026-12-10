@@ -58,6 +58,10 @@ Production updates use `deploy/deploy-blue-green.sh <git-sha>` rather than a
 direct `docker compose up --build`. The script builds an immutable release,
 starts it on port `18082`, waits for health, switches nginx to that candidate,
 recreates the stable container on `8082`, verifies it, and switches nginx back.
+After each switch the script waits for nginx workers with the previous
+configuration to finish before it stops the backend those workers were using.
+If draining times out, the release fails safely and retains a candidate that
+nginx workers could still need.
 Any failure restores the stable upstream and removes the candidate container.
 
 Nginx must include `deploy/nginx/website-release-routing.conf` inside the
