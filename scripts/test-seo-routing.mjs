@@ -195,7 +195,7 @@ try {
   for (const route of Object.keys(approvedCourseWorkloads)) {
     assert.ok(urls.includes(`${origin}/tariffs${route}`), `Missing tariff page for ${route}`);
   }
-  assert.ok(urls.includes(`${origin}/children/courses/python-start`), "Missing free children’s course");
+  assert.ok(!urls.includes(`${origin}/children/courses/python-start`), "The free children’s course is outside the sitemap for now");
   for (const url of urls) {
     assert.equal(new URL(url).origin, origin);
     const route = new URL(url).pathname;

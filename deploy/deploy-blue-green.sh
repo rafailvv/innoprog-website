@@ -311,7 +311,7 @@ fi
 if [[ "$previous_release" =~ ^[0-9a-f]{12,64}$ && -n "${previous_rollback_image:-$previous_image_id}" ]]; then
   capture_release_assets "${previous_rollback_image:-$previous_image_id}" "$previous_release" 1
   capture_release_html "$previous_release" "$STABLE_PORT"
-  if indexnow_sitemap_dir="$(mktemp -d)"; then
+  if [[ "${INDEXNOW_ENABLED:-1}" == "1" ]] && indexnow_sitemap_dir="$(mktemp -d)"; then
     if ! curl -fsS --max-time 8 "http://127.0.0.1:${STABLE_PORT}/sitemap.xml" -o "$indexnow_sitemap_dir/previous.xml"; then
       echo "IndexNow: could not read the previous sitemap" >&2
       rm -f "$indexnow_sitemap_dir/previous.xml"

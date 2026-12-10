@@ -22,7 +22,6 @@
 
 - [Programming for children ages 9–17](https://innoprog.ru/children)
 - [Python for children](https://innoprog.ru/children/courses/python)
-- [Free introductory Python course for children](https://innoprog.ru/children/courses/python-start)
 - [Web development for children](https://innoprog.ru/children/courses/web-development)
 - [Informatics: OGE and EGE preparation](https://innoprog.ru/children/courses/informatics-exams)
 - [Informatics: OGE preparation](https://innoprog.ru/children/courses/oge-informatics)
