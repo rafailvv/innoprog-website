@@ -2,11 +2,15 @@ import type { MetadataRoute } from "next";
 import { FREE_COURSES_LINK, STUDENT_STORIES_LINK } from "./courseNavigation";
 import { BLOG_ARTICLES } from "./blog/data";
 import { REVIEW_ROUTE_TO_KEY, SITE_URL } from "./seo";
-import { childrenCoursePaths } from "./children/courses/course-paths";
+import { childrenCoursePaths, childrenPythonStartPath } from "./children/courses/course-paths";
+import { courseTariffHref, courseTariffKeys } from "../imports/shared/standardCoursePricing";
 
 const SEO_UPDATED_AT = new Date("2026-10-14T00:00:00.000Z");
 // Dates represent substantial published changes, not the time of a request/build.
 const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(courseTariffKeys.map((course) => [courseTariffHref(course), "2026-12-11"])),
+  [childrenPythonStartPath]: "2026-12-06",
+  "/tariffs": "2026-12-03",
   "/blog": BLOG_ARTICLES.map((article) => article.updatedAt ?? article.publishedAt).sort().at(-1)!,
   ...Object.fromEntries(BLOG_ARTICLES.map((article) => [`/blog/${article.slug}`, article.updatedAt ?? article.publishedAt])),
   [FREE_COURSES_LINK.href]: "2026-11-14",
@@ -56,6 +60,9 @@ const baseRoutes = [
 
 const routes = [
   ...baseRoutes,
+  ...courseTariffKeys.map((course) => ({
+    path: courseTariffHref(course), changeFrequency: "monthly" as const, priority: 0.75,
+  })),
   { path: "/blog", changeFrequency: "weekly" as const, priority: 0.75 },
   ...BLOG_ARTICLES.map((article) => ({ path: `/blog/${article.slug}`, changeFrequency: "monthly" as const, priority: 0.7 })),
   {
@@ -63,7 +70,7 @@ const routes = [
     changeFrequency: "weekly" as const,
     priority: 0.85,
   },
-  ...Object.values(childrenCoursePaths).map((path) => ({
+  ...[...Object.values(childrenCoursePaths), childrenPythonStartPath].map((path) => ({
     path,
     changeFrequency: "monthly" as const,
     priority: 0.8,

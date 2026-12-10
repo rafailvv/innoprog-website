@@ -191,9 +191,15 @@ try {
     assert.ok(urls.includes(`${origin}/reviews/${story}`), `Story missing from sitemap: ${story}`);
   }
   const titles = new Set();
+  const tariffDescriptions = new Set();
+  for (const route of Object.keys(approvedCourseWorkloads)) {
+    assert.ok(urls.includes(`${origin}/tariffs${route}`), `Missing tariff page for ${route}`);
+  }
+  assert.ok(urls.includes(`${origin}/children/courses/python-start`), "Missing free children’s course");
   for (const url of urls) {
     assert.equal(new URL(url).origin, origin);
     const route = new URL(url).pathname;
+    const isAdultCourse = Object.hasOwn(approvedCourseWorkloads, route);
     const response = await request(route);
     const html = await response.text();
     assert.equal(response.status, 200, `${route}: sitemap must contain final, successful pages`);
@@ -209,6 +215,13 @@ try {
       titles.add(document.title);
       const description = document.querySelector('meta[name="description"]')?.content;
       assert.ok(description, `${route}: missing description`);
+      if (route.startsWith("/tariffs/")) {
+        assert.ok(!tariffDescriptions.has(description), `${route}: duplicate tariff description`);
+        tariffDescriptions.add(description);
+        for (const label of ["Junior", "Middle", "₽"]) {
+          assert.ok(bodyText.includes(label), `${route}: missing tariff details from initial HTML`);
+        }
+      }
       for (const meta of document.querySelectorAll('meta[name="robots"], meta[name="bingbot"]')) {
         assert.doesNotMatch(meta.content, blockedRobotsDirectives, route);
       }
@@ -245,7 +258,7 @@ try {
           }
         }
       }
-      if (route === "/" || route.endsWith("-course")) {
+      if (route === "/" || isAdultCourse) {
         const keywords = document.querySelector('meta[name="keywords"]')?.content.split(",").map(x => x.trim().toLowerCase()) || [];
         assert.ok(keywords.length <= 12, `${route}: excessive keywords`);
         assert.equal(new Set(keywords).size, keywords.length, `${route}: duplicate keywords`);
@@ -327,17 +340,17 @@ try {
       for (const image of document.querySelectorAll("img")) {
         assert.ok(image.hasAttribute("alt"), `${route}: image has no alt attribute`);
       }
-      if (route === "/" || route.endsWith("-course")) {
+      if (route === "/" || isAdultCourse) {
         assert.ok(document.querySelector('a[href="/tariffs"]'), `${route}: tariffs must be linked in server HTML`);
       }
-      if (route.endsWith("-course") || route.startsWith("/children/courses/")) {
+      if (isAdultCourse || route.startsWith("/children/courses/")) {
         const course = structuredData.find((item) => item["@type"] === "Course");
         assert.equal(course?.url, url, route);
         assert.equal(course.provider.name, "ИННОПРОГ", route);
         assert.ok(course.hasCourseInstance?.courseMode === "online", route);
         assert.ok(!Object.hasOwn(course, "courseMode"), `${route}: courseMode belongs to CourseInstance`);
         assert.ok(!Object.hasOwn(course, "totalTime"), `${route}: totalTime is a HowTo property`);
-        if (route.endsWith("-course")) {
+        if (isAdultCourse) {
           const direction = ({ "/python-course": "python", "/data-science-course": "data-science", "/data-analyst-course": "data-science", "/frontend-developer-course": "frontend", "/cpp-developer-course": "cpp", "/java-developer-course": "java", "/unreal-engine-course": "unreal", "/mobile-developer-course": "mobile", "/ml-engineer-course": "ml" })[route];
           const cards = [...document.querySelectorAll('.site-course-reviews-carousel a.site-course-review-card--dynamic')];
           assert.equal(cards.length, 4, `${route}: four reviews must be rendered without JavaScript`);
