@@ -14,19 +14,37 @@ import styles from "./student-stories.module.css";
 const { label: title, href: path } = STUDENT_STORIES_LINK;
 const introLead = "Как ученики ИННОПРОГ меняют профессию";
 const introResult = "и создают первые проекты";
-const description = `${introLead} ${introResult}`;
+const description = "Истории учеников ИННОПРОГ о том, как они освоили Python и Data Science, перешли в разработку или аналитику, создали веб-приложение и первых Telegram-ботов.";
 
 const adultStories = {
-  kirill: { image: kirillPhoto, outcome: "Перешёл из HR в ИТ", position: "center 29%" },
-  anastasia: { image: anastasiaPhoto, outcome: "Перешла из 1С в аналитику", position: "center 26%" },
-  mikhail: { image: mikhailPhoto, outcome: "Собрал веб-приложение", position: "center 24%" },
-} satisfies Record<ReviewRoute, { image: string; outcome: string; position: string }>;
+  kirill: {
+    image: kirillPhoto, outcome: "Перешёл из HR в ИТ", position: "center 29%",
+    summary: "Кирилл изучал Python с наставником и рассказывает, какие задания помогли ему перейти от базовых тем к самостоятельному решению задач.",
+  },
+  anastasia: {
+    image: anastasiaPhoto, outcome: "Перешла из 1С в аналитику", position: "center 26%",
+    summary: "На курсе Data Science Анастасия разбирала задачи продуктовой аналитики, от поиска зависимостей в данных до оценки пользы модели для продукта.",
+  },
+  mikhail: {
+    image: mikhailPhoto, outcome: "Собрал веб-приложение", position: "center 24%",
+    summary: "Михаил собрал рабочее веб-приложение на Python и рассказывает, как разбор ошибок с наставником помог ему научиться отлаживать код.",
+  },
+} satisfies Record<ReviewRoute, { image: string; outcome: string; position: string; summary: string }>;
 
 const childStories = {
-  amir: { outcome: "Создал бота для общения", position: "66% center" },
-  eldar: { outcome: "Сделал первые шаги к своей игре", position: "center" },
-  almaz: { outcome: "Написал бота для магазина мамы", position: "37% center" },
-} satisfies Record<(typeof storySlugs)[number], { outcome: string; position: string }>;
+  amir: {
+    outcome: "Создал бота для общения", position: "66% center",
+    summary: "Амир начал со школьной информатики, а на занятиях по Python написал Telegram-бота для анонимного общения.",
+  },
+  eldar: {
+    outcome: "Сделал первые шаги к своей игре", position: "center",
+    summary: "Эльдар начал изучать Python, чтобы со временем создать свою игру. В истории он делится первыми задачами и результатами.",
+  },
+  almaz: {
+    outcome: "Написал бота для магазина мамы", position: "37% center",
+    summary: "Алмаз написал на Python Telegram-бота, который принимает заказы на чак-чак для семейного магазина.",
+  },
+} satisfies Record<(typeof storySlugs)[number], { outcome: string; position: string; summary: string }>;
 
 const groups = [
   {
@@ -96,6 +114,7 @@ export default function StudentStoriesPage() {
                         </div>
                         <p>{story.name}</p>
                         <h3>{story.outcome}</h3>
+                        <p className={styles.summary}>{story.summary}</p>
                         <span className={styles.open}><ArrowRight aria-hidden="true" /></span>
                       </a>
                     </li>

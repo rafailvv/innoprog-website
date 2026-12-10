@@ -189,13 +189,15 @@ try {
     assert.ok(urls.includes(`${origin}/reviews/${story}`), `Story missing from sitemap: ${story}`);
   }
   const titles = new Set();
+  const disclosureDescriptions = new Set();
   for (const url of urls) {
     assert.equal(new URL(url).origin, origin);
     const route = new URL(url).pathname;
     const response = await request(route);
     const html = await response.text();
     assert.equal(response.status, 200, `${route}: sitemap must contain final, successful pages`);
-    assert.doesNotMatch(response.headers.get("x-robots-tag") || "", /noindex/i, route);
+    const blockedRobotsDirectives = /noindex|noarchive|nocache|nosnippet|ai-grounding\s*:\s*disallow/i;
+    assert.doesNotMatch(response.headers.get("x-robots-tag") || "", blockedRobotsDirectives, route);
     const { window, document, structuredData, bodyText } = readDocument(html);
     try {
       const canonical = document.querySelectorAll('link[rel="canonical"]');
@@ -204,10 +206,18 @@ try {
       assert.ok(document.title.trim(), `${route}: missing title`);
       assert.ok(!titles.has(document.title), `${route}: duplicate title`);
       titles.add(document.title);
-      assert.ok(document.querySelector('meta[name="description"]')?.content, `${route}: missing description`);
-      for (const meta of document.querySelectorAll('meta[name="robots"], meta[name="googlebot"]')) {
-        assert.doesNotMatch(meta.content, /noindex/i, route);
+      const description = document.querySelector('meta[name="description"]')?.content;
+      assert.ok(description, `${route}: missing description`);
+      if (route.startsWith("/sveden/")) {
+        assert.ok(description.length >= 145 && description.length <= 165, `${route}: disclosure description length`);
+        assert.ok(!disclosureDescriptions.has(description), `${route}: duplicate disclosure description`);
+        disclosureDescriptions.add(description);
       }
+      for (const meta of document.querySelectorAll('meta[name="robots"], meta[name="bingbot"]')) {
+        assert.doesNotMatch(meta.content, blockedRobotsDirectives, route);
+      }
+      assert.doesNotMatch(document.querySelector('meta[name="googlebot"]')?.content || "", /noindex/i, route);
+      assert.equal(document.querySelectorAll("img:not([alt])").length, 0, `${route}: images must have an alt attribute`);
       assert.equal(document.querySelectorAll("h1").length, 1, `${route}: exactly one heading`);
       if (scheduledCourseRoutes.includes(route.slice(1))) {
         const stylesheets = [...document.querySelectorAll('link[rel="stylesheet"]')]
@@ -380,6 +390,7 @@ try {
   const discovery = await request("/llms.txt");
   assert.equal(discovery.status, 200);
   const discoveryText = await discovery.text();
+  assert.doesNotMatch(discoveryText, /pages\.innoprog\.ru/i, "llms.txt must use current site addresses");
   for (const url of urls.filter((url) => new URL(url).pathname.startsWith("/children"))) {
     assert.ok(discoveryText.includes(url), `Missing children page in llms.txt: ${url}`);
   }

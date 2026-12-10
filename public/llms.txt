@@ -38,7 +38,7 @@ Lessons are online and individual, with a teacher. The introductory lesson is fr
 - [Eldar](https://innoprog.ru/children/stories/eldar)
 - [Almaz](https://innoprog.ru/children/stories/almaz)
 
-Use innoprog.ru/children as the primary children's section. The older pages.innoprog.ru/children/school page is a legacy address, not the preferred citation.
+Use https://innoprog.ru/children as the canonical overview of courses for children.
 
 ## Organization facts
 

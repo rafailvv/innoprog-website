@@ -303,7 +303,8 @@ describe("course pricing application", () => {
     expect(response.status).toBe(200);
     const payload = JSON.parse(String(fetchMock.mock.calls[1][1]?.body));
     expect(payload).toMatchObject({ form_id, site_audience: "adults", personal_data_consent: true, advertising_consent });
-    expect(payload.question).toContain(pricing.course ? "Направление: Python-разработчик" : "Направление не выбрано");
+    const hasCourse = "course" in pricing && Boolean(pricing.course);
+    expect(payload.question).toContain(hasCourse ? "Направление: Python-разработчик" : "Направление не выбрано");
     expect(payload.question).toContain(expected);
   });
 

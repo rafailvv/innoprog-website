@@ -71,6 +71,7 @@ stable_replaced=0
 asset_container=""
 asset_temp=""
 build_context=""
+indexnow_sitemap_dir=""
 
 wait_healthy() {
   local container="$1"
@@ -270,6 +271,9 @@ cleanup() {
   if [[ -n "$rollback_override" ]]; then
     rm -f "$rollback_override"
   fi
+  if [[ -n "${indexnow_sitemap_dir:-}" ]]; then
+    rm -rf "$indexnow_sitemap_dir"
+  fi
   if ((exit_code == 0 || stable_replaced == 0 || rollback_ok == 1)); then
     docker rm -f "$CANDIDATE_CONTAINER" >/dev/null 2>&1 || true
   else
@@ -307,6 +311,12 @@ fi
 if [[ "$previous_release" =~ ^[0-9a-f]{12,64}$ && -n "${previous_rollback_image:-$previous_image_id}" ]]; then
   capture_release_assets "${previous_rollback_image:-$previous_image_id}" "$previous_release" 1
   capture_release_html "$previous_release" "$STABLE_PORT"
+  if indexnow_sitemap_dir="$(mktemp -d)"; then
+    if ! curl -fsS --max-time 8 "http://127.0.0.1:${STABLE_PORT}/sitemap.xml" -o "$indexnow_sitemap_dir/previous.xml"; then
+      echo "IndexNow: could not read the previous sitemap" >&2
+      rm -f "$indexnow_sitemap_dir/previous.xml"
+    fi
+  fi
 else
   previous_release=""
 fi
@@ -398,4 +408,13 @@ if [[ -n "$previous_rollback_image" ]]; then
   printf 'Rollback image retained: %s\n' "$previous_rollback_image"
 fi
 printf '%s\n' "$DEPLOYMENT_ID" >"$POST_DEPLOY_MAINTENANCE_REQUEST"
+if [[ -n "$indexnow_sitemap_dir" ]]; then
+  if [[ -s "$indexnow_sitemap_dir/previous.xml" ]] && {
+    ! curl -fsS --max-time 8 "http://127.0.0.1:${STABLE_PORT}/sitemap.xml" -o "$indexnow_sitemap_dir/current.xml" ||
+      ! python3 deploy/notify-indexnow.py "$indexnow_sitemap_dir/previous.xml" "$indexnow_sitemap_dir/current.xml"
+  }; then
+    echo "IndexNow: notification failed after the healthy release" >&2
+  fi
+  rm -rf "$indexnow_sitemap_dir"
+fi
 echo "deployment_id=$DEPLOYMENT_ID service=website stage=completed cleanup=requested"

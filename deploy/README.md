@@ -91,3 +91,16 @@ traffic and preserves the existing configuration.
 The `/files/` Object Storage proxy resolves only IPv4 addresses because the
 edge host does not have an IPv6 route. DNS is resolved at request time, with a
 short connect timeout and a retry on another IPv4 endpoint.
+
+## IndexNow
+
+После проверки релиза скрипт сравнивает sitemap предыдущего и нового контейнеров.
+В IndexNow передаются добавленные и удалённые URL, а также страницы с изменившимся
+`lastmod`. Для существенных обновлений страниц указывайте фактическую дату
+изменения в `src/app/sitemap.ts` или в данных источника страницы.
+
+Файл подтверждения владения опубликован в корне сайта через `public/`.
+Скрипт проверяет файл по HTTPS перед отправкой. Ошибка сети или ответа IndexNow
+пишется в журнал и не откатывает проверенный релиз. Без предыдущей карты
+отправка пропускается. Для проверки выборки без отправки используйте
+`python3 deploy/notify-indexnow.py previous.xml current.xml --dry-run`.

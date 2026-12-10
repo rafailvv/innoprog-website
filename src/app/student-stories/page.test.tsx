@@ -20,5 +20,9 @@ it("renders both groups and their story links in the initial document", () => {
     "/children/stories/eldar",
     "/children/stories/almaz",
   ]);
+  expect(document.querySelector('main a[href="/reviews/mikhail"]')?.textContent)
+    .toContain("научиться отлаживать код");
+  expect(document.querySelector('main a[href="/children/stories/almaz"]')?.textContent)
+    .toContain("принимает заказы на чак-чак");
   expect(document.querySelector('main a[href="/reviews"]')?.textContent?.trim()).toBe("все отзывы об обучении");
 });
