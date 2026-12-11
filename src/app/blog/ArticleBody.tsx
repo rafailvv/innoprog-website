@@ -1,3 +1,4 @@
+import { BlogImage } from "./BlogImage";
 import Link from "next/link";
 import type { ArticleBlock } from "./types";
 import { CodeBlock } from "./CodeBlock";
@@ -14,7 +15,7 @@ export function ArticleBody({ block }: { block: ArticleBlock }) {
     case "subheading": return <h3>{block.text}</h3>;
     case "figure": return (
       <figure className={styles.articleFigure}>
-        <img src={block.src} alt={block.alt} width={block.width} height={block.height} loading="lazy" decoding="async" />
+        <BlogImage image={block} variant="diagram" />
         {block.caption && <figcaption>{block.caption}</figcaption>}
       </figure>
     );

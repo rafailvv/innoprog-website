@@ -7,14 +7,22 @@ import { productAnalyticsArticle } from "./articles/product-analytics";
 import { dataScientistOrMlEngineerArticle } from "./articles/data-scientist-or-ml-engineer";
 import type { BlogArticle } from "./types";
 
-export const BLOG_ARTICLES: readonly BlogArticle[] = [dataScientistOrMlEngineerArticle, pythonArticle, dataScienceArticle, productAnalyticsArticle, analystOrDataScientistArticle, pythonOrFrontendArticle, chooseProgrammingChildArticle];
+export const BLOG_ARTICLES: readonly BlogArticle[] = [
+  pythonOrFrontendArticle,
+  pythonArticle,
+  dataScienceArticle,
+  analystOrDataScientistArticle,
+  productAnalyticsArticle,
+  dataScientistOrMlEngineerArticle,
+  chooseProgrammingChildArticle,
+];
 export const BLOG_TITLE = "Программирование и работа с данными";
 export const BLOG_DESCRIPTION = "Статьи ИННОПРОГ о программировании и данных: Python, frontend, аналитика, Data Science, выбор курса взрослому и ребёнку, планы обучения и проекты.";
 
 export const BLOG_AUTHOR = {
   name: "Рафаил Венедиктов",
   role: "основатель и преподаватель ИННОПРОГ",
-  background: "Ранее преподавал в Университете Иннополис. Магистр по бизнес-информатике.",
+  background: "Ранее преподавал в Университете Иннополис. Магистр по бизнес-информатике",
   attributionUpdatedAt: "2026-12-11",
 } as const;
 
@@ -44,11 +52,25 @@ export function readingMinutes(article: BlogArticle) {
 }
 
 export function articleDate(date: string) {
-  return new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow" }).format(new Date(`${date}T12:00:00+03:00`));
+  return new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Moscow" }).format(new Date(`${date}T12:00:00+03:00`)).replace(/\sг\.$/, "");
 }
 
 export function articleCountLabel(count: number) {
   const last = count % 10, lastTwo = count % 100;
   const noun = lastTwo >= 11 && lastTwo <= 14 ? "статей" : last === 1 ? "статья" : last >= 2 && last <= 4 ? "статьи" : "статей";
   return `${count} ${noun}`;
+}
+
+const recommendations = new Map<BlogArticle, BlogArticle[]>([
+  [dataScientistOrMlEngineerArticle, [dataScienceArticle, analystOrDataScientistArticle, pythonArticle]],
+  [pythonArticle, [pythonOrFrontendArticle, dataScienceArticle, productAnalyticsArticle]],
+  [dataScienceArticle, [analystOrDataScientistArticle, dataScientistOrMlEngineerArticle, pythonArticle]],
+  [productAnalyticsArticle, [analystOrDataScientistArticle, dataScienceArticle, pythonArticle]],
+  [analystOrDataScientistArticle, [productAnalyticsArticle, dataScienceArticle, dataScientistOrMlEngineerArticle]],
+  [pythonOrFrontendArticle, [pythonArticle, analystOrDataScientistArticle, chooseProgrammingChildArticle]],
+  [chooseProgrammingChildArticle, [pythonOrFrontendArticle, pythonArticle, dataScienceArticle]],
+]);
+
+export function relatedArticles(article: BlogArticle) {
+  return recommendations.get(article) ?? BLOG_ARTICLES.filter(entry => entry.slug !== article.slug).slice(0, 3);
 }

@@ -15,7 +15,7 @@
 }
 
 .indexVariant {
-  margin-top: 56px;
+  grid-column: 1 / -1;
   padding: 28px 36px;
   border-radius: 32px;
 }
@@ -26,27 +26,6 @@
   gap: 8px;
   min-width: 0;
   flex: 1 1 320px;
-}
-
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 2px;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
 }
 
 .banner .title {
@@ -86,7 +65,7 @@
   min-height: 56px;
   padding: 8px 10px 8px 22px;
   border-radius: 40px;
-  background: rgba(156, 120, 255, 0.6);
+  background: #9c78ff;
   color: #fff;
   font-size: 16px;
   font-weight: 600;
@@ -98,7 +77,7 @@
 }
 
 .cta:hover {
-  background: rgba(156, 120, 255, 0.76);
+  box-shadow: inset 0 0 0 2px #fff;
 }
 
 .cta:active {
@@ -175,10 +154,6 @@
 
   .articleVariant {
     margin-top: 32px;
-  }
-
-  .indexVariant {
-    margin-top: 40px;
   }
 
   .banner .title,

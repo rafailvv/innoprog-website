@@ -47,3 +47,16 @@ Illustration-specific prompts
 - `game-development/level.webp` — Original lightweight low-poly 3D student game screenshot embedded in a white editor frame, third person camera view of a small green floating island, a single bridge and a softly lit purple goal gate. A small simple character from behind in the scene. Clear purposeful level layout and ordinary studio-developed shading, no glossy fantasy spectacle. A tiny heading «Игровой уровень». No editor branding or other text.
 - `game-development/mechanic.webp` — Original small 3D student game screenshot, third-person simple low-poly character collects three golden geometric tokens along a path in a bright modest grassy scene, one amber token visible in the near foreground. In a compact overlay exact label «Предметы 2 из 5». No other text, no proprietary game characters, no copying a specific game.
 - `game-development/prototype.webp` — Original student-scale 3D game prototype in a concise white UI frame. Player is a small dark silhouette in a compact blocky stone maze, heading toward a clearly lit open mint doorway. Buttons, decorations, real game references and lore are omitted. Include only the exact short heading «Прототип игры». Plain low-poly textures, recognizably achievable beginner project.
+
+## Blog photography
+
+Photographs used under the [Unsplash License](https://unsplash.com/license), accessed 2026-12-12. Filenames include responsive and social preview variants in `public/blog/images`.
+
+- [lee seunghyub](https://unsplash.com/photos/freshly-baked-artisan-bread-on-a-cooling-rack-FmQ7u74Hwbs) — `data-scientist-ml-engineer`
+- [Jakub Żerdzicki](https://unsplash.com/photos/hands-hold-a-phone-near-a-laptop-Xw9ESHtKA3w) — `python-vs-frontend`
+- [dlxmedia.hu](https://unsplash.com/photos/person-working-on-a-laptop-with-a-cup-of-coffee-rqMWNKRLVuw) — `analyst-vs-data-scientist`
+- [James Morden](https://unsplash.com/photos/a-delicate-purple-iris-flower-blooms-in-soft-light-VJ5pdAqL6Nw) — `data-science`
+- [Cht Gsml](https://unsplash.com/photos/desk-with-calculator-notebook-pencil-and-plant-QfQW294I8sQ) — `python-developer`
+- [Kenny Leys](https://unsplash.com/photos/runner-tying-shoes-on-a-track-IFCV3VGzv9w) — `product-analytics`
+
+The three bakery diagrams, booking response and conversion illustrations were generated with ImageGen for these articles.

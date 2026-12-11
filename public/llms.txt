@@ -81,6 +81,7 @@ Use https://innoprog.ru/children as the canonical overview of courses for childr
 ## Blog and course selection
 
 - Blog: https://innoprog.ru/blog
+- Data Scientist or ML engineer: https://innoprog.ru/blog/data-scientist-ili-ml-inzhener
 - Python developer from scratch: https://innoprog.ru/blog/python-razrabotchik-s-nulya
 - Data Science from scratch: https://innoprog.ru/blog/data-science-s-nulya
 - Product analytics: https://innoprog.ru/blog/produktovaya-analitika-metriki-ab-testy

@@ -1,3 +1,4 @@
+import { statSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -55,6 +56,32 @@ describe("published blog contracts", () => {
     const socialImages = BLOG_ARTICLES.map(article => articleMetadata(article).openGraph?.images);
     expect(new Set(socialImages.map(images => JSON.stringify(images))).size).toBe(BLOG_ARTICLES.length);
   });
+  it("loads one high-priority cover and ships bounded responsive images for every page", async () => {
+    const pages = [<BlogPage />, ...await Promise.all(BLOG_ARTICLES.map(({ slug }) =>
+      ArticlePage({ params: Promise.resolve({ slug }) })
+    ))];
+    for (const page of pages) {
+      const doc = new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
+      const preload = doc.querySelector('link[as="image"][type="image/avif"]');
+      const pictures = Array.from(doc.querySelectorAll("main article picture"));
+      expect(pictures.length).toBeGreaterThan(0);
+      pictures.forEach((picture, index) => {
+        const source = picture.querySelector('source[type="image/avif"]')!;
+        const img = picture.querySelector("img")!;
+        expect(img.loading || img.getAttribute("loading")).toBe(index === 0 ? "eager" : "lazy");
+        if (index === 0) {
+          expect(preload?.getAttribute("imagesrcset")).toBe(source.getAttribute("srcset"));
+          expect(preload?.getAttribute("imagesizes")).toBe(source.getAttribute("sizes"));
+        }
+        const variants = source.getAttribute("srcset")!.split(", ");
+        expect(variants.length).toBeGreaterThan(1);
+        for (const variant of variants) {
+          const [url] = variant.split(" ");
+          expect(statSync(`public${url}`).size).toBeLessThan(80 * 1024);
+        }
+      });
+    }
+  });
   it("renders contextual links as crawlable anchors", () => {
     const html = renderToStaticMarkup(<ArticleBody block={{type:"links",items:[{text:"Сравнить направления",href:"/blog/python-ili-frontend"}]}} />);
     expect(html).toContain('href="/blog/python-ili-frontend"');
@@ -63,10 +90,10 @@ describe("published blog contracts", () => {
   it("renders the ML article with its teaching examples and course links", async () => {
     const html = renderToStaticMarkup(await ArticlePage({ params: Promise.resolve({ slug: "data-scientist-ili-ml-inzhener" }) }));
     expect(html).toContain("<h3>Как прогнать три входных сценария</h3>");
-    expect(html).toContain("Условная схема периода проверки.");
+    expect(html).toContain("Третью неделю оставляем для проверки.");
     expect(html).toContain('href="/data-science-course">курсе Data Science ИННОПРОГ</a>');
     expect(html).toContain('href="/ml-engineer-course">курс ML Engineering ИННОПРОГ</a>');
-    expect(html).not.toContain('id="article-faq"');
+    expect(html).toContain('id="article-faq"');
     expect(html).not.toContain('id="article-sources"');
   });
   it.each([[1,"1 статья"],[3,"3 статьи"],[6,"6 статей"],[11,"11 статей"],[21,"21 статья"]])("declines article count %s", (count, label) => {
@@ -76,16 +103,20 @@ describe("published blog contracts", () => {
     const html = renderToStaticMarkup(<BlogPage />);
     const articlesIndex = html.indexOf('id="blog-articles-title"');
     const trialIndex = html.indexOf('id="blog-trial-banner"');
-    const ctaIndex = html.indexOf("Выберите направление обучения");
+    const ctaIndex = html.indexOf("Какой курс выбрать?");
     expect(articlesIndex).toBeGreaterThan(-1);
     expect(trialIndex).toBeGreaterThan(articlesIndex);
-    expect(ctaIndex).toBeGreaterThan(trialIndex);
+    expect(html.slice(articlesIndex, trialIndex).match(/id="card-title-/g)).toHaveLength(4);
+    expect(html.slice(trialIndex, ctaIndex).match(/id="card-title-/g)).toHaveLength(3);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    for (const item of doc.querySelectorAll("main p, main time")) {
+      expect(item.textContent?.trim()).not.toMatch(/\.$/);
+    }
     expect(html).toContain('href="/application?type=trial"');
     expect(html).toContain("Бесплатное занятие");
-    expect(html).toContain("за 45 минут");
+    expect(doc.querySelector("main [data-site-trial]")?.textContent?.trim()).toBe("записаться");
+    expect(html).toContain("За 45 минут");
     expect(html).not.toContain("·");
-    expect(html).toContain("Начните с бесплатного занятия");
-    expect(html).toContain("записаться на занятие");
     expect(html).toContain('href="/application?type=course-selection"');
   });
   it.each(BLOG_ARTICLES)("renders the compact trial banner in the middle of article $slug", async (article) => {
@@ -108,11 +139,17 @@ describe("published blog contracts", () => {
     expect(html.indexOf('href="#practice"')).toBeLessThan(beforePos);
     expect(html).toContain("Автор — Рафаил Венедиктов");
     expect(html).toContain('id="article-course"');
-    expect(html).toContain('id="article-related"');
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const links = Array.from(doc.querySelectorAll('section[aria-labelledby="article-related"] article > a'), link => link.getAttribute("href"));
+    expect(new Set(links).size).toBe(3);
+    expect(links).not.toContain(`/blog/${article.slug}`);
+    for (const href of links) expect(BLOG_ARTICLES.some(entry => href === `/blog/${entry.slug}`)).toBe(true);
+    expect(doc.querySelectorAll("main details")).toHaveLength(article.faq.length);
+    expect(html).toContain('href="#article-related"');
     expect(html).toContain('href="/application?type=trial"');
     expect(html).toContain("Бесплатное занятие");
-    expect(html).toContain("за 45 минут");
+    expect(doc.querySelector("main [data-site-trial]")?.textContent?.trim()).toBe("записаться");
+    expect(html).toContain("За 45 минут");
     expect(html).not.toContain("·");
-    expect(html).toContain("Начните с бесплатного занятия");
   });
 });
