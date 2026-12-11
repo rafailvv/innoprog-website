@@ -1674,6 +1674,11 @@
   pointer-events: none;
 }
 
+/* The mobile course stack already supplies the full gap before teachers. */
+.site-course-mobile-content-flow [data-practice] + [data-site-band] {
+  margin-top: 0;
+}
+
 .site-course-mobile-content-flow > * {
   pointer-events: auto;
 }
@@ -2328,6 +2333,11 @@
 
 .site-desktop-course > * + * {
   margin-top: 208px;
+}
+
+.site-desktop-course > [data-practice],
+.site-desktop-course > [data-practice] + * {
+  margin-top: 96px;
 }
 
 .site-desktop-course > :nth-child(2) {

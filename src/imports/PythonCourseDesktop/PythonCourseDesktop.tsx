@@ -7,7 +7,7 @@ import { DesktopCourseLeadSection } from "../../app/components/DesktopCourseLead
 import { FreeCoursePromo } from "../shared/FreeCoursePromo";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseStart } from "../shared/AdultCourseStart";
-import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
+import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCoursePractice, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { CourseReviewCard } from "../shared/CourseReviewCard";
 import { useState, type ReactNode } from "react";
 import svgPaths from "../shared/adultCourseDesktopSvgPaths";
@@ -3586,6 +3586,7 @@ export default function PythonCourseDesktop() {
       <AiDevelopmentShowcase layout="desktop" />
       <Frame78 />
       <Frame262 />
+      <AdultCoursePractice course="python" />
       <div className="flex w-full flex-col items-center">
         <Component7 />
         <FreeCoursePromo slug="python-start" />

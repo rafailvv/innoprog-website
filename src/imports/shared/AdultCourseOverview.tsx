@@ -77,6 +77,10 @@ export function AdultCourseAvitoLogo({ compact = false }: { compact?: boolean })
   );
 }
 
+export function AdultCoursePractice({ course, compact }: CourseOverviewProps) {
+  return <Practice variant="adult" task={adultTasks[course]} compact={compact} />;
+}
+
 export function AdultCourseQuestions({ course, compact = false }: CourseOverviewProps) {
   const id = course === "python" ? "python-course-questions" : "adult-course-questions";
   const questions = course === "python" ? pythonQuestions : [
@@ -95,8 +99,6 @@ export function AdultCourseQuestions({ course, compact = false }: CourseOverview
     },
   ];
   return (
-    <>
-    <Practice variant="adult" task={adultTasks[course]} compact={compact} />
     <section
       aria-labelledby={id}
       className={`mx-auto flex flex-col ${compact ? "w-[350px] gap-[16px]" : "w-[1280px] gap-[40px]"}`}
@@ -126,6 +128,5 @@ export function AdultCourseQuestions({ course, compact = false }: CourseOverview
         ))}
       </ol>
     </section>
-    </>
   );
 }

@@ -23,7 +23,7 @@ import { LazyAutoplayVideo } from "../../../components/LazyAutoplayVideo";
 import { Practice } from "../../../components/Practice";
 import { childrenPaymentNote } from "../../lesson-price";
 import ChildrenTeachers from "../../school/ChildrenTeachers";
-import { gameDevelopmentTeachers, neuralNetworksTeachers, olympiadTeachers, webDevelopmentTeachers } from "../../school/teacher-data";
+import { gameDevelopmentTeachers, neuralNetworksTeachers, examAndOlympiadTeachers, webDevelopmentTeachers } from "../../school/teacher-data";
 import source from "../../school/source-data.json";
 import {
   childrenCourses,
@@ -109,6 +109,7 @@ export default async function Page({ params }: Props) {
   const path = childrenCoursePath(slug);
   const isPython = slug === "python";
   const isWeb = path === childrenCoursePaths.web;
+  const isExam = path === childrenCoursePaths.oge || path === childrenCoursePaths.ege;
   const isOlympiad = path === childrenCoursePaths.olympiad;
   const isGames = path === childrenCoursePaths.games;
   const isNeuralNetworks = path === childrenCoursePaths.ai;
@@ -121,7 +122,7 @@ export default async function Page({ params }: Props) {
     : source.assets.lesson;
   const teachers = isNeuralNetworks
     ? neuralNetworksTeachers
-    : isOlympiad ? olympiadTeachers
+    : isExam || isOlympiad ? examAndOlympiadTeachers
     : isGames ? gameDevelopmentTeachers
     : isWeb ? webDevelopmentTeachers : undefined;
   const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
@@ -287,7 +288,6 @@ export default async function Page({ params }: Props) {
                 : "Преподаватель может подбирать проекты с учётом интересов ученика"}
             </p>
           </section>
-          <Practice variant="child" task={childTasks[slug]} key={slug} />
           <section className={styles.format} id="course-section-format">
             <h2 className={`${styles.sectionTitle} ${styles.teacherSectionTitle}`}>Учиться легче с опытными преподавателями</h2>
             <div>
@@ -332,6 +332,7 @@ export default async function Page({ params }: Props) {
           </div>
         </section>
         <div className={school.container}>
+          <Practice variant="child" task={childTasks[slug]} key={slug} />
           <section className={styles.result}>
             <div>
               <h2 className={styles.sectionTitle}>

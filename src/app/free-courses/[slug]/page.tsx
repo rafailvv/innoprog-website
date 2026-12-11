@@ -128,16 +128,6 @@ export default async function Landing({ params }: Props) {
               ))}
             </ol>
           </section>
-          <section className={styles.challenge}>
-            <h2>Попробуйте решить задачу</h2>
-            <div className={styles.sample}>
-              <div className={styles.editor}>
-                <span>{slug === "sql-start" ? "SQL" : slug === "python-start" ? "Python" : "Данные для расчёта"}</span>
-                <pre><code>{exercise.example}</code></pre>
-              </div>
-              <Practice key={slug} exercise={exercise} />
-            </div>
-          </section>
         </div>
         <Classroom slug={slug} />
         <section id="program" className={styles.program} data-site-band="navy">
@@ -152,6 +142,16 @@ export default async function Landing({ params }: Props) {
           </div>
         </section>
         <div className={`${shared.container} ${styles.body}`}>
+          <section className={styles.challenge}>
+            <h2>Попробуйте решить задачу</h2>
+            <div className={styles.sample}>
+              <div className={styles.editor}>
+                <span>{slug === "sql-start" ? "SQL" : slug === "python-start" ? "Python" : "Данные для расчёта"}</span>
+                <pre><code>{exercise.example}</code></pre>
+              </div>
+              <Practice key={slug} exercise={exercise} />
+            </div>
+          </section>
           <FreeCoursePromo className={styles.closing} slug={slug} closing={{ title: "Начните первый урок", description: start }} />
           <section id="faq" className={styles.faq}>
             <h2>Частые вопросы</h2>

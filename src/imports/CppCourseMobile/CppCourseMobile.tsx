@@ -5,7 +5,7 @@ import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseStart } from "../shared/AdultCourseStart";
-import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
+import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCoursePractice, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
 import { InlineLeadForm } from "../../app/components/InlineLeadForm";
@@ -2476,6 +2476,7 @@ function Frame200() {
       <AiDevelopmentShowcase layout="mobile" />
       <Frame198 />
       <Frame280 />
+      <AdultCoursePractice course="cpp" compact />
       <MainScreenMobileTeachersSection preferredRole="C++ разработчик" />
       <div className="-translate-x-1/2 [text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] absolute font-['Manrope:Regular',sans-serif] font-normal leading-[0] left-[75.5px] text-[14px] text-center text-white top-[630px] tracking-[0.42px] w-[91px]">
         <p className="leading-[18px] mb-0">Junior</p>

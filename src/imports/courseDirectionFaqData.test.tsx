@@ -106,17 +106,20 @@ describe("individual course FAQ integration", () => {
     const teachers = container.querySelector("#course-section-teachers");
     expect(teachers?.querySelector("h2")?.textContent).toBe("Преподаватели");
     const teacherNames = [...teachers!.querySelectorAll("article h3")].map((heading) => heading.textContent);
-    const olympiadLead = "Кротов Павел";
+    const krotov = "Кротов Павел";
     const webLead = "Мурзин Иван";
     const webSecond = "Чепель Григорий";
-    const sharedTeachers = ["Попкович Сергей", "Мягчилов Павел", olympiadLead, webSecond, "Венедиктов Рафаил", "Караева Полина"];
+    const sharedTeachers = ["Попкович Сергей", "Мягчилов Павел", krotov, webSecond, "Венедиктов Рафаил", "Караева Полина"];
     const gameTeachers = ["Таджидинов Джамбулат", "Дробышев Данила"];
     const aiTeachers = ["Афончиков Данил", "Агузаров Алан"];
     const defaultTeacherOrder = [...sharedTeachers, ...gameTeachers, ...aiTeachers, webLead];
+    const krotovFirst = [krotov, ...defaultTeacherOrder.filter((name) => name !== krotov)];
     const courseTeacherOrder: Record<string, string[]> = {
       "game-development": [...gameTeachers, ...sharedTeachers, ...aiTeachers, webLead],
       "neural-networks": [...aiTeachers, ...sharedTeachers, ...gameTeachers, webLead],
-      "olympiad-programming": [olympiadLead, ...defaultTeacherOrder.filter((name) => name !== olympiadLead)],
+      "olympiad-programming": krotovFirst,
+      "oge-informatics": krotovFirst,
+      "ege-informatics": krotovFirst,
       "web-development": [webLead, webSecond, ...defaultTeacherOrder.filter((name) => name !== webLead && name !== webSecond)],
     };
     expect(teacherNames).toEqual(courseTeacherOrder[slug] ?? defaultTeacherOrder);

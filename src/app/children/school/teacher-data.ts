@@ -200,7 +200,7 @@ const ivanMurzin: TeacherCardData = {
 export const childrenTeachers = [...existingTeachers, ...gameTeachers, ...aiTeachers, ivanMurzin];
 export const gameDevelopmentTeachers = [...gameTeachers, ...existingTeachers, ...aiTeachers, ivanMurzin];
 export const neuralNetworksTeachers = [...aiTeachers, ...existingTeachers, ...gameTeachers, ivanMurzin];
-export const olympiadTeachers = [pavelKrotov, ...childrenTeachers.filter((teacher) => teacher !== pavelKrotov)];
+export const examAndOlympiadTeachers = [pavelKrotov, ...childrenTeachers.filter((teacher) => teacher !== pavelKrotov)];
 export const webDevelopmentTeachers = [
   ivanMurzin,
   grigoryChepel,

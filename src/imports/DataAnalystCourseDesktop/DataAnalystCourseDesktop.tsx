@@ -5,7 +5,7 @@ import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiL
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseStart } from "../shared/AdultCourseStart";
-import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
+import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCoursePractice, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { FreeCoursePromo } from "../shared/FreeCoursePromo";
 import { DesktopCourseLeadSection } from "../../app/components/DesktopCourseLeadSection";
@@ -3640,6 +3640,7 @@ export default function DataAnalystCourseDesktop() {
       <AiDevelopmentShowcase layout="desktop" />
       <Frame78 />
       <Frame262 />
+      <AdultCoursePractice course="dataAnalyst" />
       <div className="flex w-full flex-col items-center">
         <Component7 />
         <FreeCoursePromo slug="analytics-start" />

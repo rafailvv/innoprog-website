@@ -5,7 +5,7 @@ import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiL
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
 import { AdultCourseStart } from "../shared/AdultCourseStart";
-import { AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
+import { AdultCourseDetails, AdultCoursePractice, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { DesktopCourseLeadSection } from "../../app/components/DesktopCourseLeadSection";
 import { CourseReviewCard } from "../shared/CourseReviewCard";
@@ -3636,6 +3636,7 @@ export default function FrontendCourseDesktop() {
       <AiDevelopmentShowcase layout="desktop" />
       <Frame78 />
       <Frame262 />
+      <AdultCoursePractice course="frontend" />
       <Component7 />
       <Component8 />
       <FreeTrialSection courseApplication courseFocus={adultCourseOverviewContent.frontend.trialFocus} />

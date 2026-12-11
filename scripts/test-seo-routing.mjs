@@ -412,6 +412,16 @@ try {
       if (route === "/" || isAdultCourse) {
         assert.ok(document.querySelector('a[href="/tariffs"]'), `${route}: tariffs must be linked in server HTML`);
       }
+      if (isAdultCourse || route.startsWith("/children/courses/") || route.startsWith("/free-courses/")) {
+        const selector = isAdultCourse
+          ? "#course-section-program:last-child"
+          : "#program";
+        const program = document.querySelector(selector);
+        const next = (isAdultCourse ? program?.parentElement : program)?.nextElementSibling;
+        const task = isAdultCourse ? next : next?.firstElementChild;
+        assert.ok(route.startsWith("/free-courses/") ? task?.querySelector("fieldset") : task?.matches("[data-practice]"),
+          `${route}: practice must immediately follow the course program`);
+      }
       if (isAdultCourse || route.startsWith("/children/courses/")) {
         const course = structuredData.find((item) => item["@type"] === "Course");
         assert.equal(course?.url, url, route);
@@ -429,7 +439,6 @@ try {
           }
           assert.ok(!course.review && !course.aggregateRating, `${route}: no untallied reviews in course schema`);
           assert.equal(course.offers.url, `${origin}/tariffs${route}?payment=monthly`);
-          assert.ok(document.querySelector("[data-practice]"), `${route}: practice missing`);
           assert.ok(document.querySelector(".site-course-program-list > .site-course-program-module:first-child .site-course-program-toggle"), `${route}: program must start with the first module`);
           const [months, hours] = approvedCourseWorkloads[route];
           assert.equal(course.timeRequired, `P${months}M`, `${route}: approved duration`);
