@@ -1,0 +1,229 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  width: 1280px;
+  margin-inline: auto;
+  padding-block: 48px 24px;
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
+  color: #24263a;
+}
+
+:global(.site-desktop-course) > .section:not(.compact) {
+  margin-top: 72px;
+}
+
+:global(.site-desktop-course) > .section + * {
+  margin-top: 144px;
+}
+
+.heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 40px;
+}
+
+.heading h2,
+.heading p,
+.step h3,
+.step p {
+  margin: 0;
+}
+
+.title,
+.subtitle {
+  display: block;
+  font-family: Raleway, Manrope, Arial, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.title {
+  color: #9c78ff;
+  font-size: 64px;
+  line-height: 1;
+}
+
+.subtitle {
+  margin-top: 12px;
+  color: #464a6a;
+  font-size: 42px;
+  line-height: 1.12;
+}
+
+.heading p {
+  font-size: 22px;
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  overflow: hidden;
+  min-height: 332px;
+  padding: 170px 24px 24px;
+  border-radius: 32px;
+  background: #9c78ff;
+  color: #fff;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0 auto auto 12px;
+  display: flex;
+  align-items: center;
+  width: 198px;
+  height: 155px;
+  pointer-events: none;
+}
+
+.artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(1.07) saturate(.95);
+}
+
+.number {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.step h3 {
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.step p {
+  margin-top: 10px;
+  font-size: 20px;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 50px;
+  padding: 6px 8px 6px 20px;
+  border: 1px solid #464a6a;
+  border-radius: 28px;
+  color: #464a6a;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.links a:first-child {
+  background: #464a6a;
+  color: #fff;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.links a:focus-visible {
+  outline: 2px solid #464a6a;
+  outline-offset: 3px;
+}
+
+.compact {
+  gap: 20px;
+  width: 358px;
+  padding-block: 24px 0;
+}
+
+.compact + :global(.site-course-mobile-content-flow) {
+  padding-top: 56px;
+}
+
+.compact .heading {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.compact .title {
+  font-size: 31px;
+  line-height: 1.05;
+}
+
+.compact .subtitle {
+  margin-top: 5px;
+  font-size: 23px;
+}
+
+.compact .heading p {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.compact .steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.compact .step {
+  min-height: 224px;
+  padding: 90px 12px 14px;
+  border-radius: 21px;
+}
+
+.compact .artwork {
+  inset: 2px auto auto 7px;
+  width: 108px;
+  height: 83px;
+}
+
+.compact .number {
+  top: 12px;
+  right: 12px;
+  font-size: 19px;
+}
+
+.compact .step h3 {
+  font-size: 16px;
+  line-height: 1.15;
+}
+
+.compact .step p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.28;
+}
+
+.compact .links {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compact .links a {
+  min-height: 46px;
+  padding-left: 16px;
+}

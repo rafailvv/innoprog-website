@@ -56,7 +56,7 @@ describe("children lead submission", () => {
     const notice = screen.getByText("Форма защищена Yandex SmartCaptcha");
     expect(notice.previousElementSibling?.tagName).toBe("BUTTON");
     fireEvent.click(screen.getByRole("button", { name: "Отправить" }));
-    await waitFor(() => expect(push).toHaveBeenCalledExactlyOnceWith("/thanks/children-python/inline-trial?type=trial"));
+    await waitFor(() => expect(push).toHaveBeenCalledExactlyOnceWith("/thanks/children-python"));
     expect(fetch).toHaveBeenCalledOnce();
     expect(fetch.mock.calls[0][0]).toBe("/application/request");
     expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toMatchObject({
@@ -67,7 +67,7 @@ describe("children lead submission", () => {
       captcha_token: "test-captcha-token",
       form_id: "children-python",
     });
-    expect(track).toHaveBeenCalledExactlyOnceWith("children-python");
+    expect(track).toHaveBeenCalledExactlyOnceWith("children-python", "/children/courses/python", "inline-trial");
   });
   it.each(["ОГЭ", "ЕГЭ"])("includes %s in the trial application dialog request", async (exam) => {
     const fetch = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ ok: true }));

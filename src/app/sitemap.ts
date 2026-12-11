@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { FREE_COURSES_LINK, STUDENT_STORIES_LINK } from "./courseNavigation";
+import { ADULT_COURSE_LINKS, FREE_COURSES_LINK, STUDENT_STORIES_LINK } from "./courseNavigation";
 import { BLOG_ARTICLES, articleModifiedAt } from "./blog/data";
 import { REVIEW_ROUTE_TO_KEY, SITE_URL } from "./seo";
 import { childrenCoursePaths } from "./children/courses/course-paths";
@@ -14,19 +14,10 @@ const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   ...Object.fromEntries(BLOG_ARTICLES.map((article) => [`/blog/${article.slug}`, articleModifiedAt(article)])),
   [FREE_COURSES_LINK.href]: "2026-11-14",
   [STUDENT_STORIES_LINK.href]: "2026-12-11",
-  "/": "2026-10-19", "/python-course": "2026-10-19",
-  "/data-science-course": "2026-10-19", "/frontend-developer-course": "2026-10-19",
-  "/data-analyst-course": "2026-10-19", "/cpp-developer-course": "2026-10-15",
-  "/mobile-developer-course": "2026-10-15", "/unreal-engine-course": "2026-10-15",
-  "/java-developer-course": "2026-10-15", "/ml-engineer-course": "2026-10-15",
-  "/children": "2026-10-19",
-  "/children/courses/python": "2026-10-19",
-  "/children/courses/web-development": "2026-10-19",
-  [childrenCoursePaths.oge]: "2026-12-02",
-  [childrenCoursePaths.ege]: "2026-12-02",
-  "/children/courses/olympiad-programming": "2026-10-19",
-  "/children/courses/neural-networks": "2026-10-19",
-  "/children/courses/game-development": "2026-10-19",
+  "/": "2026-10-19",
+  ...Object.fromEntries(ADULT_COURSE_LINKS.map(({ href }) => [href, "2026-12-11"])),
+  "/children": "2026-12-07",
+  ...Object.fromEntries(Object.values(childrenCoursePaths).map((path) => [path, "2026-12-07"])),
 };
 
 const baseRoutes = [

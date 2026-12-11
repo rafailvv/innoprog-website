@@ -134,6 +134,23 @@ for (const recovery of ["restored", "compose-fails", "no-previous-image"]) {
   }
 }
 
+// Track this release's accepting and pending generations, leaving older drains alone.
+const generationSnapshot = spawnSync("bash", ["-c", `
+  set -e
+  UPSTREAM_FILE=/dev/null nginx_draining_workers=42
+  systemctl() { if [[ "$1" == show ]]; then printf '%s\\n' 10; fi; }
+  ps() { printf '%s\\n' '12 nginx: worker process is shutting down' '21 nginx: worker process' '22 nginx: worker process'; }
+  mktemp() { printf '%s\\n' /dev/null; }
+  chmod() { :; }
+  mv() { :; }
+  nginx() { :; }
+  ${fn("switch_upstream")}
+  switch_upstream 18082
+  printf '%s\\n' $nginx_draining_workers
+`], { encoding: "utf8" });
+assert.equal(generationSnapshot.status, 0, generationSnapshot.stderr);
+assert.equal(generationSnapshot.stdout, "42\n21\n22\n");
+
 // Only retire the previous upstream after the actual nginx worker snapshot has drained.
 for (const state of ["exited", "finishes-after-wait", "still-alive"]) {
   const drain = spawnSync("bash", ["-c", `

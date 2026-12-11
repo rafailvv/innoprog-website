@@ -7,6 +7,7 @@ import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
 import { FreeCoursePromo } from "../shared/FreeCoursePromo";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
+import { AdultCourseStart } from "../shared/AdultCourseStart";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { InlineLeadForm } from "../../app/components/InlineLeadForm";
 import { CourseReviewCard } from "../shared/CourseReviewCard";
@@ -3497,6 +3498,7 @@ export default function PythonCourseMobile() {
         <Frame180 />
         <Frame183 />
       </div>
+      <AdultCourseStart course="python" compact />
       <Frame213 />
     </div>
   );

@@ -373,6 +373,10 @@ body:has(> .site-shell--course-tariffs-route) {
   scroll-margin-top: 150px;
 }
 
+.site-shell--python-course-route #course-section-projects {
+  scroll-margin-top: 166px;
+}
+
 @media (max-width: 767px) {
   .site-main-header.site-main-header--course-mobile {
     display: grid;
@@ -384,6 +388,10 @@ body:has(> .site-shell--course-tariffs-route) {
 
   .site-shell--python-course-route [id^="course-section-"] {
     scroll-margin-top: 19vw;
+  }
+
+  .site-shell--python-course-route #course-section-projects {
+    scroll-margin-top: calc(19vw + 16px);
   }
 }
 

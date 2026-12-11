@@ -4,6 +4,7 @@ import { CourseAssistant, AiDevelopmentShowcase } from "../../app/components/AiL
 import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
+import { AdultCourseStart } from "../shared/AdultCourseStart";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
@@ -3503,6 +3504,7 @@ export default function JavaCourseMobile() {
         <Frame180 />
         <Frame183 />
       </div>
+      <AdultCourseStart course="java" compact />
       <Frame213 />
     </div>
   );

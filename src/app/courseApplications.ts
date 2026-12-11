@@ -51,9 +51,8 @@ export function isLeadEntryForCourse(direction: CourseDirection, value: string):
   return Object.hasOwn(entries, value);
 }
 
-export function courseThanksPath(direction: CourseDirection, entry?: CourseLeadEntry) {
-  const coursePath = `/thanks/${direction}`;
-  return entry && isLeadEntryForCourse(direction, entry) ? `${coursePath}/${entry}` : coursePath;
+export function courseThanksPath(direction: CourseDirection) {
+  return `/thanks/${direction}`;
 }
 
 export function courseDirectionForThanks(pathname: string): CourseDirection | undefined {

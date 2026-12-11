@@ -232,12 +232,16 @@ smoke_release_html() {
 
 switch_upstream() {
   local port="$1"
-  local temp master workers
+  local temp master workers accepting_workers
   master="$(systemctl show nginx --property=MainPID --value)" || return 1
   [[ "$master" =~ ^[1-9][0-9]*$ ]] || return 1
   workers="$(ps --ppid "$master" -o pid=,args=)" || return 1
-  nginx_draining_workers="$(awk '$2 == "nginx:" && $3 == "worker" { print $1 }' <<<"$workers")"
-  [[ -n "$nginx_draining_workers" ]] || return 1
+  # Earlier reloads can leave workers draining long-lived connections for
+  # other services. Track the accepting generation that uses this upstream.
+  accepting_workers="$(awk '$2 == "nginx:" && $3 == "worker" && $4 == "process" && NF == 4 { print $1 }' <<<"$workers")"
+  [[ -n "$accepting_workers" ]] || return 1
+  # Retain this release's pending generations when a switch occurs in rollback.
+  nginx_draining_workers="${nginx_draining_workers:+$nginx_draining_workers }$accepting_workers"
 
   temp="$(mktemp "${UPSTREAM_FILE}.XXXXXX")" || return 1
   printf 'proxy_pass http://127.0.0.1:%s;\n' "$port" >"$temp" || return 1
@@ -260,6 +264,7 @@ wait_for_nginx_workers() {
       sleep 1
     done
   done
+  nginx_draining_workers=""
   return 0
 }
 
