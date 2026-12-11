@@ -253,9 +253,9 @@ export default async function Page({ params }: Props) {
           </div>
         </div>
         <div className={school.container}>
-          <section className={styles.practice} id="course-section-practice">
+          <section className={styles.practice} aria-labelledby="course-section-practice">
             <div className={styles.sectionHeading}>
-              <h2 className={styles.sectionTitle}>{practiceTitle}</h2>
+              <h2 className={styles.sectionTitle} id="course-section-practice">{practiceTitle}</h2>
             </div>
             <div className={styles.practiceGrid}>
               <CoursePracticeCarousel key={slug} examples={course.examples} label={isPython ? "Примеры проектов на Python" : practiceTitle} />

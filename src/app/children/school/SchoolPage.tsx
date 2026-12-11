@@ -486,7 +486,7 @@ export default function SchoolPage() {
         <SchoolComparison className={styles.container} />
         <div className={styles.waveArea}>
           <section
-            className={`${styles.container} ${styles.section}`}
+            className={`${styles.container} ${styles.section} ${styles.training}`}
             id="training"
           >
             <h2>Как проходит обучение</h2>

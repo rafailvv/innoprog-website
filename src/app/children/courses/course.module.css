@@ -365,10 +365,13 @@
   font-size: 17px !important;
   line-height: 1.5;
 }
+.practice {
+  padding-bottom: clamp(32px, 4vw, 48px);
+}
 .format {
-  padding-top: 0;
+  padding-block: 0 clamp(32px, 4vw, 48px);
   display: grid;
-  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: clamp(16px, 1.8vw, 26px) clamp(24px, 3.2vw, 46px);
 }
@@ -639,11 +642,12 @@
     font-size: 11px;
     text-align: center;
   }
-  .practice,
-  .format,
   .story,
   .faq {
     padding-block: 42px;
+  }
+  .practice {
+    padding-top: 42px;
   }
   .main .sectionTitle {
     font-size: 30px;
@@ -684,7 +688,6 @@
   .format {
     grid-template-columns: 1fr;
     gap: 25px;
-    padding-top: 0;
   }
   .format :is(p, ul),
   .result p {
@@ -975,8 +978,8 @@
 }
 
 .courseShell .heroCard {
-  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
-  padding-block: clamp(24px, 2.25vw, 32px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+  padding: clamp(24px, 2.25vw, 32px);
   border: 1px solid var(--school-line);
   border-radius: 26px;
   background: #fff;
@@ -1129,7 +1132,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-    padding: 12px 16px;
+    padding: 12px 14px;
   }
 
   .courseShell .heroActions {
