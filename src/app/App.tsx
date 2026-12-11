@@ -8,6 +8,8 @@ import { clearInlineLeadEntry, inlineLeadEntry, leadEntryForTrigger } from "./le
 import { applicationSuccessHref, type ApplicationSuccessType } from "./applicationSuccess";
 import { getLeadPayload, isLeadPayloadValid, sendLeadApplication, type LeadPayload } from "./leadApplication";
 import "../styles/adult-pages.css";
+// The mobile course components are lazy-loaded without a stylesheet preload.
+import "../imports/shared/CourseLearningSteps.module.css";
 import { getCarouselStartInset, getRenderedScale, getVisibleCarouselCenter } from "./canvasGeometry";
 
 import { useRouter } from "next/navigation";

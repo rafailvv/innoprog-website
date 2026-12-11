@@ -28,8 +28,7 @@ export function useCourseSectionAlignment(audience?: CourseAudience, mobile = fa
 
     const alignCurrentSection = () => {
       const hash = window.location.hash;
-      const isChildrenPractice = audience === "children" && hash === "#course-section-practice";
-      if (!isChildrenPractice && !links.some(({ href }) => href === hash)) return;
+      if (!links.some(({ href }) => href === hash)) return;
 
       const target = document.getElementById(hash.slice(1));
       const content = target?.closest("main");
@@ -62,7 +61,7 @@ export function useCourseSectionAlignment(audience?: CourseAudience, mobile = fa
       stop?.();
       window.removeEventListener("hashchange", handleHashChange);
     };
-  }, [audience, links, mobile]);
+  }, [links, mobile]);
 }
 
 export function CourseSectionLinks({

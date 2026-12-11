@@ -4,14 +4,22 @@
   gap: 36px;
   width: 1280px;
   margin-inline: auto;
-  padding-block: 64px 32px;
+  padding-block: 48px 24px;
   font-family: var(--font-manrope), Manrope, Arial, sans-serif;
   color: #24263a;
 }
 
+:global(.site-desktop-course) > .section:not(.compact) {
+  margin-top: 72px;
+}
+
+:global(.site-desktop-course) > .section + * {
+  margin-top: 144px;
+}
+
 .heading {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: end;
   gap: 40px;
 }
@@ -148,8 +156,12 @@
 
 .compact {
   gap: 20px;
-  width: 350px;
-  padding-block: 36px 0;
+  width: 358px;
+  padding-block: 24px 0;
+}
+
+.compact + :global(.site-course-mobile-content-flow) {
+  padding-top: 56px;
 }
 
 .compact .heading {

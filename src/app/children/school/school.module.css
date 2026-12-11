@@ -512,9 +512,6 @@
   max-height: 280px;
   object-fit: contain;
 }
-.section.training {
-  padding-block: clamp(30px, 4vw, 48px);
-}
 .steps {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
