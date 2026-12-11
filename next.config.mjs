@@ -94,6 +94,17 @@ const nextConfig = {
         headers: securityHeaders,
       },
       {
+        source: "/preview/children-a7d6a7cea310ea91/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          {
+            key: "Content-Security-Policy",
+            value: securityHeaders.find(({ key }) => key === "Content-Security-Policy")
+              .value.replace("form-action 'self'", "form-action 'none'"),
+          },
+        ],
+      },
+      {
         source: "/application/free-module",
         headers: freeModuleHeaders,
       },
