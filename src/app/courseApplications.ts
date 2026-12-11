@@ -1,3 +1,4 @@
+import type { CourseSlug } from "./free-courses/catalog";
 import { childrenCoursePaths } from "./children/courses/course-paths";
 import { adultCourseLeadEntries, childCourseLeadEntries, type CourseLeadEntry } from "./courseLeadEntries";
 
@@ -23,7 +24,18 @@ export const childrenCourseDirections = {
   [childrenCoursePaths.games]: "game-development",
 } as const;
 
-const courseDirectionsByPath = { ...adultCourseDirections, ...childrenCourseDirections };
+const starterDirections = {
+  "/free-courses/python-start": "python-start",
+  "/free-courses/sql-start": "sql-start",
+  "/free-courses/analytics-start": "analytics-start",
+  "/free-courses/data-science-start": "data-science-start",
+} as const satisfies { [K in CourseSlug as `/free-courses/${K}`]: K };
+
+export function starterPathForDirection(direction: CourseDirection) {
+  return Object.keys(starterDirections).find(path => path === `/free-courses/${direction}`);
+}
+
+const courseDirectionsByPath = { ...adultCourseDirections, ...childrenCourseDirections, ...starterDirections };
 
 export type CourseDirection = typeof courseDirectionsByPath[keyof typeof courseDirectionsByPath];
 
@@ -38,6 +50,7 @@ export function isCourseDirection(value: string): value is CourseDirection {
 }
 
 export function courseDirectionForPath(pathname: string): CourseDirection | undefined {
+  if (pathname.startsWith("/tariffs/") && !Object.hasOwn(adultCourseDirections, pathname.slice("/tariffs".length))) return;
   const path = pathname.startsWith("/tariffs/") ? pathname.slice("/tariffs".length) : pathname;
   return Object.hasOwn(courseDirectionsByPath, path)
     ? courseDirectionsByPath[path as keyof typeof courseDirectionsByPath]
@@ -47,6 +60,7 @@ export function courseDirectionForPath(pathname: string): CourseDirection | unde
 const adultDirections = new Set<string>(Object.values(adultCourseDirections));
 
 export function isLeadEntryForCourse(direction: CourseDirection, value: string): value is CourseLeadEntry {
+  if (starterPathForDirection(direction)) return false;
   const entries = adultDirections.has(direction) ? adultCourseLeadEntries : childCourseLeadEntries;
   return Object.hasOwn(entries, value);
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackCourseApplicationClick } from "../../analytics";
 import { CircleCheck, CircleX } from "lucide-react";
 import { useState } from "react";
 import type { Exercise } from "./content";
@@ -15,7 +16,10 @@ export function Practice({ exercise }: { exercise: Exercise }) {
       <legend>{question}</legend>
       {answers.map((answer, i) => (
         <label key={answer}>
-          <input type="radio" name="answer" checked={selected === i} onChange={() => select(i)} />
+          <input type="radio" name="answer" checked={selected === i} onChange={() => {
+            if (selected === undefined) trackCourseApplicationClick("free_practice_answer");
+            select(i);
+          }} />
           {answer}
         </label>
       ))}

@@ -57,7 +57,7 @@ export function FreeCoursePromo({ slug, closing, className = "" }: PromoProps) {
         </div>
       </div>
       <div className={styles.cta}>
-        <a className={styles.action} href={course.href}>
+        <a className={styles.action} data-free-course-start={closing ? "" : undefined} href={course.href}>
           {closing ? "начать бесплатно" : course.action}
         </a>
       </div>

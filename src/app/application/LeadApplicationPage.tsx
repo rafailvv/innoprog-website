@@ -8,6 +8,7 @@ import { rememberApplicationSuccess } from "../analytics";
 import { AdvertisingConsent } from "../components/AdvertisingConsent";
 import { applicationSuccessHref } from "../applicationSuccess";
 import { postApplicationRequest } from "../leadApplication";
+import { courseDirectionForPath } from "../courseApplications";
 import { ADULT_COURSE_LINKS } from "../courseNavigation";
 import { isStandaloneTrialEntry, type CourseLeadEntry } from "../courseLeadEntries";
 
@@ -38,7 +39,8 @@ function getApplicationSourcePage(): string {
   if (application.searchParams.get("type") === "course-selection" || !document.referrer) return application.href;
 
   const source = new URL(document.referrer);
-  return source.origin === application.origin && ADULT_COURSE_LINKS.some(({ href }) => href === source.pathname)
+  const starter = source.pathname.startsWith("/free-courses/") && courseDirectionForPath(source.pathname);
+  return source.origin === application.origin && (starter || ADULT_COURSE_LINKS.some(({ href }) => href === source.pathname))
     ? source.href
     : application.href;
 }

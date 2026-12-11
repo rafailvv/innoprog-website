@@ -78,6 +78,16 @@ Use https://innoprog.ru/children as the canonical overview of courses for childr
 - [Sitemap](https://innoprog.ru/sitemap.xml)
 - [Robots](https://innoprog.ru/robots.txt)
 
+## Free starter courses
+
+Each starter course has 19 online lessons. Registration in the learning platform is free.
+
+- [Free course catalog](https://innoprog.ru/free-courses)
+- [Python for beginners](https://innoprog.ru/free-courses/python-start)
+- [SQL for beginners](https://innoprog.ru/free-courses/sql-start)
+- [Data analytics for beginners](https://innoprog.ru/free-courses/analytics-start)
+- [Machine learning for beginners](https://innoprog.ru/free-courses/data-science-start)
+
 ## Blog and course selection
 
 - Blog: https://innoprog.ru/blog

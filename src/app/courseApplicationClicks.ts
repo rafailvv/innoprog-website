@@ -1,6 +1,8 @@
 const ctaSelectors = {
   cta_hero_enrollment: "button[data-application-open]:not([data-application-tariff])",
-  cta_header_trial: "header [data-application-open][data-site-trial]",
+  cta_free_start: "[data-free-course-start]",
+  cta_free_article: "[data-free-article]",
+  cta_header_trial: "header [data-application-open][data-site-trial], .site-main-header__cta[data-site-trial], .site-mobile-menu__cta[data-site-trial]",
   cta_hero_trial: "[data-application-open][data-site-trial], [data-child-course-trial]",
   cta_hero_consultation: "[data-course-consultation-link]",
   cta_trial_section: "[data-course-trial-section]",

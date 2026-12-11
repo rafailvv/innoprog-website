@@ -5,7 +5,7 @@ import { courseMetrikaCounters } from "./courseMetrikaCounters";
 import { FREE_COURSES_LINK } from "./courseNavigation";
 
 const METRIKA_COUNTER_ID = 110454081;
-type Goal = "application_success" | "contact_telegram" | "contact_whatsapp" | "contact_phone" | "contact_max" | "contact_email" | CourseApplicationClick;
+type Goal = "free_practice_answer" | "application_success" | "contact_telegram" | "contact_whatsapp" | "contact_phone" | "contact_max" | "contact_email" | CourseApplicationClick;
 type Metrika = {
   (id: number, method: "init", options: { defer: true; accurateTrackBounce: true }): void;
   (id: number, method: "reachGoal" | "hit", value: string, parameters: Record<string, string>): void;
@@ -73,7 +73,7 @@ function reachGoal(goal: Goal, formId?: string, pagePath = window.location.pathn
   } catch { /* Analytics must not interrupt navigation or successful applications. */ }
 }
 
-export function trackCourseApplicationClick(goal: CourseApplicationClick) {
+export function trackCourseApplicationClick(goal: CourseApplicationClick | "free_practice_answer") {
   const path = window.location.pathname;
   if (courseDirectionForPath(path)) reachGoal(goal, undefined, path);
 }

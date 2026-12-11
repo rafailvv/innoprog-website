@@ -96,7 +96,7 @@ export default async function Landing({ params }: Props) {
             <img className={styles.art} alt="" {...artwork} sizes="(max-width: 767px) min(46vw, 235px), min(37.34vw, 538px)" fetchPriority="high" />
             <p>{intro}</p>
             <div className={styles.actions}>
-              <a className={shared.heroAction} href={href}>начать бесплатно<span><ArrowUpRight aria-hidden="true" /></span></a>
+              <a className={shared.heroAction} data-free-course-start href={href}>начать бесплатно<span><ArrowUpRight aria-hidden="true" /></span></a>
               <a href="#program">программа <ArrowDown size={20} aria-hidden="true" /></a>
             </div>
           </div>
@@ -159,7 +159,7 @@ export default async function Landing({ params }: Props) {
           </section>
           <section className={styles.next}>
             <h2>Что изучать дальше</h2>
-            <a className={styles.article} href={`/blog/${article}`}>{articleTitle}<ArrowUpRight aria-hidden="true" /></a>
+            <a className={styles.article} data-free-article href={`/blog/${article}`}>{articleTitle}<ArrowUpRight aria-hidden="true" /></a>
             <div className={styles.cards}>
               {courses.filter(course => course.slug !== slug).map(course => (
                 <a key={course.slug} href={coursePath(course.slug)}>
@@ -171,7 +171,7 @@ export default async function Landing({ params }: Props) {
               ))}
             </div>
           </section>
-          <a className={shared.heroAction} href={FREE_COURSES_LINK.href}>все бесплатные курсы<span><ArrowUpRight aria-hidden="true" /></span></a>
+          <a className={shared.heroAction} data-course-free-catalog href={FREE_COURSES_LINK.href}>все бесплатные курсы<span><ArrowUpRight aria-hidden="true" /></span></a>
         </div>
       </main>
       <ResponsiveSiteFooter />

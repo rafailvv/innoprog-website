@@ -146,3 +146,37 @@ describe("conversion tracking", () => {
   });
 
 });
+
+describe("starter landing conversions", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    sessionStorage.clear();
+    Reflect.deleteProperty(window, "innoprogPageCounters");
+    history.replaceState({}, "", "/");
+  });
+  it.each([
+    ["python-start", 115030278], ["sql-start", 115030281],
+    ["analytics-start", 115030280], ["data-science-start", 115030279],
+  ] as const)("isolates %s clicks, views and accepted applications", async (slug, id) => {
+    const { applicationSuccessHref } = await import("./applicationSuccess");
+    const path = "/free-courses/" + slug;
+    const thanks = applicationSuccessHref("trial", path);
+    expect(thanks).toBe("/thanks/" + slug);
+    const ym = vi.fn();
+    vi.stubGlobal("ym", ym);
+    history.replaceState({}, "", path);
+    trackScopedPageView(path);
+    trackCourseApplicationClick("cta_free_start");
+    trackCourseApplicationClick("free_practice_answer");
+    expect(ym.mock.calls.flat()).not.toContain("application_success");
+    rememberApplicationSuccess("site-trial-application");
+    history.replaceState({}, "", thanks);
+    trackScopedPageView(thanks, path);
+    trackApplicationConfirmation();
+    trackApplicationConfirmation();
+    const scoped = ym.mock.calls.filter(([counter]) => counter !== 110454081);
+    expect(new Set(scoped.map(([counter]) => counter))).toEqual(new Set([id]));
+    expect(scoped.filter(([, method]) => method === "hit").map(call => call[2])).toEqual([location.origin + path, location.origin + thanks]);
+    expect(scoped.filter(([, method]) => method === "reachGoal").map(call => call[2])).toEqual(["cta_free_start", "free_practice_answer", "application_success"]);
+  });
+});

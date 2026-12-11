@@ -2,6 +2,10 @@ import type { CourseDirection } from "./courseApplications";
 
 // Public IDs from the INNOPROG account in Yandex Metrika.
 export const courseMetrikaCounters: Readonly<Record<CourseDirection, number>> = {
+  "python-start": 115030278,
+  "sql-start": 115030281,
+  "analytics-start": 115030280,
+  "data-science-start": 115030279,
   python: 97763313,
   cpp: 114864136,
   "data-science": 100414749,
