@@ -21,12 +21,12 @@ import {
 describe("educational disclosure contracts", () => {
   it("publishes all mandatory sections and approved PDF files", () => {
     expect(SVEDEN_SECTION_SLUGS).toHaveLength(14);
-    expect(SVEDEN_DOCUMENTS).toHaveLength(143);
+    expect(SVEDEN_DOCUMENTS).toHaveLength(142);
     expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "legal")).toHaveLength(4);
     expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "technical")).toHaveLength(2);
     expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "archive")).toHaveLength(11);
-    expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "section" || category === "program")).toHaveLength(126);
-    expect(new Set(SVEDEN_DOCUMENTS.map(({ storageKey }) => storageKey)).size).toBe(143);
+    expect(SVEDEN_DOCUMENTS.filter(({ category }) => category === "section" || category === "program")).toHaveLength(125);
+    expect(new Set(SVEDEN_DOCUMENTS.map(({ storageKey }) => storageKey)).size).toBe(142);
     expect(SVEDEN_DOCUMENTS.some(({ storageKey }) => storageKey === "site-public/legal/consent-representative.pdf")).toBe(true);
     expect(SVEDEN_DOCUMENTS.every(({ storageKey }) => storageKey.startsWith("site-public/"))).toBe(true);
     expect(SVEDEN_DOCUMENTS.some(({ title }) => title === "Приказ № ОБР-8 об утверждении новых редакций локальных нормативных актов")).toBe(true);
@@ -50,21 +50,21 @@ describe("educational disclosure contracts", () => {
   });
 
   it("keeps the approved program and student totals", () => {
-    expect(EDUCATION_PROGRAMS).toHaveLength(73);
-    expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДО")).toHaveLength(55);
+    expect(EDUCATION_PROGRAMS).toHaveLength(72);
+    expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДО")).toHaveLength(54);
     expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДПО")).toHaveLength(18);
     expect(EDUCATION_PROGRAMS.reduce((total, program) => total + (program.students ?? 0), 0)).toBe(74);
     expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДО").reduce((total, program) => total + (program.students ?? 0), 0)).toBe(74);
     expect(EDUCATION_PROGRAMS.filter(({ kind }) => kind === "ДПО").reduce((total, program) => total + (program.students ?? 0), 0)).toBe(0);
-    expect(EDUCATION_TOTALS).toMatchObject({ programs: 73, generalPrograms: 55, professionalPrograms: 18, students: 81, generalStudents: 74, professionalStudents: 7 });
-    expect(VACANT_PROGRAMS).toHaveLength(73);
+    expect(EDUCATION_TOTALS).toMatchObject({ programs: 72, generalPrograms: 54, professionalPrograms: 18, students: 81, generalStudents: 74, professionalStudents: 7 });
+    expect(VACANT_PROGRAMS).toHaveLength(72);
     expect(VACANT_PROGRAMS.every(({ federal, regional, municipal }) => federal === 0 && regional === 0 && municipal === 0)).toBe(true);
-    expect(VACANT_PROGRAMS.filter(({ kind }) => kind === "ДО").reduce((total, program) => total + program.paid, 0)).toBe(620);
+    expect(VACANT_PROGRAMS.filter(({ kind }) => kind === "ДО").reduce((total, program) => total + program.paid, 0)).toBe(600);
     expect(VACANT_PROGRAMS.filter(({ kind }) => kind === "ДПО").reduce((total, program) => total + program.paid, 0)).toBe(0);
     expect(VACANT_PROGRAMS.filter(({ kind }) => kind === "ДО").map(({ paid }) => paid)).toEqual([
       5, 5, 12, 12, 5, 15, 5, 5, 5, 25, 20, 5, 8, 5, 8, 5, 12, 10, 5,
       10, 8, 8, 5, 5, 12, 10, 5, 10, 10, 5, 5, 5, 5, 5, 5, 5, 5, 5,
-      20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 0,
+      20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 0,
     ]);
     expect(EDUCATION_PROGRAMS.every(({ code }) => code === "Код и шифр образовательной программе не присвоены")).toBe(true);
     expect(EDUCATION_PROGRAMS.every(({ educationLevel }) => !educationLevel.includes("ДО"))).toBe(true);
@@ -86,29 +86,29 @@ describe("educational disclosure contracts", () => {
       ["Java-разработчик для детей программа обучения.pdf", "d46c9cd79b7b3c5608e9473f460330587f2221657c08dc9c43c9a87505bb4e64"],
       ["Мобильный разработчик для детей программа обучения.pdf", "e3163f0383569d83b20ec9618881948b1c8616081599a30e86d79e131608f9cb"],
     ]);
-    const obr17Hashes = new Map([
-      ["Олимпиадное программирование программа обучения.pdf", "e1f40627ebf534ded64d36b94bce3e8fbd416565d7e1528c1da683cedcdf8331"],
-      ["Подготовка к ОГЭ и ЕГЭ по информатике программа обучения.pdf", "7d0cbc26569254dd7459a1a019ffc68bab679b1abac7aeda62efd26a221ee8cd"],
-      ["Разработка нейросетей программа обучения.pdf", "8ebdd83b2cb4cd5e3637d87729c7997fcd69bfdd09e8501cc7b53b9569f4754c"],
-      ["Разработчик игр на Unreal Engine для детей программа обучения.pdf", "3ef227169ffd04dc29074e59432f55d5a34dd67ef60d9efdb078061d5cf6fa41"],
-      ["Frontend-разработчик для детей программа обучения.pdf", "b4aa5f5d02c025bc14eabcd29bc6b012a242a23974bc59ce03cc60e462f20297"],
-      ["Python-разработчик для детей программа обучения.pdf", "6697ccd6ebc2a74635da9b28ab72feafa873b0927c9ab81b89427cf281c079bc"],
+    const signedPrograms = new Map([
+      ["ЕГЭ программа обучения.pdf", { term: "10 месяцев (40 учебных недель)", hours: 60, sha256: "93d31deb1eb48a6107b3a983942010022f27e0f7ced8b1581daafc11efc1a450" }],
+      ["ОГЭ программа обучения.pdf", { term: "9 месяцев (36 учебных недель)", hours: 60, sha256: "8ae945dd280d814093cc7c9cf9c452720fa19329fb5bc5981697f9bdf9204b37" }],
+      ["Олимпиадное программирование программа обучения.pdf", { term: "12 месяцев (48 учебных недель)", hours: 160, sha256: "14878b77c9972418a077a78138abffcd66a18192a494263b3b52a340e6b5dfc9" }],
+      ["Разработка нейросетей программа обучения.pdf", { term: "12 месяцев (48 учебных недель)", hours: 160, sha256: "26b8a18ffe39a8a6c588292f5fff6e288862fe6456726aa157e5cdadd7ea72ac" }],
+      ["Разработчик игр на Unreal Engine для детей программа обучения.pdf", { term: "10 месяцев (40 учебных недель)", hours: 160, sha256: "bd6fc26397e0bff509bcfcf0de194a774e4002cb4d9bbde4a9d231e9efb460cf" }],
+      ["Frontend-разработчик для детей программа обучения.pdf", { term: "10 месяцев (40 учебных недель)", hours: 160, sha256: "be38ec692a3ee27475cd566805156065bd8646004834887e1f5bf3c20e665b47" }],
+      ["Python-разработчик для детей программа обучения.pdf", { term: "12 месяцев (48 учебных недель)", hours: 160, sha256: "5afc328091567d191f818bccf8aa8fec4e419ee1b8427aa819bf8da8e1017fb1" }],
     ]);
-    const childPrograms = EDUCATION_PROGRAMS.filter(({ name }) => name.endsWith("для детей"));
-
-    expect(childPrograms).toHaveLength(6);
-    for (const program of childPrograms) {
-      expect(program.volume).toBe("160 академических часов");
-      expect(program.term).toContain(obr17Hashes.has(program.fileName) ? "80 учебных недель" : "40 учебных недель");
-      expect(program.students).toBe(program.name === "Python-разработчик для детей" ? 20 : 0);
-      expect(program.document.sourceSha256, program.name).toBe(obr17Hashes.get(program.fileName) ?? approvedHashes.get(program.fileName));
+    for (const [fileName, hash] of approvedHashes) {
+      const program = EDUCATION_PROGRAMS.find((row) => row.fileName === fileName);
+      expect(program?.document.sourceSha256).toBe(hash);
+      expect(program?.term).toContain("40 учебных недель");
+      expect(program?.volume).toBe("160 академических часов");
     }
-    const updatedPrograms = EDUCATION_PROGRAMS.filter(({ fileName }) => obr17Hashes.has(fileName));
-    expect(updatedPrograms).toHaveLength(6);
-    for (const { term, document, fileName } of updatedPrograms) {
-      expect(term).toBe("80 учебных недель");
-      expect(document.storageKey).toContain("/general/obr-17/");
-      expect(document.sha256).toBe(obr17Hashes.get(fileName));
+    for (const [fileName, { term, hours, sha256 }] of signedPrograms) {
+      const program = EDUCATION_PROGRAMS.find((row) => row.fileName === fileName);
+      expect(program).toMatchObject({
+        term,
+        volume: `${hours} академических часов`,
+        document: { sha256, sourceSha256: sha256 },
+      });
+      expect(program?.document.storageKey).toContain("/general/children-20261211/");
     }
   });
 
