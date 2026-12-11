@@ -71,11 +71,12 @@ export default function TrialApplicationDialog({ trigger, onClose }: { trigger: 
       const token = await captcha.current?.requestToken();
       if (!token) throw new Error("captcha-failed");
       const type = trigger.dataset.applicationPurpose === "course-selection" ? "course-selection" : "trial";
-      const successHref = applicationSuccessHref(type, window.location.pathname, leadEntryForTrigger(trigger));
+      const entry = leadEntryForTrigger(trigger);
+      const successHref = applicationSuccessHref(type, window.location.pathname, entry);
       await sendLeadApplication({
         ...payload,
         personal_data_consent: true,
-      }, token, "site-trial-application");
+      }, token, "site-trial-application", undefined, undefined, entry);
       onClose();
       router.push(successHref);
     } catch (cause) {

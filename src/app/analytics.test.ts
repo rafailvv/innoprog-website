@@ -100,7 +100,7 @@ describe("conversion tracking", () => {
     if (goal) trackCourseApplicationClick(goal);
     expect(ym).not.toHaveBeenCalledWith(97763313, "reachGoal", "application_success", expect.anything());
 
-    rememberApplicationSuccess("test-form");
+    rememberApplicationSuccess("test-form", source, "trial-section");
     window.history.replaceState({}, "", destination + "?type=trial&_ym_debug=1");
     trackApplicationConfirmation();
     trackScopedPageView(destination, source);
@@ -110,7 +110,7 @@ describe("conversion tracking", () => {
         [97763313, "hit", origin + destination, { referer: origin + source }],
       ]);
     expect(ym).toHaveBeenCalledWith(97763313, "reachGoal", "cta_trial_section", { page_path: source, audience: "adults" });
-    expect(ym).toHaveBeenCalledWith(97763313, "reachGoal", "application_success", { page_path: source, audience: "adults", form_id: "test-form" });
+    expect(ym).toHaveBeenCalledWith(97763313, "reachGoal", "application_success", { page_path: source, audience: "adults", form_id: "test-form", lead_entry: "trial-section" });
     expect(ym.mock.calls.map(call => call[0])).not.toContain(114864136);
   });
 

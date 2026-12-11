@@ -1,4 +1,5 @@
 import { rememberApplicationSuccess } from "./analytics";
+import type { LeadEntry } from "./courseLeadEntries";
 import { isCompleteLeadPhone, leadPhoneNumber } from "./leadPhone";
 import type { ComplimentaryCourseLeadSource } from "./complimentaryCourseLead";
 
@@ -67,6 +68,7 @@ export async function sendLeadApplication(
   formId: string,
   complimentaryCourse?: ComplimentaryCourseLeadSource,
   applicationContext?: string,
+  entry?: LeadEntry,
 ): Promise<void> {
   const response = await postApplicationRequest({
     ...payload,
@@ -80,7 +82,7 @@ export async function sendLeadApplication(
   const result = await response.json().catch(() => ({ error: null }));
 
   if (response.ok && result.ok) {
-    rememberApplicationSuccess(formId);
+    rememberApplicationSuccess(formId, undefined, entry);
     return;
   }
 

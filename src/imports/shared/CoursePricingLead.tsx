@@ -70,7 +70,7 @@ export function CoursePricingLead({ course, onClose }: {
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.ok !== true) throw new Error("pricing-application-failed");
-      rememberApplicationSuccess(COURSE_PRICING_FORM_ID);
+      rememberApplicationSuccess(COURSE_PRICING_FORM_ID, path, entry);
       router.push(successHref);
     } catch (cause) {
       setError(cause instanceof Error && cause.message === "captcha-closed"

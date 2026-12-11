@@ -73,7 +73,8 @@ export default function LeadForm({ course, formId, context, presentation = "inli
         : context?.startsWith("Подобрать") ? "course-selection"
         : "trial";
       const path = window.location.pathname;
-      const successHref = applicationSuccessHref(type, path, isInline ? inlineLeadEntry(path) ?? "inline-trial" : entry);
+      const leadEntry = isInline ? inlineLeadEntry(path) ?? "inline-trial" : entry;
+      const successHref = applicationSuccessHref(type, path, leadEntry);
       const response = await postApplicationRequest({
         name,
         phone: normalizedPhone,
@@ -97,7 +98,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error("request-failed");
-      rememberApplicationSuccess(formId || (course ? "children-course-application" : "children-school-application"));
+      rememberApplicationSuccess(formId || (course ? "children-course-application" : "children-school-application"), path, leadEntry);
       if (isInline) clearInlineLeadEntry();
       form.reset();
       setPhone("");

@@ -9,7 +9,7 @@ import { AdvertisingConsent } from "../components/AdvertisingConsent";
 import { applicationSuccessHref } from "../applicationSuccess";
 import { postApplicationRequest } from "../leadApplication";
 import { ADULT_COURSE_LINKS } from "../courseNavigation";
-import { isStandaloneTrialEntry } from "../courseLeadEntries";
+import { isStandaloneTrialEntry, type CourseLeadEntry } from "../courseLeadEntries";
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useRef, useState } from "react";
@@ -43,7 +43,7 @@ function getApplicationSourcePage(): string {
     : application.href;
 }
 
-async function sendApplication(payload: LeadPayload, captchaToken: string, sourcePage: string): Promise<void> {
+async function sendApplication(payload: LeadPayload, captchaToken: string, sourcePage: string, entry?: CourseLeadEntry): Promise<void> {
   const response = await postApplicationRequest({
     ...payload,
     captcha_token: captchaToken,
@@ -54,7 +54,7 @@ async function sendApplication(payload: LeadPayload, captchaToken: string, sourc
   const result = await response.json().catch(() => ({ error: null }));
 
   if (response.ok && result.ok) {
-    rememberApplicationSuccess("standalone-application", new URL(sourcePage).pathname);
+    rememberApplicationSuccess("standalone-application", new URL(sourcePage).pathname, entry);
     return;
   }
 
@@ -106,11 +106,12 @@ export default function LeadApplicationPage() {
       const captchaToken = await smartCaptchaRef.current?.requestToken();
       if (!captchaToken) throw new Error("captcha-failed");
       const sourcePage = getApplicationSourcePage();
-      await sendApplication(payload, captchaToken, sourcePage);
       const params = new URLSearchParams(window.location.search);
       const type = params.get("type") === "course-selection" ? "course-selection" : "trial";
-      const entry = params.get("entry");
-      router.replace(applicationSuccessHref(type, new URL(sourcePage).pathname, type === "trial" && isStandaloneTrialEntry(entry) ? entry : undefined));
+      const entryParam = params.get("entry");
+      const entry = type === "trial" && isStandaloneTrialEntry(entryParam) ? entryParam : undefined;
+      await sendApplication(payload, captchaToken, sourcePage, entry);
+      router.replace(applicationSuccessHref(type, new URL(sourcePage).pathname, entry));
     } catch (submitError) {
       setError(
         submitError instanceof Error && submitError.message === "captcha-closed"
