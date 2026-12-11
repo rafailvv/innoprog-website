@@ -4,6 +4,7 @@ import { DATA_SCIENCE_DIRECTION } from "../../app/courseNavigation";
 import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiLearningShowcase";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
+import { AdultCourseStart } from "../shared/AdultCourseStart";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { DesktopCourseLeadSection } from "../../app/components/DesktopCourseLeadSection";
@@ -3615,6 +3616,7 @@ export default function DataScienceCourseDesktop() {
   return (
     <div className="site-desktop-course bg-white overflow-visible relative w-[1440px]" data-name="python course desktop">
       <CourseTopSurface />
+      <AdultCourseStart course="dataScience" />
       <Frame193 />
       <Component3 />
       <AiDevelopmentShowcase layout="desktop" />
