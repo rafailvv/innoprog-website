@@ -4,6 +4,7 @@ import { DATA_ANALYST_DIRECTION } from "../../app/courseNavigation";
 import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiLearningShowcase";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
+import { AdultCourseStart } from "../shared/AdultCourseStart";
 import { AdultCourseAvitoLogo, AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { FreeCoursePromo } from "../shared/FreeCoursePromo";
@@ -3643,6 +3644,7 @@ export default function DataAnalystCourseDesktop() {
   return (
     <div className="site-desktop-course bg-white overflow-visible relative w-[1440px]" data-name="python course desktop">
       <CourseTopSurface />
+      <AdultCourseStart course="dataAnalyst" />
       <Frame193 />
       <Component3 />
       <AiDevelopmentShowcase layout="desktop" />

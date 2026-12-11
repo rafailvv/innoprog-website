@@ -5,6 +5,7 @@ import { CourseAssistant, AiDevelopmentShowcase } from "../../app/components/AiL
 import { AdultMobileCourseIntro } from "../shared/AdultMobileCourseIntro";
 import { getCarouselStartInset } from "../../app/canvasGeometry";
 import { FreeTrialSection } from "../../app/components/FreeTrialSection";
+import { AdultCourseStart } from "../shared/AdultCourseStart";
 import { AdultCourseDetails, AdultCourseQuestions } from "../shared/AdultCourseOverview";
 import { adultCourseOverviewContent } from "../shared/adultCourseOverviewContent";
 import { MobileProjectsHeading } from "../shared/MobileProjectsHeading";
@@ -3485,6 +3486,7 @@ export default function FrontendCourseMobile() {
         <Frame180 />
         <Frame183 />
       </div>
+      <AdultCourseStart course="frontend" compact />
       <Frame213 />
     </div>
   );
