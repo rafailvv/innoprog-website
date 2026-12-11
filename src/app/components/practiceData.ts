@@ -8,7 +8,7 @@ type Question = {
   explanation: string;
 };
 
-type Task = {
+export type Task = {
   title: string;
   questions: [Question, Question, Question];
 };

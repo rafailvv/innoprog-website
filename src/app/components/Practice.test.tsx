@@ -30,7 +30,7 @@ describe("Course exercises", () => {
   });
 
   it("advances only after answering, then restarts the full exercise", () => {
-    const view = render(<Practice child="neural-networks" />);
+    const view = render(<Practice variant="child" task={childTasks["neural-networks"]} />);
     const questions = childTasks["neural-networks"].questions;
     questions.forEach((question, index) => {
       expect(view.getByText(question.prompt)).toBeTruthy();
@@ -49,7 +49,7 @@ describe("Course exercises", () => {
   });
 
   it("explains mistakes and supports a second attempt", () => {
-    const view = render(<Practice child="neural-networks" />);
+    const view = render(<Practice variant="child" task={childTasks["neural-networks"]} />);
     fireEvent.click(view.getByText("На 30 000 ₽"));
     expect(view.getByText("Разберём решение")).toBeTruthy();
     fireEvent.click(view.getByText("Ещё раз"));
@@ -59,7 +59,7 @@ describe("Course exercises", () => {
     cleanup();
   });
   it("resets the task on direction change", () => {
-    const view = render(<ComparePractice />);
+    const view = render(<ComparePractice python={articleTasks.python} frontend={articleTasks.frontend} />);
     fireEvent.click(view.getByText("text.strip()"));
     fireEvent.click(view.getByText("Frontend"));
     expect(view.queryByText("Верно!")).toBeNull();

@@ -2,12 +2,16 @@
 
 import { useRef, useState } from "react";
 import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
-import { adultTasks, childTasks, articleTasks } from "./practiceData";
+import type { Task } from "./practiceData";
+import NearViewportImage from "./NearViewportImage";
 import styles from "./Discovery.module.css";
 
-export function Practice(props: { adult: keyof typeof adultTasks; compact: boolean } | { child: string } | { article: keyof typeof articleTasks }) {
+export function Practice({ task, variant, compact = false }: {
+  task: Task;
+  variant: "adult" | "child" | "article";
+  compact?: boolean;
+}) {
   const [picked, setPicked] = useState<number>();
-  const task = "child" in props ? childTasks[props.child] : "adult" in props ? adultTasks[props.adult] : articleTasks[props.article];
   const [step, setStep] = useState(0);
   const prompt = useRef<HTMLParagraphElement>(null);
   const question = task.questions[step];
@@ -23,13 +27,12 @@ export function Practice(props: { adult: keyof typeof adultTasks; compact: boole
     });
   }
 
-  const compact = "adult" in props && props.compact;
   return (
-    <section className={styles.practice} data-practice="" data-article={"article" in props || undefined} data-compact={compact || undefined} data-adult={"adult" in props || undefined} aria-label="Попробуйте решить задачу">
+    <section className={styles.practice} data-practice="" data-article={variant === "article" || undefined} data-compact={compact || undefined} data-adult={variant === "adult" || undefined} aria-label="Попробуйте решить задачу">
       <div className={styles.scene}>
         <span>Задача на минуту</span>
         <h2>{task.title}</h2>
-        <img loading="lazy" decoding="async" alt="" src={`/practice/${question.icon}.webp`} />
+        <NearViewportImage showWithoutJavaScript decoding="async" alt="" src={`/practice/${question.icon}.webp`} />
       </div>
       <div className={styles.exercise}>
         <div className={styles.progress}>
@@ -68,7 +71,7 @@ export function Practice(props: { adult: keyof typeof adultTasks; compact: boole
   );
 }
 
-export function ComparePractice() {
+export function ComparePractice({ python, frontend }: { python: Task; frontend: Task }) {
   const [course, setCourse] = useState<"python" | "frontend">("python");
   return <section className={styles.compare} aria-label="Попробуйте оба направления">
     <h2>Какая задача вам ближе?</h2>
@@ -76,7 +79,7 @@ export function ComparePractice() {
       <button type="button" aria-pressed={course === "python"} onClick={() => setCourse("python")}>Python</button>
       <button type="button" aria-pressed={course === "frontend"} onClick={() => setCourse("frontend")}>Frontend</button>
     </div>
-    <Practice article={course} key={course} />
+    <Practice variant="article" task={course === "python" ? python : frontend} key={course} />
     <a href={course === "python" ? "/python-course" : "/frontend-developer-course"}>Посмотреть программу {course === "python" ? "Python" : "Frontend"} ↗</a>
   </section>;
 }

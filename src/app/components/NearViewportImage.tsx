@@ -9,12 +9,12 @@ type Props = ComponentPropsWithoutRef<"img"> & {
   showWithoutJavaScript?: boolean;
 };
 
-export default function NearViewportImage({ src, srcSet, avifSrcSet, showWithoutJavaScript = false, ...props }: Props) {
-  const image = useRef<HTMLImageElement>(null);
+export function useNearViewport<T extends HTMLElement>() {
+  const target = useRef<T>(null);
   const [nearViewport, setNearViewport] = useState(false);
 
   useEffect(() => {
-    const element = image.current;
+    const element = target.current;
     if (!element) return;
 
     if (typeof IntersectionObserver === "undefined") {
@@ -32,6 +32,11 @@ export default function NearViewportImage({ src, srcSet, avifSrcSet, showWithout
     return () => observer.disconnect();
   }, []);
 
+  return [target, nearViewport] as const;
+}
+
+export default function NearViewportImage({ src, srcSet, avifSrcSet, showWithoutJavaScript = false, ...props }: Props) {
+  const [image, nearViewport] = useNearViewport<HTMLImageElement>();
   const deferredAttribute = showWithoutJavaScript ? "" : undefined;
   const imageElement = (
     <img

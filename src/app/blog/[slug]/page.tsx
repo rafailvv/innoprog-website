@@ -1,5 +1,5 @@
 import { Practice, ComparePractice } from "../../components/Practice";
-import type { articleTasks } from "../../components/practiceData";
+import { articleTasks } from "../../components/practiceData";
 
 import { Fragment } from "react";
 import Link from "next/link";
@@ -107,7 +107,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ))}
           {(comparison || practice) && (
             <div className={styles.practiceTarget} id="practice" tabIndex={-1}>
-              {comparison ? <ComparePractice /> : <Practice article={practice} />}
+              {comparison ? <ComparePractice python={articleTasks.python} frontend={articleTasks.frontend} /> : <Practice variant="article" task={articleTasks[practice]} />}
             </div>
           )}
           {article.faq.length > 0 && <section className={styles.faq} aria-labelledby="article-faq"><h2 id="article-faq">Частые вопросы</h2>{article.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}

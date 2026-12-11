@@ -36,7 +36,7 @@ export function CoursePricingOverview({ course, compact = false }: { course: Cou
         <div className={styles.overviewPrice}>
           <div className={styles.bankLogos}>
             {banks.map(([slug, name]) => (
-              <img key={slug} src={`/pricing-banks/${slug}.png`} alt={name} width="46" height="46" />
+              <img key={slug} src={`/pricing-banks/${slug}.png`} alt={name} width="46" height="46" loading="lazy" decoding="async" />
             ))}
           </div>
           <div>

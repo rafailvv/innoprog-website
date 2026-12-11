@@ -1,3 +1,4 @@
+import { childTasks } from "../../../components/practiceData";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import NearViewportImage from "../../../components/NearViewportImage";
@@ -286,7 +287,7 @@ export default async function Page({ params }: Props) {
                 : "Преподаватель может подбирать проекты с учётом интересов ученика"}
             </p>
           </section>
-          <Practice child={slug} key={slug} />
+          <Practice variant="child" task={childTasks[slug]} key={slug} />
           <section className={styles.format} id="course-section-format">
             <h2 className={`${styles.sectionTitle} ${styles.teacherSectionTitle}`}>Учиться легче с опытными преподавателями</h2>
             <div>

@@ -1,3 +1,4 @@
+import { adultTasks } from "../../app/components/practiceData";
 import { Practice } from "../../app/components/Practice";
 import { minimumCourseDuration } from "./standardCoursePricing";
 import { adultCourseOverviewContent, type AdultCourseOverviewKey } from "./adultCourseOverviewContent";
@@ -95,7 +96,7 @@ export function AdultCourseQuestions({ course, compact = false }: CourseOverview
   ];
   return (
     <>
-    <Practice adult={course} compact={compact} />
+    <Practice variant="adult" task={adultTasks[course]} compact={compact} />
     <section
       aria-labelledby={id}
       className={`mx-auto flex flex-col ${compact ? "w-[350px] gap-[16px]" : "w-[1280px] gap-[40px]"}`}
