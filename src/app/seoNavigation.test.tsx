@@ -4,7 +4,7 @@ import React from "react";
 import { renderToPipeableStream } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
-import { CHILD_COURSE_LINKS, STUDENT_STORIES_LINK } from "./courseNavigation";
+import { ADULT_COURSE_LINKS, CHILD_COURSE_LINKS, STUDENT_STORIES_LINK } from "./courseNavigation";
 import sitemap from "./sitemap";
 
 vi.mock("next/navigation", () => ({
@@ -53,15 +53,14 @@ describe("server-rendered navigation", () => {
   });
   it("keeps public course dates and excludes education disclosures", () => {
     const entries = sitemap();
-    expect(new Date(entries.find(x => x.url.endsWith("/python-course"))!.lastModified!).toISOString()).toBe("2026-10-19T00:00:00.000Z");
-    expect(entries.some(({ url }) => new URL(url).pathname.startsWith("/sveden/"))).toBe(false);
-    for (const entry of entries.filter(x => x.url.endsWith("/children") || x.url.includes("/children/courses/"))) {
-      const isExamPage = [childrenCoursePaths.exam, childrenCoursePaths.oge, childrenCoursePaths.ege]
-        .some(path => entry.url.endsWith(path));
-      expect(new Date(entry.lastModified!).toISOString()).toBe(
-        isExamPage ? "2026-12-02T00:00:00.000Z" : "2026-10-19T00:00:00.000Z",
-      );
+    const dates = new Map(entries.map(({ url, lastModified }) => [new URL(url).pathname, new Date(lastModified!).toISOString()]));
+    for (const { href } of ADULT_COURSE_LINKS) {
+      expect(dates.get(href)).toBe("2026-12-11T00:00:00.000Z");
     }
+    for (const path of ["/children", ...Object.values(childrenCoursePaths)]) {
+      expect(dates.get(path)).toBe("2026-12-07T00:00:00.000Z");
+    }
+    expect(entries.some(({ url }) => new URL(url).pathname.startsWith("/sveden/"))).toBe(false);
     expect(new Date(entries.find(x => x.url.endsWith("/children/stories/amir"))!.lastModified!).toISOString()).toBe("2026-10-14T00:00:00.000Z");
   });
 });
