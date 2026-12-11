@@ -190,6 +190,15 @@ try {
   for (const story of ["kirill", "anastasia", "mikhail"]) {
     assert.ok(urls.includes(`${origin}/reviews/${story}`), `Story missing from sitemap: ${story}`);
   }
+  const freeCourseTitles = {
+    "python-start": "Бесплатный курс Python с нуля",
+    "sql-start": "Бесплатный курс SQL для начинающих",
+    "analytics-start": "Бесплатный вводный курс по аналитике данных",
+    "data-science-start": "Бесплатный курс по машинному обучению с нуля",
+  };
+  for (const slug of Object.keys(freeCourseTitles)) {
+    assert.ok(urls.includes(`${origin}/free-courses/${slug}`), `Missing free course: ${slug}`);
+  }
   const titles = new Set();
   const tariffDescriptions = new Set();
   for (const route of Object.keys(approvedCourseWorkloads)) {
@@ -264,8 +273,12 @@ try {
         assert.equal(new Set(keywords).size, keywords.length, `${route}: duplicate keywords`);
       }
       if (!route.startsWith("/children") && !route.startsWith("/sveden/")) {
-        for (const path of ["/children", "/children/courses/python", "/children/courses/web-development", "/children/courses/oge-informatics", "/children/courses/ege-informatics", "/children/courses/olympiad-programming", "/children/courses/neural-networks", "/children/courses/game-development"]) {
-          assert.ok(document.querySelector(`a[href="${path}"]`), `${route}: missing server children link ${path}`);
+        const menuPaths = route.startsWith("/free-courses/")
+          ? ["/free-courses", ...Object.keys(freeCourseTitles).map(slug => `/free-courses/${slug}`).filter(path => path !== route)]
+          : ["/children", "/children/courses/python", "/children/courses/web-development", "/children/courses/oge-informatics", "/children/courses/ege-informatics", "/children/courses/olympiad-programming", "/children/courses/neural-networks", "/children/courses/game-development"];
+        for (const path of menuPaths) {
+          const scope = route.startsWith("/free-courses/") ? ".site-course-section-nav " : "";
+          assert.ok(document.querySelector(`${scope}a[href="${path}"]`), `${route}: missing server navigation link ${path}`);
         }
         const menu = document.querySelector('nav[aria-label="Мобильное меню"]');
         assert.ok(menu?.hidden, `${route}: menu initially hidden`);
@@ -337,6 +350,50 @@ try {
         for (const child of Object.values(node)) checkListSchema(child);
       };
       structuredData.forEach(checkListSchema);
+      if (route === "/free-courses") {
+        for (const slug of Object.keys(freeCourseTitles)) {
+          assert.ok(document.querySelector(`main a[href="/free-courses/${slug}"]`), slug);
+        }
+      }
+      if (route.startsWith("/free-courses/")) {
+        const slug = route.split("/").at(-1);
+        assert.equal(document.querySelector("h1").textContent, freeCourseTitles[slug], route);
+        for (const selector of [".site-main-header__cta", ".site-mobile-menu__cta"]) {
+          const trial = document.querySelector(selector + "[data-site-trial]");
+          assert.equal(trial?.textContent.trim(), "бесплатное занятие", route);
+          assert.equal(trial.getAttribute("href"), "/application", route);
+        }
+        const hero = document.querySelector("main section");
+        assert.deepEqual([...hero.querySelectorAll("span")].slice(0, 3).map(tag => tag.textContent), ["для новичков", "19 уроков", "онлайн"], route);
+        for (const image of document.querySelectorAll("main img")) {
+          assert.ok(image.width > 0 && image.height > 0, `${route}: reserve space for ${image.src}`);
+          if (!hero.contains(image)) assert.equal(image.loading ?? image.getAttribute("loading"), "lazy", image.src);
+        }
+        const help = document.querySelector("#training article:last-child");
+        assert.match(help?.textContent, /ИИ-ассистент/, route);
+        assert.ok(help.querySelector("img")?.src.includes(`/free-courses/${slug}/assistant.`), route);
+        const course = structuredData.find(item => item["@type"] === "Course");
+        assert.equal(course?.url, url, route);
+        assert.equal(course.isAccessibleForFree, true, route);
+        assert.equal(course.offers.price, 0, route);
+        const sections = [...document.querySelectorAll("#program .site-course-program-module")];
+        assert.equal(sections.length, slug === "sql-start" ? 5 : 6, route);
+        assert.equal(course.syllabusSections.length, sections.length, route);
+        assert.equal(course.syllabusSections.flatMap(section => section.teaches).length, 19, route);
+        sections.forEach((section, index) => {
+          assert.equal(section.querySelector("button")?.getAttribute("aria-expanded"), "false", route);
+          for (const lesson of course.syllabusSections[index].teaches) assert.ok(section.textContent.includes(lesson), lesson);
+        });
+        const answers = [...document.querySelectorAll("main details")];
+        const faq = structuredData.find(item => item["@type"] === "FAQPage");
+        assert.ok(answers.length === 5, route);
+        assert.equal(faq.mainEntity.length, answers.length, route);
+        answers.forEach((answer, index) => {
+          assert.equal(answer.querySelector("summary").textContent, faq.mainEntity[index].name);
+          assert.equal(answer.querySelector("p").textContent, faq.mainEntity[index].acceptedAnswer.text);
+        });
+        assert.ok(document.querySelector(`main a[href="https://app.innoprog.ru/try/${slug}?mode=reg"]`), route);
+      }
       for (const image of document.querySelectorAll("img")) {
         assert.ok(image.hasAttribute("alt"), `${route}: image has no alt attribute`);
       }

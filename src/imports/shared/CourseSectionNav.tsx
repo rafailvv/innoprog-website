@@ -1,11 +1,18 @@
 import { useEffect, useId, useRef, useState, type MouseEventHandler } from "react";
 import { usePathname } from "next/navigation";
 import { childrenCourseLinks } from "../../app/children/courses/course-paths";
-import { ADULT_COURSE_LINKS } from "../../app/courseNavigation";
+import { coursePath, courses } from "../../app/free-courses/catalog";
+import { ADULT_COURSE_LINKS, FREE_COURSES_LINK } from "../../app/courseNavigation";
 
-export type CourseAudience = "adult" | "children";
+export type CourseAudience = "adult" | "children" | "free";
 
 const courseLinks = {
+  free: [
+    { href: "#project", label: "проект" },
+    { href: "#training", label: "обучение" },
+    { href: "#program", label: "программа" },
+    { href: "#faq", label: "вопросы" },
+  ],
   adult: [
     { href: "#course-section-program", label: "программа" },
     { href: "#course-section-projects", label: "проекты" },
@@ -79,7 +86,7 @@ export function CourseSectionLinks({
 export function CourseSectionNav({ audience }: { audience: CourseAudience }) {
   useCourseSectionAlignment(audience);
   return (
-    <nav aria-label="Разделы курса" className="site-course-section-nav">
+    <nav aria-label="Разделы курса" className="site-course-section-nav" data-audience={audience}>
       <DesktopCourseMenu audience={audience} />
       <CourseSectionLinks audience={audience} />
     </nav>
@@ -88,7 +95,12 @@ export function CourseSectionNav({ audience }: { audience: CourseAudience }) {
 
 function CourseMenuLinks({ audience, open = true, onClick }: { audience: CourseAudience; open?: boolean; onClick?: MouseEventHandler<HTMLAnchorElement> }) {
   const path = usePathname();
-  const links = audience === "children" ? childrenCourseLinks : ADULT_COURSE_LINKS;
+  const links = audience === "free"
+    ? [
+        ...courses.map(({ slug, title }) => ({ href: coursePath(slug), label: title })).filter(link => link.href !== path),
+        { href: FREE_COURSES_LINK.href, label: "Все бесплатные курсы" },
+      ]
+    : audience === "children" ? childrenCourseLinks : ADULT_COURSE_LINKS;
 
   return links.map(({ label, href }) => (
     <a key={href} href={href} aria-current={path === href ? "page" : undefined} tabIndex={open ? undefined : -1} onClick={onClick}>
@@ -106,7 +118,7 @@ function DesktopCourseMenu({ audience }: { audience: CourseAudience }) {
     <div
       className="site-course-section-nav__courses"
       onPointerEnter={(event) => {
-        if (event.pointerType === "mouse") setOpen(true);
+        if (audience !== "free" && event.pointerType === "mouse") setOpen(true);
       }}
       onPointerLeave={(event) => {
         if (event.pointerType === "mouse") setOpen(false);
@@ -126,11 +138,11 @@ function DesktopCourseMenu({ audience }: { audience: CourseAudience }) {
         type="button"
         aria-expanded={open}
         aria-controls={menuId}
-        onClick={(event) => setOpen((current) => event.detail > 0 || !current)}
+        onClick={(event) => setOpen((current) => (audience !== "free" && event.detail > 0) || !current)}
       >
-        курсы <span aria-hidden="true" className="site-main-header__nav-arrow" />
+        {audience === "free" ? "бесплатные курсы" : "курсы"} <span aria-hidden="true" className="site-main-header__nav-arrow" />
       </button>
-      <div id={menuId} className="site-main-header__dropdown site-main-header__dropdown--children" role="group" aria-label={audience === "children" ? "Детские курсы" : "Курсы для взрослых"} hidden={!open}>
+      <div id={menuId} className="site-main-header__dropdown site-main-header__dropdown--children" role="group" aria-label={audience === "free" ? FREE_COURSES_LINK.label : audience === "children" ? "Детские курсы" : "Курсы для взрослых"} hidden={!open}>
         <CourseMenuLinks audience={audience} open={open} />
       </div>
     </div>
@@ -147,7 +159,9 @@ export function MobileCourseMenu({ audience, menuOpen, onNavigate }: { audience:
   return (
     <div className="site-mobile-menu__nav-group">
       <div className="site-mobile-menu__nav-row">
-        <a href={audience === "children" ? "/children#professions" : "/#courses"} onClick={onNavigate}>курсы</a>
+        {audience === "free" ? (
+          <button type="button" aria-controls={menuId} aria-expanded={open} onClick={() => setOpen(!open)}>бесплатные курсы</button>
+        ) : <a href={audience === "children" ? "/children#professions" : "/#courses"} onClick={onNavigate}>курсы</a>}
         <button type="button" className="site-mobile-menu__expand" aria-label="Показать курсы" aria-controls={menuId} aria-expanded={open} onClick={() => setOpen(!open)}>
           <span aria-hidden="true" />
         </button>

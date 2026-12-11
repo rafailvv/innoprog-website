@@ -154,6 +154,10 @@
     display: none;
   }
 
+  .mobile, .mobile > a, .mobile > a > div {
+    height: 100%;
+  }
+
   .mobile {
     display: block;
   }
@@ -241,4 +245,15 @@
   .grid {
     scroll-behavior: auto;
   }
+}
+
+.landing img[src="/free-courses/python-start/glass.webp"] {
+  filter: saturate(.65) brightness(1.11) contrast(.96);
+  opacity: .87;
+}
+
+.landing img[src="/free-courses/analytics-start/glass.webp"],
+.landing img[src="/free-courses/data-science-start/glass.webp"] {
+  filter: saturate(.81) brightness(1.025) contrast(1.06) drop-shadow(2px 4px 3px #464a6a38);
+  opacity: .95;
 }

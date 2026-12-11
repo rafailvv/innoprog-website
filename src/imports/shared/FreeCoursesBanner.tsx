@@ -20,7 +20,7 @@ export function FreeCoursesBanner() {
       <DirectionHoverOverlay
         title={FREE_COURSES_LINK.label}
         description={DESCRIPTION}
-        tagRows={[["Бесплатно", "Для новичков", "Бонус — гайд по нейросетям в программировании"]]}
+        tagRows={[["Бесплатно", "для новичков", "Бонус — гайд по нейросетям в программировании"]]}
         action="Посмотреть бесплатные курсы"
         showArrow
       />

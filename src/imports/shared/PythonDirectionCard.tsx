@@ -38,7 +38,7 @@ export function PythonDesktopCard({ href, title, description, tagRows, action, a
       {artwork ? (
         <div className="relative min-h-0 w-full flex-1">
           <img {...artwork} alt="" loading="lazy" decoding="async"
-            className="pointer-events-none absolute -left-[46px] -top-[20px] h-[calc(100%+12px)] max-h-[236px] w-auto max-w-none" />
+            className={catalog ? "pointer-events-none absolute left-0 top-0 h-full max-h-[210px] w-[76%] object-contain object-left" : "pointer-events-none absolute -left-[46px] -top-[20px] h-[calc(100%+12px)] max-h-[236px] w-auto max-w-none"} />
           <div className="absolute right-0 top-0"><DirectionArrow /></div>
         </div>
       ) : <DirectionArrow />}
@@ -58,11 +58,11 @@ export function PythonMobileCard({ href, title, description, tagRows, action, ar
       className={`bg-[#9c78ff] block overflow-clip relative rounded-[40px] shrink-0 text-white no-underline ${catalog ? "min-h-[400px] w-full" : "h-full w-[390px]"}`}
       href={href}
     >
-      {artwork ? <img {...artwork} alt="" loading="lazy" decoding="async"
-        className="pointer-events-none absolute -left-[20px] -top-[7px] h-[207px] w-auto max-w-none min-[375px]:h-[223px]" />
-        : <PythonArtwork layout={catalog ? "mobile-catalog" : "mobile"} />}
+      {artwork && !catalog && <img {...artwork} alt="" loading="lazy" decoding="async"
+        className="pointer-events-none absolute -left-[20px] -top-[7px] h-[207px] w-auto max-w-none min-[375px]:h-[223px]" />}
+      {!artwork && <PythonArtwork layout={catalog ? "mobile-catalog" : "mobile"} />}
       <div className={`flex flex-col items-start justify-between gap-[16px] px-[20px] py-[24px] relative ${catalog ? "min-h-[400px]" : "size-full"}`}>
-        <div className={`flex items-start justify-between gap-[8px] w-full ${catalog ? "min-h-[188px]" : ""}`}>
+        <div className={`flex items-start justify-between gap-[8px] w-full ${catalog && !artwork ? "min-h-[188px]" : ""}`}>
           <div className="flex flex-col items-start gap-[8px]">
             {tagRows.map((row) => (
               <div className="flex flex-wrap items-start gap-[8px]" key={row[0]}>
@@ -74,6 +74,7 @@ export function PythonMobileCard({ href, title, description, tagRows, action, ar
           </div>
           {!catalog && <DirectionArrow mobile />}
         </div>
+        {catalog && artwork && <img {...artwork} alt="" loading="lazy" decoding="async" className="h-[144px] w-full object-contain object-left" />}
         <div className="flex flex-col gap-[16px] items-start w-full">
           <h3 className={`font-['Manrope:ExtraBold',sans-serif] font-extrabold leading-[28px] ${catalog ? "text-[32px]" : "text-[26px] whitespace-nowrap"}`}>{title}</h3>
           {children ?? <p className="font-['Manrope:Regular',sans-serif] text-[16px] leading-[18px] tracking-[0.48px]">{description}</p>}
