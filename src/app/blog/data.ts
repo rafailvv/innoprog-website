@@ -21,8 +21,10 @@ export const BLOG_DESCRIPTION = "Статьи ИННОПРОГ о програм
 
 export const BLOG_AUTHOR = {
   name: "Рафаил Венедиктов",
-  role: "основатель и преподаватель ИННОПРОГ",
-  background: "Ранее преподавал в Университете Иннополис. Магистр по бизнес-информатике",
+  role: "Основатель INNOPROG",
+  previousRole: "бывший преподаватель Университета Иннополис",
+  portrait: "/children/school/rafael-portrait-v1-480.webp",
+  background: "M.Sc. Computer Science, Университет Пассау (Германия)",
   attributionUpdatedAt: "2026-12-11",
 } as const;
 

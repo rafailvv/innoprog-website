@@ -187,6 +187,6 @@ print(f"{day}: {Decimal(total_cents) / 100:.2f}")` },
   course: {
     label: 'Посмотреть курс Python-разработчика',
     href: '/python-course',
-    description: 'Python, SQL, тестирование и веб-разработка — в программе курса Python-разработчика',
+    description: "Создадите веб-приложение на Python, подключите базу данных и напишете тесты для проверки кода",
   },
 };

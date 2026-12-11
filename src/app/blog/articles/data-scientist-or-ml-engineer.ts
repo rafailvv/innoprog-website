@@ -457,6 +457,6 @@ export const dataScientistOrMlEngineerArticle: BlogArticle = {
   "course": {
     "label": "Посмотреть курс ML-инженерии",
     "href": "/ml-engineer-course",
-    "description": "На курсе ML-инженерии вы попрактикуетесь в запуске моделей и мониторинге"
+    "description": "Запустите модель через API и научитесь отслеживать точность её прогнозов"
   }
 };

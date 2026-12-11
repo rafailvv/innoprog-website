@@ -237,6 +237,6 @@ export const pythonOrFrontendArticle: BlogArticle = {
   "course": {
     "label": "Посмотреть программу курса Python",
     "href": "/python-course",
-    "description": "Программы Python и frontend помогут сопоставить темы с вашим первым проектом. Формат и актуальные условия — на страницах направлений"
+    "description": "Попробуйте себя в бэкенде. На курсе вы научитесь принимать запросы от сайта и сохранять данные в базе"
   }
 };

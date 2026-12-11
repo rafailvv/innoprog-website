@@ -77,7 +77,7 @@ describe("published blog contracts", () => {
         expect(variants.length).toBeGreaterThan(1);
         for (const variant of variants) {
           const [url] = variant.split(" ");
-          expect(statSync(`public${url}`).size).toBeLessThan(80 * 1024);
+          expect(statSync(url.startsWith("/src/") ? url.slice(1) : `public${url}`).size).toBeLessThan(80 * 1024);
         }
       });
     }
@@ -137,9 +137,13 @@ describe("published blog contracts", () => {
     expect(html).toContain('href="#practice"');
     expect(html.match(/id="practice"/g)).toHaveLength(1);
     expect(html.indexOf('href="#practice"')).toBeLessThan(beforePos);
-    expect(html).toContain("Автор — Рафаил Венедиктов");
+    expect(html).not.toContain("Автор —");
     expect(html).toContain('id="article-course"');
     const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelector("#article-author strong")?.textContent).toBe("Рафаил Венедиктов");
+    expect(doc.querySelector("#article-author img")?.getAttribute("src")).toBeTruthy();
+    expect(doc.querySelector("#article-course a")?.getAttribute("href")).toBe(article.course.href);
+    expect(doc.querySelector("#article-course img")?.getAttribute("loading")).toBe("lazy");
     const links = Array.from(doc.querySelectorAll('section[aria-labelledby="article-related"] article > a'), link => link.getAttribute("href"));
     expect(new Set(links).size).toBe(3);
     expect(links).not.toContain(`/blog/${article.slug}`);

@@ -144,7 +144,7 @@
 .routes a + a { background: var(--accent); }
 .routes strong { display: block; font-size: 34px; line-height: 1.15; letter-spacing: -.04em; }
 .routes small { display: block; margin-top: 12px; width: 56%; font-size: 20px; line-height: 1.35; font-weight: 500; }
-.routes img { position: absolute; width: 41%; height: 93%; object-fit: contain; object-position: center bottom; bottom: -5px; right: 6px; transition: transform .2s; }
+.routes img { position: absolute; width: 41%; height: 93%; object-fit: contain; object-position: center bottom; bottom: 0; right: 12px; transform-origin: bottom; transition: transform .2s; }
 .routes a:hover img { transform: scale(1.03); }
 .routes svg { background: white; color: var(--ink); margin-top: 24px; padding: 6px; width: 42px; height: 42px; border-radius: 50%; }
 @media (max-width: 900px) {
@@ -165,7 +165,7 @@
   .routes { grid-template-columns: 1fr; gap: 12px; }
   .routes a { padding: 22px 18px; min-height: 160px; border-radius: 24px; }
   .routes strong { font-size: 24px; }
-  .routes img { width: 43%; right: 1px; bottom: -3px; }
+  .routes img { width: 43%; right: 4px; }
   .routes small { font-size: 16px; margin-top: 8px; }
   .routes svg { margin-top: 16px; width: 32px; height: 32px; }
 }

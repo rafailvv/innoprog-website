@@ -118,5 +118,5 @@ export const chooseProgrammingChildArticle: BlogArticle = {
     { title: "MDN: создание первого сайта", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website" },
     { title: "Epic Games: основы Unreal Engine", url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-basics-of-unreal-engine" }
   ],
-  course: { label: "Выбрать курс для ребёнка", href: "/children#professions", description: "Сравните программы для детей. В детском разделе можно выбрать направление и записаться на бесплатное вводное занятие на 45 минут" }
+  course: { label: "Выбрать курс для ребёнка", href: "/children#professions", description: "Что ребёнку интереснее — написать игру, собрать сайт или обучить нейросеть? Сравните задания по возрасту и выберите направление вместе" }
 };

@@ -100,10 +100,34 @@
 .sources ul { list-style:none; padding:0; }
 .sources li { padding:0; margin-bottom:12px; font-size:15px; }
 .sources a { color:#464a6a; text-decoration:underline; text-underline-offset:3px; }
-.courseCta { background:#f5f5f7; border-radius:28px; padding:32px; margin-top:48px; scroll-margin-top:var(--header-clearance); }
-.courseCta h2 { font-size:28px; margin:14px 0 18px; }
-.courseCta p { color:#464a6a; font-size:17px; }
-.courseCta .primaryLink { font-size:15px; }
+.courseCta {
+  container-type:inline-size;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:32px;
+  padding:34px;
+  margin-top:48px;
+  scroll-margin-top:var(--header-clearance);
+  background:radial-gradient(ellipse at 92% 105%,#9c78ff80,transparent 58%),linear-gradient(115deg,#f5f2ff,#e6ddff);
+}
+.courseTags { display:flex; flex-wrap:wrap; gap:8px; }
+.courseTags span { background:white; border:1.5px solid #9c78ff; border-radius:50px; padding:6px 13px; font-size:14px; font-weight:550; line-height:1.35; }
+.courseCta h2 { margin:26px 0 12px; font:750 clamp(32px,5.9cqw,46px)/1.07 Raleway,var(--font-manrope),sans-serif; letter-spacing:-.04em; max-width:63%; text-wrap:balance; }
+.courseCta p { font-size:17px; line-height:1.5; max-width:58%; text-wrap:pretty; margin:0 0 26px; color:#353955; }
+.courseArt { position:absolute; z-index:-1; inset:0 1% 0 auto; width:41%; }
+.courseArt img { width:100%; height:100%; object-fit:contain; }
+.courseCta .primaryLink { gap:28px; min-height:52px; padding:12px 22px; }
+.childArt img { object-position: center bottom; }
+@container (max-width:530px) {
+  .childArt { overflow:hidden; border-radius:50%; background:#9c78ff33; max-width:142px; margin-right:12px; }
+  .courseTags { min-height:128px; flex-direction:column; align-items:flex-start; justify-content:center; }
+  .courseTags span { font-size:12px; padding:6px 10px; }
+  .courseArt { width:54%; height:142px; inset:12px 0 auto auto; }
+  .courseCta h2 { font-size:clamp(23px,8cqw,32px); max-width:none; margin:16px 0 10px; }
+  .courseCta p { font-size:16px; max-width:none; margin-bottom:20px; }
+  .courseCta .primaryLink { width:100%; }
+}
 
 .prose a:not(.primaryLink):not([data-site-trial]) { text-decoration:underline; text-decoration-color:#9c78ff; text-underline-offset:4px; }
 .articleFigure img { max-width:660px; margin:auto; }
@@ -192,3 +216,14 @@
 
 /* Long Russian words must stay inside the existing article heading on narrow screens. */
 .articleHeader h1 { overflow-wrap:anywhere; }
+
+.author { display:flex; align-items:center; gap:16px; }
+.author > div { text-wrap:pretty; }
+.author strong { display:block; font-size:17px; color:#191724; margin-bottom:2px; }
+.avatar { flex:none; width:68px; aspect-ratio:1; border-radius:50%; overflow:hidden; background:#e9e1ff; }
+.avatar img { display:block; width:130%; max-width:none; height:auto; margin:-11% 0 0 -12%; }
+@media (max-width:600px) {
+  .author { align-items:flex-start; gap:12px; line-height:1.45; }
+  .avatar { width:48px; }
+  .author strong { font-size:16px; margin-bottom:4px; }
+}

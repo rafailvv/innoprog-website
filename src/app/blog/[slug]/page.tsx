@@ -1,3 +1,4 @@
+import { BlogCourseCard } from "../BlogCourseCard";
 import { BlogImage } from "../BlogImage";
 import { BlogArrow } from "../BlogArrow";
 import { Practice, ComparePractice } from "../../components/Practice";
@@ -89,10 +90,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <h1 id="article-title">{article.title}</h1>
             <p className={styles.articleExcerpt}>{article.excerpt}</p>
             <div className={styles.byline} id="article-author">
-              <div>
-                <strong>Автор — {BLOG_AUTHOR.name}</strong>, {BLOG_AUTHOR.role}
+              <div className={styles.author}>
+                <span className={styles.avatar}>
+                  <img src={BLOG_AUTHOR.portrait} width="480" height="752" alt="" decoding="async" fetchPriority="low" />
+                </span>
+                <div>
+                  <strong>{BLOG_AUTHOR.name}</strong>
+                  <div>{BLOG_AUTHOR.role}, {BLOG_AUTHOR.previousRole}</div>
+                  <div>{BLOG_AUTHOR.background}</div>
+                </div>
               </div>
-              <div>{BLOG_AUTHOR.background}</div>
               <div className={styles.dates}>
                 <span>
                   Опубликовано <time dateTime={article.publishedAt}>{articleDate(article.publishedAt)}</time>
@@ -196,13 +203,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 </ul>
               </section>
             )}
-            <aside className={styles.courseCta} id="article-course">
-              <p>{article.course.description}</p>
-              <Link prefetch={false} className={styles.primaryLink} href={article.course.href}>
-                {article.course.label}
-                <BlogArrow />
-              </Link>
-            </aside>
+            <BlogCourseCard course={article.course} />
           </div>
         </div>
       </article>

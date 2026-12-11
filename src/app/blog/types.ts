@@ -25,5 +25,5 @@ export type BlogArticle = {
   sections: { id: string; title: string; blocks: ArticleBlock[] }[];
   faq: { question: string; answer: string }[];
   sources: { title: string; url: string }[];
-  course: { label: string; href: string; description: string };
+  course: { label: string; href: "/python-course" | "/data-science-course" | "/data-analyst-course" | "/ml-engineer-course" | "/children#professions"; description: string };
 };

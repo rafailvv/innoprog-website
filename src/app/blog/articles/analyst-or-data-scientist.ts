@@ -234,6 +234,6 @@ export const analystOrDataScientistArticle: BlogArticle = {
   "course": {
     "label": "Посмотреть программу аналитики данных",
     "href": "/data-analyst-course",
-    "description": "Сравните темы и практику с программой Data Science; условия обучения и консультация доступны на страницах курсов"
+    "description": "Разберёте данные о продажах и соберёте дашборд, который покажет, где компания теряет выручку"
   }
 };
