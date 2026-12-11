@@ -1,3 +1,4 @@
+import ContactMap from "./ContactMap";
 import aboutInnopolisUrl from "../../imports/MainScreenDesktop/about-innopolis.opt.webp";
 import { MaterialSymbolsMailOutline, MynauiTelegram, TablerPhoneCall } from "../../imports/shared/ContactIcons";
 import { MAX_CONTACT_URL, MaxIcon } from "../../imports/shared/MaxFooterLink";
@@ -104,17 +105,7 @@ export default function ContactsPage() {
 
             <section className={styles.map} aria-labelledby="contact-map">
               <h2 className={styles.sectionHeading} id="contact-map">Как нас найти</h2>
-              <div className={styles.mapFrame}>
-                <iframe
-                  allowFullScreen
-                  height="100%"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  src={MAP_EMBED}
-                  title="Расположение ИННОПРОГ в Иннополисе на Яндекс Картах"
-                  width="100%"
-                />
-              </div>
+              <ContactMap src={MAP_EMBED} />
               <a href={ORGANIZATION_MAP}>Открыть в Яндекс Картах</a>
             </section>
 

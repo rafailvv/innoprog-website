@@ -1,3 +1,4 @@
+import NearViewportImage from "../../components/NearViewportImage";
 import type { CourseSlug } from "../catalog";
 import shared from "../free-courses.module.css";
 import styles from "./landing.module.css";
@@ -71,10 +72,16 @@ export function Classroom({ slug }: { slug: CourseSlug }) {
                   </>
                 ) : (
                   <a href={src} target="_blank" rel="noopener" aria-label={`Увеличить снимок «${title}» в новой вкладке`}>
-                    <picture>
-                      <source type="image/avif" srcSet={`${base}.avif`} />
-                      <img loading="lazy" decoding="async" width={width} height={height} src={src} alt={alt} />
-                    </picture>
+                    <NearViewportImage
+                      showWithoutJavaScript
+                      avifSrcSet={`${base}.avif`}
+                      src={src}
+                      alt={alt}
+                      width={width}
+                      height={height}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </a>
                 )}
               </article>

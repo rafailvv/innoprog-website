@@ -55,6 +55,9 @@ function readDocument(html) {
   const document = window.document;
   const structuredData = [...document.querySelectorAll('script[type="application/ld+json"]')]
     .map((script) => JSON.parse(script.textContent));
+  for (const step of document.querySelectorAll("#training article a")) {
+    assert.equal(step.querySelector("noscript img")?.getAttribute("src"), step.getAttribute("href"));
+  }
   for (const script of document.querySelectorAll("script, style, noscript")) script.remove();
   return { window, document, structuredData, bodyText: normalizeText(document.body.textContent) };
 }
@@ -381,9 +384,14 @@ try {
           assert.ok(image.width > 0 && image.height > 0, `${route}: reserve space for ${image.src}`);
           if (!hero.contains(image)) assert.equal(image.loading ?? image.getAttribute("loading"), "lazy", image.src);
         }
+        assert.ok(document.querySelector('link[rel="preload"][as="image"][type="image/avif"][href="/free-courses/hero.avif"]'), route);
+        for (const step of document.querySelectorAll("#training article a")) {
+          assert.ok(step.querySelector("picture[data-deferred-media] img:not([src])"), route);
+        }
         const help = document.querySelector("#training article:last-child");
         assert.match(help?.textContent, /ИИ-ассистент/, route);
-        assert.ok(help.querySelector("img")?.src.includes(`/free-courses/${slug}/assistant.`), route);
+        const screenshot = help.querySelector("a")?.href ?? help.querySelector("img")?.src;
+        assert.ok(screenshot?.includes(`/free-courses/${slug}/assistant.`), route);
         const course = structuredData.find(item => item["@type"] === "Course");
         assert.equal(course?.url, url, route);
         assert.equal(course.isAccessibleForFree, true, route);
