@@ -147,7 +147,7 @@ function TariffCard({ course, plan, payment, promoThrough }: {
         </ul>
         {course && (
           <div className={featured ? styles.extensions : `${styles.extensions} ${styles.excluded}`}>
-            <h3>Дополнительные модули</h3>
+            <h3>Дополнительные модули переподготовки</h3>
             <ul className={styles.features}>
               {adultCoursePrices[course].extensions.map((text) => <TariffFeature text={text} included={featured} key={text} />)}
             </ul>

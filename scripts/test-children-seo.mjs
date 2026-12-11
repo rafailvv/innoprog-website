@@ -95,7 +95,11 @@ assert.equal(new URL(legacy.headers.get('location'), base).pathname, '/children'
 const sitemap = await (await get('/sitemap.xml')).text();
 assert.ok(!sitemap.includes(`<loc>${origin}/children/school</loc>`), 'Only canonical child index belongs in sitemap');
 for (const path of paths) assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), `${path}: sitemap`);
-for (const path of ['/children/courses/informatics-exams', '/children/courses/does-not-exist', '/children/stories/does-not-exist']) {
+const retired = await get('/children/courses/informatics-exams');
+assert.equal(retired.status, 308);
+assert.equal(new URL(retired.headers.get('location'), base).href, new URL('/children#exam', base).href);
+assert.ok(!sitemap.includes('/children/courses/informatics-exams'));
+for (const path of ['/children/courses/does-not-exist', '/children/stories/does-not-exist']) {
   const response = await get(path);
   assert.equal(response.status, 404, path);
   assert.match(await response.text(), /noindex/, path);

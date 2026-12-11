@@ -361,6 +361,10 @@ try {
           assert.ok(!course.review && !course.aggregateRating, `${route}: no untallied reviews in course schema`);
           assert.equal(course.offers.url, `${origin}/tariffs${route}?payment=monthly`);
           assert.ok(document.querySelector("[data-practice]"), `${route}: practice missing`);
+          const levels = document.querySelector("[data-program-levels]");
+          assert.ok(levels, `${route}: program comparison must be in server HTML`);
+          assert.equal(levels.querySelectorAll("details li").length, 4, route);
+          assert.equal(levels.querySelector("a")?.getAttribute("href"), `/tariffs${route}`, route);
           const [months, hours] = approvedCourseWorkloads[route];
           assert.equal(course.timeRequired, `P${months}M`, `${route}: approved duration`);
           assert.equal(course.hasCourseInstance.courseWorkload, `${hours} академических часов`, `${route}: approved academic workload`);

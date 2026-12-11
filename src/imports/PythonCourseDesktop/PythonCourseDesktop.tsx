@@ -1,3 +1,4 @@
+import { ProgramLevels } from "../shared/ProgramLevels";
 import professionalPrograms from "../shared/professionalPrograms.json";
 import { adultCoursePrices, courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { AiDevelopmentShowcase, CourseAssistant } from "../../app/components/AiLearningShowcase";
@@ -2280,6 +2281,7 @@ function Frame110() {
 
   return (
     <div className="site-course-program-list site-course-program-list--desktop">
+      <ProgramLevels course="python" />
       {pythonCourseProgramModules.map((module, index) => (
         <CourseProgramModuleCard
           key={module.title}

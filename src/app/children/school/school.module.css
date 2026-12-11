@@ -1921,11 +1921,11 @@
   transform: none;
 }
 
-.page section[id] {
+.page :is(section, article)[id] {
   scroll-margin-top: 150px;
 }
 @media (max-width: 767px) {
-  .page section[id] {
+  .page :is(section, article)[id] {
     scroll-margin-top: max(115px, 29vw);
   }
 }

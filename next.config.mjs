@@ -239,6 +239,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/children/courses/informatics-exams",
+        destination: "/children#exam",
+        permanent: true,
+      },
+      {
         source: "/main",
         destination: "/",
         permanent: true,

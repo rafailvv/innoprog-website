@@ -8,16 +8,16 @@ import { courseTariffHref, courseTariffKeys } from "../imports/shared/standardCo
 const SEO_UPDATED_AT = new Date("2026-10-14T00:00:00.000Z");
 // Dates represent substantial published changes, not the time of a request/build.
 const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
-  ...Object.fromEntries(courseTariffKeys.map((course) => [courseTariffHref(course), "2026-12-11"])),
-  "/tariffs": "2026-12-03",
-  "/blog": BLOG_ARTICLES.map((article) => article.updatedAt ?? article.publishedAt).sort().at(-1)!,
+  ...Object.fromEntries(courseTariffKeys.map((course) => [courseTariffHref(course), "2026-12-12"])),
+  "/tariffs": "2026-12-12",
+  "/blog": BLOG_ARTICLES.map(articleModifiedAt).sort().at(-1)!,
   ...Object.fromEntries(BLOG_ARTICLES.map((article) => [`/blog/${article.slug}`, articleModifiedAt(article)])),
   [FREE_COURSES_LINK.href]: "2026-11-14",
   [STUDENT_STORIES_LINK.href]: "2026-12-11",
-  "/": "2026-10-19",
-  ...Object.fromEntries(ADULT_COURSE_LINKS.map(({ href }) => [href, "2026-12-11"])),
-  "/children": "2026-12-07",
-  ...Object.fromEntries(Object.values(childrenCoursePaths).map((path) => [path, "2026-12-07"])),
+  "/": "2026-12-12",
+  ...Object.fromEntries(ADULT_COURSE_LINKS.map(({ href }) => [href, "2026-12-12"])),
+  "/children": "2026-12-12",
+  ...Object.fromEntries(Object.values(childrenCoursePaths).map((path) => [path, "2026-12-12"])),
 };
 
 const baseRoutes = [
