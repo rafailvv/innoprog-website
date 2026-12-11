@@ -1,3 +1,4 @@
+import { coursePath, courses } from "./free-courses/catalog";
 import type { MetadataRoute } from "next";
 import { ADULT_COURSE_LINKS, FREE_COURSES_LINK, STUDENT_STORIES_LINK } from "./courseNavigation";
 import { BLOG_ARTICLES, articleModifiedAt } from "./blog/data";
@@ -12,7 +13,8 @@ const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   "/tariffs": "2026-12-12",
   "/blog": BLOG_ARTICLES.map(articleModifiedAt).sort().at(-1)!,
   ...Object.fromEntries(BLOG_ARTICLES.map((article) => [`/blog/${article.slug}`, articleModifiedAt(article)])),
-  [FREE_COURSES_LINK.href]: "2026-11-14",
+  [FREE_COURSES_LINK.href]: "2026-12-12",
+  ...Object.fromEntries(courses.map(({ slug }) => [coursePath(slug), "2026-12-12"])),
   [STUDENT_STORIES_LINK.href]: "2026-12-11",
   "/": "2026-12-12",
   ...Object.fromEntries(ADULT_COURSE_LINKS.map(({ href }) => [href, "2026-12-12"])),
@@ -49,6 +51,7 @@ const baseRoutes = [
 
 const routes = [
   ...baseRoutes,
+  ...courses.map(({ slug }) => ({ path: coursePath(slug), changeFrequency: "monthly" as const, priority: 0.8 })),
   ...courseTariffKeys.map((course) => ({
     path: courseTariffHref(course), changeFrequency: "monthly" as const, priority: 0.75,
   })),

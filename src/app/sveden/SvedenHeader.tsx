@@ -6,6 +6,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore, type MouseEve
 import { SiteHeader } from "../components/ResponsiveSiteHeader";
 import { ADULT_NAV_LINKS, CHILD_COURSE_LINKS, ABOUT_SITE_LINKS, CONTACTS_LINK } from "../courseNavigation";
 
+import { CourseSectionLinks, MobileCourseMenu } from "../../imports/shared/CourseSectionNav";
 import { MobileMenuContacts, TRIAL_APPLICATION_HREF } from "../../imports/shared/HeaderContactLinks";
 
 type MenuGroup = "adults" | "children" | "about" | null;
@@ -27,7 +28,7 @@ function getServerViewportSnapshot() {
   return String(MOBILE_DESIGN_WIDTH);
 }
 
-export function SvedenHeader({ waitsForFirstPaint = false }: { waitsForFirstPaint?: boolean } = {}) {
+export function SvedenHeader({ waitsForFirstPaint = false, freeCourse }: { waitsForFirstPaint?: boolean; freeCourse?: boolean } = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLElement>(null);
   const [openGroup, setOpenGroup] = useState<MenuGroup>(null);
@@ -97,6 +98,7 @@ export function SvedenHeader({ waitsForFirstPaint = false }: { waitsForFirstPain
   return (
     <>
       <SiteHeader
+        courseAudience={freeCourse ? "free" : undefined}
         isMobile={isMobile}
         mobileMenuOpen={menuOpen}
         onClickCapture={handleHeaderClick}
@@ -110,31 +112,40 @@ export function SvedenHeader({ waitsForFirstPaint = false }: { waitsForFirstPain
             <button aria-label="Закрыть меню" className="site-mobile-menu__close" onClick={() => setMenuOpen(false)} type="button"><span aria-hidden="true" /></button>
           </div>
           <div className="site-mobile-menu__links">
-            <MobileGroup
-              href="/"
-              id="sveden-mobile-adults"
-              label="для взрослых"
-              links={ADULT_NAV_LINKS}
-              open={openGroup === "adults"}
-              onToggle={() => toggleGroup("adults")}
-            />
-            <MobileGroup
-              href="/children"
-              id="sveden-mobile-children"
-              label="для детей"
-              links={CHILD_COURSE_LINKS}
-              open={openGroup === "children"}
-              onToggle={() => toggleGroup("children")}
-            />
-            <a href="/reviews">отзывы</a>
-            <MobileGroup
-              href="/about"
-              id="sveden-mobile-about"
-              label="о нас"
-              links={ABOUT_SITE_LINKS}
-              open={openGroup === "about"}
-              onToggle={() => toggleGroup("about")}
-            />
+            {freeCourse ? (
+              <>
+                <MobileCourseMenu audience="free" menuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
+                <CourseSectionLinks audience="free" onClick={() => setMenuOpen(false)} />
+              </>
+            ) : (
+              <>
+                <MobileGroup
+                  href="/"
+                  id="sveden-mobile-adults"
+                  label="для взрослых"
+                  links={ADULT_NAV_LINKS}
+                  open={openGroup === "adults"}
+                  onToggle={() => toggleGroup("adults")}
+                />
+                <MobileGroup
+                  href="/children"
+                  id="sveden-mobile-children"
+                  label="для детей"
+                  links={CHILD_COURSE_LINKS}
+                  open={openGroup === "children"}
+                  onToggle={() => toggleGroup("children")}
+                />
+                <a href="/reviews">отзывы</a>
+                <MobileGroup
+                  href="/about"
+                  id="sveden-mobile-about"
+                  label="о нас"
+                  links={ABOUT_SITE_LINKS}
+                  open={openGroup === "about"}
+                  onToggle={() => toggleGroup("about")}
+                />
+              </>
+            )}
             <a className="site-mobile-menu__contact-nav" href={CONTACTS_LINK.href}>{CONTACTS_LINK.label}</a>
           </div>
           <MobileMenuContacts />

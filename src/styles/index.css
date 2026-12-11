@@ -330,6 +330,11 @@ body:has(> .site-shell--course-tariffs-route) {
   font: 400 21px/30px var(--font-manrope), Arial, sans-serif;
 }
 
+.site-course-section-nav[data-audience="free"] {
+  font-size: 18px;
+  gap: 12px;
+}
+
 .site-course-section-nav > a {
   display: flex;
   flex: none;
