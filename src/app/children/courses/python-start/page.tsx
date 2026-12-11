@@ -12,7 +12,7 @@ import styles from "./page.module.css";
 const courseName = PYTHON_START_COURSE.title;
 const courseDescription = "Бесплатный онлайн-курс Python для школьников с нуля. 19 уроков в своём темпе, задачи с автопроверкой и первая программа в браузере";
 const photoPath = "/children/school";
-const socialImage = "/og/children-python-start.webp";
+const socialImage = "/og/children-python-start-v2.png";
 
 export const metadata = createPageMetadata({
   title: "Первые шаги в Python — бесплатный курс для школьников",
@@ -20,7 +20,7 @@ export const metadata = createPageMetadata({
   path: childrenPythonStartPath,
   ogImage: socialImage,
   ogImageSize: { width: 1200, height: 630 },
-  ogImageAlt: "Эльдар, ученик ИННОПРОГ",
+  ogImageAlt: "Бесплатный курс «Первые шаги в Python» для школьников, на фото ученик ИННОПРОГ Эльдар",
 });
 
 const breadcrumbs = [

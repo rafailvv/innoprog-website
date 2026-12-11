@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: Props) {
     title: course.seoTitle,
     description: course.description,
     path: childrenCoursePath(slug),
-    ogImage: `/og/children-${course.exam ? "informatics-exams" : slug}-v1.png`,
+    ogImage: `/og/children-${course.slug}-v2.png`,
     ogImageAlt: `${course.title} — курс для детей ${course.age}`,
     ogImageSize: { width: 1200, height: 630 },
     keywords: [

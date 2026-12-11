@@ -48,13 +48,13 @@ const schedule = `(() => {
     return;
   }
   for (const event of events) window.addEventListener(event, start, {capture: true, once: true});
-  // Menu buttons and trial dialog triggers can be tapped before React attaches handlers.
-  // Ordinary links, summaries and form submits keep their native behavior.
+  // Replay menu buttons, trial dialog triggers and the projects link after hydration.
+  // Next can reset a projects fragment that was opened before its router was ready.
   const hydrationAttribute = "data-course-hydrated";
   const replayEarlyAction = event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    const button = event.target instanceof Element && event.target.closest('button[type="button"], [role="button"][tabindex], [data-site-trial]');
-    const shell = button && button.closest("[data-paint-scheduled-shell]");
+    const action = event.target instanceof Element && event.target.closest('button[type="button"], [role="button"][tabindex], [data-site-trial], a[href="#course-section-projects"]');
+    const shell = action && action.closest("[data-paint-scheduled-shell]");
     if (!shell || shell.hasAttribute(hydrationAttribute)) return;
     event.preventDefault();
     event.stopPropagation();
@@ -62,7 +62,7 @@ const schedule = `(() => {
     const observer = new MutationObserver(() => {
       if (!shell.hasAttribute(hydrationAttribute)) return;
       observer.disconnect();
-      if (button.isConnected) button.click();
+      if (action.isConnected) action.click();
     });
     observer.observe(shell, {attributeFilter: [hydrationAttribute]});
   };

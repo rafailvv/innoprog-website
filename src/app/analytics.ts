@@ -1,4 +1,5 @@
 import { courseDirectionForPath, courseDirectionForThanks } from "./courseApplications";
+import type { LeadEntry } from "./courseLeadEntries";
 import type { CourseApplicationClick } from "./courseApplicationClicks";
 import { courseMetrikaCounters } from "./courseMetrikaCounters";
 import { FREE_COURSES_LINK } from "./courseNavigation";
@@ -52,13 +53,14 @@ export function trackScopedPageView(pathname: string, previousPath?: string) {
 const PENDING_APPLICATION_KEY = "innoprog:accepted-application";
 const PENDING_APPLICATION_MAX_AGE = 5 * 60_000;
 
-function reachGoal(goal: Goal, formId?: string, pagePath = window.location.pathname) {
+function reachGoal(goal: Goal, formId?: string, pagePath = window.location.pathname, entry?: string) {
   const parameters: Record<string, string> = {
     page_path: pagePath,
     audience: /^\/children(?:\/|$)/.test(pagePath) ? "children" : "adults",
   };
   // Never send contact details, form text, query parameters or full destination URLs.
   if (formId && /^[a-z0-9_-]{1,80}$/i.test(formId)) parameters.form_id = formId;
+  if (entry && /^[a-z0-9-]{1,40}$/.test(entry)) parameters.lead_entry = entry;
   try {
     const ym = (window as MetrikaWindow).ym;
     if (!ym) return;
@@ -76,16 +78,17 @@ export function trackCourseApplicationClick(goal: CourseApplicationClick) {
   if (courseDirectionForPath(path)) reachGoal(goal, undefined, path);
 }
 
-export function rememberApplicationSuccess(formId: string, pagePath = window.location.pathname) {
+export function rememberApplicationSuccess(formId: string, pagePath = window.location.pathname, entry?: LeadEntry) {
   try {
     window.sessionStorage.setItem(PENDING_APPLICATION_KEY, JSON.stringify({
       formId,
       pagePath,
+      entry,
       acceptedAt: Date.now(),
     }));
   } catch {
     // Preserve the conversion if storage is disabled and cannot survive navigation.
-    reachGoal("application_success", formId, pagePath);
+    reachGoal("application_success", formId, pagePath, entry);
   }
 }
 
@@ -116,12 +119,12 @@ export function trackApplicationConfirmation() {
     if (!pending) return;
     window.sessionStorage.removeItem(PENDING_APPLICATION_KEY);
 
-    const { formId, pagePath, acceptedAt } = JSON.parse(pending);
+    const { formId, pagePath, acceptedAt, entry } = JSON.parse(pending);
     const age = Date.now() - acceptedAt;
     if (typeof acceptedAt !== "number" || age < 0 || age > PENDING_APPLICATION_MAX_AGE ||
         typeof formId !== "string" || typeof pagePath !== "string" || !/^\/(?!\/)[^?#]*$/.test(pagePath)) return;
     trackConfirmationView(pagePath);
-    reachGoal("application_success", formId, pagePath);
+    reachGoal("application_success", formId, pagePath, typeof entry === "string" ? entry : undefined);
   } catch { /* Storage and analytics are optional. */ }
 }
 

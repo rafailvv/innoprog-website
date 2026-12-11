@@ -30,10 +30,10 @@ describe("course lead-entry attribution", () => {
     const header = element('<header><a href="#application"><span></span></a></header>');
     const menu = element('<a href="#application" data-child-course-menu-application>Подобрать направление</a>');
     rememberInlineLeadEntry(header.querySelector("span")!, course);
-    expect(applicationSuccessHref("trial", course, inlineLeadEntry(course))).toBe("/thanks/children-python/header-selection?type=trial");
+    expect(applicationSuccessHref("trial", course, inlineLeadEntry(course))).toBe("/thanks/children-python");
     expect(inlineLeadEntry("/children/courses/web-development")).toBeUndefined();
     rememberInlineLeadEntry(menu, course);
-    expect(applicationSuccessHref("trial", course, inlineLeadEntry(course))).toBe("/thanks/children-python/menu-selection?type=trial");
+    expect(applicationSuccessHref("trial", course, inlineLeadEntry(course))).toBe("/thanks/children-python");
     clearInlineLeadEntry();
     expect(inlineLeadEntry(course)).toBeUndefined();
   });
@@ -41,6 +41,12 @@ describe("course lead-entry attribution", () => {
   it.each(Object.values(childrenCoursePaths))("returns to the originating course %s", (path) => {
     const direction = courseDirectionForPath(path)!;
     expect(childrenCoursePathForDirection(direction)).toBe(path);
+  });
+
+  it("uses the same adult course page for all entries, including tariff forms", () => {
+    expect(applicationSuccessHref("trial", "/python-course", "hero-trial")).toBe("/thanks/python");
+    expect(applicationSuccessHref("trial", "/python-course", "footer-trial")).toBe("/thanks/python");
+    expect(applicationSuccessHref("employer-pricing", "/tariffs/python-course", "tariff-employer")).toBe("/thanks/python?type=employer-pricing");
   });
 
   it("opens the children landing confirmation for shared children forms", () => {
