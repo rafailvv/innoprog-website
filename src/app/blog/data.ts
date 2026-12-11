@@ -19,9 +19,8 @@ export const BLOG_AUTHOR = {
 } as const;
 
 export function articleModifiedAt(article: BlogArticle) {
-  // All seven original guides gained an interactive three-step exercise.
   const contentDate = article.updatedAt ?? article.publishedAt;
-  return [contentDate, BLOG_AUTHOR.attributionUpdatedAt, "2026-12-12"].sort().at(-1)!;
+  return contentDate > BLOG_AUTHOR.attributionUpdatedAt ? contentDate : BLOG_AUTHOR.attributionUpdatedAt;
 }
 
 export function findArticle(slug: string) {

@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Flutter и Dart с нуля: мобильная разработка - ИННОПРОГ",
   description:
-    `Курс мобильной разработки на Flutter и Dart с нуля: интерфейсы, API, хранение данных и тестирование. Обучение ${minimumCourseDuration("mobileDeveloper")}.`,
+    `Курс мобильной разработки с нуля. Научитесь создавать приложения на Flutter и Dart, подключать API и сохранять данные без сети. С наставником ${minimumCourseDuration("mobileDeveloper")}.`,
   absoluteTitle: true,
   path: "/mobile-developer-course",
   keywords: MOBILE_DEVELOPER_COURSE_KEYWORDS,

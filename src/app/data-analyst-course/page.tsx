@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс аналитика данных: SQL, Python и DataLens - ИННОПРОГ",
   description:
-    `Курс аналитика данных с нуля: SQL, Python, Excel, DataLens, статистика и A/B-тестирование. Индивидуальные онлайн-занятия с наставником. Обучение ${minimumCourseDuration("dataAnalyst")}.`,
+    `Курс аналитика данных с нуля. Научитесь писать запросы на SQL, анализировать данные в Python и строить дашборды. Онлайн с наставником ${minimumCourseDuration("dataAnalyst")}.`,
   absoluteTitle: true,
   path: "/data-analyst-course",
   keywords: DATA_ANALYST_COURSE_KEYWORDS,

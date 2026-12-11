@@ -102,6 +102,10 @@ describe("published blog contracts", () => {
     expect(afterPos).toBeGreaterThan(trialPos);
     expect(articleClosePos).toBeGreaterThan(trialPos);
     expect(html).toContain('id="article-author"');
+    expect(html).toContain(`<time dateTime="${articleModifiedAt(article)}"`);
+    expect(html).toContain('href="#practice"');
+    expect(html.match(/id="practice"/g)).toHaveLength(1);
+    expect(html.indexOf('href="#practice"')).toBeLessThan(beforePos);
     expect(html).toContain("Автор — Рафаил Венедиктов");
     expect(html).toContain('id="article-course"');
     expect(html).toContain('id="article-related"');

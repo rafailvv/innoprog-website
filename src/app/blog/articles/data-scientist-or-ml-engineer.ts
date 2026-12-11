@@ -5,8 +5,9 @@ export const dataScientistOrMlEngineerArticle: BlogArticle = {
   "title": "Как Data Scientist и ML-инженер делают прогноз заказов",
   "seoTitle": "Чем отличается Data Scientist от ML-инженера на одном проекте",
   "description": "Чем занимается ML-инженер и что проверяет Data Scientist. Сравните два прогноза заказов для пекарни и разберите три сценария вечернего запуска.",
-  "excerpt": "Чем занимается ML-инженер и что проверяет Data Scientist. Сравните два прогноза заказов для пекарни и разберите три сценария вечернего запуска.",
+  "excerpt": "Data Scientist проверяет, насколько точно модель предсказывает спрос. ML-инженер настраивает ежедневный расчёт и предупреждает пекарню, если из-за ошибки в данных прогнозу нельзя доверять.",
   "category": "Машинное обучение",
+  "updatedAt": "2026-12-12",
   "publishedAt": "2026-12-08",
   "ogImage": "/blog/images/data-scientist-ml-engineer-og.webp",
   "hero": {

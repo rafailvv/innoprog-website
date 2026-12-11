@@ -5,10 +5,10 @@ export const analystOrDataScientistArticle: BlogArticle = {
   "title": "Аналитик данных или Data Scientist: какое направление выбрать",
   "seoTitle": "В чём разница между аналитиком данных и Data Scientist",
   "description": "Сравниваем задачи аналитика данных и Data Scientist, инструменты, математику и первые проекты. Как выбрать программу обучения под свои интересы.",
-  "excerpt": "Оба направления работают с данными, но проверяют разные вещи. Разбираем различия на примере заказов, отчёта и прогноза спроса.",
+  "excerpt": "Аналитик выясняет, почему упали продажи. Data Scientist строит модель, которая прогнозирует спрос. Покажем, как оба специалиста работают с одной таблицей заказов.",
   "category": "Выбор профессии",
+  "updatedAt": "2026-12-12",
   "publishedAt": "2026-10-19",
-  "updatedAt": "2026-11-30",
   "ogImage": "/blog/images/analyst-vs-data-scientist-og.webp",
   "hero": {
     "src": "/blog/images/analyst-vs-data-scientist.webp",

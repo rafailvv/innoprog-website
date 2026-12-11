@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс C++ с нуля онлайн с наставником - ИННОПРОГ",
   description:
-    `Обучение C++ с нуля онлайн: алгоритмы, структуры данных, ООП, STL, CMake и Linux. Индивидуальные занятия с наставником. Обучение ${minimumCourseDuration("cpp")}.`,
+    `Курс C++ с нуля. Изучите алгоритмы, структуры данных и STL, научитесь отлаживать программы в Linux. Индивидуальные занятия онлайн ${minimumCourseDuration("cpp")}.`,
   absoluteTitle: true,
   path: "/cpp-developer-course",
   keywords: CPP_COURSE_KEYWORDS,

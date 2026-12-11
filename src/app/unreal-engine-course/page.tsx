@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Unreal Engine 5 с нуля: Blueprint и игры - ИННОПРОГ",
   description:
-    `Создание игр на Unreal Engine 5 с нуля: Blueprint, игровые механики, уровни и UMG. Индивидуальные онлайн-занятия с наставником. Обучение ${minimumCourseDuration("unrealEngine")}.`,
+    `Курс Unreal Engine 5 с нуля. Научитесь создавать уровни и игровые механики. Попробуйте задачу с секретной дверью в Blueprint. Онлайн с наставником ${minimumCourseDuration("unrealEngine")}.`,
   absoluteTitle: true,
   path: "/unreal-engine-course",
   keywords: UNREAL_ENGINE_COURSE_KEYWORDS,

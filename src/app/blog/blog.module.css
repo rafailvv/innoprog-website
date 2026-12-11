@@ -41,6 +41,12 @@
 .articleHeader h1 { margin:22px 0; font-size:clamp(38px,4.1vw,58px); font-weight:750; line-height:1.13; letter-spacing:-.04em; }
 .articleExcerpt { color:#59556a; max-width:880px; margin:0 0 26px; font-size:22px; line-height:1.55; }
 .byline { font-size:14px; color:#59556a; line-height:1.6; }
+.dates { display:flex; flex-wrap:wrap; column-gap:18px; }
+.articleActions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; margin-top:20px; color:#59556a; font-size:14px; }
+.articleActions a { display:inline-flex; align-items:center; gap:12px; border-radius:32px; background:#f5f4fa; color:#464a6a; padding:10px 18px; font-size:15px; font-weight:700; line-height:1.4; }
+.articleActions a span { color:#9c78ff; font-size:20px; }
+.articleActions a:hover { box-shadow:inset 0 0 0 1px #9c78ff; }
+.practiceTarget { scroll-margin-top:var(--header-clearance); }
 .articleHero { max-width:1100px; margin:36px auto 52px; overflow:hidden; aspect-ratio:2/1; border-radius:36px; background:#eee8ff; }
 .articleHero img { display:block; width:100%; height:100%; object-fit:cover; }
 .articleLayout { display:grid; grid-template-columns:240px minmax(0,800px); gap:64px; max-width:1104px; margin:0 auto; align-items:start; }

@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Java с нуля с наставником: Spring Boot - ИННОПРОГ",
   description:
-    `Java-разработка с нуля онлайн: Java Core, ООП, SQL, PostgreSQL, Spring Boot и REST API. Индивидуальные занятия с наставником. Обучение ${minimumCourseDuration("java")}.`,
+    `Курс Java с нуля. Научитесь создавать REST API на Spring Boot, работать с PostgreSQL и тестировать веб-сервисы. Онлайн с наставником ${minimumCourseDuration("java")}.`,
   absoluteTitle: true,
   path: "/java-developer-course",
   keywords: JAVA_COURSE_KEYWORDS,

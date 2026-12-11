@@ -5,7 +5,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd, absoluteUrl, breadcrumbJsonLd, webPageJsonLd } from "../../seo";
-import { BLOG_ARTICLES, BLOG_AUTHOR, articleDate, findArticle, readingMinutes } from "../data";
+import { BLOG_ARTICLES, BLOG_AUTHOR, articleDate, articleModifiedAt, findArticle, readingMinutes } from "../data";
 import { articleFaqJsonLd, articleJsonLd, articleMetadata } from "../metadata";
 import { BlogShell } from "../BlogShell";
 import { ArticleBody } from "../ArticleBody";
@@ -46,6 +46,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const article = findArticle((await params).slug);
   if (!article) notFound();
   const path = `/blog/${article.slug}`;
+  const modified = articleModifiedAt(article);
+  const comparison = article.slug === "python-ili-frontend";
+  const practice = articlePractice[article.slug];
   const related = BLOG_ARTICLES.filter((entry) => entry.slug !== article.slug);
   const trialAfterIndex = Math.max(0, Math.floor(article.sections.length / 2) - 1);
   const mobileHero = articlesWithMobileHero.has(article.slug)
@@ -74,7 +77,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className={styles.byline} id="article-author">
           <div><strong>Автор — {BLOG_AUTHOR.name}</strong>, {BLOG_AUTHOR.role}.</div>
           <div>{BLOG_AUTHOR.background}</div>
-          <div><time dateTime={article.publishedAt}>{articleDate(article.publishedAt)}</time>, ~{readingMinutes(article)} мин чтения</div>
+          <div className={styles.dates}>
+            <span>Опубликовано <time dateTime={article.publishedAt}>{articleDate(article.publishedAt)}</time></span>
+            {modified > article.publishedAt && <span>Обновлено <time dateTime={modified}>{articleDate(modified)}</time></span>}
+          </div>
+        </div>
+        <div className={styles.articleActions}>
+          {(comparison || practice) && <a href="#practice">{comparison ? "Попробовать оба направления" : "Решить задачу"} <span aria-hidden="true">↓</span></a>}
+          <span>{readingMinutes(article)} мин чтения</span>
         </div>
       </header>
       <figure className={styles.articleHero}>
@@ -95,8 +105,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               {sectionIndex === trialAfterIndex && <BlogTrialBanner variant="article" />}
             </Fragment>
           ))}
-          {article.slug === "python-ili-frontend" && <ComparePractice />}
-          {articlePractice[article.slug] && <Practice article={articlePractice[article.slug]} />}
+          {(comparison || practice) && (
+            <div className={styles.practiceTarget} id="practice" tabIndex={-1}>
+              {comparison ? <ComparePractice /> : <Practice article={practice} />}
+            </div>
+          )}
           {article.faq.length > 0 && <section className={styles.faq} aria-labelledby="article-faq"><h2 id="article-faq">Частые вопросы</h2>{article.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}
           {article.sources.length > 0 && <section className={styles.sources} aria-labelledby="article-sources"><h2 id="article-sources">Источники и документация</h2><ul>{article.sources.map((source) => <li key={source.url}><a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}<span aria-hidden="true"> ↗</span></a></li>)}</ul></section>}
           <aside className={styles.courseCta} id="article-course"><p>{article.course.description}</p><Link prefetch={false} className={styles.primaryLink} href={article.course.href}>{article.course.label}<span aria-hidden="true">↗</span></Link></aside>

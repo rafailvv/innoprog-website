@@ -3,12 +3,12 @@ import type { BlogArticle } from '../types';
 export const pythonOrFrontendArticle: BlogArticle = {
   "slug": "python-ili-frontend",
   "title": "Python или frontend: с чего начать программирование",
-  "seoTitle": "Python или frontend: что выбрать для старта — ИННОПРОГ",
-  "description": "Чем различаются Python и frontend, какие задачи и инструменты попробовать новичку. Сравнение программ, первых проектов и критериев выбора направления.",
-  "excerpt": "Python — язык, frontend — направление разработки. Сравним серверные задачи и интерфейсы на примере одного приложения и выберем первый проект.",
+  "seoTitle": "Python или frontend — что выбрать с нуля? 6 вопросов с разбором",
+  "description": "Сравните работу сервера и интерфейса на примере записи на занятие. Решите по три задачи про бота на Python и кнопку «Нравится» на JavaScript и CSS.",
+  "excerpt": "Если хочется создавать страницы и управлять тем, что происходит при нажатии кнопки, попробуйте frontend. Если интереснее проверять данные и писать логику сервиса, начните с Python.",
   "category": "Выбор направления",
+  "updatedAt": "2026-12-12",
   "publishedAt": "2026-10-19",
-  "updatedAt": "2026-11-30",
   "ogImage": "/blog/images/python-vs-frontend-og.webp",
   "hero": {
     "src": "/blog/images/python-vs-frontend.webp",

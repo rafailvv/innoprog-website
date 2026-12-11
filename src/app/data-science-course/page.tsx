@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Data Science с нуля онлайн с наставником - ИННОПРОГ",
   description:
-    `Data Science с нуля: индивидуальное обучение онлайн, Python, SQL, статистика, машинное обучение и MLOps. Обучение ${minimumCourseDuration("dataScience")}. Программа и тарифы.`,
+    `Курс Data Science с нуля. Изучите Python, SQL и статистику, научитесь обучать модели и проверять точность прогноза спроса. Онлайн с наставником ${minimumCourseDuration("dataScience")}. Программа и тарифы.`,
   absoluteTitle: true,
   path: "/data-science-course",
   keywords: DATA_SCIENCE_COURSE_KEYWORDS,

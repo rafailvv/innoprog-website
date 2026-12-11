@@ -191,7 +191,10 @@ try {
     assert.ok(urls.includes(`${origin}/reviews/${story}`), `Story missing from sitemap: ${story}`);
   }
   const titles = new Set();
-  const tariffDescriptions = new Set();
+  const descriptions = new Set();
+  const sitemapPaths = new Set(urls.map(url => new URL(url).pathname));
+  const pageLinks = new Map();
+  const pageIds = new Map();
   for (const route of Object.keys(approvedCourseWorkloads)) {
     assert.ok(urls.includes(`${origin}/tariffs${route}`), `Missing tariff page for ${route}`);
   }
@@ -215,9 +218,13 @@ try {
       titles.add(document.title);
       const description = document.querySelector('meta[name="description"]')?.content;
       assert.ok(description, `${route}: missing description`);
+      assert.ok(!descriptions.has(description.trim()), `${route}: duplicate description`);
+      descriptions.add(description.trim());
+      pageIds.set(route, new Set([...document.querySelectorAll("[id]")].map(node => node.id)));
+      pageLinks.set(route, [...document.querySelectorAll("a[href]")]
+        .map(a => new URL(a.getAttribute("href"), url))
+        .filter(link => link.origin === origin && sitemapPaths.has(link.pathname)));
       if (route.startsWith("/tariffs/")) {
-        assert.ok(!tariffDescriptions.has(description), `${route}: duplicate tariff description`);
-        tariffDescriptions.add(description);
         for (const label of ["Junior", "Middle", "₽"]) {
           assert.ok(bodyText.includes(label), `${route}: missing tariff details from initial HTML`);
         }
@@ -306,6 +313,11 @@ try {
             assert.equal(detail.querySelector("p").textContent, faq.mainEntity[i].acceptedAnswer.text);
           });
           assert.equal(article.dateModified, document.querySelector('meta[property="article:modified_time"]')?.content);
+          assert.ok([...main.querySelectorAll("article header time")].some(time => time.dateTime === article.dateModified), `${route}: visible update must match BlogPosting`);
+          if (main.querySelector("[data-practice]")) {
+            assert.ok(main.querySelector('article header a[href="#practice"]'), `${route}: missing practice shortcut`);
+            assert.ok(main.querySelector("#practice [data-practice]"), `${route}: broken practice target`);
+          }
           for (const link of main.querySelectorAll('a[href^="#"]')) assert.ok(document.getElementById(link.getAttribute("href").slice(1)), `${route}: broken contents anchor`);
           const imagePath = new URL(article.image.url).pathname;
           const image = main.querySelector(`img[src="${imagePath}"]`);
@@ -391,6 +403,19 @@ try {
       }
     } finally { window.close(); }
   }
+
+  // Follow links from the home page in the HTML available before hydration.
+  const reachable = new Set(["/"]);
+  for (const path of reachable) {
+    for (const link of pageLinks.get(path)) {
+      reachable.add(link.pathname);
+      if (link.hash) {
+        const id = decodeURIComponent(link.hash.slice(1));
+        assert.ok(pageIds.get(link.pathname).has(id), `${path}: missing target ${link.pathname}${link.hash}`);
+      }
+    }
+  }
+  assert.deepEqual([...sitemapPaths].filter(path => !reachable.has(path)), [], "Unreachable sitemap pages");
 
   const discovery = await request("/llms.txt");
   assert.equal(discovery.status, 200);

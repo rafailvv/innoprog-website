@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс ML-инженера с нуля: машинное обучение онлайн - ИННОПРОГ",
   description:
-    `Курс ML-инженера с нуля: Python, машинное обучение, нейросети, ML API и MLOps. Индивидуальное обучение онлайн с наставником. Обучение ${minimumCourseDuration("mlEngineer")}.`,
+    `Курс ML-инженера с нуля. Научитесь обучать модели на Python, подключать их к приложению через FastAPI и отслеживать ошибки. Онлайн с наставником ${minimumCourseDuration("mlEngineer")}.`,
   absoluteTitle: true,
   path: "/ml-engineer-course",
   keywords: ML_ENGINEER_COURSE_KEYWORDS,

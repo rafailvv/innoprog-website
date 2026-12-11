@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс frontend с нуля: JavaScript и React онлайн - ИННОПРОГ",
   description:
-    `Frontend-разработка с нуля: HTML, CSS, JavaScript, TypeScript и React. Индивидуальные онлайн-занятия с наставником, практика, программа на Обучение ${minimumCourseDuration("frontend")}.`,
+    `Курс frontend-разработки с нуля. Освойте HTML, CSS, JavaScript и React. Попробуйте адаптировать каталог для телефона. Онлайн с наставником ${minimumCourseDuration("frontend")}.`,
   absoluteTitle: true,
   path: "/frontend-developer-course",
   keywords: FRONTEND_COURSE_KEYWORDS,

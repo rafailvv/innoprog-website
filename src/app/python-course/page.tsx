@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   title:
     "Курс Python с нуля с наставником: Django, FastAPI - ИННОПРОГ",
   description:
-    `Курс Python-разработчика с нуля: индивидуальные онлайн-занятия с наставником, Django, FastAPI, SQL и PostgreSQL. Обучение ${minimumCourseDuration("python")}. Программа, практика и тарифы.`,
+    `Курс Python с нуля. Научитесь работать с PostgreSQL, создавать веб-приложения на Django и API на FastAPI. Индивидуально с наставником ${minimumCourseDuration("python")}. Программа, практика и тарифы.`,
   absoluteTitle: true,
   path: "/python-course",
   keywords: PYTHON_COURSE_KEYWORDS,

@@ -4,9 +4,9 @@ export const dataScienceArticle: BlogArticle = {
   title: "Data Science с нуля: что изучать, как собрать первый проект и проверить модель",
   seoTitle: "Data Science с нуля: план обучения и первый проект на Python",
   description: "Как начать изучать Data Science: Python, SQL, статистика, первый проект, baseline и проверка модели без утечки данных. Рабочий пример на scikit-learn.",
-  excerpt: "Понятный маршрут от таблицы к проверенной модели: какие навыки нужны, как выбрать метрики и оформить первый проект в портфолио.",
+  excerpt: "Начните с Python, SQL и статистики. Для первого проекта возьмите таблицу с историей наблюдений и проверьте, сможет ли модель предсказывать результат точнее простого правила.",
   category: "Data Science",
-  updatedAt: "2026-11-30",
+  updatedAt: "2026-12-12",
   publishedAt: "2026-10-16",
   hero: {
     src: "/blog/images/data-science.webp",
