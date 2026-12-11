@@ -1,4 +1,3 @@
-import { ProgramLevels } from "../shared/ProgramLevels";
 import professionalPrograms from "../shared/professionalPrograms.json";
 import { adultCoursePrices, courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { ML_ENGINEER_DIRECTION } from "../../app/courseNavigation";
@@ -2333,7 +2332,6 @@ function Frame110() {
 
   return (
     <div className="site-course-program-list site-course-program-list--desktop">
-      <ProgramLevels course="mlEngineer" />
       {mlEngineerCourseProgramModules.map((module, index) => (
         <CourseProgramModuleCard
           key={module.title}

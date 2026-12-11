@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { renderToStaticMarkup } from "react-dom/server";
 import * as outlines from "../courseProgramData";
 import subjects from "../../app/sveden/professional-program-subjects.json";
-import { adultCoursePrices, courseTariffHref, courseTariffKeys } from "./standardCoursePricing";
+import { adultCoursePrices, courseTariffKeys } from "./standardCoursePricing";
 import programs from "./professionalPrograms.json";
-import { extraHours, ProgramLevels } from "./ProgramLevels";
 
 const approved: Record<string, string[]> = subjects;
 
@@ -21,11 +19,7 @@ describe("Published professional study plans", () => {
     expect(extended.filter(title => core.includes(title))).toEqual(core);
     expect(pricing.junior.months).toBe(junior.months);
     expect(pricing.middle.months).toBe(middle.months);
-    expect(extraHours[course]).toHaveLength(pricing.extensions.length);
-    expect(extraHours[course].reduce<number>((sum, hours) => sum + hours, 0)).toBe(256);
+    expect(pricing.extensions).toHaveLength(4);
     expect(middle.hours - junior.hours).toBe(320);
-    const html = renderToStaticMarkup(<ProgramLevels course={course} />);
-    expect(html).toContain(courseTariffHref(course));
-    for (const title of pricing.extensions) expect(html).toContain(title);
   });
 });

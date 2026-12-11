@@ -1,4 +1,3 @@
-import { ProgramLevels } from "../shared/ProgramLevels";
 import professionalPrograms from "../shared/professionalPrograms.json";
 import { adultCoursePrices, courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { DATA_ANALYST_DIRECTION } from "../../app/courseNavigation";
@@ -2194,7 +2193,6 @@ function Frame201() {
 
   return (
     <div className="site-course-program-list site-course-program-list--mobile">
-      <ProgramLevels course="dataAnalyst" compact />
       {dataAnalystCourseProgramModules.map((module, index) => (
         <MobileCourseProgramModuleCard
           key={module.title}

@@ -69,6 +69,7 @@ describe("individual course FAQ integration", () => {
     const months = { python: 10, dataScience: 12, frontend: 9, dataAnalyst: 8, cpp: 9, mobile: 10, unreal: 10, java: 10, mlEngineer: 11 }[direction];
     expect(rows[1].textContent).toContain(`Обучение длится от ${months} месяцев`);
     expect(container.textContent).toContain(`Обучение от ${months} месяцев`);
+    expect(rows[1].textContent).toContain(`Middle длится ${months + 4} месяцев`);
     expect(data[1].tariffsLink).toBe(true);
     expect(data[1].answer.slice(1)).toEqual(courseFaqItems[1].answer.slice(1));
     expect(rows[0].textContent!.toLocaleLowerCase()).toContain(marker.toLocaleLowerCase());

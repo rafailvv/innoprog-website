@@ -1,4 +1,3 @@
-import { ProgramLevels } from "../shared/ProgramLevels";
 import professionalPrograms from "../shared/professionalPrograms.json";
 import { adultCoursePrices, courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { FRONTEND_DIRECTION } from "../../app/courseNavigation";
@@ -2331,7 +2330,6 @@ function Frame110() {
 
   return (
     <div className="site-course-program-list site-course-program-list--desktop">
-      <ProgramLevels course="frontend" />
       {frontendCourseProgramModules.map((module, index) => (
         <CourseProgramModuleCard
           key={module.title}

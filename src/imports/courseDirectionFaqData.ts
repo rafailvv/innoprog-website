@@ -1,4 +1,4 @@
-import { minimumCourseDuration } from "./shared/standardCoursePricing";
+import { adultCoursePrices, minimumCourseDuration, trainingDuration } from "./shared/standardCoursePricing";
 import { courseFaqItems, type CourseFaqItem } from "./courseFaqData";
 
 export type CourseFaqDirection =
@@ -177,8 +177,9 @@ export function getCourseFaqItems(direction: CourseFaqDirection): readonly Cours
   return courseFaqItems.map((item, index) => {
     if (index === 1) return {
       ...item,
+      question: "Сколько длится обучение и чем отличаются программы Junior и Middle?",
       answer: [
-        `Обучение длится ${minimumCourseDuration(course)}. Темп зависит от стартового уровня, регулярности занятий и самостоятельной практики`,
+        `Обучение длится ${minimumCourseDuration(course)}. Это срок программы Junior. Программа Middle длится ${trainingDuration(adultCoursePrices[course].middle.months)} и включает четыре дополнительных модуля переподготовки`,
         ...item.answer.slice(1),
       ],
     };
