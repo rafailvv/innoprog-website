@@ -13,7 +13,6 @@ export const scheduledCourseRoutes = [
   "children",
   "children/courses/python",
   "children/courses/web-development",
-  "children/courses/informatics-exams",
   "children/courses/oge-informatics",
   "children/courses/ege-informatics",
   "children/courses/olympiad-programming",

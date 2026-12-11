@@ -9,7 +9,7 @@ import { childrenCourseLinks, childrenCoursePaths } from "../courses/course-path
 
 import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import Link from "next/link";
-import { CalendarDays, CalendarOff, CodeXml, Compass, GraduationCap, Laptop, Layers, Trophy, UserRound, UsersRound, WalletCards, Workflow } from "lucide-react";
+import { ArrowUpRight, Bot, BrainCircuit, Gamepad2, PanelsTopLeft, CalendarDays, CalendarOff, CodeXml, Compass, GraduationCap, Laptop, Layers, Trophy, UserRound, UsersRound, WalletCards, Workflow } from "lucide-react";
 import mobileHomePaths from "../../../imports/MainScreenMobile/svg-paths";
 import ChildrenApplicationDialog, { defaultApplicationDescription } from "./ChildrenApplicationDialog";
 import { SiteHeader } from "../../components/ResponsiveSiteHeader";
@@ -36,6 +36,15 @@ function CtaArrow() {
 
 const a = data.assets;
 const faqItems = data.faq.map(([question, answer]) => ({ question, answer }));
+const interests = [
+  ["python", "Написать бота", Bot],
+  ["web", "Сделать сайт", PanelsTopLeft],
+  ["games", "Создать игру", Gamepad2],
+  ["ai", "Обучить нейросеть", BrainCircuit],
+  ["olympiad", "Решать олимпиадные задачи", Trophy],
+  ["exam", "Сдать ОГЭ или ЕГЭ", GraduationCap],
+] as const;
+
 const courses = [
   {
     id: "python",
@@ -328,14 +337,27 @@ export default function SchoolPage() {
             </div>
           </div>
         </section>
-        <section className={styles.catalog} id="professions">
+        <section id="professions" className={styles.guide} aria-labelledby="interests-heading">
+          <div className={styles.container}>
+            <div className={styles.guidePanel}>
+              <h2 id="interests-heading">Что хочет попробовать <span>ваш ребёнок?</span></h2>
+              <nav className={styles.interests} aria-labelledby="interests-heading">
+                {interests.map(([id, label, Icon]) => (
+                  <a key={id} href={id === "exam" ? "#exam" : childrenCoursePaths[id]}>
+                    <Icon aria-hidden="true" size={28} strokeWidth={1.8} />
+                    <span>{label}<small>{courses.find(course => course.id === id)?.age}</small></span>
+                    <ArrowUpRight aria-hidden="true" size={21} />
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </div>
+        </section>
+        <section className={styles.catalog} aria-labelledby="catalog-heading">
           <div className={styles.container}>
             <header className={styles.catalogHeader}>
-              <h2>Наши курсы</h2>
-              <p>
-                Ваш ребёнок изучит необходимые навыки для{" "}
-                <strong>будущей ИТ-профессии</strong>
-              </p>
+              <h2 id="catalog-heading">Наши курсы</h2>
+              <p>Ваш ребёнок изучит необходимые навыки для <strong>будущей ИТ-профессии</strong></p>
             </header>
             <div className={styles.courseGrid}>
               {courses.map(({ id, titleLines, age, level, bullets }) => (

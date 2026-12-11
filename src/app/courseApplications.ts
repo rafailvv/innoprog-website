@@ -16,7 +16,6 @@ const adultCourseDirections = {
 export const childrenCourseDirections = {
   [childrenCoursePaths.python]: "children-python",
   [childrenCoursePaths.web]: "children-web-development",
-  [childrenCoursePaths.exam]: "informatics-exams",
   [childrenCoursePaths.oge]: "oge-informatics",
   [childrenCoursePaths.ege]: "ege-informatics",
   [childrenCoursePaths.olympiad]: "olympiad-programming",

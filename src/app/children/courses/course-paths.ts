@@ -8,7 +8,6 @@ export const childrenExamSlugs = {
 export const childrenCoursePaths = {
   python: "/children/courses/python",
   web: "/children/courses/web-development",
-  exam: "/children/courses/informatics-exams",
   oge: `/children/courses/${childrenExamSlugs.oge}`,
   ege: `/children/courses/${childrenExamSlugs.ege}`,
   olympiad: "/children/courses/olympiad-programming",

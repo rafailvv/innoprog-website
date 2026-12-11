@@ -8,7 +8,8 @@
 - `/children/school` — постоянный редирект HTTP 308 на `/children` для старых ссылок.
 - `/children/courses/python`
 - `/children/courses/web-development`
-- `/children/courses/informatics-exams`
+- `/children/courses/oge-informatics`
+- `/children/courses/ege-informatics`
 - `/children/courses/olympiad-programming`
 - `/children/courses/neural-networks`
 - `/children/courses/game-development`

@@ -358,14 +358,9 @@ try {
             assert.equal(new URL(card.getAttribute("href"), origin).searchParams.get("direction"), direction, `${route}: wrong review direction in initial HTML`);
             assert.ok(card.querySelector('.site-course-direction-review-card__body')?.textContent.length > 50, `${route}: missing review text`);
           }
-          if (!["data-science", "data-analyst"].some((name) => route === `/${name}-course`)) {
-            assert.equal(course.review?.length, 4, `${route}: published course reviews schema`);
-            for (const review of course.review) {
-              assert.ok(bodyText.includes(normalizeText(review.author.name)), `${route}: review author must be visible`);
-              assert.ok(bodyText.includes(normalizeText(review.reviewBody)), `${route}: review must match server-visible content`);
-              assert.ok(!review.reviewRating, `${route}: no additional rating claims`);
-            }
-          }
+          assert.ok(!course.review && !course.aggregateRating, `${route}: no untallied reviews in course schema`);
+          assert.equal(course.offers.url, `${origin}/tariffs${route}?payment=monthly`);
+          assert.ok(document.querySelector("[data-practice]"), `${route}: practice missing`);
           const [months, hours] = approvedCourseWorkloads[route];
           assert.equal(course.timeRequired, `P${months}M`, `${route}: approved duration`);
           assert.equal(course.hasCourseInstance.courseWorkload, `${hours} академических часов`, `${route}: approved academic workload`);

@@ -52,8 +52,10 @@ describe("course pages remain interactive after SEO changes", () => {
     expect(tariffs).toHaveTextContent("Посмотреть тарифы");
     const monthlyLinks = [...price.querySelectorAll<HTMLAnchorElement>('a[href$="?payment=monthly"]')];
     expect(monthlyLinks.map((link) => link.textContent)).toEqual([
-      "помесячно без рассрочки", "помесячной оплаты без рассрочки",
+      "помесячно", "помесячная оплата без рассрочки",
     ]);
+    expect(price.querySelector("dl")).toHaveTextContent("Без рассрочки");
+    expect(price.querySelector("dl")).not.toHaveTextContent("Без кредита");
     expect(monthlyLinks.map((link) => link.pathname)).toEqual([tariffs?.pathname, tariffs?.pathname]);
     const free = price.querySelector('a[href="/free-courses"]');
     expect(free).toHaveTextContent("Посмотреть бесплатно");

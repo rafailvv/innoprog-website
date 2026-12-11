@@ -1,3 +1,6 @@
+import { Practice, ComparePractice } from "../../components/Practice";
+import type { articleTasks } from "../../components/practiceData";
+
 import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +12,16 @@ import { ArticleBody } from "../ArticleBody";
 import { ArticleCard } from "../ArticleCard";
 import { BlogTrialBanner } from "../BlogTrialBanner";
 import styles from "../blog.module.css";
+
+const articlePractice: Record<string, keyof typeof articleTasks> = {
+  "data-scientist-ili-ml-inzhener": "mlEngineer",
+  "python-razrabotchik-s-nulya": "shop",
+  "data-science-s-nulya": "dataScience",
+  "produktovaya-analitika-metriki-ab-testy": "dataAnalyst",
+  "analitik-dannyh-ili-data-scientist": "analysis",
+  "kak-vybrat-programmirovanie-rebenku": "space",
+};
+
 
 const articlesWithMobileHero = new Set([
   "python-razrabotchik-s-nulya",
@@ -82,6 +95,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               {sectionIndex === trialAfterIndex && <BlogTrialBanner variant="article" />}
             </Fragment>
           ))}
+          {article.slug === "python-ili-frontend" && <ComparePractice />}
+          {articlePractice[article.slug] && <Practice article={articlePractice[article.slug]} />}
           {article.faq.length > 0 && <section className={styles.faq} aria-labelledby="article-faq"><h2 id="article-faq">Частые вопросы</h2>{article.faq.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}
           {article.sources.length > 0 && <section className={styles.sources} aria-labelledby="article-sources"><h2 id="article-sources">Источники и документация</h2><ul>{article.sources.map((source) => <li key={source.url}><a href={source.url} rel="noopener noreferrer" target="_blank">{source.title}<span aria-hidden="true"> ↗</span></a></li>)}</ul></section>}
           <aside className={styles.courseCta} id="article-course"><p>{article.course.description}</p><Link prefetch={false} className={styles.primaryLink} href={article.course.href}>{article.course.label}<span aria-hidden="true">↗</span></Link></aside>

@@ -40,7 +40,7 @@ describe("children course search content", () => {
     }
     expect(document.querySelector('a[href="#application"]')).not.toBeNull();
     const related = document.querySelector('section[aria-labelledby="related-directions"]')!;
-    expect(related.querySelector(`a[href="${childrenCoursePaths.exam}"]`)).toBeNull();
+    expect(related.querySelector(`a[href="/children/courses/informatics-exams"]`)).toBeNull();
     for (const [slug, href, label] of [
       [childrenExamSlugs.oge, childrenCoursePaths.oge, "Информатика ОГЭ"],
       [childrenExamSlugs.ege, childrenCoursePaths.ege, "Информатика ЕГЭ"],
@@ -53,11 +53,8 @@ describe("children course search content", () => {
     expect(metadata.title).toBe(course.seoTitle);
     expect(metadata.description).toBe(course.description);
   });
-  it("links both exam courses from the combined landing page", async () => {
-    const page = await Page({ params: Promise.resolve({ slug: "informatics-exams" }) });
-    const document = new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
-    expect(document.querySelector(`main a[href="${childrenCoursePaths.oge}"]`)?.textContent?.trim()).toBe("Подробнее об ОГЭ");
-    expect(document.querySelector(`main a[href="${childrenCoursePaths.ege}"]`)?.textContent?.trim()).toBe("Подробнее о ЕГЭ");
+  it("omits the retired combined exam page", () => {
+    expect(childrenCourses.some(course => course.slug === "informatics-exams")).toBe(false);
   });
 
   it.each([
@@ -76,7 +73,6 @@ describe("children course search content", () => {
     for (const index of [0, 1, 3]) {
       expect(new Set(childrenCourses.map(course => getChildrenCourseFaq(course)[index].answer[0])).size).toBe(childrenCourses.length);
     }
-    expect(getChildrenCourseFaq(childrenCourses.find(c => c.slug === "informatics-exams")!)[1].answer[0]).toContain("экзамен");
     expect(getChildrenCourseFaq(childrenCourses.find(c => c.slug === "game-development")!)[1].answer[0]).toContain("Unreal Engine");
     expect(getChildrenCourseFaq(childrenCourses.find(c => c.slug === "neural-networks")!)[1].answer[0]).toContain("ограничения модели");
   });

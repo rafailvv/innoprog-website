@@ -100,7 +100,7 @@
 
 .overviewPrice p {
   margin: 1px 0 3px;
-  font-size: 47px;
+  font-size: 42px;
   line-height: 1.14;
   letter-spacing: -.045em;
   white-space: nowrap;
@@ -115,10 +115,11 @@
 .coins {
   position: absolute;
   z-index: 0;
-  width: 55%;
+  width: 51%;
   height: auto;
-  top: 4px;
-  right: -37px;
+  top: 44%;
+  transform: translateY(-50%);
+  right: -25px;
   pointer-events: none;
 }
 
@@ -266,6 +267,8 @@
   font-size: 32px;
 }
 
+.overviewCompact .overviewBenefits li span { text-wrap: balance; }
+
 .overviewCompact .overviewIntro {
   margin: 8px 0 17px;
   font-size: 14px;
@@ -297,7 +300,7 @@
 }
 
 .overviewCompact .overviewPrice p {
-  font-size: 33px;
+  font-size: 30px;
 }
 
 .overviewCompact .overviewPrice p span {
@@ -1068,3 +1071,66 @@
     font-size: 28px;
   }
 }
+
+.paymentFacts {
+  display: grid;
+  max-width: 438px;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: space-between;
+  gap: 8px;
+  margin: 18px 0;
+  border-block: 1px solid #ffffff30;
+  padding-block: 12px;
+}
+.paymentFacts dt { font-size: 14px; color: #e2dce9; }
+.paymentFacts dd { margin: 2px 0 0; font-size: 18px; font-weight: 650; white-space: nowrap; }
+.overviewCompact .paymentFacts { grid-template-columns: 1fr; gap: 5px; padding-block: 10px; margin: 12px 0; }
+.overviewCompact .paymentFacts div { display: flex; align-items: baseline; justify-content: space-between; }
+.overviewCompact .paymentFacts dt { font-size: 14px; }
+.overviewCompact .paymentFacts dd { font-size: 14px; margin: 0; }
+
+.directionMenu { width: min(100%, 760px); margin: 16px auto; }
+.directionMenu summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 20px;
+  border-radius: 32px;
+  background: #f5f4fa;
+  color: #464a6a;
+  font-size: 17px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.directionMenu summary::-webkit-details-marker { display: none; }
+.directionMenu summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: solid #9c78ff;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.directionMenu[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.directionMenu nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 8px;
+  margin-top: 16px;
+}
+.directionMenu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ded9e6;
+  padding: 12px;
+  border-radius: 15px;
+  font-size: 16px;
+  color: #464a6a;
+  text-decoration: none;
+}
+.directionMenu a:is([aria-current], :hover, :focus-visible) { background: #9c78ff; color: #ffffff; }

@@ -1,9 +1,8 @@
 import professionalPrograms from "../imports/shared/professionalPrograms.json";
 import type { Metadata } from "next";
-import { STUDENT_REVIEWS, type StudentReview } from "./studentReviewsData";
 import { childrenCourseLinks } from "./children/courses/course-paths";
 import { teachers, type TeacherRole } from "../imports/shared/teacherData";
-import { coursePlans } from "../imports/shared/standardCoursePricing";
+import { coursePlans, courseTariffHref, type CourseTariffKey } from "../imports/shared/standardCoursePricing";
 import { FREE_COURSES_LINK } from "./courseNavigation";
 
 export const SITE_URL = "https://innoprog.ru";
@@ -15,15 +14,15 @@ export const SITE_FAVICON_PATH = "/favicon.ico";
 export const SITE_APPLE_TOUCH_ICON_PATH = "/favicon.png";
 export const SITE_APP_ICON_PATH = "/app-icon-192.png";
 export const DEFAULT_OG_IMAGE_PATH = "/og-brand.png";
-export const PYTHON_COURSE_OG_IMAGE_PATH = "/og/python-course.png";
-export const DATA_SCIENCE_COURSE_OG_IMAGE_PATH = "/og/data-science-course.png";
-export const FRONTEND_COURSE_OG_IMAGE_PATH = "/og/frontend-developer-course.png";
-export const DATA_ANALYST_COURSE_OG_IMAGE_PATH = "/og/data-analyst-course.png";
-export const CPP_COURSE_OG_IMAGE_PATH = "/og/cpp-developer-course.png";
-export const MOBILE_DEVELOPER_COURSE_OG_IMAGE_PATH = "/og/mobile-developer-course.png";
-export const UNREAL_ENGINE_COURSE_OG_IMAGE_PATH = "/og/unreal-engine-course.png";
-export const JAVA_COURSE_OG_IMAGE_PATH = "/og/java-developer-course.png";
-export const ML_ENGINEER_COURSE_OG_IMAGE_PATH = "/og/ml-engineer-course.png";
+export const PYTHON_COURSE_OG_IMAGE_PATH = "/og/python-course-v2.png";
+export const DATA_SCIENCE_COURSE_OG_IMAGE_PATH = "/og/data-science-course-v2.png";
+export const FRONTEND_COURSE_OG_IMAGE_PATH = "/og/frontend-developer-course-v2.png";
+export const DATA_ANALYST_COURSE_OG_IMAGE_PATH = "/og/data-analyst-course-v2.png";
+export const CPP_COURSE_OG_IMAGE_PATH = "/og/cpp-developer-course-v2.png";
+export const MOBILE_DEVELOPER_COURSE_OG_IMAGE_PATH = "/og/mobile-developer-course-v2.png";
+export const UNREAL_ENGINE_COURSE_OG_IMAGE_PATH = "/og/unreal-engine-course-v2.png";
+export const JAVA_COURSE_OG_IMAGE_PATH = "/og/java-developer-course-v2.png";
+export const ML_ENGINEER_COURSE_OG_IMAGE_PATH = "/og/ml-engineer-course-v2.png";
 export const DEFAULT_OG_IMAGE_SIZE = {
   width: 1200,
   height: 630,
@@ -509,8 +508,8 @@ export const tariffsOfferCatalogJsonLd = {
     item: {
       "@type": "Offer",
       "@id": offerEntityId(course.path),
-      name: `Тариф курса ${course.name}`,
-      url: absoluteUrl("/tariffs"),
+      name: `Тариф Junior, ${course.name} — оплата за месяц`,
+      url: absoluteUrl(`/tariffs${course.path}?payment=monthly`),
       category: "Paid online course",
       availability: "https://schema.org/InStock",
       price: String(coursePlans.junior.monthly),
@@ -546,12 +545,23 @@ function courseInstructorsJsonLd(role: TeacherRole) {
   }));
 }
 
-function publishedCourseReviewsJsonLd(direction: StudentReview["direction"]) {
-  return STUDENT_REVIEWS.filter((review) => review.direction === direction).slice(0, 4).map((review) => ({
-    "@type": "Review",
-    author: { "@type": "Person", name: review.name },
-    reviewBody: review.body,
-  }));
+function monthlyOffer(course: CourseTariffKey) {
+  const price = String(coursePlans.junior.monthly);
+  return {
+    "@type": "Offer",
+    name: "Junior — оплата за месяц",
+    category: "Paid online course",
+    availability: "https://schema.org/InStock",
+    price,
+    priceCurrency: "RUB",
+    url: absoluteUrl(`${courseTariffHref(course)}?payment=monthly`),
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price,
+      priceCurrency: "RUB",
+      unitText: "месяц",
+    },
+  };
 }
 
 export const pythonCourseJsonLd = {
@@ -576,7 +586,6 @@ export const pythonCourseJsonLd = {
     "@type": "EducationalAudience",
     educationalRole: "student",
   },
-  review: publishedCourseReviewsJsonLd("python"),
   teaches: [
     "основы и продвинутые возможности Python",
     "объектно-ориентированное программирование на Python",
@@ -590,20 +599,7 @@ export const pythonCourseJsonLd = {
     "тестирование с pytest",
     "Docker и CI/CD",
   ],
-  offers: {
-    "@type": "Offer",
-    category: "Paid online course",
-    availability: "https://schema.org/InStock",
-    price: String(coursePlans.junior.monthly),
-    priceCurrency: "RUB",
-    url: absoluteUrl("/tariffs"),
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      unitText: "месяц",
-    },
-  },
+  offers: monthlyOffer("python"),
   hasCourseInstance: {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/python-course#course-instance`,
@@ -646,20 +642,7 @@ export const dataScienceCourseJsonLd = {
     "MLOps",
     "портфолио Data Science проектов",
   ],
-  offers: {
-    "@type": "Offer",
-    category: "Paid online course",
-    availability: "https://schema.org/InStock",
-    price: String(coursePlans.junior.monthly),
-    priceCurrency: "RUB",
-    url: absoluteUrl("/tariffs"),
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      unitText: "месяц",
-    },
-  },
+  offers: monthlyOffer("dataScience"),
   hasCourseInstance: {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/data-science-course#course-instance`,
@@ -692,7 +675,6 @@ export const frontendCourseJsonLd = {
     "@type": "EducationalAudience",
     educationalRole: "student",
   },
-  review: publishedCourseReviewsJsonLd("frontend"),
   teaches: [
     "HTML и CSS",
     "адаптивная верстка",
@@ -705,20 +687,7 @@ export const frontendCourseJsonLd = {
     "доступность и производительность",
     "портфолио frontend-проектов",
   ],
-  offers: {
-    "@type": "Offer",
-    category: "Paid online course",
-    availability: "https://schema.org/InStock",
-    price: String(coursePlans.junior.monthly),
-    priceCurrency: "RUB",
-    url: absoluteUrl("/frontend-developer-course"),
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      unitText: "месяц",
-    },
-  },
+  offers: monthlyOffer("frontend"),
   hasCourseInstance: {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/frontend-developer-course#course-instance`,
@@ -762,20 +731,7 @@ export const dataAnalystCourseJsonLd = {
     "A/B-тестирование",
     "портфолио аналитических проектов",
   ],
-  offers: {
-    "@type": "Offer",
-    category: "Paid online course",
-    availability: "https://schema.org/InStock",
-    price: String(coursePlans.junior.monthly),
-    priceCurrency: "RUB",
-    url: absoluteUrl("/tariffs"),
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      unitText: "месяц",
-    },
-  },
+  offers: monthlyOffer("dataAnalyst"),
   hasCourseInstance: {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/data-analyst-course#course-instance`,
@@ -808,7 +764,6 @@ export const cppCourseJsonLd = {
     "@type": "EducationalAudience",
     educationalRole: "student",
   },
-  review: publishedCourseReviewsJsonLd("cpp"),
   teaches: [
     "основы программирования на C++",
     "алгоритмы и структуры данных",
@@ -820,20 +775,7 @@ export const cppCourseJsonLd = {
     "unit-тестирование и отладка",
     "портфолио C++ проектов",
   ],
-  offers: {
-    "@type": "Offer",
-    category: "Paid online course",
-    availability: "https://schema.org/InStock",
-    price: String(coursePlans.junior.monthly),
-    priceCurrency: "RUB",
-    url: absoluteUrl("/tariffs"),
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      unitText: "месяц",
-    },
-  },
+  offers: monthlyOffer("cpp"),
   hasCourseInstance: {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/cpp-developer-course#course-instance`,
@@ -866,7 +808,6 @@ export const mobileDeveloperCourseJsonLd = {
     "@type": "EducationalAudience",
     educationalRole: "student",
   },
-  review: publishedCourseReviewsJsonLd("mobile"),
   teaches: [
     "Dart",
     "Flutter",
@@ -879,20 +820,7 @@ export const mobileDeveloperCourseJsonLd = {
     "сборка и публикация приложений",
     "портфолио мобильных проектов",
   ],
-  offers: {
-    "@type": "Offer",
-    category: "Paid online course",
-    availability: "https://schema.org/InStock",
-    price: String(coursePlans.junior.monthly),
-    priceCurrency: "RUB",
-    url: absoluteUrl("/tariffs"),
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      unitText: "месяц",
-    },
-  },
+  offers: monthlyOffer("mobileDeveloper"),
   hasCourseInstance: {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/mobile-developer-course#course-instance`,
@@ -924,7 +852,6 @@ export const unrealEngineCourseJsonLd = {
     "@type": "EducationalAudience",
     educationalRole: "student",
   },
-  review: publishedCourseReviewsJsonLd("unreal"),
   teaches: [
     "Unreal Engine 5",
     "Blueprint",
@@ -937,20 +864,7 @@ export const unrealEngineCourseJsonLd = {
     "публикация игры на itch.io",
     "портфолио игровых проектов",
   ],
-  offers: {
-    "@type": "Offer",
-    category: "Paid online course",
-    availability: "https://schema.org/InStock",
-    price: String(coursePlans.junior.monthly),
-    priceCurrency: "RUB",
-    url: absoluteUrl("/tariffs"),
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      unitText: "месяц",
-    },
-  },
+  offers: monthlyOffer("unrealEngine"),
   hasCourseInstance: {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/unreal-engine-course#course-instance`,
@@ -983,7 +897,6 @@ export const javaCourseJsonLd = {
     "@type": "EducationalAudience",
     educationalRole: "student",
   },
-  review: publishedCourseReviewsJsonLd("java"),
   teaches: [
     "Java Core",
     "объектно-ориентированное программирование",
@@ -996,20 +909,7 @@ export const javaCourseJsonLd = {
     "Docker, Linux и деплой Java-приложений",
     "портфолио Java-проектов",
   ],
-  offers: {
-    "@type": "Offer",
-    category: "Paid online course",
-    availability: "https://schema.org/InStock",
-    price: String(coursePlans.junior.monthly),
-    priceCurrency: "RUB",
-    url: absoluteUrl("/tariffs"),
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      unitText: "месяц",
-    },
-  },
+  offers: monthlyOffer("java"),
   hasCourseInstance: {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/java-developer-course#course-instance`,
@@ -1042,7 +942,6 @@ export const mlEngineerCourseJsonLd = {
     "@type": "EducationalAudience",
     educationalRole: "student",
   },
-  review: publishedCourseReviewsJsonLd("ml"),
   teaches: [
     "Python для машинного обучения",
     "SQL и PostgreSQL для ML-задач",
@@ -1057,20 +956,7 @@ export const mlEngineerCourseJsonLd = {
     "мониторинг качества и дрейфа модели",
     "портфолио ML-проектов",
   ],
-  offers: {
-    "@type": "Offer",
-    category: "Paid online course",
-    availability: "https://schema.org/InStock",
-    price: String(coursePlans.junior.monthly),
-    priceCurrency: "RUB",
-    url: absoluteUrl("/tariffs"),
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      unitText: "месяц",
-    },
-  },
+  offers: monthlyOffer("mlEngineer"),
   hasCourseInstance: {
     "@type": "CourseInstance",
     "@id": `${SITE_URL}/ml-engineer-course#course-instance`,

@@ -19,6 +19,7 @@ import ChildrenFaq from "../../ChildrenFaq";
 import ChildrenTrialIntro from "../../ChildrenTrialIntro";
 import LeadForm from "../../school/LeadForm";
 import { LazyAutoplayVideo } from "../../../components/LazyAutoplayVideo";
+import { Practice } from "../../../components/Practice";
 import { childrenPaymentNote } from "../../lesson-price";
 import ChildrenTeachers from "../../school/ChildrenTeachers";
 import { gameDevelopmentTeachers, neuralNetworksTeachers, olympiadTeachers, webDevelopmentTeachers } from "../../school/teacher-data";
@@ -49,7 +50,6 @@ type SkillStyle = readonly [icon: LucideIcon, tone: "blue" | "mint" | "amber" | 
 const skillStyles: Partial<Record<string, readonly SkillStyle[]>> = {
   python: [[Braces, "blue"], [GitBranch, "mint"], [ListChecks, "amber"], [PanelsTopLeft, "lavender"]],
   "web-development": [[Code2, "lavender"], [Image, "amber"], [Play, "blue"], [MonitorSmartphone, "mint"]],
-  "informatics-exams": [[FileSearch, "mint"], [GitBranch, "blue"], [ListChecks, "lavender"], [Timer, "amber"]],
   [childrenExamSlugs.oge]: [[GitBranch, "amber"], [Table2, "mint"], [Code2, "lavender"], [Timer, "blue"]],
   [childrenExamSlugs.ege]: [[Network, "blue"], [GitBranch, "lavender"], [Table2, "mint"], [Timer, "amber"]],
   "olympiad-programming": [[FileSearch, "amber"], [Timer, "blue"], [Database, "lavender"], [ClipboardCheck, "mint"]],
@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: Props) {
     title: course.seoTitle,
     description: course.description,
     path: childrenCoursePath(slug),
-    ogImage: `/og/children-${course.exam ? "informatics-exams" : slug}-v1.png`,
+    ogImage: `/og/children-${course.slug}-v2.png`,
     ogImageAlt: `${course.title} — курс для детей ${course.age}`,
     ogImageSize: { width: 1200, height: 630 },
     keywords: [
@@ -197,6 +197,18 @@ export default async function Page({ params }: Props) {
         <ChildrenCourseHero course={course} applicationCourse={applicationCourse} />
         <div className={styles.courseIntro}>
           <div className={school.container}>
+            <dl className={styles.courseFacts} aria-label="Условия обучения">
+              <div><dt>Возраст</dt><dd>{course.age}</dd></div>
+              <div>
+                <dt>
+                  <span className={styles.fullFormat}>Индивидуальные занятия</span>
+                  <span className={styles.shortFormat}>Занятие один на один</span>
+                </dt>
+                <dd>45–60 минут</dd>
+              </div>
+              <div><dt>Первое занятие</dt><dd>Бесплатно</dd></div>
+              <div><dt>За месяц без рассрочки</dt><dd>от {currencyAmount.format(monthlyPrice)} ₽</dd></div>
+            </dl>
             <section className={isOlympiad ? `${styles.audienceSection} ${styles.olympiadAudience}` : styles.audienceSection} id="course-section-audience" aria-labelledby="course-audience-title">
               <h2 className={styles.sectionTitle} id="course-audience-title">
                 {isPython ? "Кому подойдет обучение" : "Кому подойдёт это обучение"}
@@ -274,6 +286,7 @@ export default async function Page({ params }: Props) {
                 : "Преподаватель может подбирать проекты с учётом интересов ученика"}
             </p>
           </section>
+          <Practice child={slug} key={slug} />
           <section className={styles.format} id="course-section-format">
             <h2 className={`${styles.sectionTitle} ${styles.teacherSectionTitle}`}>Учиться легче с опытными преподавателями</h2>
             <div>
@@ -394,24 +407,6 @@ export default async function Page({ params }: Props) {
             </div>
           </div>
         </section>
-        {slug === "informatics-exams" && (
-          <section className={`${school.container} ${styles.related}`}>
-            <h2 className={styles.sectionTitle}>Выберите формат подготовки</h2>
-            <p className={styles.programIntro}>
-              Чтобы подтянуть школьную информатику,{' '}
-              <a className="text-inherit underline underline-offset-4" href="#program">посмотрите общую программу</a>.
-              Для подготовки к экзамену выберите ОГЭ или ЕГЭ.
-            </p>
-            <div>
-              <Link prefetch={false} className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.oge}>
-                Подробнее об ОГЭ <CourseArrow />
-              </Link>
-              <Link prefetch={false} className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.ege}>
-                Подробнее о ЕГЭ <CourseArrow />
-              </Link>
-            </div>
-          </section>
-        )}
         <section className={`${school.container} ${styles.related}`} aria-labelledby="related-directions">
           <h2 className={styles.sectionTitle} id="related-directions">Другие направления</h2>
           <div>

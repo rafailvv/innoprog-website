@@ -1,0 +1,179 @@
+.practice, .picker {
+  --ink: #464a6a;
+  --accent: #9c78ff;
+  color: var(--ink);
+  font-family: var(--font-manrope), Manrope, Arial, sans-serif;
+  text-align: left;
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+.practice {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  background: #f5f4fa;
+  border-radius: 40px;
+  overflow: hidden;
+  width: 100%;
+  margin-inline: auto;
+}
+.practice[data-adult], .picker[data-home] { width: 1280px; }
+.practice[data-compact], .picker[data-compact] { width: 350px; }
+.practice:not([data-adult]) { margin-block: 48px; }
+.practice[data-article] { grid-template-columns: 1fr; border-radius: 26px; }
+.scene {
+  position: relative;
+  background: var(--ink);
+  color: #fff;
+  padding: 34px 38px 248px;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.scene span {
+  display: inline-block;
+  background: var(--accent);
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 700;
+  padding: 8px 17px;
+  border-radius: 40px;
+}
+.practice .scene h2 {
+  font-size: 44px;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  font-weight: 800;
+  color: #fff;
+  margin: 20px 0 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+.scene img {
+  position: absolute;
+  width: 76%;
+  height: 218px;
+  object-fit: contain;
+  bottom: 18px;
+  right: 12%;
+}
+.exercise { padding: 44px 48px; align-self: center; }
+.practice .exercise p {
+  margin: 0 0 24px;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1.36;
+  letter-spacing: -.02em;
+  font-weight: 650;
+}
+.choices { display: grid; gap: 10px; }
+.choices button, .picker a, .solution button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+}
+.choices button {
+  padding: 13px 18px;
+  font-size: 20px;
+  line-height: 1.3;
+  border-radius: 20px;
+  border: 2px solid transparent;
+  background: #fff;
+}
+.choices button span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+  font-size: 16px;
+  background: #f5f4fa;
+}
+.choices button:not([aria-disabled=true]):hover, .choices button:focus-visible { border-color: var(--accent); }
+.choices button[data-result=right] { background: #ddf6e9; color: #145941; }
+.choices button[data-result=wrong] { background: #ffe8e5; color: #853830; }
+.solution strong { display: block; margin-bottom: 4px; }
+.solution { margin-top: 20px; font-size: 18px; line-height: 1.45; }
+.choices button[aria-disabled=true] { cursor: default; }
+.progress, .practiceActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 700;
+}
+.progress { font-size: 15px; margin-bottom: 12px; }
+.progress span { display: flex; gap: 5px; }
+.progress i { width: 28px; height: 5px; background: #dcdcea; border-radius: 6px; }
+.progress i[data-active=true] { background: #9c78ff; }
+.exercise p[tabindex] { scroll-margin-block: 145px 24px; outline: none; }
+.practiceActions { margin-top: 16px; font-size: 14px; }
+.solution button { gap: 7px; font-size: 16px; min-height: 44px; }
+.solution .next { background: #9c78ff; color: #ffffff; padding: 10px 20px; border-radius: 14px; }
+.solution .next:hover { box-shadow: inset 0 0 0 2px #464a6a; }
+
+.picker { margin: 0 auto 36px; }
+.picker[data-home] { margin-bottom: 0; }
+.picker .heading {
+  color: var(--ink);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+  margin: 0 0 32px;
+}
+.heading span { color: var(--accent); }
+.routes { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.routes a {
+  position: relative;
+  display: block;
+  background: var(--ink);
+  color: #fff;
+  padding: 36px 32px;
+  overflow: hidden;
+  border-radius: 36px;
+  min-height: 245px;
+}
+.routes a + a { background: var(--accent); }
+.routes strong { display: block; font-size: 34px; line-height: 1.15; letter-spacing: -.04em; }
+.routes small { display: block; margin-top: 12px; width: 56%; font-size: 20px; line-height: 1.35; font-weight: 500; }
+.routes img { position: absolute; width: 41%; height: 93%; object-fit: contain; object-position: center bottom; bottom: -5px; right: 6px; transition: transform .2s; }
+.routes a:hover img { transform: scale(1.03); }
+.routes svg { background: white; color: var(--ink); margin-top: 24px; padding: 6px; width: 42px; height: 42px; border-radius: 50%; }
+@media (max-width: 900px) {
+  .practice:not([data-adult]) { grid-template-columns: 1fr; border-radius: 26px; }
+}
+.practice[data-compact] { grid-template-columns: 1fr; border-radius: 24px; }
+@container (max-width: 960px) {
+  .practice .scene { padding: 22px 36% 22px 18px; min-height: 150px; }
+  .practice .scene h2 { font-size: 26px; margin-top: 12px; }
+  .scene span { font-size: 13px; padding: 6px 12px; }
+  .scene img { width: 30%; height: 78%; max-height: 132px; right: 4%; bottom: 11%; }
+  .exercise { padding: 22px 16px; }
+  .practice .exercise p { font-size: 18px; margin-bottom: 18px; }
+  .choices button { font-size: 16px; gap: 10px; padding: 10px; border-radius: 16px; }
+  .choices button span { width: 28px; height: 28px; font-size: 14px; }
+  .solution { font-size: 16px; }
+  .picker .heading { font-size: 32px; margin-bottom: 20px; }
+  .routes { grid-template-columns: 1fr; gap: 12px; }
+  .routes a { padding: 22px 18px; min-height: 160px; border-radius: 24px; }
+  .routes strong { font-size: 24px; }
+  .routes img { width: 43%; right: 1px; bottom: -3px; }
+  .routes small { font-size: 16px; margin-top: 8px; }
+  .routes svg { margin-top: 16px; width: 32px; height: 32px; }
+}
+
+.compare { margin: 42px 0; color: #464a6a; }
+.compare > h2 { font-size: 30px; font-weight: 800; line-height: 1.15; }
+.compare > div { display: flex; gap: 8px; margin-top: 20px; }
+.compare > div button { background: #f5f4fa; color: #464a6a; font-weight: 700; padding: 10px 24px; border-radius: 32px; cursor: pointer; }
+.compare > div button[aria-pressed=true] { background: #9c78ff; color: #ffffff; }
+.compare .practice[data-article] { margin: 16px 0; }
+.compare > a { display: inline-block; font-weight: 700; color: #464a6a; }

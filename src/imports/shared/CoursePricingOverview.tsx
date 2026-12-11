@@ -31,7 +31,7 @@ export function CoursePricingOverview({ course, compact = false }: { course: Cou
       <div className={styles.overviewContent}>
         <h2 id="course-pricing-heading">Стоимость курса</h2>
         <p className={styles.overviewIntro}>
-          Курс можно оплатить в рассрочку, целиком со скидкой или <a className={styles.overviewMonthlyLink} data-course-tariffs-link data-monthly-tariffs-link href={monthlyTariffsHref}>помесячно без рассрочки</a>. Если пока выбираете, попробуйте первый урок бесплатно
+          Тариф Junior на {junior.months} месяцев. Оплата сразу,<br />в рассрочку или <a className={styles.overviewMonthlyLink} data-course-tariffs-link data-monthly-tariffs-link href={monthlyTariffsHref}>помесячно</a>.<br />Первое занятие бесплатно
         </p>
         <div className={styles.overviewPrice}>
           <div className={styles.bankLogos}>
@@ -48,6 +48,11 @@ export function CoursePricingOverview({ course, compact = false }: { course: Cou
             <div className={styles.overviewRate}>рассрочка на {INSTALLMENT_MONTHS} месяцев</div>
           </div>
         </div>
+        <dl className={styles.paymentFacts} aria-label="Стоимость обучения по тарифу Junior">
+          <div><dt>За {INSTALLMENT_MONTHS} платежей</dt><dd>{formatRubles(junior.installment * INSTALLMENT_MONTHS)}</dd></div>
+          <div><dt>Одним платежом</dt><dd>{formatRubles(junior.upfront)}</dd></div>
+          <div><dt>Без рассрочки</dt><dd>{formatRubles(junior.monthly)} / мес.</dd></div>
+        </dl>
         <div className={styles.overviewActions}>
           <a className={styles.freeOnDark} data-course-tariffs-link href={courseTariffHref(course)}>Посмотреть тарифы <ArrowUpRight aria-hidden="true" /></a>
           <a className={styles.tariffsLink} href={FREE_COURSES_LINK.href} data-course-free-catalog>Посмотреть бесплатно <ArrowDownRight aria-hidden="true" /></a>
@@ -58,7 +63,7 @@ export function CoursePricingOverview({ course, compact = false }: { course: Cou
         <li>
           <CreditCard aria-hidden="true" />
           <span>
-            Есть возможность <a className={styles.overviewMonthlyLink} data-course-tariffs-link data-monthly-tariffs-link href={monthlyTariffsHref}>помесячной оплаты без рассрочки</a> и кредитов
+            Доступна <a className={styles.overviewMonthlyLink} data-course-tariffs-link data-monthly-tariffs-link href={monthlyTariffsHref}>помесячная оплата без рассрочки</a>
           </span>
         </li>
         <li><ReceiptText aria-hidden="true" /><span>{courseTaxBenefitLabel(course)}</span></li>

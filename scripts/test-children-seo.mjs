@@ -4,7 +4,7 @@ import sharp from 'sharp';
 
 const base = process.argv.find(x => x.startsWith('--base-url='))?.split('=')[1] || 'http://127.0.0.1:3210';
 const origin = 'https://innoprog.ru';
-const courses = ['python', 'web-development', 'informatics-exams', 'olympiad-programming', 'neural-networks', 'game-development'];
+const courses = ['python', 'web-development', 'oge-informatics', 'ege-informatics', 'olympiad-programming', 'neural-networks', 'game-development'];
 const stories = ['amir', 'eldar', 'almaz'];
 const paths = ['/children', ...courses.map(s => `/children/courses/${s}`), ...stories.map(s => `/children/stories/${s}`)];
 const text = s => s.replace(/\s+/g, ' ').trim();
@@ -25,6 +25,7 @@ for (const path of paths) {
   assert.doesNotMatch(d.querySelector('meta[name="robots"]')?.content || '', /noindex/i, path);
   assert.doesNotMatch(response.headers.get('x-robots-tag') || '', /noindex/i, path);
   const image = d.querySelector('meta[property="og:image"]')?.content;
+  if (courses.includes(path.split("/").pop())) assert.equal(image, origin + "/og/children-" + path.split("/").pop() + "-v2.png", path);
   assert.ok(image && !images.has(image), `${path}: own social preview`);
   images.add(image);
   assert.equal(d.querySelector('meta[name="twitter:image"]')?.content, image, path);
@@ -36,14 +37,14 @@ for (const path of paths) {
   const find = type => schemas.find(s => s['@type'] === type);
   assert.ok(find('BreadcrumbList'), `${path}: breadcrumbs schema`);
   assert.ok(find('WebPage') || find('FAQPage') || find('Article'), `${path}: page schema`);
-  if (path === '/children' || path.includes('/courses/')) {
-    const price = d.querySelector(path === '/children' ? '#tariff' : '#course-section-price');
+  if (path === '/children') {
+    const price = d.querySelector('#tariff');
     assert.equal(text(price.querySelector('del').textContent), '1 938 руб', `${path}: regular lesson price`);
     assert.match(text(price.textContent), /от 1 415 руб за занятие/u, `${path}: visible starting price per lesson`);
     assert.match(price.textContent, /−27%/u, `${path}: visible discount`);
   }
   if (path === '/children') {
-    assert.equal(find('WebPage')?.mentions?.length, 3, 'Published children teachers');
+    assert.equal(find('WebPage')?.mentions?.length, 11, 'Published children teachers');
     for (const teacher of find('WebPage').mentions) {
       assert.equal(teacher['@type'], 'Person');
       assert.ok(text(d.body.textContent).includes(teacher.name), 'Teacher must be visible');
@@ -51,12 +52,15 @@ for (const path of paths) {
   }
   if (path.includes('/courses/')) {
     assert.ok(find('Course') && find('FAQPage'), `${path}: course and FAQ schema`);
-    assert.equal(find('Course').offers?.price, '1415', `${path}: starting lesson price`);
-    assert.equal(find('Course').offers?.priceSpecification?.price, '1415', `${path}: unit price matches offer`);
-    assert.equal(find('Course').offers?.priceSpecification?.unitText, 'занятие', `${path}: price is per lesson`);
+    const monthly = path.endsWith('/olympiad-programming') ? '9990' : '7290';
+    const price = d.querySelector('#application');
+    assert.ok(text(price.textContent).includes(`от ${Number(monthly).toLocaleString('ru-RU').replace(/\s/g, ' ')} руб в месяц`), path);
+    assert.equal(find('Course').offers?.price, monthly, path);
+    assert.equal(find('Course').offers?.priceSpecification?.price, monthly, path);
+    assert.equal(find('Course').offers?.priceSpecification?.unitText, 'месяц', path);
     assert.equal(find('Course').isAccessibleForFree, false, `${path}: paid course with a free introductory lesson`);
     const modules = [...d.querySelectorAll('#program .site-course-program-module')];
-    assert.equal(modules.length, ({ python: 20, 'web-development': 11, 'informatics-exams': 12, 'olympiad-programming': 12, 'neural-networks': 12, 'game-development': 14 }[path.split('/').pop()]), `${path}: complete program`);
+    assert.equal(modules.length, ({ python: 20, 'web-development': 11, 'oge-informatics': 10, 'ege-informatics': 11, 'olympiad-programming': 12, 'neural-networks': 12, 'game-development': 14 }[path.split('/').pop()]), `${path}: complete program`);
     for (const module of modules) {
       const toggle = module.querySelector('button[aria-expanded]');
       const panel = module.querySelector('[role="region"]');
@@ -91,7 +95,7 @@ assert.equal(new URL(legacy.headers.get('location'), base).pathname, '/children'
 const sitemap = await (await get('/sitemap.xml')).text();
 assert.ok(!sitemap.includes(`<loc>${origin}/children/school</loc>`), 'Only canonical child index belongs in sitemap');
 for (const path of paths) assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`), `${path}: sitemap`);
-for (const path of ['/children/courses/does-not-exist', '/children/stories/does-not-exist']) {
+for (const path of ['/children/courses/informatics-exams', '/children/courses/does-not-exist', '/children/stories/does-not-exist']) {
   const response = await get(path);
   assert.equal(response.status, 404, path);
   assert.match(await response.text(), /noindex/, path);

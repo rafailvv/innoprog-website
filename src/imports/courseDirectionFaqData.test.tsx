@@ -58,7 +58,8 @@ describe("individual course FAQ integration", () => {
     const data = getCourseFaqItems(direction);
     const schema = faqPageJsonLd(data, path);
     expect(rows).toHaveLength(7);
-    expect(data.map((item) => item.question)).toEqual(courseFaqItems.map((item) => item.question));
+    expect(data[0].question).not.toBe(courseFaqItems[0].question);
+    expect(data[4].question).not.toBe(courseFaqItems[4].question);
     expect(data.reduce((sum, item) => sum + item.answer.length, 0)).toBeLessThanOrEqual(25);
     rows.forEach((row, index) => {
       expect(normalize(row.querySelector(".site-course-faq-question")!.textContent!)).toBe(schema.mainEntity[index].name);
@@ -85,6 +86,7 @@ describe("individual course FAQ integration", () => {
   it("provides distinct program answers for all nine directions", () => {
     const directions = [...new Set(screens.map(([direction]) => direction))];
     expect(directions).toHaveLength(9);
+    for (const index of [0, 4]) expect(new Set(directions.map(key => getCourseFaqItems(key)[index].question)).size).toBe(9);
     expect(new Set(directions.map((direction) => getCourseFaqItems(direction)[0].answer.join(" "))).size).toBe(9);
   });
 

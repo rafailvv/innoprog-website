@@ -7,7 +7,7 @@ import { FREE_COURSES_LINK } from "../../app/courseNavigation";
 import { CoursePricingLead } from "./CoursePricingLead";
 import {
   adultCoursePrices, COURSE_INTERNSHIP_LABEL, coursePlanKeys, coursePlanPrice, coursePlans, coursePromoLabel,
-  courseTariffName, courseTaxBenefitLabel, formatRubles, INSTALLMENT_MONTHS, LESSONS_PER_MONTH, lowestInstallmentCourse, trainingDuration,
+  courseTariffKeys, courseTariffHref, courseTariffName, courseTaxBenefitLabel, formatRubles, INSTALLMENT_MONTHS, LESSONS_PER_MONTH, lowestInstallmentCourse, trainingDuration,
   type CoursePaymentMode, type CoursePlanKey, type CourseTariffKey,
 } from "./standardCoursePricing";
 import professionalPrograms from "./professionalPrograms.json";
@@ -188,6 +188,17 @@ export function CourseTariffCards({ course }: { course?: CourseTariffKey }) {
             <EducationLicenseLink className={styles.summaryLicense} />
           </div>
         )}
+        <details className={styles.directionMenu} data-direction-menu>
+          <summary>{course ? courseTariffName(course) : "Стоимость по направлениям"}</summary>
+          <nav aria-label="Стоимость обучения по направлениям">
+            {courseTariffKeys.map(key => (
+              <a key={key} href={courseTariffHref(key) + (payment === "monthly" ? "?payment=monthly" : "")}
+                aria-current={key === course ? "page" : undefined}>
+                {courseTariffName(key)}<ArrowRight size={18} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+        </details>
         <ul className={styles.comparisonBenefits} aria-label="Условия оплаты">
           <li><ReceiptText aria-hidden="true" /> <span>{courseTaxBenefitLabel(course)}</span></li>
           <li><BriefcaseBusiness aria-hidden="true" /> <span>Оплата через работодателя, свою компанию или ИП, <button className={styles.textButton} type="button" data-course-employer-application aria-haspopup="dialog" onClick={() => setLeadOpen(true)}>оставить заявку</button></span></li>

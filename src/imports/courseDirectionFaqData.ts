@@ -17,7 +17,18 @@ const analystOrDataScientist = { text: "Аналитик данных или д�
 const dataScientistOrMlEngineer = { text: "Как Data Scientist и ML-инженер делают прогноз заказов", href: "/blog/data-scientist-ili-ml-inzhener" };
 
 // Program facts come from the corresponding arrays in courseProgramData.ts.
-// Keep the seven published question labels so collapsed accordion geometry stays unchanged.
+const questions: Record<CourseFaqDirection, [string, string]> = {
+  python: ["Можно ли начать Python с нуля и дойти до создания бота?", "Что выбрать для веб-разработки — Python, frontend или Java?"],
+  dataScience: ["С чего начинается работа с данными на Python?", "Чем Data Science отличается от аналитики данных и ML-инженерии?"],
+  frontend: ["Можно ли освоить React без опыта в веб-разработке?", "Что выбрать для первого проекта — frontend или Python?"],
+  dataAnalyst: ["Какие инструменты аналитик данных изучает с нуля?", "Чем задачи аналитика данных отличаются от задач Data Scientist?"],
+  cpp: ["Как на курсе C++ изучают алгоритмы и отладку?", "Что лучше для разработки игр — C++ или Unreal Engine?"],
+  mobile: ["С чего начать разработку приложений на Flutter?", "Чем мобильная разработка отличается от frontend?"],
+  unreal: ["Можно ли начать с Blueprint в Unreal Engine 5 без знания C++?", "Когда выбрать Unreal Engine, а когда изучать C++?"],
+  java: ["Как перейти от основ Java к приложению на Spring Boot?", "Чем отличаются курсы серверной разработки на Java и Python?"],
+  mlEngineer: ["Что нужно освоить до запуска модели в приложении?", "Что выбрать — ML-инженерию, Data Science или аналитику?"],
+};
+
 const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
   python: {
     start: [
@@ -173,10 +184,11 @@ export function getCourseFaqItems(direction: CourseFaqDirection): readonly Cours
     };
     if (index === 0) return {
       ...item,
+      question: questions[direction][0],
       answer: content.start,
       links: content.startLink ? [...(item.links ?? []), content.startLink] : item.links,
     };
-    if (index === 4) return { ...item, answer: content.comparison, links: content.links };
+    if (index === 4) return { ...item, question: questions[direction][1], answer: content.comparison, links: content.links };
     return item;
   });
 }

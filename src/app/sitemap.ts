@@ -22,7 +22,6 @@ const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   "/children": "2026-10-19",
   "/children/courses/python": "2026-10-19",
   "/children/courses/web-development": "2026-10-19",
-  [childrenCoursePaths.exam]: "2026-12-02",
   [childrenCoursePaths.oge]: "2026-12-02",
   [childrenCoursePaths.ege]: "2026-12-02",
   "/children/courses/olympiad-programming": "2026-10-19",

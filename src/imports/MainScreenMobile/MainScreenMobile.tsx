@@ -1,4 +1,5 @@
 import { HOME_DOUBTS_ANCHOR } from "../../app/courseLeadEntries";
+import { StudyRoutes } from "../../app/components/StudyRoutes";
 import { minimumCourseDuration } from "../shared/standardCoursePricing";
 import { AiDevelopmentShowcase } from "../../app/components/AiLearningShowcase";
 import type { ReactNode } from "react";
@@ -2514,6 +2515,7 @@ function HomeSections({ beforeCourses }: { beforeCourses?: ReactNode }) {
   return (
     <div className="flex flex-col gap-[80px] items-center w-full">
       {beforeCourses}
+      <StudyRoutes compact />
       <AiDevelopmentShowcase layout="mobile" />
       <Frame171 />
       <Frame196 />

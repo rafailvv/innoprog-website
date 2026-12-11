@@ -1,7 +1,7 @@
 import type { ChildrenProgramModule } from "./program-types";
 import { pythonProgram } from "./programs/python";
 import { webProgram } from "./programs/web-development";
-import { examsProgram, ogeProgram, egeProgram } from "./programs/informatics-exams";
+import { ogeProgram, egeProgram } from "./programs/informatics-exams";
 import { childrenCourseTitles, childrenExamSlugs } from "./course-paths";
 import { olympiadProgram } from "./programs/olympiad-programming";
 import { aiProgram } from "./programs/neural-networks";
@@ -190,59 +190,6 @@ export const childrenCourses: ChildrenCourse[] = [
         description: "В игре нужно ловить шарики до конца\nраунда и набирать очки за каждый из них",
       },
     ],
-  },
-  {
-    slug: "informatics-exams",
-    practiceTitle: "Как готовимся к экзаменам",
-    asset: "exam",
-    title: "Информатика ОГЭ/ЕГЭ",
-    age: "9–17 лет",
-    seoTitle: "Подготовка к ОГЭ и ЕГЭ по информатике онлайн",
-    description:
-      "Индивидуальная подготовка школьников к ОГЭ и ЕГЭ по информатике: разбор сложных тем, практика задач, работа над ошибками и план занятий.",
-    lead: "Поможем подготовиться к ОГЭ или ЕГЭ по информатике. Найдём пробелы, разберём задания выбранного экзамена и потренируемся решать варианты на время",
-    audience: {
-      cards: [
-        { title: "Школьная база", description: "Если темы по информатике знакомы по отдельности, но ребёнку трудно связать их в задаче, начнём с логики, алгоритмов и работы с данными. Это пригодится и на уроках, и в дальнейшем на экзамене." },
-        { title: "Выбор экзамена", description: "Подойдёт школьникам, которые рассматривают информатику для ОГЭ или ЕГЭ и хотят заранее понять требования. Разберём, какие типы задач встретятся и насколько уверенно ребёнок справляется с каждой темой." },
-        { title: "Подготовка по темам", description: "Если ученик уже решает варианты, занятия помогут понять, где уходят баллы. Можно сосредоточиться на отдельных темах и постепенно отработать порядок действий в полном варианте." },
-      ],
-      lesson: {
-        title: "Разберитесь, с чего начать подготовку",
-        description: "На бесплатном занятии обсудим, к какому экзамену готовится школьник и какие темы вызывают вопросы. Преподаватель предложит план подготовки с учётом срока до экзамена.",
-      },
-    },
-    skills: [
-      "Понимать логику экзаменационных заданий",
-      "Решать задачи по алгоритмам и программированию",
-      "Находить и закрывать пробелы в знаниях",
-      "Проверять решения и распределять время",
-    ],
-    modules: examsProgram,
-
-    result:
-      "У школьника появится индивидуальный план подготовки, понимание сложных тем и практика решения задач. Темп и акценты преподаватель корректирует по результатам занятий.",
-    examples: [
-      {
-        title: "Разбираем сложные темы",
-        image: practiceImage("informatics-exams/diagnostics-run", "Отчёт тренажёра с темами для повторения"),
-        studentPhoto: practiceStudent("kirill-11", "Кирилл, 11 лет"),
-        description: "Учитель смотрит первые ответы,\nчтобы выбрать темы для повторения",
-      },
-      {
-        title: "Решаем задачи сами",
-        image: practiceImage("informatics-exams/flow-chart-run", "Задание на трассировку алгоритма и проверенный ответ"),
-        studentPhoto: practiceStudent("artem-16", "Артём, 16 лет"),
-        description: "Ученик разбирает работу программы\nпо шагам и сам проверяет свой ответ",
-      },
-      {
-        title: "Пишем пробный экзамен",
-        image: practiceImage("informatics-exams/review-run", "Работа над ошибками в журнале пробного экзамена"),
-        studentPhoto: practiceStudent("daniil-15-call", "Даниил, 15 лет"),
-        description: "Ученик пишет пробный вариант на время,\nа потом разбирает ошибки с учителем",
-      },
-    ],
-    story: "almaz",
   },
   {
     slug: childrenExamSlugs.oge,

@@ -13,7 +13,6 @@ export const courseMetrikaCounters: Readonly<Record<CourseDirection, number>> = 
   "unreal-engine": 114864342,
   "children-python": 114864343,
   "children-web-development": 114864344,
-  "informatics-exams": 114864346,
   "oge-informatics": 114864350,
   "ege-informatics": 114864352,
   "olympiad-programming": 114864354,

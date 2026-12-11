@@ -236,15 +236,6 @@ const mockExam: ChildrenProgramModule = {
   "outcome": "Ученик понимает свой прогресс, получает опыт самостоятельной работы и знает, что повторять дальше"
 };
 
-export const examsProgram: ChildrenProgramModule[] = [
-  diagnosis,
-  ...foundations,
-  networks,
-  ogePractice,
-  egePractice,
-  mockExam,
-];
-
 function examDiagnosis(exam: "ОГЭ" | "ЕГЭ"): ChildrenProgramModule {
   return {
     ...diagnosis,

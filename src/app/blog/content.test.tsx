@@ -9,13 +9,13 @@ import ArticlePage from "./[slug]/page";
 import sitemap from "../sitemap";
 
 describe("published blog contracts", () => {
-  it("exposes seven distinct articles and 48 canonical sitemap URLs", () => {
+  it("exposes seven distinct articles and 47 canonical sitemap URLs", () => {
     expect(BLOG_ARTICLES).toHaveLength(7);
     for (const field of ["slug", "seoTitle", "description"] as const) {
       expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(BLOG_ARTICLES.length);
     }
     const routes = sitemap();
-    expect(routes).toHaveLength(48);
+    expect(routes).toHaveLength(47);
     expect(new Set(routes.map(route => route.url)).size).toBe(routes.length);
     expect(routes.some(route => route.url.endsWith("/contacts"))).toBe(true);
     for (const article of BLOG_ARTICLES) {

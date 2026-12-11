@@ -1699,3 +1699,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+.courseFacts {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr 0.9fr 1.1fr;
+  gap: 12px;
+  margin: 0;
+  padding-top: 40px;
+  color: #464a6a;
+}
+.courseFacts div { display: flex; flex-direction: column; justify-content: space-between; border-radius: 24px; padding: 22px clamp(14px, 1.6vw, 24px); background: #fff; }
+.courseFacts dt { font-size: clamp(15px, 1.32vw, 17px); }
+.shortFormat { display: none; }
+.courseFacts dd { font-size: 26px; font-weight: 800; letter-spacing: -.04em; margin: 4px 0 0; }
+@media (max-width: 1000px) {
+  .courseFacts { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 30px; padding-top: 24px; }
+  .courseFacts div { padding: 16px 12px; border-radius: 18px; }
+  .courseFacts dt { font-size: 14px; }
+  .courseFacts dd { font-size: clamp(16px, 4.6vw, 22px); }
+}
+
+@media (max-width: 520px) {
+  .fullFormat { display: none; }
+  .shortFormat { display: inline; }
+  .courseFacts { grid-template-columns: 42fr 58fr; }
+  .courseFacts div { padding-inline: clamp(8px, 5vw - 8px, 12px); }
+  .courseFacts dt { font-size: clamp(12px, 3.65vw, 14px); letter-spacing: -.02em; }
+}
