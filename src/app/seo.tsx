@@ -15,15 +15,15 @@ export const SITE_FAVICON_PATH = "/favicon.ico";
 export const SITE_APPLE_TOUCH_ICON_PATH = "/favicon.png";
 export const SITE_APP_ICON_PATH = "/app-icon-192.png";
 export const DEFAULT_OG_IMAGE_PATH = "/og-brand.png";
-export const PYTHON_COURSE_OG_IMAGE_PATH = "/og/python-course.png";
-export const DATA_SCIENCE_COURSE_OG_IMAGE_PATH = "/og/data-science-course.png";
-export const FRONTEND_COURSE_OG_IMAGE_PATH = "/og/frontend-developer-course.png";
-export const DATA_ANALYST_COURSE_OG_IMAGE_PATH = "/og/data-analyst-course.png";
-export const CPP_COURSE_OG_IMAGE_PATH = "/og/cpp-developer-course.png";
-export const MOBILE_DEVELOPER_COURSE_OG_IMAGE_PATH = "/og/mobile-developer-course.png";
-export const UNREAL_ENGINE_COURSE_OG_IMAGE_PATH = "/og/unreal-engine-course.png";
-export const JAVA_COURSE_OG_IMAGE_PATH = "/og/java-developer-course.png";
-export const ML_ENGINEER_COURSE_OG_IMAGE_PATH = "/og/ml-engineer-course.png";
+export const PYTHON_COURSE_OG_IMAGE_PATH = "/og/python-course-v2.png";
+export const DATA_SCIENCE_COURSE_OG_IMAGE_PATH = "/og/data-science-course-v2.png";
+export const FRONTEND_COURSE_OG_IMAGE_PATH = "/og/frontend-developer-course-v2.png";
+export const DATA_ANALYST_COURSE_OG_IMAGE_PATH = "/og/data-analyst-course-v2.png";
+export const CPP_COURSE_OG_IMAGE_PATH = "/og/cpp-developer-course-v2.png";
+export const MOBILE_DEVELOPER_COURSE_OG_IMAGE_PATH = "/og/mobile-developer-course-v2.png";
+export const UNREAL_ENGINE_COURSE_OG_IMAGE_PATH = "/og/unreal-engine-course-v2.png";
+export const JAVA_COURSE_OG_IMAGE_PATH = "/og/java-developer-course-v2.png";
+export const ML_ENGINEER_COURSE_OG_IMAGE_PATH = "/og/ml-engineer-course-v2.png";
 export const DEFAULT_OG_IMAGE_SIZE = {
   width: 1200,
   height: 630,

@@ -17,7 +17,7 @@ export const metadata = createPageMetadata({
   description:
     "Индивидуальные онлайн-занятия по программированию для детей: Python, сайты и игры, нейросети, подготовка к ОГЭ, ЕГЭ и олимпиадам. Бесплатное вводное занятие.",
   path: "/children",
-  ogImage: "/og/children-school-v1.png",
+  ogImage: "/og/children-school-v2.png",
   ogImageAlt: "Программирование для детей в ИННОПРОГ",
   ogImageSize: { width: 1200, height: 630 },
   keywords: [
