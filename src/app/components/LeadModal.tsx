@@ -65,7 +65,7 @@ export function LeadModal({
               </svg>
               <span>назад</span>
             </button>
-            <img alt="ИННОПРОГ Education" title="ИННОПРОГ Education" className="site-lead-modal__logo" src="/logo_white_and_black.svg" />
+            <img alt="ИННОПРОГ Education" title="ИННОПРОГ Education" className="site-lead-modal__logo" loading="lazy" fetchPriority={state === "closed" ? "low" : "auto"} src="/logo_white_and_black.svg" />
           </div>
           <div className="site-lead-modal__crumbs">
             <button

@@ -2264,6 +2264,9 @@
 }
 
 .site-tariffs-page {
+  /* Keep the comparison's header clearance inside the page when the sticky
+     mobile header is replaced by the fixed desktop header. */
+  display: flow-root;
   width: 100%;
   min-height: 100vh;
   overflow-x: clip;

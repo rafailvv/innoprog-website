@@ -90,6 +90,47 @@ const schedule = `(() => {
   }, {once: true});
 })();`;
 
+// Only the desktop tree replaces the prerender on wide screens. Let its
+// dynamic imports start alongside hydration instead of after two JS round trips.
+const desktopScreens = new Map([
+  ["", "MainScreen"],
+  ["python-course", "PythonCourse"],
+  ["data-science-course", "DataScienceCourse"],
+  ["ml-engineer-course", "MlEngineerCourse"],
+  ["data-analyst-course", "DataAnalystCourse"],
+  ["frontend-developer-course", "FrontendCourse"],
+  ["cpp-developer-course", "CppCourse"],
+  ["mobile-developer-course", "MobileDeveloperCourse"],
+  ["java-developer-course", "JavaCourse"],
+  ["unreal-engine-course", "UnrealEngineCourse"],
+]);
+const manifest = JSON.parse(await readFile(new URL("../.next/react-loadable-manifest.json", import.meta.url), "utf8"));
+
+function screenLinks(html, route) {
+  const screen = desktopScreens.get(route);
+  if (!screen) return "";
+  function missingFiles(device) {
+    const name = screen + device;
+    const entry = manifest[`app/App.tsx -> ../imports/${name}/${name}`];
+    if (!entry?.files.length) throw new Error(`Missing dynamic screen: ${name}`);
+    return entry.files.filter(file => !html.includes(`href="/_next/${file}`) && !html.includes(`src="/_next/${file}`));
+  }
+  // Webpack requests hashed dynamic chunks without the initial document's ?dpl.
+  const desktop = missingFiles("Desktop").map(file => {
+    const type = file.endsWith(".css") ? "style" : "script";
+    return `<link rel="preload" media="(min-width: 768px)" as="${type}" href="/_next/${file}">`;
+  });
+  // The runtime script itself comes after the prerendered content. Preserve
+  // its release query, unlike the dynamically requested screen chunks.
+  const runtime = html.match(/<script[^>]* src="(\/_next\/static\/chunks\/webpack-[^"]+)"[^>]*>/)?.[1];
+  if (runtime) desktop.unshift(`<link rel="preload" media="(min-width: 768px)" as="script" href="${runtime}">`);
+
+  // When JS is disabled, Webpack won't attach styles for below-fold sections.
+  const fallback = missingFiles("Mobile").filter(file => file.endsWith(".css"))
+    .map(file => `<link rel="stylesheet" href="/_next/${file}">`);
+  return desktop.join("") + `<noscript>${fallback.join("")}</noscript>`;
+}
+
 function schedulePage(html, route) {
   let deferredScripts = 0;
 
@@ -116,7 +157,7 @@ function schedulePage(html, route) {
   // Keep the page's link for hydration. The browser coalesces the identical preload.
   return transformed.replace(viewport, tag =>
     `${tag}${heroPreload}<script>window.__innoprogCoursePaintPending = matchMedia("(width < 768px)").matches;</script>`,
-  ).replace("</head>", `<script>${schedule}</script></head>`);
+  ).replace("</head>", `${screenLinks(html, route)}<script>${schedule}</script></head>`);
 }
 
 for (const route of scheduledCourseRoutes) {

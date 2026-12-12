@@ -248,6 +248,15 @@ try {
       assert.equal(document.querySelectorAll("img:not([alt])").length, 0, `${route}: images must have an alt attribute`);
       assert.equal(document.querySelectorAll("h1").length, 1, `${route}: exactly one heading`);
       if (scheduledCourseRoutes.includes(route.slice(1))) {
+        if (route === "/" || isAdultCourse) {
+          const scripts = [...document.head.querySelectorAll('link[rel="preload"][as="script"]')];
+          assert.ok(scripts.length > 1 && scripts.every(link => link.media === "(min-width: 768px)"),
+            `${route}: desktop modules must not compete with the mobile hero`);
+          const runtime = html.match(/data-next-src="([^"]+\/webpack-[^"]+)"/)?.[1];
+          assert.ok(scripts.some(link => link.getAttribute("href") === runtime),
+            `${route}: the desktop runtime preload must use the exact release URL`);
+          assert.match(html, /<noscript><link rel="stylesheet" href="\/_next\/static\/css\//, `${route}: missing CSS fallback`);
+        }
         const stylesheets = [...document.querySelectorAll('link[rel="stylesheet"]')]
           .map((link) => new URL(link.getAttribute("href"), url).pathname);
         assert.equal(new Set(stylesheets).size, stylesheets.length, `${route}: duplicate initial stylesheets`);

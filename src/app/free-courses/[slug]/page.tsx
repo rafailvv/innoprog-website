@@ -94,7 +94,7 @@ export default async function Landing({ params }: Props) {
           <div className={`${shared.container} ${styles.grid}`}>
             <div className={styles.tags}><span>для новичков</span><span>{lessonCount} уроков</span><span>онлайн</span></div>
             <h1>{title}</h1>
-            <img className={styles.art} alt="" {...artwork} sizes="(max-width: 767px) min(46vw, 235px), min(37.34vw, 538px)" fetchPriority="high" />
+            <img className={styles.art} alt="" {...artwork} sizes="(max-width: 767px) min(46vw, 235px), min(37.34vw, 538px)" decoding="async" />
             <p>{intro}</p>
             <div className={styles.actions}>
               <a className={shared.heroAction} data-free-course-start href={href}>начать бесплатно<span><ArrowUpRight aria-hidden="true" /></span></a>

@@ -54,6 +54,8 @@ const nextConfig = {
       }
     : {}),
   experimental: {
+    // Avoid bundling unrelated page styles with shared forms and footers.
+    cssChunking: "strict",
     // Runtime prerender entries stay in Next's bounded memory cache. The image's
     // prebuilt pages remain readable without writing into .next/server/app.
     isrFlushToDisk: false,
