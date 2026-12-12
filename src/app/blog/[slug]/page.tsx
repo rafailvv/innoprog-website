@@ -171,6 +171,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 )}
               </div>
             )}
+            <BlogCourseCard course={article.course} />
             {article.faq.length > 0 && (
               <section className={styles.faq} aria-labelledby="article-faq">
                 <h2 id="article-faq">
@@ -203,7 +204,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 </ul>
               </section>
             )}
-            <BlogCourseCard course={article.course} />
           </div>
         </div>
       </article>

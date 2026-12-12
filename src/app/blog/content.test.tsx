@@ -138,7 +138,11 @@ describe("published blog contracts", () => {
     expect(html.match(/id="practice"/g)).toHaveLength(1);
     expect(html.indexOf('href="#practice"')).toBeLessThan(beforePos);
     expect(html).not.toContain("Автор —");
-    expect(html).toContain('id="article-course"');
+    expect(html.match(/id="article-course"/g)).toHaveLength(1);
+    const coursePos = html.indexOf('id="article-course"');
+    expect(coursePos).toBeGreaterThan(html.indexOf('id="practice"'));
+    if (article.faq.length) expect(html.indexOf('id="article-faq"')).toBeGreaterThan(coursePos);
+    if (article.sources.length) expect(html.indexOf('id="article-sources"')).toBeGreaterThan(coursePos);
     const doc = new DOMParser().parseFromString(html, "text/html");
     expect(doc.querySelector("#article-author strong")?.textContent).toBe("Рафаил Венедиктов");
     expect(doc.querySelector("#article-author img")?.getAttribute("src")).toBeTruthy();
