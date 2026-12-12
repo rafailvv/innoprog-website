@@ -41,7 +41,7 @@ const titleFor = (item: Olympiad) => {
     name +
     (name.includes(" по ") ||
     name.includes(" — ") ||
-    ["telecom-planet", "future-tech", "snail-wedo", "gorod-robo", "ioip"].includes(item.slug) ||
+    ["telecom-planet", "future-tech", "snail-wedo", "gorod-robo", "ioip", "rosseti", "coderun-snow"].includes(item.slug) ||
     item.slug.startsWith("nto-")
       ? ""
       : " по информатике") +
@@ -55,7 +55,7 @@ function descriptionFor(item: Olympiad) {
   const details = item.events.length
     ? "Сроки этапов, условия участия и материалы для подготовки"
     : "Условия участия и подготовка. Расписание пока не опубликовано";
-  return titleFor(item) + ". " + gradeLabel(item.grades) + ", " + format + level + ". " + details;
+  return titleFor(item) + ". " + (item.eligibility || gradeLabel(item.grades)) + ", " + format + level + ". " + details;
 }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
@@ -150,7 +150,7 @@ export default async function Page({ params }: Props) {
       </nav>
       <div className={blog.articleHeader}>
         <div className={school.courseBadges}>
-          {[season, gradeLabel(item.grades), rank(item.level), item.format, item.region && (item.region.length > 70 ? "Ограничения по регионам" : item.region), item.fee && "Взнос " + item.fee].filter(Boolean).map((v) => (
+          {[season, item.eligibility || gradeLabel(item.grades), rank(item.level), item.format, item.region && (item.region.length > 70 ? "Ограничения по регионам" : item.region), item.fee && "Взнос " + item.fee].filter(Boolean).map((v) => (
             <span key={v} className={school.age}>
               {v}
             </span>
@@ -308,7 +308,7 @@ export default async function Page({ params }: Props) {
                   <span>
                     {i.name}
                     <small>
-                      {gradeLabel(i.grades)}, {rank(i.level)}
+                      {i.eligibility || gradeLabel(i.grades)}, {rank(i.level)}
                     </small>
                   </span>
                   <ChevronRight size={20} />

@@ -4,6 +4,7 @@ import type { Olympiad } from "./catalog";
 // Search by a city selects its entire region. Venue, eligibility and university
 // are deliberately distinct signals. Never infer a final venue from a university.
 const cities: Record<string, string> = {
+  Курганская: "Курган",
   Татарстан: "Казань Иннополис Набережные Челны Альметьевск РТ",
   "Санкт-Петербург": "СПб Питер",
   Московская: "Дубна Долгопрудный Химки Балашиха Подмосковье Мытищи Королёв Раменское Пущино",
@@ -93,9 +94,19 @@ const hosts: Record<string, string> = {
   Тюменская: "gamejam-tyumen",
   Кемеровская: "kuzbass-code kuzstu",
   Камчатский: "new-year-it",
-  Саратовская: "vavilov-it cube-scratch",
+  Саратовская: "vavilov-it cube-scratch balashov-marathon balashov-robomaster balashov-logic balashov-quest balashov-games",
+  Северная: "scratch-tree",
+  Курганская: "kurgan-scratch",
   Омская: "arena-heroes",
   Чувашия: "chuvgpu",
+};
+const cupFinals: Record<string, string> = {
+  "fsp-cup-algorithms": "Оренбургская",
+  "fsp-cup-product": "Чеченская",
+  "fsp-cup-security": "Санкт-Петербург",
+  "fsp-cup-uas": "Свердловская",
+  "fsp-cup-ai": "Калмыкия",
+  "fsp-cup-robotics": "Нижегородская",
 };
 const teamRounds: Record<string, string> = {
   "Восточная Сибирь": "Красноярский Иркутская Бурятия Забайкальский",
@@ -138,6 +149,7 @@ export function findPlaces(query: string) {
 }
 export function localReason(i: Olympiad, key: string) {
   if (!key) return "";
+  if (cupFinals[i.slug] === key) return "Очный финал";
   if (Object.hasOwn(sirius.profiles, i.slug) && !["Москва", "Московская"].includes(key))
     return "Школьный этап · Сириус";
   if (i.regions?.some((r) => (teamRounds[r.name] || short(r.name)).split(" ").includes(key)))

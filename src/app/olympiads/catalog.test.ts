@@ -9,6 +9,7 @@ import {
   moscow,
   stages,
   matchesGrade,
+  finished,
 } from "./catalog";
 import { difficulty } from "./difficulty";
 
@@ -212,4 +213,26 @@ it("maps city searches to regions and distinguishes organisers from rounds", () 
   expect(localReason(item("vsosh"), "Татарстан")).toBe("Школьный этап · Сириус");
   expect(localReason(item("mosh"), "Татарстан")).toBe("");
   expect(localReason(item("kfu"), "Москва")).toBe("");
+});
+
+it("separates entry, submission and regional deadlines", () => {
+  const [login, end] = item("tiny-python").events;
+  expect(finished(login, "2026-12-13T17:30", 300)).toBe(true);
+  expect(finished(end, "2026-12-13T17:30", 300)).toBe(false);
+  expect(finished(login, "2026-12-13T19:29", 120)).toBe(false);
+  expect(finished(login, "2026-12-13T19:30", 120)).toBe(true);
+  const today = "2026-12-13T12:00";
+  expect(entry(item("penza-scratch"), today)?.date).toBe("2026-12-16");
+  expect(entry(item("mars-it"), today)?.date).toBe("2027-01-30");
+  for (const slug of ["olimpis", "infoznaika", "balashov-robomaster"]) {
+    expect(entry(item(slug), today)).toBeUndefined();
+  }
+  expect(localReason(item("kurgan-scratch"), "Курганская")).toBe("Организатор в регионе");
+  const cup = catalog.filter((i) => i.slug.startsWith("fsp-cup-"));
+  expect(cup).toHaveLength(6);
+  for (const i of cup) {
+    expect(i.eligibility).toBe("16+");
+    expect(entry(i, today)).toBeUndefined();
+    expect(places.filter((p) => localReason(i, p.key) === "Очный финал")).toHaveLength(1);
+  }
 });

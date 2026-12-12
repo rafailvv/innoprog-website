@@ -1,5 +1,5 @@
-import { collections, collectionPath } from "./olympiads/collections";
-import { catalog, checked, pathFor } from "./olympiads/catalog";
+import { collections, collectionPath, members } from "./olympiads/collections";
+import { catalog, checked, pathFor, type Olympiad } from "./olympiads/catalog";
 import { coursePath, courses } from "./free-courses/catalog";
 import type { MetadataRoute } from "next";
 import { ADULT_COURSE_LINKS, FREE_COURSES_LINK, STUDENT_STORIES_LINK } from "./courseNavigation";
@@ -14,10 +14,17 @@ const SEO_UPDATED_AT = new Date("2026-10-14T00:00:00.000Z");
 const searchRevision = "2026-12-12T13:08:00.000Z";
 const catalogRevision = "2026-12-12T21:00:00.000Z";
 const olympiadRevision = checked > catalogRevision.slice(0, 10) ? checked : catalogRevision;
+function latestRevision(items: Olympiad[]) {
+  // The editorial day uses Moscow time. A precise timestamp wins on that day.
+  const utc = items.reduce((date, item) => item.updated && item.updated > date ? item.updated : date, "");
+  if (!utc) return olympiadRevision;
+  const day = new Date(Date.parse(utc) + 3 * 3600000).toISOString().slice(0, 10);
+  return day >= checked && utc > catalogRevision ? utc : olympiadRevision;
+}
 const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
-  "/olympiads": olympiadRevision,
-  ...Object.fromEntries(collections.map(c => [collectionPath(c), olympiadRevision])),
-  ...Object.fromEntries(catalog.map(item => [pathFor(item), olympiadRevision])),
+  "/olympiads": latestRevision(catalog),
+  ...Object.fromEntries(collections.map(c => [collectionPath(c), latestRevision(members(c))])),
+  ...Object.fromEntries(catalog.map(item => [pathFor(item), latestRevision([item])])),
   ...Object.fromEntries(courseTariffKeys.map((course) => [courseTariffHref(course), searchRevision])),
   "/tariffs": "2026-12-12",
   "/blog": BLOG_ARTICLES.map(articleModifiedAt).sort().at(-1)!,

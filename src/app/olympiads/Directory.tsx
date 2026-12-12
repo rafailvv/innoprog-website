@@ -21,7 +21,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import {
-  catalog,
+  catalog as sourceCatalog,
   area,
   directions,
   category,
@@ -134,7 +134,7 @@ function Card({
       <div className={s.badges}>
         <span>
           <GraduationCap />
-          {gradeLabel(item.grades)}
+          {item.eligibility || gradeLabel(item.grades)}
         </span>
         <span>
           <Layers3 />
@@ -188,7 +188,21 @@ function Card({
   );
 }
 
+// Keep the server snapshot for hydration. Then use the viewer’s zone for timed local rounds.
+function useLocalCatalog() {
+  const [items, setItems] = useState(sourceCatalog);
+  useEffect(() => {
+    const offsetMinutes = -new Date().getTimezoneOffset();
+    if (offsetMinutes <= 180) return;
+    setItems(sourceCatalog.map((item) => item.events.some((e) => e.localEast)
+      ? { ...item, events: item.events.map((e) => e.localEast ? { ...e, offsetMinutes } : e) }
+      : item));
+  }, []);
+  return items;
+}
+
 export default function Directory({ initial, useGateway }: { initial: string; useGateway: boolean }) {
+  const catalog = useLocalCatalog();
   const [now, setNow] = useState(initial);
   const [expanded, expand] = useState(false);
   const [f, set] = useState(empty);
@@ -282,7 +296,7 @@ export default function Directory({ initial, useGateway }: { initial: string; us
             Подборки по классам и направлениям
           </a>
         </div>
-        <Picker key={grade} grade={grade} now={now} useGateway={useGateway} />
+        <Picker items={catalog} key={grade} grade={grade} now={now} useGateway={useGateway} />
       </header>
       <div className={s.tabs}>
         {modes.map(([v, label, Icon]) => (
@@ -462,7 +476,7 @@ export default function Directory({ initial, useGateway }: { initial: string; us
                 <br />
                 {e.label}
                 {e.time && !e.label.includes("мск") && ", до " + e.time + " мск"}
-                {!source && ", " + gradeLabel(e.grades || item.grades)}
+                {!source && ", " + (e.grades ? gradeLabel(e.grades) : item.eligibility || gradeLabel(item.grades))}
                 {!source && item.fee && ", взнос " + item.fee}
               </span>
               <ArrowUpRight />
@@ -498,6 +512,7 @@ export function CollectionGrid({
   grade: number;
   year: boolean;
 }) {
+  const catalog = useLocalCatalog();
   const [now, setNow] = useState(initial);
   const [onlyOpen, toggleOpen] = useState(false);
   const [selected, select] = useState("");

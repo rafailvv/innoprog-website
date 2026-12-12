@@ -50,6 +50,8 @@ export type Stage = {
   confirmedOpen?: string;
   end?: string;
   time?: string;
+  localEast?: boolean;
+  offsetMinutes?: number;
 };
 export type Olympiad = {
   slug: string;
@@ -70,6 +72,8 @@ export type Olympiad = {
   practice: string;
   note?: string;
   fee?: string;
+  eligibility?: string;
+  updated?: string;
   region?: string;
   hackathon?: boolean;
   resources?: { label: string; url: string }[];
@@ -137,7 +141,12 @@ export const humanDate = (date: string, year = false) =>
 export function when(stage: Stage) {
   return humanDate(stage.date) + (stage.end ? " — " + humanDate(stage.end) : "");
 }
-export function finished(stage: Stage, now: string) {
+// Some contests close at local time east of Moscow, and at Moscow time elsewhere.
+export function finished(stage: Stage, now: string, offsetMinutes = stage.offsetMinutes ?? 180) {
+  if (stage.localEast && stage.time) {
+    const instant = Date.parse(now + "+03:00");
+    return moscow(instant + Math.max(0, offsetMinutes - 180) * 60000) >= stage.date + "T" + stage.time;
+  }
   return stage.time ? now >= stage.date + "T" + stage.time : now.slice(0, 10) > (stage.end || stage.date);
 }
 export function stages(item: Olympiad, now: string, grade = 0) {
@@ -259,7 +268,7 @@ export function candidatesFor(profile: Profile, now: string) {
     .sort((a, b) => relevant(b) - relevant(a))
     .slice(0, 20);
 }
-export function recommend(profile: Profile, now: string) {
+export function recommend(profile: Profile, now: string, items = catalog) {
   const { grade, experience: exp, goal, topic } = profile;
   if (!grade) return [];
   const levels = Object.keys(experience);
@@ -277,7 +286,7 @@ export function recommend(profile: Profile, now: string) {
       (goal === "practice" && i.level === 0 ? 3 : 0)
     );
   };
-  return catalog
+  return items
     .filter(
       (i) =>
         !i.region && matchesGrade(i.grades, grade) &&

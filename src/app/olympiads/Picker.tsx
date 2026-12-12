@@ -13,6 +13,7 @@ import {
   pathFor,
   recommend,
   type Profile,
+  type Olympiad,
 } from "./catalog";
 import school from "../children/school/school.module.css";
 
@@ -20,10 +21,12 @@ import s from "./olympiads.module.css";
 
 export const grades = Array.from({ length: 11 }, (_, i) => i + 1);
 export default function Picker({
+  items,
   grade,
   now,
   useGateway,
 }: {
+  items: Olympiad[];
   grade: number;
   now: string;
   useGateway: boolean;
@@ -34,7 +37,7 @@ export default function Picker({
   const [busy, setBusy] = useState(false);
   const [text, setText] = useState("");
   const contact = /@|https?:|(?:\d[ ()+-]*){7}/i.test(text);
-  const choices = profile && recommend(profile, now);
+  const choices = profile && recommend(profile, now, items);
   const missing =
     profile &&
     [
