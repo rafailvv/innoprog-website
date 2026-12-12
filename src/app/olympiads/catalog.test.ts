@@ -155,3 +155,11 @@ it("matches each school profile and regional group with its own solutions", () =
   }
   expect(links.size).toBe(52);
 });
+
+it("only returns open rounds in the requested specialist direction", () => {
+  const profile = classify("9 класс, пишу на Python, хочу попробовать машинное обучение, ищу открытый отбор");
+  expect(profile.goal).toBe("contest");
+  const results = recommend({ ...profile, bands: { "vsosh-ai": 5 } }, now);
+  expect(results.map(r => r.item.slug).sort()).toEqual(["future-tech", "rudn-ml"]);
+  expect(recommend(profile, "2027-02-01T10:00")).toEqual([]);
+});

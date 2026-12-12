@@ -147,6 +147,17 @@ export function compare(now: string, grade: number) {
   };
   return (a: Olympiad, b: Olympiad) => order(a).localeCompare(order(b)) || a.name.localeCompare(b.name, "ru");
 }
+// An explicit request for open registration takes priority over a broader practice goal.
+export function wantsOpenEntry(text: string) {
+  const query = text.toLowerCase().replaceAll("ё", "е").replace(/\s+/g, " ");
+  return (
+    /открыт[а-я]* (?:сейчас |еще )?(?:отбор|регистрац|набор|прием заявок)/.test(query) ||
+    /(?:регистрац[а-я]*|набор|отбор) (?:сейчас |еще )?открыт/.test(query) ||
+    /(?:куда|где) (?:я |еще |сейчас |можно |могу )*успе/.test(query) ||
+    /(?:сейчас|еще) (?:можно )?(?:записаться|зарегистрироваться|подать заявку|участвовать)/.test(query)
+  );
+}
+
 export function classify(input: string): Profile {
   const t = input.toLowerCase().replaceAll("ё", "е");
   const written = [
@@ -203,7 +214,7 @@ export function classify(input: string): Profile {
             : "unknown",
     goal: /бви|поступ|вуз|льгот|перечнев/.test(t)
       ? "admission"
-      : /успе|сейчас|запис|ближайш/.test(t)
+      : wantsOpenEntry(t) || /успе|сейчас|запис|ближайш/.test(t)
         ? "contest"
         : /попроб|тренир|начать/.test(t)
           ? "practice"
@@ -265,6 +276,7 @@ export function recommend(profile: Profile, now: string) {
       (i) =>
         matchesGrade(i.grades, grade) &&
         (goal !== "admission" || i.level !== 0) &&
+        (goal !== "contest" || !profile.direction || area(i) === profile.direction) &&
         (goal !== "contest" || entry(i, now, grade)),
     )
     .sort((a, b) => score(b) - score(a) || compare(now, grade)(a, b))

@@ -74,3 +74,16 @@ it("keeps a single client from exhausting the shared model budget", async () => 
   expect((await submit("192.0.2.2")).status).toBe(503);
   expect(send).toHaveBeenCalledTimes(7);
 });
+
+it("keeps an explicit open-entry constraint when the model chooses practice", async () => {
+  vi.stubEnv("OLYMPIAD_GATEWAY_SECRET", secret);
+  const text = "9 класс, хочу попробовать машинное обучение, ищу открытый сейчас отбор";
+  const candidates = candidatesFor(classify(text), moscow());
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({
+    grade: 9, bands: candidates.map(() => 3), goal: "practice",
+    experience: "basic", record: "participant", topic: "coding",
+  })));
+  const response = await POST(request(text));
+  expect(response.status).toBe(200);
+  expect((await response.json()).goal).toBe("contest");
+});
