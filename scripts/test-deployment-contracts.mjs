@@ -115,3 +115,17 @@ assert.match(prune, /STATIC_TTL_DAYS/);
 assert.match(prune, /unsafe asset path/);
 
 console.log("innoprog-website deployment contracts ok");
+
+const workerBuild = read("deploy/build-on-worker.sh");
+assert.match(deploy, /WEBSITE_BUILD_SSH_CONFIG/);
+assert.ok(deploy.indexOf('bash "$build_context/deploy/build-on-worker.sh"') > deploy.indexOf('trap cleanup EXIT'));
+assert.ok(deploy.indexOf('bash "$build_context/deploy/build-on-worker.sh"') < deploy.indexOf('\nswitch_upstream "$CANDIDATE_PORT"'));
+assert.match(workerBuild, /StrictHostKeyChecking=yes/);
+assert.match(workerBuild, /ForwardAgent=no/);
+assert.match(workerBuild, /git archive --format=tar "\$revision"/);
+assert.match(workerBuild, /docker image save \$id/);
+
+assert.match(dockerfile, /FROM deps AS build/);
+assert.doesNotMatch(dockerfile, /COPY --from=deps .*node_modules/);
+const workerChecks = spawnSync("python3", ["scripts/test-worker-build.py"], { encoding: "utf8" });
+assert.equal(workerChecks.status, 0, workerChecks.stderr);

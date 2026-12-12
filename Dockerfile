@@ -5,14 +5,13 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-FROM node:20-alpine AS build
+FROM deps AS build
 
 WORKDIR /app
 ARG NEXT_DEPLOYMENT_ID=local
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NEXT_DEPLOYMENT_ID=${NEXT_DEPLOYMENT_ID}
 
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 

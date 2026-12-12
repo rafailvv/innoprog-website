@@ -359,10 +359,14 @@ else
   previous_release=""
 fi
 
-docker build \
-  --build-arg "NEXT_DEPLOYMENT_ID=${RELEASE}" \
-  --label "org.opencontainers.image.revision=${RELEASE}" \
-  -t "$IMAGE" "$build_context"
+if [[ -n "${WEBSITE_BUILD_SSH_CONFIG:-}" ]]; then
+  bash "$build_context/deploy/build-on-worker.sh" "$RELEASE" "$IMAGE" "$WEBSITE_BUILD_SSH_CONFIG"
+else
+  docker build \
+    --build-arg "NEXT_DEPLOYMENT_ID=${RELEASE}" \
+    --label "org.opencontainers.image.revision=${RELEASE}" \
+    -t "$IMAGE" "$build_context"
+fi
 
 # The edge rejects Next-Action because this website currently has no Server
 # Actions. Fail deployment if that assumption ever becomes false so a future
