@@ -15,6 +15,15 @@ import { difficulty } from "./difficulty";
 const now = "2026-12-12T14:00";
 const item = (slug: string) => catalog.find((i) => i.slug === slug)!;
 describe("Каталог олимпиад", () => {
+  it("uses profile eligibility and distinguishes observed registration from an announced start", () => {
+    expect(matchesGrade(item("gazprom-ikt").grades, 8)).toBe(true);
+    expect(matchesGrade(item("foxford-informatics").grades, 7)).toBe(false);
+    expect(entry(item("roboart-code"), now)).toBeUndefined();
+    expect(entry(item("roboart-code"), "2026-12-13T10:00")?.start).toBeUndefined();
+    expect(entry(item("roboart-code"), "2026-12-13T10:00")?.date).toBe("2027-03-11");
+    expect(entry(item("mosh-robo"), "2026-12-13T10:00", 7)).toBeUndefined();
+    expect(entry(item("mosh-robo"), "2026-12-13T10:00", 9)).toBeDefined();
+  });
   it("keeps local rounds within the team olympiad and searches by location", () => {
     const team = item("vkoshp");
     expect(match(team, "Барнаул")).toBe(true);
@@ -46,7 +55,7 @@ describe("Каталог олимпиад", () => {
       }
       for (const event of i.events) {
         expect(Date.parse(event.date)).toBeGreaterThan(0);
-        if (event.entry) expect(event.start <= event.date).toBe(true);
+        if (event.entry) expect((event.start ?? event.confirmedOpen ?? "9999") <= event.date).toBe(true);
       }
     }
   });

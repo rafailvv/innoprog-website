@@ -46,6 +46,8 @@ export type Stage = {
   grades?: number[];
   entry?: boolean;
   start?: string;
+  /** Registration observed open, but the organizer gives no opening date. */
+  confirmedOpen?: string;
   end?: string;
   time?: string;
 };
@@ -142,7 +144,7 @@ export function stages(item: Olympiad, now: string, grade = 0) {
   return item.events.filter((e) => !finished(e, now) && matchesGrade(e.grades || item.grades, grade));
 }
 export function entry(item: Olympiad, now: string, grade = 0) {
-  return stages(item, now, grade).find((e) => e.entry && e.start <= now.slice(0, 10));
+  return stages(item, now, grade).find((e) => e.entry && (e.start ?? e.confirmedOpen ?? "9999") <= now.slice(0, 10));
 }
 export function compare(now: string, grade: number) {
   const order = (i: Olympiad) => {

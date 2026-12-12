@@ -666,7 +666,6 @@
   "https://olimpiada.ru/activity/5059": [
     " прошедшие события регистрация 1 сен...15 ноя отборочный этап 23...29 ноя заключительный этап 31 янв "
   ],
-  "https://dovuz.urfu.ru/olymps/vuzakadem/documents": [],
   "https://vsosh.yandex.ru/ai": [
     "12-14 октября 2026",
     "19 октября 2026",
@@ -700,17 +699,6 @@
   "https://mos-robotics.olimpiada.ru/": [],
   "https://olimpiada.ru/activity/5346": [
     " прошедшие события практический тур отбора для 5-8 классов в рамках осеннего турнира робостеп 16...29 ноя практический тур отбора для 9-11 классов 13...14 дек теоретический тур отборочного этапа до 14 дек регистрация на отборочный этап до 14 дек теоретический тур финала 6 фев практический тур финала 27 фев "
-  ],
-  "https://olimpiada.ru/news/34952": [
-    "04 июля",
-    "12:17",
-    "13-14 декабря",
-    "14 декабря",
-    "23:59",
-    "27 февраля",
-    "29 ноября",
-    "4 декабря 2026",
-    "6 февраля"
   ],
   "https://olymp.msu.ru/index.php/rus/event/11024/": [
     "12:00",
@@ -1597,7 +1585,6 @@
     "16 декабря 2026",
     "30 декабря 2026"
   ],
-  "https://letovo.online/olympiads/club/markov-ai-olympiad": [],
   "https://t.me/s/letovonews/3029": [
     "11:02",
     "12 декабря",
@@ -2712,5 +2699,66 @@
     "https://uts.sirius.online/smt-portal/content/_image/59dd4574e949967008222a0adb31259d2529fc77",
     "https://uts.sirius.online/smt-portal/content/_image/2ac7c992637fa38d4ada394b9c2b396da73039de",
     "https://uts.sirius.online/smt-portal/content/_image/9ad8c0c6e18ab920263cbe7af8982e37a642395e"
+  ],
+  "https://ogn.spmi.ru/sites/default/files/manager/2027/KalendPlan_2026-2027.pdf": [],
+  "https://dovuz.urfu.ru/olymps/izumrud/start-stage": [
+    "1 сентября",
+    "19 января",
+    "23:59"
+  ],
+  "https://olympiada.spbu.ru/zaklyuchitelnyj-etap-1.html": [
+    "02.02.2027",
+    "06.02.2027",
+    "07.02.2027",
+    "13.02.2027",
+    "14.02.2027",
+    "16.02.2027",
+    "19.01.2027",
+    "19.02.2027",
+    "20.02.2027",
+    "21.02.2027",
+    "22.01.2027",
+    "23.01.2027",
+    "24.01.2027",
+    "27.02.2027",
+    "28.02.2027",
+    "30.01.2027",
+    "31.01.2027"
+  ],
+  "https://maximumtest.ru/promo/road-in-it": [
+    "15 декабря 2026",
+    "21 - 30 декабря 2026",
+    "27 февраля 2027",
+    "30 ноября",
+    "4 февраля 2027"
+  ],
+  "https://letovo.online/olympiads/club/markov-ai-olympiada": [],
+  "https://math.csu.ru/index.php?Itemid=239&id=1571&option=com_content&task=view": [
+    "01 декабря 2026",
+    "14 марта 2027",
+    "25 января 2027"
+  ],
+  "https://dovuz.urfu.ru/vuzakadem/2026/documents/regulation.pdf": [],
+  "https://mos.olimpiada.ru/news/4711": [],
+  "https://www.energy-hope.ru/actual/grafik.html": [
+    "01 ноября 2026",
+    "06 декабря 2026",
+    "08 ноября 2026",
+    "11:00",
+    "14 марта 2027",
+    "15 ноября 2026",
+    "21 ноября 2026",
+    "21 февраля 2027",
+    "22 ноября 2026",
+    "28 ноября 2026",
+    "28 февраля 2027",
+    "29 ноября 2026",
+    "5 февраля 2027"
+  ],
+  "https://olymp.psu.ru/olympiads/informatics": [
+    "1 апреля 2027",
+    "15 марта 2027",
+    "21 марта 2027",
+    "30 апреля 2027"
   ]
 }

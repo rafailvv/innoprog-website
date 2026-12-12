@@ -30,7 +30,7 @@ const cities: Record<string, string> = {
   Хакасия: "Абакан",
   Тыва: "Кызыл",
   Алтай: "Горно-Алтайск",
-  Ямало: "Салехард ЯНАО",
+  Ямало: "Салехард Новый Уренгой ЯНАО",
   Марий: "Йошкар-Ола",
   Мордовия: "Саранск",
   Нижегородская: "Нижний Новгород НН",
@@ -105,7 +105,7 @@ const teamRounds: Record<string, string> = {
 };
 export const cityNames = (value: string) =>
   value
-    .replace(/Нижний Новгород|Великий Новгород|Набережные Челны|Нижний Тагил|[^ ]+/g, "$&,")
+    .replace(/Новый Уренгой|Нижний Новгород|Великий Новгород|Набережные Челны|Нижний Тагил|[^ ]+/g, "$&,")
     .replace(/,$/, "");
 const clean = (s: string) =>
   s
@@ -148,6 +148,11 @@ export function localReason(i: Olympiad, key: string) {
       cities[key]?.split(" ").some((city) => city.length > 3 && clean(i.region!).includes(clean(city))))
   )
     return "Условия по региону";
+  if (i.slug === "foxford-informatics" && ["Москва", "Новосибирская", "Татарстан", "Челябинская", "Липецкая", "Нижегородская", "Ханты", "Ямало", "Санкт-Петербург"].includes(key)) return "Очный финал";
+  if (key === "Свердловская" && i.slug === "ural-vibe") return "Очный хакатон";
+  if (key === "Самарская" && i.slug === "taskills") return "Очный финал";
+  if (key === "Ханты" && i.slug === "sibir-visual") return "Очный хакатон";
+  if (key === "Санкт-Петербург" && i.slug === "vr-metka") return "Очный финал";
   if (key === "Иркутская" && i.slug === "league-engineers-siberia") return "Отбор в Братске";
   if (key === "Свердловская" && i.slug === "rro-sport") return "Очный финал";
   if (key === "Томская" && i.slug === "ormo") return "Очный финал";
