@@ -2,10 +2,10 @@
 
 import { useId, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import CourseArrow from "./CourseArrow";
+import type { ReactNode } from "react";
 import { CourseProgramTagIcon } from "../../../imports/courseProgramIcons";
 import type { ChildrenCourse } from "./course-data";
-import styles from "./course.module.css";
+import styles from "./ProgramAccordion.module.css";
 
 function Topics({ topics = [] }: { topics: string[] }) {
   const middle = Math.ceil(topics.length / 2);
@@ -24,7 +24,7 @@ function Tag({ label, icon = label }: { label: string; icon?: string }) {
   return <span className="site-course-program-tag"><CourseProgramTagIcon tag={icon} /><span className="site-course-program-tag-label">{label}</span></span>;
 }
 
-export default function ProgramAccordion({ modules, showLessons = false }: { modules: ChildrenCourse["modules"]; showLessons?: boolean }) {
+export default function ProgramAccordion({ modules, showLessons = false, chevron }: { modules: ChildrenCourse["modules"]; showLessons?: boolean; chevron?: ReactNode }) {
   const [active, setActive] = useState<number | null>(null);
   const id = useId();
   return (
@@ -38,11 +38,11 @@ export default function ProgramAccordion({ modules, showLessons = false }: { mod
             <h3 className="site-course-program-heading">
               <button aria-controls={panelId} aria-expanded={isOpen} className="site-course-program-toggle" data-name="программа обучения" id={buttonId} onClick={() => setActive((current) => current === index ? null : index)} type="button">
                 <span className="site-course-program-title">{`(${index + 1}) ${module.title}`}</span>
-                {showLessons ? (
+                {chevron ?? (
                   <span className="site-course-program-chevron" aria-hidden="true">
                     <ArrowRight size={34} strokeWidth={1.4} />
                   </span>
-                ) : <CourseArrow className="site-course-program-chevron" />}
+                )}
               </button>
             </h3>
             <div aria-hidden={!isOpen} aria-labelledby={buttonId} className="site-course-program-panel-shell" id={panelId} role="region">

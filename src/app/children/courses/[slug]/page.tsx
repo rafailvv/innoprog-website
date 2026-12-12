@@ -328,7 +328,7 @@ export default async function Page({ params }: Props) {
               Основные темы направления. Глубину, порядок и темп прохождения
               подбираем после вводного занятия под уровень ребёнка
             </p>
-            <ProgramAccordion modules={course.modules} />
+            <ProgramAccordion modules={course.modules} chevron={<CourseArrow className="site-course-program-chevron" />} />
           </div>
         </section>
         <div className={school.container}>

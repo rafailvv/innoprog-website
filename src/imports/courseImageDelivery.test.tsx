@@ -50,6 +50,12 @@ describe("course image delivery", () => {
   it.each(Object.entries(screens))("keeps the hero prioritized and lower content lazy: %s", (path, { default: Screen }) => {
     const document = new DOMParser().parseFromString(renderToStaticMarkup(<Screen />), "text/html");
     const images = [...document.querySelectorAll("img")];
+    const watermark = document.querySelector('[data-name="avatar"]');
+    expect(watermark?.querySelector("noscript")).not.toBeNull();
+    expect(watermark?.innerHTML).toContain("reviewsMark");
+    expect(watermark?.innerHTML).toContain(path.includes("Desktop") ? "reviewsRingDesktop" : "reviewsRingMobile");
+    expect(watermark?.innerHTML).not.toContain("<path");
+
     const prioritized = images.filter((image) => image.getAttribute("fetchPriority") === "high");
     expect(prioritized).toHaveLength(1);
     expect(prioritized[0].getAttribute("loading")).toBe("eager");

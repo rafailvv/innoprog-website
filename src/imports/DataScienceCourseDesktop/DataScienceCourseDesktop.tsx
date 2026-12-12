@@ -1,3 +1,4 @@
+import { CourseReviewWatermark } from "../shared/CourseReviewWatermark";
 import professionalPrograms from "../shared/professionalPrograms.json";
 import { adultCoursePrices, courseTaxBenefitLabel, minimumCourseDuration } from "../shared/standardCoursePricing";
 import { DATA_SCIENCE_DIRECTION } from "../../app/courseNavigation";
@@ -2847,99 +2848,6 @@ function Frame221() {
   );
 }
 
-function Group6() {
-  return (
-    <div className="relative size-full" data-name="Group">
-      <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 290.859 290.824">
-        <g>
-          <path d={svgPaths.p18267cf0} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p3e050700} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.pa4e4700} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p2e3ae300} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p98afe80} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p2b861570} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p224c2400} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p2df88ef1} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p39cb9af0} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.pfd76b00} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p119c8300} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p284c4170} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p25de6f00} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p3814a500} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p2d129140} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p1263bf00} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p2696b700} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p1197f900} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p20587300} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p3b34b200} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p3ccd7280} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p29ccbe00} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p1b52c480} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p1e75eb80} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p11748700} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.pcd03700} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p7822980} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p8b90600} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p39ee6df0} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p1082cf80} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p24418960} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p155a4500} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p2f1c6400} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p1bcafe80} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p8458000} fill="var(--fill-0, #9C78FF)" />
-          <path d={svgPaths.p7121180} fill="var(--fill-0, #9C78FF)" />
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function Group7() {
-  return (
-    <div className="absolute inset-[16.76%_15.75%_17.88%_16.47%]" data-name="Group">
-      <svg className="absolute block inset-0 size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 226.383 218.291">
-        <g>
-          <path d={svgPaths.p1e050a00} fill="var(--fill-0, #9C78FF)" />
-          <g>
-            <g />
-          </g>
-          <g>
-            <path d={svgPaths.p27dcea80} fill="var(--fill-0, white)" />
-            <path d={svgPaths.pe7ac00} fill="var(--fill-0, black)" />
-          </g>
-          <path d={svgPaths.p26939880} fill="var(--fill-0, black)" />
-          <g>
-            <path d={svgPaths.p1280e500} fill="var(--fill-0, white)" />
-            <path d={svgPaths.p14d0cc00} fill="var(--fill-0, black)" />
-          </g>
-          <g>
-            <path d={svgPaths.p28412c80} fill="var(--fill-0, black)" />
-          </g>
-          <g>
-            <path d={svgPaths.p1becc480} fill="var(--fill-0, #9C78FF)" />
-            <path d={svgPaths.p384e640} fill="var(--fill-0, #9C78FF)" />
-            <path d={svgPaths.p1f6bda80} fill="var(--fill-0, #9C78FF)" />
-            <path d={svgPaths.p2a26d000} fill="var(--fill-0, #9C78FF)" />
-          </g>
-        </g>
-      </svg>
-    </div>
-  );
-}
-
-function Avatar() {
-  return (
-    <div className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 opacity-20 overflow-clip size-[334px] top-[calc(50%+0.5px)]" data-name="avatar">
-      <div className="absolute flex inset-[-4.44%_-4.48%_-4.48%_-4.43%] items-center justify-center" style={{ containerType: "size" }}>
-        <div className="flex-none h-[hypot(-76.3833cqw,23.6122cqh)] rotate-[72.82deg] w-[hypot(23.6167cqw,76.3878cqh)]">
-          <Group6 />
-        </div>
-      </div>
-      <Group7 />
-    </div>
-  );
-}
-
 function Frame23() {
   return (
     <div className="content-stretch flex flex-col h-[330px] items-center justify-between relative shrink-0 w-[429px]">
@@ -2958,7 +2866,7 @@ function Frame23() {
 function Frame24() {
   return (
     <div className="content-stretch flex flex-[1_0_0] gap-[101px] items-center justify-center min-h-px relative w-full">
-      <Avatar />
+      <CourseReviewWatermark />
       <Frame23 />
     </div>
   );

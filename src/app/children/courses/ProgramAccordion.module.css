@@ -1,0 +1,77 @@
+/* Original adult course module markup and visuals, fitted to the fluid child container. */
+.modules :global(.site-course-program-heading) {
+  font: inherit;
+  margin: 0;
+}
+.modules :global(.site-course-program-toggle) {
+  padding-inline: 0;
+}
+.modules :global(.site-course-program-title) {
+  font-family: var(--font-manrope), Arial, sans-serif;
+}
+.modules :global(.site-course-program-toggle):focus-visible {
+  outline: none;
+}
+.modules :global(.site-course-program-toggle):focus-visible :global(.site-course-program-chevron) {
+  border-radius: 50%;
+  outline: 1px solid #ffffffb3;
+  outline-offset: 4px;
+}
+.modules :global(.site-course-program-panel) {
+  margin-inline: 0;
+}
+.modules :global(.site-course-program-description) {
+  margin: 0 !important;
+}
+.modules :global(.site-course-program-topics-column) {
+  list-style: none;
+}
+.modules :global(.site-course-program-panel-shell) {
+  /* Contents vary by course and viewport; do not clip expanded modules. */
+  max-height: none;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 420ms cubic-bezier(.22, 1, .36, 1), opacity 260ms ease, transform 320ms ease, visibility 420ms;
+}
+.modules :global(.site-course-program-panel-shell) > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.modules :global(.is-open) > :global(.site-course-program-panel-shell) {
+  max-height: none;
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+@media (max-width: 1100px) {
+  .modules :global(.site-course-program-title) { font-size: 30px; }
+  .modules :global(.site-course-program-topics) { font-size: 20px; line-height: 1.5; gap: 28px; }
+  .modules :global(.site-course-program-description) { font-size: 20px; line-height: 1.5; }
+}
+@media (max-width: 767px) {
+  .modules :global(.site-course-program-toggle) { gap: 14px; padding: 16px 0; }
+  .modules :global(.is-open) :global(.site-course-program-toggle) { padding-bottom: 0; }
+  .modules :global(.site-course-program-title) {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .48px;
+    line-height: 1.25;
+  }
+  .modules :global(.site-course-program-chevron) { width: 28px; height: 28px; flex-basis: 28px; }
+  .modules :global(.site-course-program-panel) { margin: 20px 0 24px; }
+  .modules :global(.site-course-program-panel-inner) { gap: 20px; }
+  .modules :global(.site-course-program-description) { font-size: 16px; font-weight: 300; line-height: 21px; }
+  .modules :global(.site-course-program-topics) { grid-template-columns: 1fr; gap: 8px; font-size: 14px; font-weight: 300; line-height: 19px; }
+  .modules :global(.site-course-program-topics-column) { gap: 8px; }
+  .modules :global(.site-course-program-topics) li { padding-left: 18px; }
+  .modules :global(.site-course-program-topics) li::before { top: .62em; width: 5px; height: 5px; }
+  .modules :global(.site-course-program-tags) { gap: 8px; }
+  .modules :global(.site-course-program-tag) { min-height: 42px; font-size: 16px; font-weight: 400; letter-spacing: .48px; line-height: 18px; padding: 10px 12px; gap: 12px; }
+  .modules :global(.site-course-program-tag-icon) { width: 22px !important; height: 22px !important; flex-basis: 22px; font-size: 22px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modules :global(.site-course-program-panel-shell),
+  .modules :global(.site-course-program-panel-inner),
+  .modules :global(.site-course-program-chevron),
+  .modules :global(.site-course-program-toggle) { transition: none; }
+}
