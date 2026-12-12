@@ -1,3 +1,4 @@
+import { collections } from "../olympiads/collections";
 import { statSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -17,7 +18,7 @@ describe("published blog contracts", () => {
       expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(BLOG_ARTICLES.length);
     }
     const routes = sitemap();
-    expect(routes).toHaveLength(53 + 1 + catalog.length);
+    expect(routes).toHaveLength(53 + 1 + catalog.length + collections.length);
     expect(new Set(routes.map(route => route.url)).size).toBe(routes.length);
     expect(routes.some(route => route.url.endsWith("/contacts"))).toBe(true);
     for (const article of BLOG_ARTICLES) {

@@ -401,7 +401,7 @@
   flex: none;
   transition: transform 0.15s;
 }
-.filter[data-state="open"] svg {
+.filter[data-state="open"] svg:last-child {
   transform: rotate(180deg);
 }
 .filter[data-active="true"],
@@ -1167,4 +1167,104 @@
     grid-column: 1 / -1;
     font-size: 14px;
   }
+}
+
+.collections {
+  margin-block: 48px;
+  scroll-margin-top: var(--header-clearance);
+}
+.collections div {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.collections h3 {
+  flex-basis: 100%;
+  font-size: 19px;
+}
+.collections a, .browse {
+  background: var(--school-surface);
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: var(--school-lavender-ink);
+  font-weight: 600;
+}
+.collections a:hover, .browse:hover {
+  background: #9c78ff;
+  color: #ffffff;
+}
+.browse {
+  display: inline-flex;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.intro {
+  max-width: 860px;
+  line-height: 1.55;
+  font-size: clamp(16px, 1.5vw, 21px);
+  margin: 18px 0 24px;
+}
+.place {
+  display:flex;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+  max-width:100%;
+}
+.place .filter {
+  width:230px;
+  max-width:100%;
+}
+.place .filter span {
+  text-align:left;
+  flex:1;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  overflow:hidden;
+}
+.place > button:last-child:not(:first-child) {
+  padding:8px;
+  border-radius:50%;
+  background:var(--school-surface);
+}
+.pop {
+  z-index:1000;
+  width:min(340px, calc(100vw - 24px));
+  border:1px solid #dcdde7;
+  border-radius:16px;
+  box-shadow:0 12px 32px #33345724;
+  padding:8px;
+  background:white;
+  color:#343841;
+  font:500 16px/1.35 var(--font-manrope), Arial, sans-serif;
+}
+.pop input {
+  width:100%;
+  border:1px solid #9c78ff;
+  border-radius:10px;
+  padding:10px;
+  outline:none;
+}
+.pop [cmdk-list] {
+  margin-top:6px;
+  max-height:min(310px,calc(var(--radix-popover-content-available-height) - 74px));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.pop [cmdk-item], .pop [cmdk-empty] {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.pop [cmdk-item][aria-selected="true"] { background:#f1edff }
+.pop small { display:block; font-size:13px; color:#62667e; margin-top:3px }
+.localNote { margin:12px 0; font-size:15px; line-height:1.45 }
+.localNote a { text-decoration:underline }
+@media(max-width:767px) {
+  .place { width:100% }
+  .place .filter { width:100% }
 }

@@ -1,4 +1,96 @@
 {
+  "https://schoolvector.ru/olimpiady/informatika/": [
+    "/olimpiada/102-moskovskaya-olimpiada-po-informatike/",
+    "/olimpiada/137-mezhdunarodnaya-olimpiada-po-informatike/",
+    "/olimpiada/153-olimpiada-vysshaya-proba-po-informatike/",
+    "/olimpiada/170-olimpiada-shag-v-budushchee-po-inzhenernomu-delu/",
+    "/olimpiada/180-vserossijskaya-olimpiada-dlya-starsheklassnikov-po-finansovoj/",
+    "/olimpiada/209-olimpiada-yunye-talanty-po-informatike/",
+    "/olimpiada/226-uralskaya-komandnaya-olimpiada-po-programmirovaniyu/",
+    "/olimpiada/227-olimpiada-vysshaya-proba-po-inzhenernym-naukam/",
+    "/olimpiada/23-otkrytaya-olimpiada-po-programmirovaniyu/",
+    "/olimpiada/236-mezhregionalnaya-olimpiada-shkolnikov-im-i-ya-verchenko-po/",
+    "/olimpiada/250-olimpiada-telekom-planeta/",
+    "/olimpiada/27-moskovskaya-komandnaya-olimpiada-po-programmirovaniyu-sredi-shkolnikov/",
+    "/olimpiada/316-vsesibirskaya-otkrytaya-olimpiada-shkolnikov-po-informatike/",
+    "/olimpiada/343-olimpiada-shkolnikov-lomonosov-po-informatike/",
+    "/olimpiada/366-mezhvuzovskaya-otkrytaya-olimpiada-shkolnikov-budushchee-sibiri-po/",
+    "/olimpiada/377-olimpiada-kazanskogo-federalnogo-universiteta-po-informatike/",
+    "/olimpiada/398-universitetskaya-olimpiada-shkolnikov-belchonok-po-informatike/",
+    "/olimpiada/406-olimpiada-shag-v-budushchee-po-informatike/",
+    "/olimpiada/4310-forum-nauchnoj-molodezhi-shag-v-budushchee/",
+    "/olimpiada/4325-komandnyj-chempionat-shkolnikov-sankt-peterburga-po-programmirovaniyu/",
+    "/olimpiada/4337-olimpiada-shkolnikov-po-informatike-i-programmirovaniyu/",
+    "/olimpiada/4338-komandnyj-chempionat-po-programmirovaniyu-sredi-uchashchihsya-goroda/",
+    "/olimpiada/4339-kirovskaya-otkrytaya-olimpiada-komandnyj-turnir-po-programmirovaniyu/",
+    "/olimpiada/4340-regionalnaya-komandnaya-olimpiada-centralnogo-regiona-po/",
+    "/olimpiada/4341-komandnaya-olimpiada-shkolnikov-chelyabinskoj-oblasti-po/",
+    "/olimpiada/4342-komandnaya-olimpiada-shkolnikov-udmurtskoj-respubliki-po/",
+    "/olimpiada/4344-oblastnaya-komandnaya-olimpiada-shkolnikov-po-programmirovaniyu-v/",
+    "/olimpiada/4346-komandnaya-olimpiada-shkolnikov-nizhegorodskoj-oblasti-po/",
+    "/olimpiada/4351-permskaya-regionalnaya-olimpiada-shkolnikov-po-programmirovaniyu/",
+    "/olimpiada/4357-otkrytaya-olimpiada-shkolnikov-informatika/",
+    "/olimpiada/465-olimpiada-spbgu-po-informatike/",
+    "/olimpiada/50-konkurs-uchenye-budushchego/",
+    "/olimpiada/5010-mezhdunarodnaya-olimpiada-molodezhi/",
+    "/olimpiada/5015-plehanovskaya-olimpiada-po-informatike/",
+    "/olimpiada/5021-vserossijskaya-olimpiada-shkolnikov-13-element-alhimiya-budushchego/",
+    "/olimpiada/5059-vuzovsko-akademicheskaya-olimpiada-po-informatike/",
+    "/olimpiada/5086-otkrytaya-vsesibirskaya-olimpiada-po-programmirovaniyu-im-iv-pottosina/",
+    "/olimpiada/5152-mezhregionalnaya-nauchnaya-konferenciya-starsheklassnikov-shkolnye/",
+    "/olimpiada/5178-olimpiada-missiya-vypolnima-tvoe-prizvanie-finansist-po-informatike/",
+    "/olimpiada/5188-komandnaya-olimpiada-shkolnikov-po-programmirovaniyu-respubliki/",
+    "/olimpiada/5189-komandnaya-olimpiada-shkolnikov-gomelskoj-oblasti-po-programmirovaniyu/",
+    "/olimpiada/5190-komandnyj-chempionat-shkolnikov-karelii-po-programmirovaniyu/",
+    "/olimpiada/5191-komandnaya-olimpiada-shkolnikov-po-programmirovaniyu-g-murmanska/",
+    "/olimpiada/52-internet-olimpiady-po-informatike-universiteta-itmo/",
+    "/olimpiada/5200-olimpiada-severo-kavkazskogo-federalnogo-universiteta-45-parallel-po/",
+    "/olimpiada/5212-mezhdunarodnaya-zhautykovskaya-olimpiada-shkolnikov/",
+    "/olimpiada/5283-mezhdunarodnaya-olimpiada-innopolis-open-po-informatike/",
+    "/olimpiada/5284-mezhdunarodnaya-olimpiada-innopolis-open-po-robototehnike/",
+    "/olimpiada/5308-severo-vostochnaya-olimpiada-po-informatike/",
+    "/olimpiada/5321-obrazovatelnye-programmy-v-siriuse/",
+    "/olimpiada/5333-olimpiada-shkolnikov-nadezhda-energetiki-po-informatike/",
+    "/olimpiada/5338-komandnaya-olimpiada-shkolnikov-po-programmirovaniyu-sibirskogo-i/",
+    "/olimpiada/5345-olimpiada-spbgu-inzhenernye-sistemy/",
+    "/olimpiada/5369-nacionalnaya-tehnologicheskaya-olimpiada-dlya-shkolnikov-8-11-klassov/",
+    "/olimpiada/5371-olimpiada-po-programmirovaniyu-tehnokubok/",
+    "/olimpiada/5466-moskovskaya-predprofessionalnaya-olimpiada/",
+    "/olimpiada/5481-olimpiada-granit-nauki-po-informatike/",
+    "/olimpiada/5516-olimpiada-gazprom/",
+    "/olimpiada/5606-saratovskij-komandnyj-turnir-po-programmirovaniyu/",
+    "/olimpiada/5607-kubok-pskovskoj-oblasti-po-programmirovaniyu/",
+    "/olimpiada/5625-regionalnyj-konkurs-shkolnikov-chelyabinskogo-universitetskogo/",
+    "/olimpiada/5638-mezhdunarodnaya-olimpiada-urfu-dlya-shkolnikov-izumrud-po-informatike/",
+    "/olimpiada/5648-olimpiada-shkolnikov-put-k-uspehu-po-informatike/",
+    "/olimpiada/5652-olimpiada-ya-bakalavr/",
+    "/olimpiada/5663-mnogoprofilnaya-inzhenernaya-olimpiada-zvezda-po-tehnike-i-tehnologii/",
+    "/olimpiada/5674-olimpiada-rtu-mirea-po-informatike/",
+    "/olimpiada/5676-komandnyj-turnir-po-programmirovaniyu-dlya-shkolnikov/",
+    "/olimpiada/5690-olimpiadnye-shkoly-letovo/",
+    "/olimpiada/5698-mezhdunarodnaya-olimpiada-innopolis-open-po-informacionnoj/",
+    "/olimpiada/5711-otborochnaya-regionalnaya-olimpiada-tyumenskoj-oblasti-po/",
+    "/olimpiada/5718-ulyanovskij-komandnyj-chempionat-shkolnikov-po-programmirovaniyu/",
+    "/olimpiada/5746-olimpiada-shkolnikov-rossiya-vokrug-nas/",
+    "/olimpiada/5748-tehnicheskaya-olimpiada-mai-traektoriya-vzleta/",
+    "/olimpiada/5783-olimpiada-tiim-tehnologii-intellekt-informatika-matematika/",
+    "/olimpiada/5795-mezhdunarodnaya-olimpiada-po-finansovoj-bezopasnosti/",
+    "/olimpiada/5825-vserossijskaya-olimpiada-po-iskusstvennomu-intellektu/",
+    "/olimpiada/5837-podmoskovnaya-olimpiada-shkolnikov/",
+    "/olimpiada/5853-olimpiada-shkolnikov-bajkalskaya-perspektiva/",
+    "/olimpiada/5854-vserossijskaya-olimpiada-po-agrogenetike-innagrika/",
+    "/olimpiada/5857-oboronno-tehnicheskaya-olimpiada-po-informatike-i-programmirovaniyu/",
+    "/olimpiada/5881-olimpiada-rosatom-po-informatike/",
+    "/olimpiada/5891-aerokosmicheskaya-olimpiada-mfti/",
+    "/olimpiada/5895-olimpiada-rudn-dlya-shkolnikov/",
+    "/olimpiada/6918-inzhenernaya-olimpiada-kentavr/",
+    "/olimpiada/6926-olimpiada-vse-dorogi-vedut-v-madi/",
+    "/olimpiada/6947-nacionalnaya-tehnologicheskaya-olimpiada-yuniory/",
+    "/olimpiada/6968-mezhdunarodnaya-olimpiada-po-promyshlennoj-razrabotke-prod/",
+    "/olimpiada/6970-olimpiada-budushchee-tehnologij/",
+    "/olimpiada/7001-vserossijskaya-yaklassnaya-mezhpredmetnaya-olimpiada-po-tehnicheskim/",
+    "/olimpiada/73-vserossijskaya-olimpiada-po-informatike/"
+  ],
   "https://mos-inf.olimpiada.ru": [
     "01.02.2026",
     "02.03.2026",
@@ -552,13 +644,6 @@
     "17 сентября",
     "3 ноября 2026"
   ],
-  "https://maximumtest.ru/promo/road-in-it": [
-    "15 декабря 2026",
-    "21 - 30 декабря 2026",
-    "27 февраля 2027",
-    "30 ноября",
-    "4 февраля 2027"
-  ],
   "https://iro.perm.ru/news_sub1.html?id=2359": [
     "15 декабря 2026",
     "20 ноября",
@@ -664,7 +749,7 @@
     "4 октября"
   ],
   "https://olimpiada.ru/activity/27": [
-    " прошедшие события отборочный этап любительской лиги 26 сен финал любительской лиги 4 окт отборочный этап профессиональной лиги 11 окт финал профессиональной лиги 15 ноя отборочный интернет-тур 15 ноя финал до 12 дек "
+    " прошедшие события отборочный этап любительской лиги 26 сен финал любительской лиги 4 окт отборочный этап профессиональной лиги 11 окт финал профессиональной лиги 15 ноя отборочный интернет-тур 15 ноя финал 11...12 дек "
   ],
   "https://nerc.itmo.ru/school/io/": [
     "1 ноября 2026",
@@ -923,7 +1008,7 @@
     "6 декабря"
   ],
   "https://olimpiada.ru/activity/366": [
-    " прошедшие события отборочный этап 29 ноя регистрация до 12 дек финал 14 фев "
+    " прошедшие события отборочный этап 29 ноя регистрация 10 окт...12 дек финал 14 фев "
   ],
   "https://pro.voenmeh.ru/oto_ip": [
     "1 декабря",
@@ -1179,6 +1264,1383 @@
   ],
   "https://olimpiada.ru/activity/5178": [
     " прошедшие события отборочный этап 3...4 дек резервный день отборочного этапа 7 дек регистрация на отборочный этап 14 сен...7 дек "
+  ],
+  "https://mos-ib.olimpiada.ru/": [
+    "1 декабря",
+    "11 декабря",
+    "13 ноября",
+    "20 декабря",
+    "26 февраля",
+    "27 февраля"
+  ],
+  "https://olimpiada.ru/activity/6961": [
+    " отборочный этап до 20 дек регистрация на отборочный этап до 20 дек теоретический тур финала 26 фев практический тур финала 27 фев "
+  ],
+  "https://mos-ib.olimpiada.ru/news/12": [
+    "1 декабря",
+    "11 декабря",
+    "19.12.2026",
+    "20 декабря",
+    "20 декабря 2026",
+    "20.12.2026",
+    "23:59",
+    "26 февраля",
+    "27 февраля"
+  ],
+  "https://ctfcup.ru/": [
+    "20 августа 2026",
+    "4–6 декабря"
+  ],
+  "https://ctfcup.ru/doc/polozhenie-x-kubok-ctf-2026.pdf": [],
+  "https://cu.ru/olympiad/ico": [
+    "1 декабрь",
+    "1 ноябрь",
+    "19 декабря",
+    "2 июля 2026",
+    "22–28 июня",
+    "26-31 января",
+    "27 июня",
+    "28 июня",
+    "28 февраля",
+    "4 май",
+    "4 март",
+    "7 марта",
+    "8 февраля"
+  ],
+  "https://cu.ru/olympiad/icoa": [
+    "1 декабрь",
+    "1 ноябрь",
+    "12-18 июля 2027",
+    "19 декабря",
+    "2 июля 2026",
+    "26-31 января",
+    "27 июня",
+    "3 май",
+    "4 март"
+  ],
+  "https://safenet.uchi.ru/": [
+    "10 ноября",
+    "15 декабря",
+    "19 октября",
+    "23 февраля",
+    "28 августа 2026",
+    "7 декабря",
+    "9 февраля"
+  ],
+  "https://static.uchi.ru/files/olympiads/monorepo/safe-internet-2026/regulations.pdf": [],
+  "https://dovuz.innopolis.university/innoctfjunior": [
+    "16:00",
+    "20 октября 2026",
+    "22 ноября 2026",
+    "23:59",
+    "25 октября",
+    "8:00"
+  ],
+  "https://start.innopolis.university/upload/sprint.editor/13e/5u2cn8845uwj1eaxyq03d6un9t0tbcwl.pdf": [],
+  "https://caplag.ru/competitions/ottisk": [
+    "10:00",
+    "19 декабря",
+    "22:00"
+  ],
+  "https://cdn.caplag.ru/caplag-media/public/docs/21/9dd797d3-57ce-44b9-aeb0-5df56a918161/02.12._%D0%9E%D0%A2%D0%A2%D0%98%D0%A1%D0%9A_%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2.pdf": [],
+  "https://reg.bfkontur.ru/events/pupil/080103a0-c5c2-45e5-9974-9e18d52d02d1": [],
+  "https://sp.urfu.ru/": [
+    "05.10.2026",
+    "1 марта 2026",
+    "1 сентября",
+    "10 октября",
+    "10 октября 2026",
+    "11 октября 2026",
+    "12 апреля 2026",
+    "14 ноября",
+    "14 ноября 2026",
+    "15 ноября",
+    "15 ноября 2026",
+    "15-21 декабря",
+    "16-18 апреля 2026",
+    "17 июля 2026",
+    "17 января 2026",
+    "18 октября",
+    "19 апреля 2026",
+    "20-26 октября",
+    "21 февраля 2026",
+    "23-29 ноября",
+    "23-29 ноября 2026",
+    "25 октября",
+    "25 октября 2026",
+    "26 октября",
+    "27 сентября",
+    "27 сентября 2026",
+    "28 августа 2026",
+    "29 марта 2026",
+    "31 октября",
+    "31 октября 2026",
+    "31 января",
+    "31 января 2027",
+    "4 октября",
+    "4 октября 2026",
+    "7 сентября",
+    "7 февраля 2026",
+    "8 ноября"
+  ],
+  "https://sp.urfu.ru/ekb_junior/2026/": [
+    "17 января 2026",
+    "28.01.2026"
+  ],
+  "https://tuymaada.lensky-kray.ru/": [
+    "07.07.2026",
+    "10 июля",
+    "10 июля 2026",
+    "2 июля",
+    "24 июля",
+    "3 августа",
+    "3 июля",
+    "4 июля",
+    "7-8 июля"
+  ],
+  "https://olimpiada.ru/activity/5336": [
+    "04 июля",
+    "13 января",
+    "9 июля"
+  ],
+  "https://tuymaada.lensky-kray.ru/dokumenty/": [],
+  "https://sp.urfu.ru/junior-spring/2026/": [
+    "1 марта 2026",
+    "14.04.2026",
+    "29 марта 2026"
+  ],
+  "https://sp.urfu.ru/junior-spring/2026/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%9F%D0%B5%D1%80%D0%B2%D0%B5%D0%BD%D1%81%D1%82%D0%B2%D0%B0%20%D0%A1%D0%9E%202026.pdf": [],
+  "https://sp.urfu.ru/junior-ural/2026/": [
+    "12 апреля 2026",
+    "19 апреля 2026",
+    "28.04.2026"
+  ],
+  "https://sp.urfu.ru/junior-ural/2026/rules_general.html": [
+    "28.04.2026"
+  ],
+  "https://sp.urfu.ru/junior-summer/2026/": [
+    "10 июля",
+    "17 июля",
+    "28 августа",
+    "31.08.2026"
+  ],
+  "https://sp.urfu.ru/junior-summer/2026/selection_rules.html": [
+    "27.05.2026"
+  ],
+  "https://cup.pskovedu.ru/": [
+    "15:00",
+    "23 октября 2026",
+    "6 ноября 2026"
+  ],
+  "https://cup.pskovedu.ru/app/cup/files/2026-order.pdf": [],
+  "https://www.vivt.ru/institut/konkurs-cm": [
+    "01.12.2026",
+    "11.01.2027",
+    "15.03.2027",
+    "18.04.2027",
+    "20.03.2027",
+    "21.02.2027",
+    "22.02.2027",
+    "27.02.2027",
+    "28.02.2027",
+    "31.12.2026"
+  ],
+  "https://www.vivt.ru/news/4524": [
+    "1 декабря 2026",
+    "11 января",
+    "13 ноября 2026",
+    "15 марта 2027",
+    "20 марта 2027",
+    "21 февраля 2027",
+    "27 ноября 2026",
+    "28 февраля",
+    "3 декабря",
+    "31 декабря 2026",
+    "9 декабря 2026"
+  ],
+  "https://talent.kruzhok.org/events/14099": [
+    "01.12.2026",
+    "20:59",
+    "30.04.2027",
+    "31.01.2027",
+    "31.03.2027"
+  ],
+  "https://geekz.ru/": [],
+  "https://academrosta.ru/pervyj-hakaton-kod-kuzbassa": [
+    "09:00",
+    "10 декабря",
+    "10:00",
+    "10–21 декабря 2026",
+    "15 декабря",
+    "15:00",
+    "21 декабря",
+    "21 декабря 2026",
+    "31 декабря"
+  ],
+  "https://academrosta.ru/pervyj-hakaton-kod-kuzbassa#kk-route": [
+    "09:00",
+    "10 декабря",
+    "10:00",
+    "10–21 декабря 2026",
+    "15 декабря",
+    "15:00",
+    "21 декабря",
+    "21 декабря 2026",
+    "31 декабря"
+  ],
+  "https://www.sferum.ru/hackathon_2026": [
+    "10–11 сентября",
+    "12 декабря",
+    "20 августа",
+    "20 октября",
+    "20 сентября",
+    "21–27 сентября",
+    "24 ноября",
+    "8 ноября",
+    "9–20 ноября"
+  ],
+  "https://www.sferum.ru/hackathon_2026#stages": [
+    "10–11 сентября",
+    "12 декабря",
+    "20 августа",
+    "20 октября",
+    "20 сентября",
+    "21–27 сентября",
+    "24 ноября",
+    "8 ноября",
+    "9–20 ноября"
+  ],
+  "https://xn--102-9cduqn5c.xn--p1ai/": [
+    "08:00",
+    "09:00",
+    "10:00",
+    "11:00",
+    "12:00",
+    "13 ноября",
+    "13:00",
+    "13–15 ноября 2026",
+    "14 ноября",
+    "14:00",
+    "15 ноября",
+    "15 ноября 2026",
+    "15:30",
+    "17:00",
+    "18:00",
+    "19:00",
+    "20:00",
+    "23:55",
+    "30 октября",
+    "30 октября 2026",
+    "30.10.2026"
+  ],
+  "https://xn--102-9cduqn5c.xn--p1ai/#program": [
+    "08:00",
+    "09:00",
+    "10:00",
+    "11:00",
+    "12:00",
+    "13 ноября",
+    "13:00",
+    "13–15 ноября 2026",
+    "14 ноября",
+    "14:00",
+    "15 ноября",
+    "15 ноября 2026",
+    "15:30",
+    "17:00",
+    "18:00",
+    "19:00",
+    "20:00",
+    "23:55",
+    "30 октября",
+    "30 октября 2026",
+    "30.10.2026"
+  ],
+  "https://prodcontest.com/hackathon": [
+    "1 ноября",
+    "10:00",
+    "10:30",
+    "11:00",
+    "11:30",
+    "11—13 октября",
+    "12:00",
+    "13 — 15 ноября",
+    "13:00",
+    "13:30",
+    "14-16 ноября",
+    "14:00",
+    "15-17 мая",
+    "15:00",
+    "16 — 18 октября",
+    "16:00",
+    "16:30",
+    "17-19 октября",
+    "17:00",
+    "17:30",
+    "18:30",
+    "19:00",
+    "19:30",
+    "20 — 22 ноября",
+    "20:00",
+    "20:30",
+    "21-23 ноября",
+    "25—27 апреля",
+    "30 октября",
+    "6 — 8 ноября",
+    "8—10 ноября"
+  ],
+  "https://itcube41.ru/36849-2/": [
+    "07 декабря 2026",
+    "08 декабря 2026",
+    "09 ноября",
+    "09 ноября 2026",
+    "16 декабря 2026",
+    "30 декабря 2026"
+  ],
+  "https://letovo.online/olympiads/club/markov-ai-olympiad": [],
+  "https://t.me/s/letovonews/3029": [
+    "11:02",
+    "12 декабря",
+    "12 февраля",
+    "14:05",
+    "14:30",
+    "14:34",
+    "14:35",
+    "18 февраля",
+    "19 февраля",
+    "22 ноября",
+    "7 декабря"
+  ],
+  "https://vsekonkursy.ru/olimpiada-po-iskusstvennomu-intellektu-im-a-a-markova.html": [
+    "19 февраля 2027",
+    "2 ноября 2026",
+    "28 февраля 2027",
+    "6 ноября"
+  ],
+  "https://bloxels-hackathon.codenrock.com/": [
+    "09:30",
+    "10:00",
+    "10:30",
+    "12:00",
+    "12:30",
+    "13:15",
+    "14:15",
+    "15:45",
+    "16 ноября",
+    "16:00",
+    "21 октября",
+    "23 декабря",
+    "25 декабря",
+    "28 декабря",
+    "28 января",
+    "28 января 2027"
+  ],
+  "https://bloxels-hackathon.codenrock.com/docs/pravila-hahaton-3d-2026.pdf": [],
+  "https://tehno93.ru/nows/989-kraevoj-khakaton-kod-v-novyj-god": [
+    "18 декабря 2026",
+    "23 ноября",
+    "24 ноября 2026"
+  ],
+  "https://nic-snail.ru/calendar/mezhdunarodnaya-olimpiada-po-robototehnike-prostye-mehanizmy-2027": [
+    "1 декабря 2026",
+    "1 — 13 октября 2026",
+    "1.03.2027",
+    "17 ноября",
+    "19 января",
+    "19.01.2027",
+    "5 февраля 2027",
+    "5.02.2027",
+    "9 — 18 марта 2027",
+    "9 — 18 февраля 2027",
+    "9.02.2027"
+  ],
+  "https://nic-snail.ru/calendar/mezhdunarodnyy-konkurs-po-robototehnike-roboolimp-2026": [
+    "1 декабря 2026",
+    "1 — 13 октября 2026",
+    "1.12.2026",
+    "17 ноября",
+    "17.11.2026",
+    "18.01.2027",
+    "19 января",
+    "3.12.2026",
+    "5 февраля 2027",
+    "9 — 18 марта 2027",
+    "9 — 18 февраля 2027"
+  ],
+  "https://nic-snail.ru/publichnaya-oferta": [
+    "18 августа"
+  ],
+  "https://nic-snail.ru/calendar/mezhdunarodnaya-skretch-olimpiada-2026": [
+    "1 декабря 2026",
+    "1 — 13 октября 2026",
+    "17 ноября",
+    "24 ноября",
+    "24.11.2026",
+    "25.01.2027",
+    "25.12.2026",
+    "3 декабря 2026",
+    "3.12.2026",
+    "9 — 18 февраля 2027"
+  ],
+  "https://nic-snail.ru/calendar/mezhdunarodnaya-olimpiada-po-robototehnike-legoproektirovanie-2026": [
+    "1 - 21 октября 2026",
+    "1 декабря 2026",
+    "1 — 13 октября 2026",
+    "1.10.2026",
+    "17 ноября",
+    "19 января",
+    "20.11.2026",
+    "21.10.2026",
+    "5 февраля 2027",
+    "7.12.2026",
+    "9 — 18 марта 2027",
+    "9 — 18 февраля 2027"
+  ],
+  "https://olympiad.madi.ru/": [
+    "08.11.2026",
+    "21.09.2026",
+    "28.11.2026"
+  ],
+  "https://olimpiada.ru/activity/6926": [
+    " прошедшие события i отборочный этап 21 сен...8 ноя i заключительный этап 28 ноя ii отборочный этап 25 янв...14 мар ii заключительный этап 3 апр "
+  ],
+  "https://olympiad.madi.ru/theme/boost_magnific/pix/grafik_olimpiady_2026_2027.png": [],
+  "https://olimp.asu-edu.ru/": [
+    "00:30",
+    "00:40",
+    "00:45",
+    "01 декабря",
+    "01:00",
+    "01:30",
+    "02:00",
+    "02:30",
+    "03:00",
+    "1 декабря 2026",
+    "13 марта 2027",
+    "15 декабря",
+    "15 декабря 2026",
+    "15 февраля",
+    "15 февраля 2027",
+    "15 января",
+    "15 января 2026",
+    "15 января 2027",
+    "15.01.2027",
+    "15.12.2026",
+    "20.11.2026",
+    "24 ноября",
+    "72:00"
+  ],
+  "https://olimp.asu-edu.ru/images/File/pol-26-27.pdf": [],
+  "https://olymp.kubsu.ru/%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5/": [
+    "08.12.2026",
+    "09.12.2026",
+    "10.12.2026",
+    "14.03.2027",
+    "24.01.2027"
+  ],
+  "https://olymp.kubsu.ru/wp-content/uploads/2026/09/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_2026-2027.pdf": [],
+  "https://olymp.bsu.ru/": [
+    "07.02.2027",
+    "17 января",
+    "17.01.2027",
+    "2 марта 2027",
+    "2 ноября",
+    "22 декабря 2026",
+    "24 февраля 2027",
+    "24.01.2027",
+    "25 февраля 2027",
+    "27 ноября",
+    "28.08.2026",
+    "31.01.2027",
+    "4 декабря 2026",
+    "7 февраля 2027"
+  ],
+  "https://www.bsu.ru/abit/olympics/bsu-olimp/17249/": [
+    "07.02.2027",
+    "17 января",
+    "17.01.2027",
+    "2 марта 2027",
+    "2 ноября",
+    "22 декабря 2026",
+    "24 февраля 2027",
+    "24.01.2027",
+    "25 февраля 2027",
+    "28.08.2026",
+    "31.01.2027",
+    "4 декабря 2026",
+    "7 февраля 2027"
+  ],
+  "https://olimp.sfedu.ru/school": [],
+  "https://olimp.sfedu.ru/schoolSFEDU2": [],
+  "https://olimp.sfedu.ru/programming": [],
+  "https://274418.selcdn.ru/cv08300-33250f0d-0664-43fc-9dbf-9d89738d114e/uploads/807661/2c388bff-b133-4e77-806f-83726452feeb.pdf": [],
+  "https://cs.hse.ru/olymp-team-comp/": [],
+  "https://olimpiada.ru/activity/5676": [
+    " прошедшие события турнир 25 сен...25 окт организатор национальный исследовательский университет высшая школа экономики → контакты cs.hse.ru/... teamolymp@hse.ru что нового 28 сентября начался командный турнир по программированию для школьников 18 сентября расписание командного турнира по программированию для школьников что еще произошло → что особенного командная участники выполняют задания вместе и борются за общий результат очно-заочная нужно пройти дистанционный отбор, чтобы участвовать в очном финале как готовиться ознакомьтесь с заданиями других олимпиад изучите материалы прошлых сезонов других соревнований для подготовки. они помогут потренироваться в преддверии будущих олимпиад и проанализировать свой прошлый опыт. задания прошедших олимпиад → также рекомендуем олимпиада всероссийская олимпиада школьников «13 элемент. alхимия буду"
+  ],
+  "https://it-tigers.ru/": [
+    "15 октября"
+  ],
+  "https://news.mail.ru/society/73108149/": [
+    "16 ноября 2026",
+    "28 ноября"
+  ],
+  "https://keldysh.siriusolymp.ru/": [
+    "14 июня"
+  ],
+  "https://sochisirius.ru/news/7691": [
+    "15.06.26"
+  ],
+  "https://foncode.ru/contests/1108": [],
+  "https://schoolliga.ru/press-center/news/sorevnovaniya-po-sportivnomu-programmirovaniyu-proydut-v-ramkakh-shkolnoy-ligi-moskovskoy-oblasti/": [
+    "10:00",
+    "20 декабря",
+    "20 декабря 2026"
+  ],
+  "https://ejudge.vtyulb.ru/": [
+    "25 января"
+  ],
+  "https://ejudge.vtyulb.ru/regulations/": [],
+  "https://foncode.ru/contests/1063": [],
+  "https://fsp-russia.ru/kalendar-meropriyatij/ekp-2027-15/": [
+    "23 мая"
+  ],
+  "https://foncode.ru/contests/1074": [],
+  "https://t.me/fspmsk/243": [],
+  "https://rucode.net/champ/": [
+    "10:00",
+    "16 апреля",
+    "18 октября",
+    "18:00",
+    "27 апреля",
+    "28 июня",
+    "5-6 декабря"
+  ],
+  "https://edu.mipt.ru/member/meroprijatija/mezhdunarodnyy-chempionat-rucode/": [
+    "09:00",
+    "09:30",
+    "10:00",
+    "13:00",
+    "15:00",
+    "17:30",
+    "18 октября",
+    "18 октября 2026",
+    "27 апреля",
+    "28 июня",
+    "5-6 декабря"
+  ],
+  "https://edu.mipt.ru/member/meroprijatija/chempionat-rucode-po-iskusstvennomu-intellektu-2026/": [
+    "1 сентября",
+    "12 октября",
+    "12 октября 2026",
+    "13 ноября",
+    "24 августа",
+    "30 ноября 2026",
+    "6 ноября"
+  ],
+  "https://rucode.net/ai_champ": [
+    "1 сентября",
+    "24 августа"
+  ],
+  "https://leader-id.ru/events/618183": [
+    "00:00",
+    "00:30",
+    "08:30",
+    "1 ноября",
+    "1 ноября 2026",
+    "13 ноября 2026",
+    "13:30",
+    "14:28",
+    "14:30",
+    "15 декабря 2026",
+    "15 сентября",
+    "16 ноября 2026",
+    "17:00",
+    "18 ноября 2026",
+    "18:00",
+    "20 ноября 2026",
+    "21 ноября 2026",
+    "23:30",
+    "26 ноября 2026",
+    "27 ноября 2026",
+    "30 октября",
+    "30 октября 2026",
+    "30.09.2026",
+    "31 декабря 2026"
+  ],
+  "https://it-cube48.ru/archives/32899": [
+    "11 декабря",
+    "13 декабря",
+    "14 — 25 декабря",
+    "18 ноября",
+    "31 декабря",
+    "4 декабря",
+    "8 декабря",
+    "9 декабря"
+  ],
+  "https://it-cube48.ru/archives/32980": [
+    "1 декабря",
+    "11 декабря",
+    "13 декабря",
+    "25 декабря",
+    "31 декабря",
+    "4 декабря",
+    "8 декабря",
+    "9 декабря"
+  ],
+  "https://kompas63.ru/scar-2026/": [
+    "08 окт 2026",
+    "25 ноября 2026"
+  ],
+  "https://robofinist.ru/event/1755": [
+    "25 ноября",
+    "26 — 27 декабря 2026",
+    "26-27 декабря 2026"
+  ],
+  "https://robofinist.ru/event/1763": [
+    "19.08.2026",
+    "7 ноября 2026"
+  ],
+  "https://robofinist.ru/event/1821": [
+    "1 февраля 2027",
+    "14 декабря 2026",
+    "7 февраля 2027"
+  ],
+  "https://cdn.robofinist.ru/files/382475/filename/%D0%A4%D0%9C%D0%9B%20%E2%84%96%2030%20%D0%9F%D0%BE%D0%BB%D0%B8%D0%B3%D0%BE%D0%BD%20-%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.pdf": [],
+  "https://robofinist.ru/event/1806": [
+    "10:00",
+    "23:59",
+    "25 декабря 2026",
+    "27 декабря 2026"
+  ],
+  "https://cdn.robofinist.ru/files/381665/filename/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%82%D1%83%D1%80%D0%BD%D0%B8%D1%80%20%D0%BF%D0%BE%20%D1%80%D0%BE%D0%B1%D0%BE%D1%82%D0%BE%D0%B5%D1%85%D0%BD%D0%B8%D0%BA%D0%B5%202026.pdf": [],
+  "https://robofinist.ru/event/1725": [
+    "13 декабря 2026",
+    "25 января 2027",
+    "30 — 31 января 2027"
+  ],
+  "https://robofinist.ru/event/1820": [
+    "1 февраля",
+    "18 апреля 2027",
+    "4 апреля 2027"
+  ],
+  "https://robofinist.ru/event/1801": [
+    "16:00",
+    "23 декабря 2026",
+    "24 января 2027"
+  ],
+  "https://robofinist.ru/event/1723": [
+    "0:00",
+    "20 декабря 2026",
+    "27 декабря 2026"
+  ],
+  "https://robofinist.ru/event/1800": [
+    "10:00",
+    "10:30",
+    "11:00",
+    "11:10",
+    "11:50",
+    "12:00",
+    "12:40",
+    "12:50",
+    "13 декабря 2026",
+    "13:00",
+    "13:30",
+    "14:00",
+    "19 декабря 2026",
+    "23:59",
+    "9:00"
+  ],
+  "https://cdn.robofinist.ru/files/378856/filename/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202026.pdf": [],
+  "https://robofinist.ru/event/1811": [
+    "17 января 2027",
+    "20:00",
+    "9 января 2027"
+  ],
+  "https://robofinist.ru/event/1804": [
+    "11 декабря 2026",
+    "9 декабр"
+  ],
+  "https://cdn.robofinist.ru/files/379920/filename/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%A2%D0%A0%D0%98%D0%9A%20%D0%A1%D0%A2%D0%A3%D0%94%D0%98%D0%9E.docx": [],
+  "https://robofinist.ru/event/1600": [
+    "3 — 4 октября 2026"
+  ],
+  "https://robofinist.ru/event/1745": [
+    "09:00",
+    "10 ноября 2026",
+    "10:00",
+    "14 ноября",
+    "14 ноября 2026"
+  ],
+  "https://robofinist.ru/event/1751": [
+    "22 ноября",
+    "5 — 6 декабря 2026",
+    "5-6 декабря 2026"
+  ],
+  "https://robofinist.ru/event/1756": [
+    "25 октября 2026"
+  ],
+  "https://robofinist.ru/event/1758": [
+    "18 октября 2026",
+    "19 октября 2026",
+    "24 октября",
+    "24 октября 2026"
+  ],
+  "https://cdn.robofinist.ru/files/373671/filename/%D0%A0%D0%BE%D0%B1%D0%BE%D1%82%20%D0%B2%20%D0%BC%D0%B5%D1%88%D0%BA%D0%B5.pdf": [],
+  "https://robofinist.ru/event/1765": [
+    "26 ноября 2026"
+  ],
+  "https://cdn.robofinist.ru/files/312320/filename/%D0%9F%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D1%82%D0%B0%D1%80%D1%88%D0%B0%D1%8F.pdf": [],
+  "https://robofinist.ru/event/1773": [
+    "28 октября 2026"
+  ],
+  "https://robofinist.ru/event/1779": [
+    "11 ноября",
+    "22 ноября 2026",
+    "30 октября"
+  ],
+  "https://robofinist.ru/event/1782": [
+    "26 ноября 2026"
+  ],
+  "https://cdn.robofinist.ru/files/377904/filename/Robot-chertyozhnik.pdf": [],
+  "https://robofinist.ru/event/1788": [
+    "05 декабря 2026",
+    "5 декабря 2026"
+  ],
+  "https://robofinist.ru/event/1790": [
+    "2 декабря 2026"
+  ],
+  "https://robofinist.ru/event/1750": [
+    "19.10.2026",
+    "21.10.2026",
+    "22 октября 2026",
+    "22.10.2026"
+  ],
+  "https://robofinist.ru/event/1748": [
+    "19 октября 2026",
+    "19.10.2026",
+    "21.10.2026",
+    "22.10.2026"
+  ],
+  "https://roboart36.ru/roboart/roboart_2027_olimpiady/": [
+    "05.11.2026",
+    "10:30",
+    "11 марта 2027",
+    "16.03.2026",
+    "22 марта",
+    "22 марта 2027",
+    "23:59",
+    "28 марта"
+  ],
+  "https://rrosport.ru/": [
+    "01-03 июля 2027",
+    "09:00",
+    "09:15",
+    "09:30",
+    "1 июля",
+    "10:30",
+    "12:00",
+    "13:00",
+    "13:45",
+    "14:00",
+    "15 декабря",
+    "15:00",
+    "15:30",
+    "15:40",
+    "15:45",
+    "16:00",
+    "16:10",
+    "16:30",
+    "17:00",
+    "18:00",
+    "19:00",
+    "2 июля",
+    "20 июня",
+    "20:00",
+    "3 июля",
+    "30 июня",
+    "5 февраля"
+  ],
+  "https://robofinist.ru/event/1794": [
+    "13 — 14 января 2027",
+    "23:59",
+    "30 декабря 2026"
+  ],
+  "https://firstrobotics.ru/2027-siberia": [],
+  "https://dopobr.68edu.ru/archives/13225": [
+    "1 февраля 2027",
+    "10.12.2026",
+    "11.12.2026",
+    "20 декабря 2026",
+    "21.10.2026"
+  ],
+  "https://ncrobo.ru/derzayrobot": [
+    "1 апр 2027",
+    "1 дек 2026",
+    "1 мар",
+    "1 мар 2027",
+    "1 окт",
+    "1 октября",
+    "10 янв",
+    "13 дек 2026",
+    "13 декабря 2026",
+    "31 янв 2027"
+  ],
+  "https://ncrobo.ru/team-registration": [
+    "1 декабря",
+    "1 октября",
+    "31 января"
+  ],
+  "https://26.foxford.ru/": [
+    "1 октября",
+    "13 февраля 2027",
+    "14 декабря",
+    "14 декабря 2026",
+    "14 марта",
+    "24 декабря",
+    "28 августа 2026"
+  ],
+  "https://olymp.foxford.ru/": [
+    "1 октября",
+    "13 февраля 2027",
+    "14 декабря",
+    "14 декабря 2026",
+    "14 марта",
+    "15 декабря",
+    "21 декабря",
+    "24 декабря",
+    "28 августа 2026"
+  ],
+  "https://cu.ru/olympiad/events/iaio": [
+    "2 марта 2027",
+    "23–27 февраля 2026",
+    "25 декабря",
+    "25 февраля",
+    "28–29 ноября 2026",
+    "5–6 декабря 2026"
+  ],
+  "https://iaio-official.org/": [
+    "15:00"
+  ],
+  "https://cu.ru/olympiad/ioai": [
+    "1 декабрь",
+    "1 ноябрь 2026",
+    "1 январь",
+    "10–12 апреля 2026",
+    "15 августа",
+    "2 май",
+    "2–7 августа 2026",
+    "2–8 мая 2026",
+    "3 апрель 2027",
+    "3 июнь",
+    "4 июнь",
+    "4 май",
+    "4–10 июля 2027",
+    "5 апреля"
+  ],
+  "https://ioai-official.org/editions/singapore-2027/": [],
+  "https://iiturnir.uchi.ru/": [
+    "20 октября",
+    "23 ноября 2026"
+  ],
+  "https://igra-internet.ru/championship/": [
+    "10 декабря",
+    "12:00",
+    "14 ноября 2026",
+    "15 ноября",
+    "15 ноября 2026",
+    "15 сентября",
+    "16-30 ноября",
+    "23:59",
+    "24-25 июня 2026",
+    "30 ноября 2026",
+    "8 декабря",
+    "8 декабря 2026"
+  ],
+  "https://igra-internet.ru/championship/faq/": [
+    "00:01",
+    "10 декабря",
+    "12:00",
+    "15 ноября",
+    "15 ноября 2026",
+    "15 сентября",
+    "16 ноября",
+    "16-30 ноября",
+    "23:59",
+    "24-25 июня 2026",
+    "30 ноября 2026",
+    "8 декабря"
+  ],
+  "https://parallel45.olymp.ncfu.ru/": [
+    "02.10.2026",
+    "1 октября 2026",
+    "10 апреля 2027",
+    "13 марта 2027",
+    "14 марта 2027",
+    "15.08.2026",
+    "17.11.2026",
+    "19.10.2026",
+    "20 марта 2027",
+    "20 февраля 2027",
+    "21 марта 2027",
+    "25.11.2026",
+    "27 марта 2027",
+    "3 апреля 2027",
+    "4 апреля 2027"
+  ],
+  "https://ncfu.ru/novosti/studenty/v-skfu-startoval-zaochnyy-otborochnyy-etap-olimpiady-45-parallel/": [
+    "01 декабря 2026",
+    "02 октября 2026",
+    "02.10.2026",
+    "09 декабря 2026",
+    "1 октября 2026",
+    "11 декабря 2026",
+    "14:43",
+    "20 февраля",
+    "20 февраля 2027"
+  ],
+  "https://predprof.olimpiada.ru/profili/inf": [
+    "04 декабря 2026",
+    "05 ноября 2026",
+    "10 декабря 2026",
+    "14 марта",
+    "22 ноября 2026"
+  ],
+  "https://predprof.olimpiada.ru/reglament": [
+    "05 ноября",
+    "14 марта 2027",
+    "16 января 2026",
+    "22 ноября 2026"
+  ],
+  "https://olimpiada.ru/activity/5625": [
+    " отборочный этап до 25 янв регистрация до 25 янв финал 14 мар "
+  ],
+  "https://talant.donstu.ru/ya-bakalavr/profili-olimpiady-ya-bakalavr/informatika/": [],
+  "https://talant.donstu.ru/ya-bakalavr/": [
+    "1 октября",
+    "11 января",
+    "12:00",
+    "13 ноября",
+    "14 марта 2027",
+    "15 декабря 2026",
+    "17:00",
+    "28.08.2026",
+    "8 ноября 2026",
+    "8:30"
+  ],
+  "https://cu.ru/olympiad/biokod": [
+    "10:00",
+    "15:00",
+    "16 декабря",
+    "17–20 февраля 2027",
+    "20 февраля",
+    "22 декабря",
+    "22–23 января",
+    "23 ноября",
+    "23 января",
+    "23:59",
+    "24 января"
+  ],
+  "https://priem.tltsu.ru/contest/olimpiadnyy-marafon-tgu/": [
+    "10:00",
+    "12:00",
+    "17:00",
+    "9:00"
+  ],
+  "https://priem.tltsu.ru/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82_%D0%9E%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D0%B0%20%D0%98%D0%A2.docx": [],
+  "https://priem.tltsu.ru/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82_CodeUp.docx": [],
+  "https://ub.festivalnauki.ru/": [
+    "11 октября 2026",
+    "14 сентября 2026",
+    "15 декабря 2026",
+    "9-11 октября 2026"
+  ],
+  "https://ub.festivalnauki.ru/statut_2026_rus.pdf": [],
+  "https://baltkonkurs.ru/": [
+    "10 января",
+    "10:00",
+    "14:30",
+    "15 октября 2026",
+    "23 октября 2026",
+    "26 ноября 2026",
+    "26 февраля",
+    "26-28 февраля 2026",
+    "3-6 февраля 2027",
+    "30 ноября 2026",
+    "8 декабря 2026"
+  ],
+  "https://baltkonkurs.ru/news/prodlevaem-prijom-zayavok-na-baltijskij-konkurs-do-10-yanvarya/": [
+    "10 января",
+    "10 января 2027",
+    "16 января",
+    "20 декабря",
+    "21 декабря",
+    "23 октября 2026",
+    "28 декабря",
+    "3–6 февраля 2027"
+  ],
+  "https://lob-konf.kpfu.ru/": [
+    "10:00",
+    "12 января",
+    "15 февраля",
+    "15 февраля 2027",
+    "26 марта",
+    "26–28 марта 2027",
+    "27 марта 2027",
+    "27–28 марта",
+    "28 августа 2026",
+    "28 марта 2027",
+    "3 марта 2027",
+    "8 февраля 2027",
+    "9 марта 2027",
+    "9:00"
+  ],
+  "https://spacehackathons.sea-ailab.ru/": [
+    "13 декабря",
+    "14 декабря",
+    "14 — 18 декабря 2026",
+    "17 декабря",
+    "18 декабря",
+    "18:00",
+    "27 ноября"
+  ],
+  "https://spacehackathons.sea-ailab.ru/participants/#schedule": [
+    "13 декабря",
+    "14 дек",
+    "14 декабря",
+    "14–18 декабря",
+    "14–18 декабря 2026",
+    "15–17 дек",
+    "17 дек",
+    "17 декабря",
+    "18 дек",
+    "18 декабря",
+    "18:00",
+    "23:59",
+    "27 ноября"
+  ],
+  "https://spacehackathons.sea-ailab.ru/hackathon-regulations-team-capacity-20261129.pdf": [],
+  "https://hackathons.varwin.com/vr-metka": [
+    "1 сентября",
+    "18 октября",
+    "23 - 25 ноября",
+    "23 октября",
+    "26 ноября",
+    "28.08.2026"
+  ],
+  "https://hackathons.varwin.com/vr-metka#programm": [
+    "1 сентября",
+    "18 октября",
+    "23 - 25 ноября",
+    "23 октября",
+    "26 ноября",
+    "28.08.2026"
+  ],
+  "https://hackathons.varwin.com/vr-metka#karta": [
+    "1 сентября",
+    "18 октября",
+    "23 - 25 ноября",
+    "23 октября",
+    "26 ноября",
+    "28.08.2026"
+  ],
+  "https://hackathons.varwin.com/varwin-hackathon": [
+    "3 апреля",
+    "3 апреля 2026",
+    "6 апреля"
+  ],
+  "https://hackathons.varwin.com/varwin-hackathon#programm": [
+    "3 апреля",
+    "3 апреля 2026",
+    "6 апреля"
+  ],
+  "https://hackathons.varwin.com/varwin-hackathon#guide": [
+    "3 апреля",
+    "3 апреля 2026",
+    "6 апреля"
+  ],
+  "https://kids.interclover.ru/sh/digital.html": [
+    "10 декабря 2026",
+    "10.12.2026",
+    "15–17 декабря 2026"
+  ],
+  "https://robolab.admtyumen.ru/game_jam": [
+    "18 сентября"
+  ],
+  "https://t.me/s/hackathonsrus/1547": [
+    "08:14",
+    "08:15",
+    "08:22",
+    "09:14",
+    "1 сентября",
+    "10 октября",
+    "11 сентября",
+    "11:00",
+    "12:00",
+    "12–13 сентября",
+    "13 сентября",
+    "14 сентября",
+    "14:05",
+    "14:15",
+    "16 октября 2026",
+    "16:45",
+    "17 августа",
+    "17 сентября",
+    "17:32",
+    "19 ноября",
+    "19 октября",
+    "19 сентября",
+    "1–2 октября",
+    "20 августа",
+    "20:00",
+    "22 сентября",
+    "23 октября",
+    "23:59",
+    "24 августа",
+    "25 сентября",
+    "25–27 сентября",
+    "28 сентября",
+    "29 октября",
+    "29 сентября",
+    "3 — 8 сентября",
+    "30 сентября",
+    "31 августа",
+    "4 сентября",
+    "4–6 сентября",
+    "6 сентября",
+    "7 ноября",
+    "7 сентября",
+    "8 сентября"
+  ],
+  "https://codenrock.com/contests/taskills-2026": [],
+  "https://t.me/s/hackathonsrus/1647": [
+    "08:14",
+    "08:15",
+    "09:06",
+    "10–11 декабря",
+    "12 декабря",
+    "12 ноября",
+    "12:15",
+    "13 ноября",
+    "13:15",
+    "13–15 ноября",
+    "14 ноября",
+    "15 декабря",
+    "15 ноября",
+    "16 декабря",
+    "16 ноября",
+    "17 ноября",
+    "17:10",
+    "18 ноября",
+    "18:15",
+    "19 декабря",
+    "19 ноября",
+    "1–23 ноября",
+    "2 декабря",
+    "21 ноября",
+    "23 ноября",
+    "24 ноября",
+    "26 ноября",
+    "27 ноября",
+    "27–29 ноября",
+    "28 ноября",
+    "29 ноября",
+    "4 декабря",
+    "4–6 декабря 2026",
+    "4—5 декабря",
+    "5-6 декабря",
+    "5–6 декабря",
+    "6 декабря"
+  ],
+  "https://xn--80aadcm2aid6am6a.xn--p1ai/": [
+    "10 декабря",
+    "12-13 декабря",
+    "26-7 ноября",
+    "8-9 декабря"
+  ],
+  "https://xn--80aadcm2aid6am6a.xn--p1ai/document": [
+    "06.12.2026",
+    "07.12.2026",
+    "09.12.2026",
+    "10.12.2026",
+    "13 декабря 2026",
+    "13.12.2026",
+    "27 ноября",
+    "27.11.2026"
+  ],
+  "https://xn--b1acg7bcla5a1cv.xn--p1ai/tpost/xgvk6slvx1-ii-vserossiiskii-hakaton-po-vizualnomu-p": [
+    "2026-11-07",
+    "23:00",
+    "31 октября",
+    "7 ноября"
+  ],
+  "https://rosmeetup.ru/": [
+    "10:00",
+    "10:30",
+    "12:00",
+    "13:30",
+    "15 ноября",
+    "18:00",
+    "20 ноября",
+    "20 ноября 2026"
+  ],
+  "https://rosikbot.ru/lab/": [],
+  "https://t.me/s/it_cube_khv/1961": [
+    "02:37",
+    "04:43",
+    "05:29",
+    "06:49",
+    "07:40",
+    "07:49",
+    "08:53",
+    "09:26",
+    "12 декабря",
+    "14 декабря 2026",
+    "17:00",
+    "2 декабря 2026",
+    "23 ноября",
+    "23:59",
+    "26 ноября",
+    "27 ноября 2026",
+    "4–5 декабря",
+    "6 декабря",
+    "7–10 декабря"
+  ],
+  "https://www.xn--80aa3anexr8c.xn--p1acf/tpost/7ux3ncnfx1-ti-v-professii-it": [
+    "10:00",
+    "18:00",
+    "2 декабря",
+    "4—5 декабря"
+  ],
+  "https://xn--80aa2abijcbdyq6a.xn--p1ai/": [
+    "11–13 сентября",
+    "18–20 сентября",
+    "21–23 сентября",
+    "25–27 сентября",
+    "4–6 сентября"
+  ],
+  "https://xn--80aa2abijcbdyq6a.xn--p1ai/final/": [
+    "01:00",
+    "09:30",
+    "10:00",
+    "10:10",
+    "10:30",
+    "10:40",
+    "12:00",
+    "12:30",
+    "12:40",
+    "13:00",
+    "13:30",
+    "14:00",
+    "15:00",
+    "16:00",
+    "16:30",
+    "17:00",
+    "17:30",
+    "18:00",
+    "18:30",
+    "19:00",
+    "19:30",
+    "20:00",
+    "21:00",
+    "25 сентября",
+    "25–27 сентября",
+    "25–27 сентября 2026",
+    "26 сентября",
+    "27 сентября"
+  ],
+  "https://xn--80aa2abijcbdyq6a.xn--p1ai/polozhenie/": [],
+  "https://ivt.uniyar.ac.ru/entrant/olympiad_new/olymp27/": [
+    "1 ноября 2026",
+    "10 января 2027",
+    "23:59",
+    "24 января 2027"
+  ],
+  "https://ivt.uniyar.ac.ru/upload/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%822627.pdf": [],
+  "https://www.osu.ru/docs/eurasia-contest/inform/2027/reglament_olimp_2027.pdf": [],
+  "https://info.abiturient.tsu.ru/ru/content/ormo": [
+    "31.08.2026"
+  ],
+  "https://info.abiturient.tsu.ru/ru/content/date-ORMO": [
+    "1 октября 2026",
+    "10 января 2027",
+    "10:00",
+    "13 – 22 ноября 2026",
+    "14 ноября 2026",
+    "15:00",
+    "21 ноября 2026",
+    "26 февраля",
+    "26–28 февраля 2027",
+    "27 февраля",
+    "28 ноября 2026",
+    "28 февраля",
+    "28 февраля 2027",
+    "7 ноября 2026"
+  ],
+  "https://volga-it.org/": [
+    "01.08.2026",
+    "01.10.2026",
+    "07.09.2026",
+    "09.11.2026",
+    "13.11.2026",
+    "14.10.2026",
+    "21.09.2026",
+    "21.10.2026",
+    "25.10.2026"
+  ],
+  "https://ulstu.ru/news/18411/": [
+    "12 ноября 2026"
+  ],
+  "https://www.vavilovsar.ru/novosti/30-november-2026-i74483-olimpiada-po-informatike-d": [
+    "01.12.2026",
+    "15 декабря 2026",
+    "17-18 декабря 2026"
+  ],
+  "https://www.vavilovsar.ru/files/pages/74483/17960424640.pdf": [],
+  "https://kuzstu.ru/abiturientu/olimpiadi-provodimie-v-kuzgtu/internet-olimpiada-budushchee-kuzbassa/": [
+    "07.12.2026",
+    "08.12.2026",
+    "09.12.2026",
+    "1 июня 2026",
+    "10.12.2026",
+    "11.12.2026",
+    "13 декабря 2026",
+    "17:00",
+    "20:00",
+    "22:00",
+    "30 ноября 2026",
+    "9:00"
+  ],
+  "https://online.kuzstu.ru/welcome/assets/docs/reglament_Internet_olimpiady.pdf": [],
+  "https://www.chuvgpu.ru/press-center/events/meropriyatiya/universitetskaya-subbota-regionalnaya-olimpiada-po-informatike/": [
+    "04 декабря 2026",
+    "05 декабря 2026",
+    "05.12.2026",
+    "10 декабря 2026",
+    "13:30",
+    "5 декабря"
+  ],
+  "https://xn----7sbapsatjfljf7a2a.xn--p1ai/": [],
+  "https://xn----7sbapsatjfljf7a2a.xn--p1ai/assets/chartInfoSec-BIxr-kSz.pdf": [],
+  "https://hsin.hr/coci/": [
+    "12.12.2026",
+    "14.11.2026",
+    "14:00",
+    "20.02.2027",
+    "23.01.2027",
+    "24.10.2026"
+  ],
+  "https://hsin.hr/coci/announcement.html": [
+    "14:00"
+  ],
+  "https://usaco.org/": [
+    "12:00"
+  ],
+  "https://usaco.org/index.php?page=details": [
+    "12:00"
+  ],
+  "https://izho.kz/press-release-2026-2/": [
+    "15 января 2027"
   ],
   "https://siriusolymp.ru/school2026/about": [
     "группа 1 1. архангельская область 2. волгоградская область 3. вологодская область 4. город севастополь 5. донецкая народная республика 6. запорожская область 7. кабардино-балкарская республика 8. карачаево-черкесская республика 9. краснодарский край 10. мурманская область 11. новгородская область 12. псковская область 13. республика адыгея 14. республика дагестан 15. республика калмыкия 16. республика карелия 17. республика коми 18. республика крым 19. республика северная осетия — алания 20. ростовская область 21. ставропольский край 22. херсонская область 23. чеченская республика группа 2 24. белгородская область 25. брянская область 26. владимирская область 27. воронежская область 28. город санкт-петербург 29. ивановская область 30. калининградская область 31. калужская область 32. кировская область 33. костромская область 34. курская область 35. ленинградская область 36. липецкая область 37. нижегородская область 38. орловская область 39. республика марий эл 40. республика мордовия 41. республика татарстан 42. республика чувашия 43. рязанская область 44. смоленская область 45. тамбовская область 46. тверская область 47. тульская область 48. ярославская область 49. город байконур группа 3 50. астраханская область 51. курганская область 52. омская область 53. оренбургская область 54. пермский край 55. республика башкортостан 56. самарская область 57. саратовская область 58. свердловская область 59. тюменская область 60. удмуртская республика 61. ульяновская область 62. ханты-мансийский автономный округ — югра 63. челябинская область 64. ямало-ненецкий автономный округ группа 4 65. алтайский край 66. амурская область 67. еврейская автономная область 68. забайкальский край 69. иркутская область 70. камчатский край 71. кемеровская область — кузбасс 72. красноярский край 73. магаданская область 74. новосибирская область 75. приморский край 76. республика алтай 77. республика бурятия 78. республика саха (якутия) 79. республика тыва 80. республика хакасия 81. сахалинская область 82. томская область 83. хабаровский край 84. чукотский автономный округ",

@@ -11,6 +11,7 @@ import ChildrenFaq from "../children/ChildrenFaq";
 import school from "../children/school/school.module.css";
 import s from "./olympiads.module.css";
 import { catalog, moscow, pathFor, season } from "./catalog";
+import { CollectionLinks } from "./Collection";
 import Directory from "./Directory";
 
 export const dynamic = "force-dynamic";
@@ -108,6 +109,7 @@ export default function Page() {
           path,
         )}
       />
+      <CollectionLinks />
       <ChildrenFaq
         className={school.container + " " + school.section + " " + s.faq}
         id="faq"

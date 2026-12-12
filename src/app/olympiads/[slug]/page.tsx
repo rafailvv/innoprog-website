@@ -1,3 +1,5 @@
+import Collection, { collectionMetadata } from "../Collection";
+import { collections } from "../collections";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { ArticleContents } from "../../blog/ArticleContents";
@@ -51,12 +53,15 @@ function descriptionFor(item: Olympiad) {
   const format = item.format === "Онлайн → очно" ? "онлайн и очно" : item.format.toLowerCase();
   const level = item.level ? ", " + ["", "I", "II", "III"][item.level] + " уровень РСОШ" : "";
   const details = item.events.length
-    ? "Сроки этапов, условия участия и задания прошлых лет"
-    : "Условия участия и архив заданий. Расписание пока не опубликовано";
+    ? "Сроки этапов, условия участия и материалы для подготовки"
+    : "Условия участия и подготовка. Расписание пока не опубликовано";
   return titleFor(item) + ". " + gradeLabel(item.grades) + ", " + format + level + ". " + details;
 }
 export async function generateMetadata({ params }: Props) {
-  const item = find((await params).slug);
+  const { slug } = await params;
+  const group = collections.find(c => c.slug === slug);
+  if (group) return collectionMetadata(group);
+  const item = find(slug);
   return createPageMetadata({
     path: pathFor(item),
     title: titleFor(item),
@@ -64,7 +69,10 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 export default async function Page({ params }: Props) {
-  const item = find((await params).slug);
+  const { slug } = await params;
+  const group = collections.find(c => c.slug === slug);
+  if (group) return <Collection group={group}/>;
+  const item = find(slug);
   const event = entry(item, moscow());
   const title = titleFor(item);
   const scale =
@@ -142,7 +150,7 @@ export default async function Page({ params }: Props) {
       </nav>
       <div className={blog.articleHeader}>
         <div className={school.courseBadges}>
-          {[season, gradeLabel(item.grades), rank(item.level), item.format, item.fee && "Взнос " + item.fee].filter(Boolean).map((v) => (
+          {[season, gradeLabel(item.grades), rank(item.level), item.format, item.region && (item.region.length > 70 ? "Ограничения по регионам" : item.region), item.fee && "Взнос " + item.fee].filter(Boolean).map((v) => (
             <span key={v} className={school.age}>
               {v}
             </span>
@@ -269,7 +277,7 @@ export default async function Page({ params }: Props) {
               ))}
               {item.sample && (
                 <a href={item.sample}>
-                  Пример заданий (PDF) <ArrowUpRight size={18} />
+                  Пример заданий{item.sample.endsWith(".pdf") ? " (PDF)" : item.sample.endsWith(".docx") ? " (DOCX)" : ""} <ArrowUpRight size={18} />
                 </a>
               )}
             </div>

@@ -1,3 +1,4 @@
+import { collections, collectionPath } from "./olympiads/collections";
 import { catalog, checked, pathFor } from "./olympiads/catalog";
 import { coursePath, courses } from "./free-courses/catalog";
 import type { MetadataRoute } from "next";
@@ -11,10 +12,11 @@ const SEO_UPDATED_AT = new Date("2026-10-14T00:00:00.000Z");
 // Use a fixed timestamp for substantial updates published on the same day.
 // The deployment compares lastmod values, so never use the request or build time.
 const searchRevision = "2026-12-12T13:08:00.000Z";
-const catalogRevision = "2026-12-12T13:50:00.000Z";
+const catalogRevision = "2026-12-12T21:00:00.000Z";
 const olympiadRevision = checked > catalogRevision.slice(0, 10) ? checked : catalogRevision;
 const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   "/olympiads": olympiadRevision,
+  ...Object.fromEntries(collections.map(c => [collectionPath(c), olympiadRevision])),
   ...Object.fromEntries(catalog.map(item => [pathFor(item), olympiadRevision])),
   ...Object.fromEntries(courseTariffKeys.map((course) => [courseTariffHref(course), searchRevision])),
   "/tariffs": "2026-12-12",
@@ -59,6 +61,7 @@ const baseRoutes = [
 const routes = [
   ...baseRoutes,
   { path: "/olympiads", changeFrequency: "weekly" as const, priority: 0.85 },
+  ...collections.map(c => ({ path: collectionPath(c), changeFrequency: "weekly" as const, priority: 0.8 })),
   ...catalog.map(item => ({ path: pathFor(item), changeFrequency: "weekly" as const, priority: 0.7 })),
   ...courses.map(({ slug }) => ({ path: coursePath(slug), changeFrequency: "monthly" as const, priority: 0.8 })),
   ...courseTariffKeys.map((course) => ({

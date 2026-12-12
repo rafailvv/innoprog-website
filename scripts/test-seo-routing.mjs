@@ -338,10 +338,22 @@ try {
           if (route === "/olympiads") {
             const list = structuredData.find(item => item["@type"] === "ItemList");
             assert.equal(list?.numberOfItems, olympiads.length);
-            assert.deepEqual(list.itemListElement.map(i => i.url).sort(), urls.filter(u => u.startsWith(origin + "/olympiads/")).sort());
+            assert.deepEqual(list.itemListElement.map(i => i.url).sort(), olympiads.map(i => origin + "/olympiads/" + i.slug).sort());
+            for (const group of urls.filter(u => u.startsWith(origin + "/olympiads/"))) {
+              assert.ok(document.querySelector('main a[href="' + new URL(group).pathname + '"]'), group);
+            }
             for (const { slug } of olympiads) {
               assert.ok(document.querySelector('main a[href="/olympiads/' + slug + '"]'), slug);
             }
+          } else if (!olympiads.some(i => route === "/olympiads/" + i.slug)) {
+            const list = structuredData.find(item => item["@type"] === "ItemList");
+            assert.ok(list?.numberOfItems > 0, route);
+            assert.equal(list.numberOfItems, document.querySelectorAll("main article").length);
+            for (const entry of list.itemListElement) {
+              assert.ok(document.querySelector('main article a[href="' + new URL(entry.url).pathname + '"]'), entry.url);
+            }
+            assert.equal(structuredData.find(n => n["@type"] === "BreadcrumbList").itemListElement.at(-1).item, url);
+            assert.equal(structuredData.find(n => n["@type"] === "FAQPage").url, url);
           } else {
             const item = olympiads.find(i => route === "/olympiads/" + i.slug);
             const crumbs = structuredData.find(node => node["@type"] === "BreadcrumbList");

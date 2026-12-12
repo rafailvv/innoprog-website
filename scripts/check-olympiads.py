@@ -13,6 +13,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'src/app/olympiads/data.json'
 BASE = ROOT / 'scripts/olympiad-dates.json'
+DISCOVERY = 'https://schoolvector.ru/olimpiady/informatika/'
 REGISTRY = 'https://rsr-olymp.ru/'
 
 
@@ -43,9 +44,14 @@ DATES = re.compile(
 
 
 def extract(html, url=''):
+    if url == DISCOVERY:
+        return sorted(set(re.findall(r'href="(/olimpiada/\d+-[^"]+/)"', html)))
     parser = VisibleText()
     parser.feed(html)
     text = ' '.join(' '.join(parser.text).lower().split())
+    if url.startswith('https://edu.mipt.ru/'):
+        # The feedback form prints the current time, unrelated to the competition.
+        text = re.sub(r'дата/время: [0-9.]+ [0-9:]+ текущая страница:', '', text)
     if url.startswith('https://siriusolymp.ru/school2026/'):
         # A swap between groups leaves the set of calendar dates unchanged.
         if url.endswith('/about'):
@@ -109,7 +115,7 @@ def scan(item):
         return url, None, 'expected PDF'
     if 'Вы не робот?'.encode() in result.stdout[:10000]:
         return url, None, 'verification page returned instead of content'
-    if schedule and not result.stdout.startswith(b'%PDF'):
+    if schedule and not result.stdout.startswith((b'%PDF', b'\x89PNG', b'PK\x03\x04', b'\xff\xd8')):
         raw = result.stdout
         try:
             html = raw.decode()
@@ -124,7 +130,7 @@ def main():
     parser.add_argument('--snapshot', type=Path, help='Write a candidate for manual review')
     parser.add_argument('--archives', action='store_true', help='Check historical event links too')
     args = parser.parse_args()
-    urls = {REGISTRY: True}
+    urls = {REGISTRY: True, DISCOVERY: True}
     entries = json.loads(DATA.read_text())
     for entry in entries:
         for key in ('site', 'calendar', 'extra', 'archive', 'register', 'sample'):

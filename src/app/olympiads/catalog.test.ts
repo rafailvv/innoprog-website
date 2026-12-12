@@ -19,15 +19,17 @@ describe("Каталог олимпиад", () => {
     const team = item("vkoshp");
     expect(match(team, "Барнаул")).toBe(true);
     expect(match(team, "Долгопрудный")).toBe(true);
-    expect(catalog.filter(i => match(i, "РУДН"))).toHaveLength(4);
+    expect(catalog.filter((i) => match(i, "РУДН"))).toHaveLength(4);
     expect(team.regions).toHaveLength(23);
     for (const r of team.regions!) {
       expect(new URL(r.url).protocol).toBe("https:");
       if (r.date) expect(Date.parse(r.date)).toBeGreaterThan(0);
     }
-    expect(new Set(team.regions!.map(r => r.name)).size).toBe(team.regions!.length);
-    expect(catalog.filter(i => i.fee).every(i => i.level === 0)).toBe(true);
-    expect(catalog.every(i => !i.resources || i.resources.every(r => r.url.startsWith("https://") && r.label))).toBe(true);
+    expect(new Set(team.regions!.map((r) => r.name)).size).toBe(team.regions!.length);
+    expect(catalog.filter((i) => i.fee).every((i) => i.level === 0)).toBe(true);
+    expect(
+      catalog.every((i) => !i.resources || i.resources.every((r) => r.url.startsWith("https://") && r.label)),
+    ).toBe(true);
     expect(entry(item("future-siberia"), now)).toBeFalsy();
     expect(entry(item("rudn-code"), now, 8)).toBeTruthy();
     expect(matchesGrade(item("rudn-security").grades, 8)).toBe(false);
@@ -140,7 +142,12 @@ it("keeps all eligible listings in the catalog and bounds each signed model requ
 import sirius from "./sirius.json";
 
 it("matches each school profile and regional group with its own solutions", () => {
-  expect(Object.keys(sirius.profiles).sort()).toEqual(catalog.filter(i => i.level === null).map(i => i.slug).sort());
+  expect(Object.keys(sirius.profiles).sort()).toEqual(
+    catalog
+      .filter((i) => i.level === null)
+      .map((i) => i.slug)
+      .sort(),
+  );
   expect(new Set(sirius.groups.flat()).size).toBe(84);
   const links = new Set<string>();
   for (const profile of Object.values(sirius.profiles)) {
@@ -160,6 +167,39 @@ it("only returns open rounds in the requested specialist direction", () => {
   const profile = classify("9 класс, пишу на Python, хочу попробовать машинное обучение, ищу открытый отбор");
   expect(profile.goal).toBe("contest");
   const results = recommend({ ...profile, bands: { "vsosh-ai": 5 } }, now);
-  expect(results.map(r => r.item.slug).sort()).toEqual(["future-tech", "rudn-ml"]);
+  expect(results.map((r) => r.item.slug).sort()).toEqual(["future-tech", "rudn-ml"]);
   expect(recommend(profile, "2027-02-01T10:00")).toEqual([]);
+});
+
+import { collections, members } from "./collections";
+
+it("keeps all collection and detail paths distinct and lists eligible profiles", () => {
+  const paths = [...collections, ...catalog].map((i) => i.slug);
+  expect(new Set(paths).size).toBe(paths.length);
+  expect(collections.filter((c) => c.grade)).toHaveLength(11);
+  for (const group of collections) {
+    const rows = members(group);
+    expect(rows.length, group.slug).toBeGreaterThan(0);
+    if (group.grade) expect(rows).toEqual(catalog.filter((i) => matchesGrade(i.grades, group.grade!)));
+    if (group.slug.startsWith("level-"))
+      expect(rows.every((i) => i.level === Number(group.slug.slice(-1)))).toBe(true);
+    if (group.slug === "2027")
+      expect(rows.every((i) => i.events.some((e) => (e.end || e.date).startsWith("2027")))).toBe(true);
+  }
+  expect(entry(item("mosh-security"), "2026-12-15T10:00", 8)).toBeTruthy();
+  expect(entry(item("mosh-security"), "2026-12-21T10:00", 8)).toBeFalsy();
+});
+
+import { findPlaces, localReason, places } from "./geography";
+
+it("maps city searches to regions and distinguishes organisers from rounds", () => {
+  expect(new Set(places.map((p) => p.key)).size).toBe(places.length);
+  for (const q of ["Татарстан", "казань", "Иннополис", "Казан"]) {
+    expect(findPlaces(q).map((p) => p.key)).toContain("Татарстан");
+  }
+  expect(localReason(item("vkoshp"), "Татарстан")).toBe("Региональный отбор");
+  expect(localReason(item("innopolis-open"), "Татарстан")).toBe("Организатор в регионе");
+  expect(localReason(item("vsosh"), "Татарстан")).toBe("Школьный этап · Сириус");
+  expect(localReason(item("mosh"), "Татарстан")).toBe("");
+  expect(localReason(item("kfu"), "Москва")).toBe("");
 });

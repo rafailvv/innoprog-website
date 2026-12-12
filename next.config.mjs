@@ -417,7 +417,13 @@ const nextConfig = {
       },
     ];
   },
-  webpack(config) {
+  webpack(config, { isServer }) {
+    if (!isServer) {
+      config.module.rules.push({
+        test: /[\\/]olympiads[\\/]data\.json$/,
+        loader: new URL("./scripts/olympiad-browser-data.cjs", import.meta.url).pathname,
+      });
+    }
     config.module.rules.push({
       test: /\.(png|jpe?g|gif|webp|avif|svg)$/i,
       type: "asset/resource",

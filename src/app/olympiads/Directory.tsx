@@ -1,4 +1,7 @@
 "use client";
+import { localReason, locations, findPlaces } from "./geography";
+import PlacePicker from "./PlacePicker";
+import { collections } from "./collections";
 import { useState, useEffect } from "react";
 import {
   Bookmark,
@@ -46,6 +49,7 @@ import s from "./olympiads.module.css";
 
 const empty = {
   q: "",
+  region: "",
   direction: "",
   grade: "",
   skill: "",
@@ -58,7 +62,8 @@ const empty = {
   period: "",
 };
 const choices = {
-  direction: { "": "Направление", ...directions, team: "Командные" },
+  region: locations,
+  direction: { "": "Направление", ...directions, team: "Командные", hackathons: "Хакатоны и проекты" },
   grade: { "": "Все классы", ...Object.fromEntries(grades.map((g) => [g, g + " класс"])) },
   skill: { "": "Сложность", start: "Начальная", basic: "Средняя", advanced: "Высокая" },
   type: { "": "Все типы", ВсОШ: "ВсОШ", Перечневая: "Перечневая", "Для практики": "Для практики" },
@@ -92,12 +97,14 @@ function count(n: number) {
 
 function Card({
   item,
+  reason,
   grade,
   now,
   saved,
   toggle,
   disabled,
 }: {
+  reason?: string;
   item: Olympiad;
   grade: number;
   now: string;
@@ -133,6 +140,18 @@ function Card({
           <Layers3 />
           {rank(item.level)}
         </span>
+        {reason && !item.region && (
+          <span>
+            <MapPin />
+            {reason}
+          </span>
+        )}
+        {item.region && (
+          <span>
+            <MapPin />
+            {item.region.length > 70 ? "Ограничения по регионам" : item.region}
+          </span>
+        )}
         {item.fee && <span className={s.fee}>Взнос {item.fee}</span>}
       </div>
       <div className={s.meta}>
@@ -214,17 +233,24 @@ export default function Directory({ initial, useGateway }: { initial: string; us
   const grade = Number(f.grade);
   const dates = f.view === "dates";
   const archive = dates && !!f.year;
+  const related = f.q.trim().length >= 3 ? findPlaces(f.q) : [];
   const filtered = catalog
     .filter(
       (i) =>
         matchesGrade(i.grades, grade) &&
-        (!f.direction || (f.direction === "team" ? i.team : area(i) === f.direction)) &&
+        (!f.direction ||
+          (f.direction === "team"
+            ? i.team
+            : f.direction === "hackathons"
+              ? collections.find((c) => c.slug === "hackathons")!.includes(i)
+              : area(i) === f.direction)) &&
         (!f.skill || difficulty(i, grade).skill === f.skill) &&
         (!f.format || format(i) === f.format || (f.format === "offline" && i.format === "Онлайн или очно")) &&
         (!f.type || category(i.level) === f.type) &&
         (!f.level || String(i.level) === f.level) &&
         (f.view !== "saved" || marks.includes(i.slug)) &&
-        match(i, f.q),
+        (!f.region || localReason(i, f.region)) &&
+        (match(i, f.q) || related.some((p) => localReason(i, p.key))),
     )
     .sort(compare(now, grade));
   const available = filtered.filter((i) => entry(i, now, grade));
@@ -252,6 +278,9 @@ export default function Directory({ initial, useGateway }: { initial: string; us
             Каталог олимпиад<span>{season}</span>
           </div>
           <h1>Олимпиады по информатике</h1>
+          <a className={s.browse} href="#collections">
+            Подборки по классам и направлениям
+          </a>
         </div>
         <Picker key={grade} grade={grade} now={now} useGateway={useGateway} />
       </header>
@@ -279,7 +308,7 @@ export default function Directory({ initial, useGateway }: { initial: string; us
           <input
             aria-label="Поиск олимпиад"
             type="search"
-            placeholder="Название, вуз или регион"
+            placeholder="Название или вуз"
             value={f.q}
             onChange={(e) => update({ q: e.target.value })}
           />
@@ -335,6 +364,7 @@ export default function Directory({ initial, useGateway }: { initial: string; us
             onChange={(direction) => update({ direction })}
           />
         </div>
+        <PlacePicker value={f.region} onChange={(region) => update({ region })} />
         {dates && (
           <>
             <Filter
@@ -390,6 +420,12 @@ export default function Directory({ initial, useGateway }: { initial: string; us
           </span>
         </div>
       )}
+      {f.region && (
+        <p className={s.localNote}>
+          {locations[f.region]} · Отборы, школьный этап и местные организаторы. Место финала уточняйте в
+          условиях тура. <a href="/olympiads/online">Все онлайн-олимпиады</a>
+        </p>
+      )}
       {(f.view === "saved" || bookmarks.state === "error" || bookmarks.failed) && (
         <div className={s.note} role="status">
           {bookmarks.failed && "Не удалось сохранить изменение. "}
@@ -439,6 +475,7 @@ export default function Directory({ initial, useGateway }: { initial: string; us
             <Card
               key={item.slug}
               {...{ grade, item, now }}
+              reason={localReason(item, f.region)}
               saved={marks.includes(item.slug)}
               disabled={bookmarks.disabled}
               toggle={() => bookmarks.toggle(item.slug)}
@@ -447,5 +484,74 @@ export default function Directory({ initial, useGateway }: { initial: string; us
         </div>
       )}
     </section>
+  );
+}
+
+export function CollectionGrid({
+  initial,
+  slugs,
+  grade,
+  year,
+}: {
+  initial: string;
+  slugs: string[];
+  grade: number;
+  year: boolean;
+}) {
+  const [now, setNow] = useState(initial);
+  const [onlyOpen, toggleOpen] = useState(false);
+  const [selected, select] = useState("");
+  const bookmarks = useBookmarks();
+  useEffect(() => {
+    const timer = setInterval(() => setNow(moscow()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+  const current = grade || Number(selected);
+  const items = catalog
+    .filter((i) => slugs.includes(i.slug) && matchesGrade(i.grades, current))
+    .map((i) => (year ? { ...i, events: i.events.filter((e) => (e.end || e.date).startsWith("2027")) } : i))
+    .sort(compare(now, current));
+  const open = items.filter((i) => entry(i, now, current));
+  const rows = onlyOpen ? open : items;
+  return (
+    <>
+      <div className={s.controls}>
+        {!grade && <Filter name="Класс" value={selected} choices={choices.grade} onChange={select} />}
+        <button className={s.quick} aria-pressed={onlyOpen} onClick={() => toggleOpen(!onlyOpen)}>
+          <Clock3 />
+          Можно участвовать сейчас <b>{open.length}</b>
+        </button>
+        <a href="/olympiads#catalog">Весь каталог</a>
+        <span aria-live="polite">{count(rows.length)}</span>
+      </div>
+      {bookmarks.failed && <p role="status">Не удалось сохранить изменение</p>}
+      {!rows.length && (
+        <div className={s.empty}>
+          <p>С такими условиями стартов пока нет</p>
+          <button
+            className={school.button}
+            onClick={() => {
+              select("");
+              toggleOpen(false);
+            }}
+          >
+            Сбросить фильтры
+          </button>
+        </div>
+      )}
+      <div className={s.grid}>
+        {rows.map((item) => (
+          <Card
+            key={item.slug}
+            item={item}
+            now={now}
+            grade={current}
+            saved={bookmarks.marks.includes(item.slug)}
+            disabled={bookmarks.disabled}
+            toggle={() => bookmarks.toggle(item.slug)}
+          />
+        ))}
+      </div>
+    </>
   );
 }

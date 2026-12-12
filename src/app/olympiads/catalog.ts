@@ -1,7 +1,7 @@
 import { difficulty } from "./difficulty";
 import data from "./data.json";
 
-export const checked = "2026-12-12";
+export const checked = "2026-12-13";
 export const season = "2026/27";
 export const registry = "https://sutd.ru/upload/2026/prikaz-31-08-2026-N521.pdf";
 export const experience = { start: "Начинаю", basic: "Знаю основы", advanced: "Решаю сложные задачи" };
@@ -68,6 +68,8 @@ export type Olympiad = {
   practice: string;
   note?: string;
   fee?: string;
+  region?: string;
+  hackathon?: boolean;
   resources?: { label: string; url: string }[];
   regions?: { name: string; date: string; url: string; note: string; aliases?: string }[];
   events: Stage[];
@@ -102,6 +104,8 @@ export function match(item: Olympiad, query: string) {
       item.name,
       item.organizer,
       item.aliases,
+      item.region,
+      item.hackathon && "хакатон",
       item.profile,
       directions[area(item)],
       item.team && "командная",
@@ -274,7 +278,7 @@ export function recommend(profile: Profile, now: string) {
   return catalog
     .filter(
       (i) =>
-        matchesGrade(i.grades, grade) &&
+        !i.region && matchesGrade(i.grades, grade) &&
         (goal !== "admission" || i.level !== 0) &&
         (goal !== "contest" || !profile.direction || area(i) === profile.direction) &&
         (goal !== "contest" || entry(i, now, grade)),
