@@ -1,3 +1,4 @@
+import { vibeArticle } from "./articles/vibe-coding";
 import { scheduleArticle } from "./articles/js-schedule";
 import { analystOrDataScientistArticle } from "./articles/analyst-or-data-scientist";
 import { pythonOrFrontendArticle } from "./articles/python-or-frontend";
@@ -9,6 +10,7 @@ import { dataScientistOrMlEngineerArticle } from "./articles/data-scientist-or-m
 import type { BlogArticle } from "./types";
 
 export const BLOG_ARTICLES: readonly BlogArticle[] = [
+  vibeArticle,
   scheduleArticle,
   pythonOrFrontendArticle,
   pythonArticle,
@@ -44,7 +46,8 @@ export function readingMinutes(article: BlogArticle) {
     ...article.introduction,
     ...article.sections.flatMap((section) => section.blocks.map((block) => {
       if (block.type === "paragraph" || block.type === "note" || block.type === "subheading") return block.text;
-      if (block.type === "figure") return block.caption ?? "";
+      if (block.type === "billDemo") return "";
+      if (block.type === "figure" || block.type === "aiDemo" || block.type === "signIn") return block.caption ?? "";
       if (block.type === "links") return block.items.map((item) => item.text).join(" ");
       if (block.type === "list") return block.items.join(" ");
       if (block.type === "table") return block.rows.flat().join(" ");
@@ -66,9 +69,10 @@ export function articleCountLabel(count: number) {
 }
 
 const recommendations = new Map<BlogArticle, BlogArticle[]>([
+  [vibeArticle, [scheduleArticle, pythonOrFrontendArticle, dataScienceArticle]],
   [scheduleArticle, [pythonOrFrontendArticle, pythonArticle, chooseProgrammingChildArticle]],
   [dataScientistOrMlEngineerArticle, [dataScienceArticle, analystOrDataScientistArticle, pythonArticle]],
-  [pythonArticle, [pythonOrFrontendArticle, dataScienceArticle, productAnalyticsArticle]],
+  [pythonArticle, [vibeArticle, pythonOrFrontendArticle, dataScienceArticle]],
   [dataScienceArticle, [analystOrDataScientistArticle, dataScientistOrMlEngineerArticle, pythonArticle]],
   [productAnalyticsArticle, [analystOrDataScientistArticle, dataScienceArticle, pythonArticle]],
   [analystOrDataScientistArticle, [productAnalyticsArticle, dataScienceArticle, dataScientistOrMlEngineerArticle]],

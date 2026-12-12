@@ -326,7 +326,7 @@ try {
           const published = main.querySelector("article time");
           assert.equal(article.datePublished, published?.getAttribute("datetime"), `${route}: date must match visible publication`);
           assert.ok(main.textContent.includes(article.author.name), `${route}: author must be visible`);
-          const practical = ["/blog/python-razrabotchik-s-nulya", "/blog/data-science-s-nulya", "/blog/produktovaya-analitika-metriki-ab-testy"].includes(route);
+          const practical = ["/blog/chto-takoe-vaibkoding", "/blog/python-razrabotchik-s-nulya", "/blog/data-science-s-nulya", "/blog/produktovaya-analitika-metriki-ab-testy"].includes(route);
           assert.ok(main.querySelector("article").textContent.trim().split(/\s+/).length > (practical ? 1000 : 500), `${route}: article body must be published as HTML`);
           if (practical) assert.ok(main.querySelector("pre code"), `${route}: expected practical code example`);
           const faq = structuredData.find((item) => item["@type"] === "FAQPage");

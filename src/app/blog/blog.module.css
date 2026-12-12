@@ -263,3 +263,22 @@
   .schedule ~ .articleSection td:first-child { width:42%; }
   .lessons li { gap:12px; }
 }
+
+.bill { margin:28px 0; padding:clamp(16px,3vw,28px); border-radius:20px; background:#f6f7f9; color:#191724; line-height:1.5; }
+.billChoices { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 20px; }
+.billChoices button { cursor:pointer; padding:10px 16px; min-height:44px; border-radius:12px; border:1px solid #d8dce4; font-weight:700; font-size:16px; background:#fff; }
+.billChoices button[aria-pressed=true] { color:#ffffff; background:#9c78ff; border-color:#9c78ff; }
+.billChoices button:focus-visible { outline:2px solid #191724; outline-offset:3px; }
+.billRow { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; padding:12px 0; border-top:1px solid #d8dce4; font-variant-numeric:tabular-nums; }
+.bill p { margin:14px 0 0; color:#464a6a; }
+@media(max-width:520px) {
+  .billChoices button { flex:1; padding:8px 4px; font-size:15px; }
+  .billRow { flex-direction:column; }
+}
+.articleFigure .expand { display:block; max-width:660px; margin:auto; cursor:zoom-in; }
+.expand img { border:1px solid #d8dce4; }
+.articleAnimation { max-width:660px; margin:24px auto; }
+.articleAnimation figcaption { margin-top:8px; font-size:.85em; text-align:center; color:#464a6a; }
+.codeBlock[data-language="text"] pre code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.signIn { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.signIn img { width:100%; height:auto; border-radius:14px; cursor:zoom-in; }

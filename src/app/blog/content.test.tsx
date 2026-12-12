@@ -10,13 +10,13 @@ import ArticlePage from "./[slug]/page";
 import sitemap from "../sitemap";
 
 describe("published blog contracts", () => {
-  it("exposes eight distinct articles and 52 canonical sitemap URLs", () => {
-    expect(BLOG_ARTICLES).toHaveLength(8);
+  it("exposes nine distinct articles and 53 canonical sitemap URLs", () => {
+    expect(BLOG_ARTICLES).toHaveLength(9);
     for (const field of ["slug", "seoTitle", "description"] as const) {
       expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(BLOG_ARTICLES.length);
     }
     const routes = sitemap();
-    expect(routes).toHaveLength(52);
+    expect(routes).toHaveLength(53);
     expect(new Set(routes.map(route => route.url)).size).toBe(routes.length);
     expect(routes.some(route => route.url.endsWith("/contacts"))).toBe(true);
     for (const article of BLOG_ARTICLES) {
@@ -120,7 +120,7 @@ describe("published blog contracts", () => {
     expect(articlesIndex).toBeGreaterThan(-1);
     expect(trialIndex).toBeGreaterThan(articlesIndex);
     expect(html.slice(articlesIndex, trialIndex).match(/id="card-title-/g)).toHaveLength(4);
-    expect(html.slice(trialIndex, ctaIndex).match(/id="card-title-/g)).toHaveLength(4);
+    expect(html.slice(trialIndex, ctaIndex).match(/id="card-title-/g)).toHaveLength(5);
     const doc = new DOMParser().parseFromString(html, "text/html");
     for (const item of doc.querySelectorAll("main p, main time")) {
       expect(item.textContent?.trim()).not.toMatch(/\.$/);
