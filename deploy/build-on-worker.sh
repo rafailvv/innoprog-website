@@ -20,8 +20,17 @@ id=$(git archive --format=tar "$revision" | "${worker[@]}" \
   "set -eu; sudo -n timeout 1200 docker build --platform linux/amd64 --build-arg NEXT_DEPLOYMENT_ID=$revision --label org.opencontainers.image.revision=$revision -t website-build:$revision - >&2; sudo -n docker image inspect --format '{{.Id}}' website-build:$revision")
 [[ "$id" =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
 # Export by ID so an interrupted load cannot replace any release tag.
-"${worker[@]}" "sudo -n docker image save $id" | docker image load
-actual=$(docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}}' "$id")
-[[ "$actual" == "$id linux/amd64 $revision" ]] || exit 1
-docker image tag "$id" "$image"
-printf 'Verified worker image %s %s\n' "$image" "$id"
+loaded=$("${worker[@]}" "sudo -n docker image save $id" | docker image load)
+[[ "$loaded" =~ ^Loaded\ image\ ID:\ (sha256:[0-9a-f]{64})$ ]] || exit 1
+local_id="${BASH_REMATCH[1]}"
+if [[ "$local_id" != "$id" ]]; then
+  # The containerd image store names a legacy import by its manifest,
+  # whereas Docker's classic store names it by the config digest.
+  config_id=$(sudo -n ctr -n moby content get "$local_id" |
+    python3 -c 'import json,sys; print(json.load(sys.stdin)["config"]["digest"])')
+  [[ "$config_id" == "$id" ]] || exit 1
+fi
+actual=$(docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}}' "$local_id")
+[[ "$actual" == "$local_id linux/amd64 $revision" ]] || exit 1
+docker image tag "$local_id" "$image"
+printf 'Verified worker image %s %s (source %s)\n' "$image" "$local_id" "$id"
