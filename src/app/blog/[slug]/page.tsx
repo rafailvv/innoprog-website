@@ -1,3 +1,4 @@
+import { ScheduleDemo } from "../ScheduleDemo";
 import { BlogCourseCard } from "../BlogCourseCard";
 import { BlogImage } from "../BlogImage";
 import { BlogArrow } from "../BlogArrow";
@@ -25,6 +26,7 @@ import { BlogTrialBanner } from "../BlogTrialBanner";
 import styles from "../blog.module.css";
 
 const articlePractice: Record<string, keyof typeof articleTasks> = {
+  "filtr-raspisaniya-javascript": "schedule",
   "data-scientist-ili-ml-inzhener": "mlEngineer",
   "python-razrabotchik-s-nulya": "shop",
   "data-science-s-nulya": "dataScience",
@@ -51,6 +53,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const modified = articleModifiedAt(article);
   const comparison = article.slug === "python-ili-frontend";
   const practice = articlePractice[article.slug];
+  const inlinePractice = article.sections.some(section => section.id === "practice");
   const related = relatedArticles(article);
   const trialAfterIndex = Math.max(0, Math.floor(article.sections.length / 2) - 1);
   return (
@@ -146,11 +149,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </div>
           </aside>
           <div className={styles.prose}>
-            <div className={styles.lead}>
+            {article.introduction.length > 0 && <div className={styles.lead}>
               {article.introduction.map((text) => (
                 <p key={text}>{text}</p>
               ))}
-            </div>
+            </div>}
+            {article.demo === "schedule" && <ScheduleDemo />}
             {article.sections.map((section, sectionIndex) => (
               <Fragment key={section.id}>
                 <section className={styles.articleSection} id={section.id}>
@@ -158,11 +162,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   {section.blocks.map((block, index) => (
                     <ArticleBody block={block} key={index} />
                   ))}
+                  {section.id === "practice" && practice && (
+                    <Practice variant="article" task={articleTasks[practice]} />
+                  )}
                 </section>
                 {sectionIndex === trialAfterIndex && <BlogTrialBanner variant="article" />}
               </Fragment>
             ))}
-            {(comparison || practice) && (
+            {!inlinePractice && (comparison || practice) && (
               <div className={styles.practiceTarget} id="practice" tabIndex={-1}>
                 {comparison ? (
                   <ComparePractice python={articleTasks.python} frontend={articleTasks.frontend} />

@@ -1,3 +1,4 @@
+import { scheduleArticle } from "./articles/js-schedule";
 import { analystOrDataScientistArticle } from "./articles/analyst-or-data-scientist";
 import { pythonOrFrontendArticle } from "./articles/python-or-frontend";
 import { chooseProgrammingChildArticle } from "./articles/choose-programming-child";
@@ -8,6 +9,7 @@ import { dataScientistOrMlEngineerArticle } from "./articles/data-scientist-or-m
 import type { BlogArticle } from "./types";
 
 export const BLOG_ARTICLES: readonly BlogArticle[] = [
+  scheduleArticle,
   pythonOrFrontendArticle,
   pythonArticle,
   dataScienceArticle,
@@ -22,10 +24,10 @@ export const BLOG_DESCRIPTION = "Статьи ИННОПРОГ о програм
 export const BLOG_AUTHOR = {
   name: "Рафаил Венедиктов",
   role: "Основатель INNOPROG",
-  previousRole: "бывший преподаватель Университета Иннополис",
+  previousRole: "экс-преподаватель Университета Иннополис",
   portrait: "/children/school/rafael-portrait-v1-480.webp",
   background: "M.Sc. Computer Science, Университет Пассау (Германия)",
-  attributionUpdatedAt: "2026-12-11",
+  attributionUpdatedAt: "2026-12-12",
 } as const;
 
 export function articleModifiedAt(article: BlogArticle) {
@@ -64,6 +66,7 @@ export function articleCountLabel(count: number) {
 }
 
 const recommendations = new Map<BlogArticle, BlogArticle[]>([
+  [scheduleArticle, [pythonOrFrontendArticle, pythonArticle, chooseProgrammingChildArticle]],
   [dataScientistOrMlEngineerArticle, [dataScienceArticle, analystOrDataScientistArticle, pythonArticle]],
   [pythonArticle, [pythonOrFrontendArticle, dataScienceArticle, productAnalyticsArticle]],
   [dataScienceArticle, [analystOrDataScientistArticle, dataScientistOrMlEngineerArticle, pythonArticle]],

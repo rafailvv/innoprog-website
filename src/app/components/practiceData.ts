@@ -388,6 +388,29 @@ export const childTasks: Record<string, Task> = {
 };
 
 export const articleTasks = {
+  schedule: {
+    title: "Фильтр расписания",
+    questions: [
+      {
+        icon: "schedule-key",
+        prompt: "У кнопки вторника есть атрибут data-day='tue'. Что вернёт button.dataset.day?",
+        choices: ["Вторник", "tue", "11:00"], correct: 1,
+        explanation: "Свойство dataset.day хранит значение атрибута data-day. Текст кнопки читают через textContent",
+      },
+      {
+        icon: "schedule-filter",
+        prompt: "В массиве есть занятия только на понедельник и вторник. Что вернёт filter при выборе среды?",
+        choices: ["Пустой массив", "Все занятия", "Ошибку"], correct: 0,
+        explanation: "Ни у одного занятия нет кода wed. Метод filter вернёт массив длины 0",
+      },
+      {
+        icon: "schedule-date",
+        prompt: "В браузере сохранён вторник. Какой день откроется по ссылке с ?day=wed?",
+        choices: ["Понедельник", "Вторник", "Среда"], correct: 2,
+        explanation: "Функция initialDay находит знакомый код wed в адресе и сразу возвращает его",
+      },
+    ],
+  },
   shop: {
     title: "Киоск мороженого",
     questions: [

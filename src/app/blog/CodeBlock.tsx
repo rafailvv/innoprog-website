@@ -16,9 +16,10 @@ function renderToken(token: string | Prism.Token, key: number): ReactNode {
 
 export function CodeBlock({ block }: { block: Extract<ArticleBlock, { type: "code" }> }) {
   const tokens = block.language === "text" ? [block.code] : Prism.tokenize(block.code, Prism.languages[block.language]);
-  return <figure className={styles.codeBlock}>
-    <div className={styles.codeToolbar}><span className={styles.codeLanguage}>{block.language === "text" ? "Текст" : block.language}</span><CopyCodeButton code={block.code} caption={block.caption} /></div>
+  const isHtml = block.language === "html";
+  return <figure className={styles.codeBlock} data-language={block.language}>
+    <div className={styles.codeToolbar}><span className={styles.codeLanguage}>{isHtml ? block.caption : block.language === "text" ? "Текст" : block.language}</span><CopyCodeButton code={block.code} caption={block.caption} /></div>
     <pre tabIndex={0} aria-label={block.caption}><code className={`language-${block.language}`}>{tokens.map(renderToken)}</code></pre>
-    <figcaption>{block.caption}</figcaption>
+    {!isHtml && <figcaption>{block.caption}</figcaption>}
   </figure>;
 }

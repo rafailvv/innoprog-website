@@ -8,6 +8,7 @@ import styles from "./blog.module.css";
 import type { BlogArticle } from "./types";
 
 const courses = {
+  "/frontend-developer-course": "frontend",
   "/ml-engineer-course": "mlEngineer",
   "/data-science-course": "dataScience",
   "/data-analyst-course": "dataAnalyst",

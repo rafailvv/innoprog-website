@@ -10,13 +10,13 @@ import ArticlePage from "./[slug]/page";
 import sitemap from "../sitemap";
 
 describe("published blog contracts", () => {
-  it("exposes seven distinct articles and 51 canonical sitemap URLs", () => {
-    expect(BLOG_ARTICLES).toHaveLength(7);
+  it("exposes eight distinct articles and 52 canonical sitemap URLs", () => {
+    expect(BLOG_ARTICLES).toHaveLength(8);
     for (const field of ["slug", "seoTitle", "description"] as const) {
       expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(BLOG_ARTICLES.length);
     }
     const routes = sitemap();
-    expect(routes).toHaveLength(51);
+    expect(routes).toHaveLength(52);
     expect(new Set(routes.map(route => route.url)).size).toBe(routes.length);
     expect(routes.some(route => route.url.endsWith("/contacts"))).toBe(true);
     for (const article of BLOG_ARTICLES) {
@@ -82,6 +82,19 @@ describe("published blog contracts", () => {
       });
     }
   });
+  it("renders one complete HTML example with highlighted markup, styles and script", () => {
+    const article = BLOG_ARTICLES.find(entry => entry.slug === "filtr-raspisaniya-javascript")!;
+    const blocks = article.sections.flatMap(section => section.blocks);
+    const examples = blocks.filter(block => block.type === "code" && block.language === "html");
+    expect(examples).toHaveLength(1);
+    const html = renderToStaticMarkup(<ArticleBody block={examples[0]} />);
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelector("script")).toBeNull();
+    expect(doc.querySelector("pre code")?.textContent).toMatch(/^<!doctype html>[\s\S]*<\/html>$/);
+    for (const token of ["tag", "attr-name", "property", "keyword"]) {
+      expect(doc.querySelector(`.token.${token}`)).not.toBeNull();
+    }
+  });
   it("renders contextual links as crawlable anchors", () => {
     const html = renderToStaticMarkup(<ArticleBody block={{type:"links",items:[{text:"Сравнить направления",href:"/blog/python-ili-frontend"}]}} />);
     expect(html).toContain('href="/blog/python-ili-frontend"');
@@ -107,7 +120,7 @@ describe("published blog contracts", () => {
     expect(articlesIndex).toBeGreaterThan(-1);
     expect(trialIndex).toBeGreaterThan(articlesIndex);
     expect(html.slice(articlesIndex, trialIndex).match(/id="card-title-/g)).toHaveLength(4);
-    expect(html.slice(trialIndex, ctaIndex).match(/id="card-title-/g)).toHaveLength(3);
+    expect(html.slice(trialIndex, ctaIndex).match(/id="card-title-/g)).toHaveLength(4);
     const doc = new DOMParser().parseFromString(html, "text/html");
     for (const item of doc.querySelectorAll("main p, main time")) {
       expect(item.textContent?.trim()).not.toMatch(/\.$/);
