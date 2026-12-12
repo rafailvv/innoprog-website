@@ -385,7 +385,7 @@ function Frame1() {
   return (
     <div className="bg-white content-stretch flex items-center justify-center p-[16px] relative rounded-[32px] shrink-0">
       <div aria-hidden className="absolute border-4 border-[#9c78ff] border-solid inset-[-4px] pointer-events-none rounded-[36px]" />
-      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[27px] relative shrink-0 text-[20px] text-black whitespace-nowrap">Платформа, наставник и практика в одном формате ИННОПРОГ</p>
+      <p className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[27px] relative shrink-0 text-[20px] text-black whitespace-nowrap">{adultCourseOverviewContent.cpp.outcome.join(" ")}</p>
     </div>
   );
 }

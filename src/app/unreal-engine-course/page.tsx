@@ -19,7 +19,7 @@ const courseFaqItems = getCourseFaqItems("unreal");
 
 export const metadata = createPageMetadata({
   title:
-    "Курс Unreal Engine 5 с нуля: Blueprint и игры - ИННОПРОГ",
+    "Курс Unreal Engine 5 с нуля — разработка игр на Blueprints | ИННОПРОГ",
   description:
     `Курс Unreal Engine 5 с нуля. Научитесь создавать уровни и игровые механики. Попробуйте задачу с секретной дверью в Blueprint. Онлайн с наставником ${minimumCourseDuration("unrealEngine")}.`,
   absoluteTitle: true,

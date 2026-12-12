@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { adultMobileCourseArtwork } from "../courseMobileHeroAssets";
 import { MobileCourseHero } from "./MobileCourseHero";
-import type { AdultCourseOverviewKey } from "./adultCourseOverviewContent";
+import { adultCourseOverviewContent, type AdultCourseOverviewKey } from "./adultCourseOverviewContent";
 
 function CourseLicense() {
   return (
@@ -14,14 +14,15 @@ function CourseLicense() {
   );
 }
 
-function PlatformPill() {
+function OutcomePill({ course }: { course: AdultCourseOverviewKey }) {
+  const [first, second] = adultCourseOverviewContent[course].outcome;
   return (
     <div className="bg-white relative rounded-[32px] shrink-0 w-full">
       <div className="flex flex-row items-center justify-center size-full">
         <div className="content-stretch flex items-center justify-center px-[12px] py-[8px] relative size-full">
           <div className="[text-box-edge:cap_alphabetic] [text-box-trim:trim-both] [word-break:break-word] font-['Manrope:Regular',sans-serif] font-normal leading-[0] relative shrink-0 text-[14px] text-black text-center tracking-[0.42px] w-[289px]">
-            <p className="leading-[17px] mb-0">Платформа, наставник и практика</p>
-            <p className="leading-[17px]">в одном формате ИННОПРОГ</p>
+            <p className="leading-[17px] mb-0">{first}{" "}</p>
+            <p className="leading-[17px]">{second}</p>
           </div>
         </div>
       </div>
@@ -81,7 +82,7 @@ export function AdultMobileCourseIntro({ course, rating }: { course: AdultCourse
       <div className="flex w-full flex-col items-center gap-[12px]">
         <CourseLicense />
         <div className="flex w-full flex-col gap-[12px]" data-adult-mobile-course-pills>
-          <PlatformPill />
+          <OutcomePill course={course} />
           <MentoringPill />
         </div>
       </div>

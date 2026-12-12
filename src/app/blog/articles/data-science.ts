@@ -2,7 +2,7 @@ import type { BlogArticle } from "../types";
 export const dataScienceArticle: BlogArticle = {
   slug: "data-science-s-nulya",
   title: "Data Science с нуля: план обучения и первый проект",
-  seoTitle: "План обучения Data Science с нуля и пример проекта на Python",
+  seoTitle: "Data Science с нуля — план обучения и первый проект на Python",
   description: "Что нужно знать для старта в Data Science. Пример на Python с набором Iris, разделением данных и проверкой двух моделей на 30 цветках.",
   excerpt: "Можно ли определить вид ириса по размерам цветка? Сравним две модели на 30 примерах, которых они не видели при обучении",
   category: "Data Science",
