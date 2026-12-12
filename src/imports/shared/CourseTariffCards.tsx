@@ -179,7 +179,7 @@ export function CourseTariffCards({ course }: { course?: CourseTariffKey }) {
       <header className={styles.comparisonHeading}>
         {course ? (
           <>
-            <h1 id="course-tariff-heading">Выберите подходящий тариф</h1>
+            <h1 id="course-tariff-heading">Тарифы курса «{courseTariffName(course)}»</h1>
             <EducationLicenseLink className={styles.license} />
           </>
         ) : (

@@ -42,8 +42,14 @@ const titleFor = (item: Olympiad) => {
     season
   );
 };
-const descriptionFor = (item: Olympiad) =>
-  gradeLabel(item.grades) + ". " + item.info + ". Сроки участия, задания и подготовка.";
+function descriptionFor(item: Olympiad) {
+  const format = item.format === "Онлайн → очно" ? "онлайн и очно" : item.format.toLowerCase();
+  const level = item.level ? ", " + ["", "I", "II", "III"][item.level] + " уровень РСОШ" : "";
+  const details = item.events.length
+    ? "Сроки этапов, условия участия и задания прошлых лет"
+    : "Условия участия и архив заданий. Расписание пока не опубликовано";
+  return titleFor(item) + ". " + gradeLabel(item.grades) + ", " + format + level + ". " + details;
+}
 export async function generateMetadata({ params }: Props) {
   const item = find((await params).slug);
   return createPageMetadata({
@@ -94,11 +100,18 @@ export default async function Page({ params }: Props) {
     .slice(0, 3);
   return (
     <article className={school.container + " " + s.detail}>
-      <JsonLd data={webPageJsonLd({ path: pathFor(item), name: title, description: descriptionFor(item) })} />
+      <JsonLd
+        data={webPageJsonLd({
+          path: pathFor(item),
+          name: title,
+          description: descriptionFor(item),
+          significantLinks: ["/olympiads", childrenCoursePaths.olympiad, ...related.map(pathFor)],
+        })}
+      />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Для детей", path: "/children" },
-          { name: "Олимпиады", path: "/olympiads" },
+          { name: "Олимпиады по информатике", path: "/olympiads" },
           { name: item.name, path: pathFor(item) },
         ])}
       />

@@ -421,6 +421,8 @@
 }
 
 .comparison h1 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   font-size: clamp(38px, 4.7vw, 60px);
 }
 

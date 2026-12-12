@@ -8,11 +8,14 @@ import { childrenCoursePaths } from "./children/courses/course-paths";
 import { courseTariffHref, courseTariffKeys } from "../imports/shared/standardCoursePricing";
 
 const SEO_UPDATED_AT = new Date("2026-10-14T00:00:00.000Z");
-// Dates represent substantial published changes, not the time of a request/build.
+// Use a fixed timestamp for substantial updates published on the same day.
+// The deployment compares lastmod values, so never use the request or build time.
+const searchRevision = "2026-12-12T13:08:00.000Z";
+const olympiadRevision = checked > searchRevision.slice(0, 10) ? checked : searchRevision;
 const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
-  "/olympiads": checked,
-  ...Object.fromEntries(catalog.map(item => [pathFor(item), checked])),
-  ...Object.fromEntries(courseTariffKeys.map((course) => [courseTariffHref(course), "2026-12-12"])),
+  "/olympiads": olympiadRevision,
+  ...Object.fromEntries(catalog.map(item => [pathFor(item), olympiadRevision])),
+  ...Object.fromEntries(courseTariffKeys.map((course) => [courseTariffHref(course), searchRevision])),
   "/tariffs": "2026-12-12",
   "/blog": BLOG_ARTICLES.map(articleModifiedAt).sort().at(-1)!,
   ...Object.fromEntries(BLOG_ARTICLES.map((article) => [`/blog/${article.slug}`, articleModifiedAt(article)])),
@@ -88,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
     lastModified: PAGE_UPDATED_AT[route.path]
-      ? new Date(`${PAGE_UPDATED_AT[route.path]}T00:00:00.000Z`)
+      ? new Date(PAGE_UPDATED_AT[route.path])
       : SEO_UPDATED_AT,
     changeFrequency: route.changeFrequency,
     priority: route.priority,

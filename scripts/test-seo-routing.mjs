@@ -183,6 +183,13 @@ try {
     assert.doesNotMatch(iconResponse.headers.get("cache-control") ?? "", /no-store/);
   }
 
+  const robotsResponse = await request("/robots.txt");
+  assert.equal(robotsResponse.status, 200);
+  assert.match(robotsResponse.headers.get("content-type") || "", /^text\/plain/);
+  assert.match(robotsResponse.headers.get("cache-control") || "", /max-age=300/);
+  const robots = await robotsResponse.text();
+  assert.equal(robotsResponse.headers.get("content-length"), String(Buffer.byteLength(robots)));
+  assert.ok(robots.split(/\r?\n/).includes("Sitemap: " + origin + "/sitemap.xml"));
   const sitemapResponse = await request("/sitemap.xml");
   assert.equal(sitemapResponse.status, 200);
   const sitemap = await sitemapResponse.text();
@@ -202,6 +209,7 @@ try {
   for (const slug of Object.keys(freeCourseTitles)) {
     assert.ok(urls.includes(`${origin}/free-courses/${slug}`), `Missing free course: ${slug}`);
   }
+  const headings = new Set();
   const titles = new Set();
   const descriptions = new Set();
   const olympiads = JSON.parse(await readFile("src/app/olympiads/data.json", "utf8"));
@@ -210,12 +218,27 @@ try {
   }
   assert.ok(urls.includes(origin + "/olympiads"));
   const sitemapPaths = new Set(urls.map(url => new URL(url).pathname));
+  for (const [, path] of robots.matchAll(/^Disallow:\s*(\/\S*)/gim)) {
+    assert.ok(![...sitemapPaths].some(route => route.startsWith(path)), `Sitemap route blocked by robots.txt: ${path}`);
+  }
   const pageLinks = new Map();
   const pageIds = new Map();
   for (const route of Object.keys(approvedCourseWorkloads)) {
     assert.ok(urls.includes(`${origin}/tariffs${route}`), `Missing tariff page for ${route}`);
   }
-  assert.ok(!urls.includes(`${origin}/children/courses/python-start`), "The free children’s course is outside the sitemap for now");
+  const retiredPath = "/children/courses/python-start";
+  assert.ok(!sitemapPaths.has(retiredPath));
+  assert.equal(urls.filter(url => url.startsWith(origin + "/free-courses/")).length, Object.keys(freeCourseTitles).length);
+  const oldLanding = await request(retiredPath + "?utm_source=school");
+  assert.equal(oldLanding.status, 308);
+  assert.equal(new URL(oldLanding.headers.get("location"), origin).href, origin + "/free-courses/python-start?utm_source=school");
+  for (const suffix of ["?view=dates&year=2025", "?direction=robotics", "?view=saved"]) {
+    const response = await request("/olympiads" + suffix);
+    assert.equal(response.status, 200);
+    const { window, document } = readDocument(await response.text());
+    assert.equal(document.head.querySelector('link[rel="canonical"]')?.href, origin + "/olympiads");
+    window.close();
+  }
   for (const url of urls) {
     assert.equal(new URL(url).origin, origin);
     const route = new URL(url).pathname;
@@ -230,6 +253,9 @@ try {
       const canonical = document.querySelectorAll('link[rel="canonical"]');
       assert.equal(canonical.length, 1, `${route}: exactly one canonical`);
       assert.equal(canonical[0].href, url, `${route}: self canonical`);
+      assert.ok(document.head.contains(canonical[0]), route);
+      assert.equal(new URL(document.head.querySelector('meta[property="og:url"]')?.content).href, url, route);
+      assert.ok(!document.querySelector(`a[href="${retiredPath}"]`), route);
       assert.ok(document.title.trim(), `${route}: missing title`);
       assert.ok(!titles.has(document.title), `${route}: duplicate title`);
       titles.add(document.title);
@@ -311,12 +337,18 @@ try {
           assert.ok(document.querySelector('main a[href="/children/courses/olympiad-programming"]'), route);
           if (route === "/olympiads") {
             const list = structuredData.find(item => item["@type"] === "ItemList");
-            assert.equal(list?.itemListElement.length, olympiads.length);
+            assert.equal(list?.numberOfItems, olympiads.length);
+            assert.deepEqual(list.itemListElement.map(i => i.url).sort(), urls.filter(u => u.startsWith(origin + "/olympiads/")).sort());
             for (const { slug } of olympiads) {
               assert.ok(document.querySelector('main a[href="/olympiads/' + slug + '"]'), slug);
             }
           } else {
             const item = olympiads.find(i => route === "/olympiads/" + i.slug);
+            const crumbs = structuredData.find(node => node["@type"] === "BreadcrumbList");
+            assert.deepEqual(crumbs.itemListElement.map(i => i.item), [origin + "/children", origin + "/olympiads", url]);
+            assert.deepEqual(crumbs.itemListElement.map(i => i.name), ["Для детей", "Олимпиады по информатике", item.name]);
+            assert.ok(description.includes(item.name) && /20\d{2}\/\d{2}/.test(description), route);
+            if (!item.events.length) assert.ok(description.includes("Расписание пока не опубликовано"), route);
             assert.equal(document.querySelector('main nav [aria-current="page"]')?.textContent.trim(), item.name, route);
             assert.ok(document.querySelector('main nav a[href="/olympiads#catalog"]'), route);
             for (const section of ["dates", "level", "participation", "tasks", "sources"]) {
@@ -333,7 +365,9 @@ try {
           assert.ok(menu?.hidden, `${route}: menu initially hidden`);
         }
       }
-      const heading = document.querySelector("h1").textContent;
+      const heading = normalizeText(document.querySelector("h1").textContent);
+      assert.ok(heading && !headings.has(heading), `${route}: empty or repeated H1: ${heading}`);
+      headings.add(heading);
       assert.doesNotMatch(heading, /Выгодныеусловия|мы\?наша|История [^:]+:[^\s]/, `${route}: joined heading words`);
       assert.equal(structuredData.filter((item) => item["@type"] === "EducationalOrganization").length, 1, `${route}: school entity`);
       assert.equal(structuredData.filter((item) => item["@type"] === "WebSite").length, 1, `${route}: website entity`);
@@ -560,7 +594,7 @@ try {
     assert.match(document.querySelector('meta[name="googlebot"]')?.content || "", /noindex, follow/i, route);
     assert.equal(document.querySelector('link[rel="canonical"]')?.href, `${origin}/reviews`, route);
   }
-  for (const route of ["/not-found", "/seo-test-missing-page", "/reviews/seo-test-missing-story"]) {
+  for (const route of ["/not-found", "/seo-test-missing-page", "/olympiads/invalid-test", "/reviews/seo-test-missing-story"]) {
     const response = await request(route);
     const html = await response.text();
     assert.equal(response.status, 404, route);

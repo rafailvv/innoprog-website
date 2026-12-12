@@ -92,6 +92,11 @@ const nextConfig = {
         ],
       },
       {
+        // Allow crawlers to reuse the static rules during brief network failures.
+        source: "/robots.txt",
+        headers: [{ key: "Cache-Control", value: "private, max-age=300, stale-if-error=86400" }],
+      },
+      {
         source: "/:path*",
         headers: securityHeaders,
       },
@@ -238,6 +243,11 @@ const nextConfig = {
         source: "/:path*",
         has: [{ type: "host", value: "www.innoprog.ru" }],
         destination: "https://innoprog.ru/:path*",
+        permanent: true,
+      },
+      {
+        source: "/children/courses/python-start",
+        destination: "/free-courses/python-start",
         permanent: true,
       },
       {

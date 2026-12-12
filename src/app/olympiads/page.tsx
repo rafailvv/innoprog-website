@@ -6,6 +6,7 @@ import {
   breadcrumbJsonLd,
   faqPageJsonLd,
 } from "../seo";
+import { childrenCoursePaths } from "../children/courses/course-paths";
 import ChildrenFaq from "../children/ChildrenFaq";
 import school from "../children/school/school.module.css";
 import s from "./olympiads.module.css";
@@ -16,7 +17,7 @@ export const dynamic = "force-dynamic";
 const path = "/olympiads";
 const title = "Олимпиады по информатике для школьников " + season;
 const description =
-  "Календарь олимпиад для 1–11 классов. Сроки отбора, регистрация, уровни РСОШ и задания прошлых лет. Подбор по опыту и классу.";
+  `Каталог олимпиад по информатике для 1–11 классов на ${season} учебный год. Календарь, регистрация, уровни РСОШ, задания прошлых лет и подбор по опыту`;
 export const metadata = createPageMetadata({ path, title, description });
 
 const questions = [
@@ -65,6 +66,7 @@ export default function Page() {
           description,
           pageType: "CollectionPage",
           primaryEntityId: id,
+          significantLinks: ["/children", childrenCoursePaths.olympiad, ...catalog.map(pathFor)],
         })}
       />
       <JsonLd
@@ -78,6 +80,8 @@ export default function Page() {
           "@context": "https://schema.org",
           "@type": "ItemList",
           "@id": id,
+          name: title,
+          numberOfItems: catalog.length,
           itemListElement: catalog.map((item, i) => ({
             "@type": "ListItem",
             position: i + 1,

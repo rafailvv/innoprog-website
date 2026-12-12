@@ -1,5 +1,3 @@
-export const childrenPythonStartPath = "/children/courses/python-start";
-
 export const childrenExamSlugs = {
   oge: "oge-informatics",
   ege: "ege-informatics",
