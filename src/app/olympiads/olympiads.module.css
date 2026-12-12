@@ -1229,7 +1229,8 @@
   background:var(--school-surface);
 }
 .pop {
-  z-index:1000;
+  /* Match the other filter menus above the sticky header and below the AI dialog. */
+  z-index:1350;
   width:min(340px, calc(100vw - 24px));
   border:1px solid #dcdde7;
   border-radius:16px;

@@ -206,6 +206,7 @@ it("maps city searches to regions and distinguishes organisers from rounds", () 
   for (const q of ["Татарстан", "казань", "Иннополис", "Казан"]) {
     expect(findPlaces(q).map((p) => p.key)).toContain("Татарстан");
   }
+  expect(findPlaces("рубцовск").map((p) => p.name)).toEqual(["Алтайский край"]);
   expect(localReason(item("vkoshp"), "Татарстан")).toBe("Региональный отбор");
   expect(localReason(item("innopolis-open"), "Татарстан")).toBe("Организатор в регионе");
   expect(localReason(item("vsosh"), "Татарстан")).toBe("Школьный этап · Сириус");
