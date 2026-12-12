@@ -1,3 +1,4 @@
+import { ArticleContents } from "../ArticleContents";
 import { ScheduleDemo } from "../ScheduleDemo";
 import { BlogCourseCard } from "../BlogCourseCard";
 import { BlogImage } from "../BlogImage";
@@ -128,26 +129,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </figure>
         </div>
         <div className={styles.articleLayout}>
-          <aside className={styles.toc} aria-labelledby="article-toc-title">
-            <div className={styles.tocInner}>
-              <h2 id="article-toc-title">В этой статье</h2>
-              <ol>
-                {article.sections.map((section) => (
-                  <li key={section.id}>
-                    <a href={`#${section.id}`}>{section.title}</a>
-                  </li>
-                ))}
-                {article.faq.length > 0 && (
-                  <li>
-                    <a href="#article-faq">Частые вопросы</a>
-                  </li>
-                )}
-                <li>
-                  <a href="#article-related">Читайте также</a>
-                </li>
-              </ol>
-            </div>
-          </aside>
+          <ArticleContents entries={[
+            ...article.sections.map(({ id, title }) => ({ id, title })),
+            ...(article.faq.length ? [{ id: "article-faq", title: "Частые вопросы" }] : []),
+            { id: "article-related", title: "Читайте также" },
+          ]} />
           <div className={styles.prose}>
             {article.introduction.length > 0 && <div className={styles.lead}>
               {article.introduction.map((text) => (

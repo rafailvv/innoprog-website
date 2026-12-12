@@ -68,6 +68,11 @@
 .toc ol { margin:0; padding:0; list-style:none; display:grid; gap:14px; }
 .toc a { color:#464a6a; font-size:14px; line-height:1.5; }
 .toc a:hover { color:#464a6a; text-decoration:underline; }
+.toc a[aria-current="location"] {
+  color:#191724;
+  text-decoration:underline 2px #9c78ff;
+  text-underline-offset:4px;
+}
 .prose { min-width:0; font-size:18px; line-height:1.78; overflow-wrap:break-word; }
 .prose p { margin:0 0 22px; }
 .lead p:first-child { font-size:21px; line-height:1.65; font-weight:550; }
@@ -78,6 +83,9 @@
 .articleFigure img { display:block; width:100%; height:auto; border-radius:16px; }
 .articleFigure figcaption { margin-top:8px; font-size:.85em; }
 .prose ul,.prose ol { margin:0 0 26px; padding-left:25px; }
+.articleSection > ol { list-style:decimal outside; }
+.articleSection > ul { list-style:disc outside; }
+.articleSection > ol > li::marker { font-weight:700; }
 .prose li { padding-left:5px; margin-bottom:12px; }
 .prose li::marker { color:#464a6a; }
 .articleSection { padding-top:48px; scroll-margin-top:var(--header-clearance); }
