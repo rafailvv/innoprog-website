@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import {
   catalog,
+  area,
+  directions,
   category,
   compare,
   entry,
@@ -44,6 +46,7 @@ import s from "./olympiads.module.css";
 
 const empty = {
   q: "",
+  direction: "",
   grade: "",
   skill: "",
   type: "",
@@ -55,6 +58,7 @@ const empty = {
   period: "",
 };
 const choices = {
+  direction: { "": "Направление", ...directions, team: "Командные" },
   grade: { "": "Все классы", ...Object.fromEntries(grades.map((g) => [g, g + " класс"])) },
   skill: { "": "Сложность", start: "Начальная", basic: "Средняя", advanced: "Высокая" },
   type: { "": "Все типы", ВсОШ: "ВсОШ", Перечневая: "Перечневая", "Для практики": "Для практики" },
@@ -77,12 +81,12 @@ function count(n: number) {
     n +
     " " +
     (n % 100 >= 11 && n % 100 <= 14
-      ? "олимпиад"
+      ? "профилей"
       : n % 10 === 1
-        ? "олимпиада"
+        ? "профиль"
         : [2, 3, 4].includes(n % 10)
-          ? "олимпиады"
-          : "олимпиад")
+          ? "профиля"
+          : "профилей")
   );
 }
 
@@ -213,6 +217,7 @@ export default function Directory({ initial, useGateway }: { initial: string; us
     .filter(
       (i) =>
         matchesGrade(i.grades, grade) &&
+        (!f.direction || (f.direction === "team" ? i.team : area(i) === f.direction)) &&
         (!f.skill || difficulty(i, grade).skill === f.skill) &&
         (!f.format || format(i) === f.format) &&
         (!f.type || category(i.level) === f.type) &&
@@ -321,6 +326,14 @@ export default function Directory({ initial, useGateway }: { initial: string; us
         </div>
       </div>
       <div className={s.controls}>
+        <div className={s.direction}>
+          <Filter
+            name="Направление"
+            value={f.direction}
+            choices={choices.direction}
+            onChange={(direction) => update({ direction })}
+          />
+        </div>
         {dates && (
           <>
             <Filter

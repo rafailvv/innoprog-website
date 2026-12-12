@@ -317,6 +317,8 @@ try {
             }
           } else {
             const item = olympiads.find(i => route === "/olympiads/" + i.slug);
+            assert.equal(document.querySelector('main nav [aria-current="page"]')?.textContent.trim(), item.name, route);
+            assert.ok(document.querySelector('main nav a[href="/olympiads#catalog"]'), route);
             for (const section of ["dates", "level", "participation", "tasks", "sources"]) {
               assert.ok(document.getElementById(section)?.textContent.trim(), route);
             }

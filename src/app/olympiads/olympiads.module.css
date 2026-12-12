@@ -1031,3 +1031,58 @@
     gap: 4px;
   }
 }
+
+.detail .trail {
+  align-items: flex-start;
+  gap: 6px 9px;
+}
+.trail > :is(a, span) {
+  display: inline-flex;
+  gap: 9px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trail svg {
+  flex: none;
+  margin-top: calc(0.75em - 8px);
+}
+.trail [aria-current] {
+  font-weight: 650;
+}
+.controls .direction {
+  width: min(100%, 208px);
+}
+.controls .direction > button {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .detail .trail,
+  .trail > :is(a, span) {
+    gap: 5px;
+  }
+  .controls .direction {
+    width: 100%;
+  }
+}
+
+.logo img[src$="/nto.svg"] {
+  background: #232c46;
+  padding: 7%;
+}
+@media (max-width: 550px) {
+  .detailTitle[data-long="true"] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .main .detail .detailTitle[data-long="true"] h1 {
+    font-size: clamp(18px, 5.8vw, 26px);
+    hyphens: auto;
+  }
+  .main .identity h2,
+  .main .related a,
+  .choiceName span {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+}

@@ -57,7 +57,8 @@ describe("Каталог олимпиад", () => {
     const p = classify("Я в 8-м классе. Пишу на Python, знаю массивы, раньше не участвовал, хочу успеть.");
     expect(p).toMatchObject({ grade: 8, experience: "basic", goal: "contest", record: "first" });
     const options = recommend(p, now);
-    expect(options[0].item.slug).toBe("mosh");
+    expect(options[0].item.slug).toBe("put-v-it");
+    expect(options.map(({ item }) => item.slug)).toContain("mosh");
     for (const o of options) expect(entry(o.item, now, p.grade)).toBeTruthy();
     expect(forecast(item("mosh"), p)).toMatch(/%/);
     expect(forecast({ ...item("mosh"), level: 3 }, p)).toBe(forecast(item("mosh"), p));
@@ -87,10 +88,33 @@ it("resolves every logo and separates archived stages from admission", () => {
     const dates = pastEvents(year, catalog, 0);
     expect(dates.length).toBeGreaterThan(60);
     for (const { e, source } of dates) {
-      expect(e.date >= year + "-08-01" && (e.end || e.date) < +year + 1 + "-08-01").toBe(true);
+      expect(e.date >= year + "-07-01" && (e.end || e.date) < +year + 1 + "-08-01").toBe(true);
       expect(e.entry).toBeFalsy();
       expect(source).toMatch(/^https:\/\/olimpiada\.ru\/activity\/\d+\/events\/\d+\?year=\d+$/);
     }
   }
   expect(pastEvents("2025", catalog, 8).some(({ e }) => e.label.includes("10–11 классов"))).toBe(false);
+});
+
+import { area, candidatesFor } from "./catalog";
+
+it("keeps all eligible listings in the catalog and bounds each signed model request", () => {
+  for (let grade = 1; grade <= 11; grade++) {
+    const choices = candidatesFor(classify(grade + " класс"), now);
+    expect(choices.length).toBeLessThanOrEqual(20);
+    expect(choices.every((i) => matchesGrade(i.grades, grade) && i.level !== 0)).toBe(true);
+  }
+  for (const [text, direction] of [
+    ["робототехника", "robotics"],
+    ["машинное обучение", "ai"],
+  ]) {
+    const p = classify("10 класс, " + text);
+    expect(area(candidatesFor(p, now)[0])).toBe(direction);
+    expect(area(recommend(p, now)[0].item)).toBe(direction);
+  }
+  expect(entry(item("mosh-robo"), now, 7)).toBeFalsy();
+  expect(entry(item("mosh-robo"), now, 9)).toBeTruthy();
+  expect(entry(item("mosh-robo"), "2026-12-14T23:59", 9)).toBeFalsy();
+  expect(entry(item("nto-ai"), now, 10)).toBeFalsy();
+  expect(forecast(item("nto-ai"), { ...classify("10 класс, Python, прошёл отбор"), bands: {} })).toBeNull();
 });

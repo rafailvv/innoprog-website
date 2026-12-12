@@ -16,6 +16,7 @@ import {
   registry,
   season,
   when,
+  area,
   type Olympiad,
 } from "../catalog";
 import { Logo } from "../Logo";
@@ -32,7 +33,14 @@ function find(slug: string) {
 }
 const titleFor = (item: Olympiad) => {
   const name = item.slug === "ioip" ? "ИОИП — информатика и программирование" : item.name;
-  return name + (name.includes(" по ") || name.includes("ИОИП") ? "" : " по информатике") + " " + season;
+  return (
+    name +
+    (name.includes(" по ") || name.includes("ИОИП") || item.slug.startsWith("nto-")
+      ? ""
+      : " по информатике") +
+    " " +
+    season
+  );
 };
 const descriptionFor = (item: Olympiad) =>
   gradeLabel(item.grades) + ". " + item.info + ". Сроки участия, задания и подготовка.";
@@ -49,9 +57,9 @@ export default async function Page({ params }: Props) {
   const event = entry(item, moscow());
   const title = titleFor(item);
   const scale =
-    difficulty(item, 11).skill !== item.skill
+    difficulty(item, item.grades[0]).skill !== difficulty(item, 11).skill
       ? "для младших " +
-        difficulty(item).title.toLowerCase() +
+        difficulty(item, item.grades[0]).title.toLowerCase() +
         ", для старших " +
         difficulty(item, 11).title.toLowerCase()
       : difficulty(item).title.toLowerCase();
@@ -80,7 +88,7 @@ export default async function Page({ params }: Props) {
     .filter((i) => i.slug !== item.slug)
     .sort(
       (a, b) =>
-        Number(b.topic === item.topic) - Number(a.topic === item.topic) ||
+        Number(area(b) === area(item)) - Number(area(a) === area(item)) ||
         Number(b.skill === item.skill) - Number(a.skill === item.skill),
     )
     .slice(0, 3);
@@ -100,10 +108,16 @@ export default async function Page({ params }: Props) {
           pathFor(item),
         )}
       />
-      <nav className={blog.breadcrumbs}>
+      <nav aria-label="Хлебные крошки" className={blog.breadcrumbs + " " + s.trail}>
         <a href="/children">Для детей</a>
-        <ChevronRight size={16} />
-        <a href="/olympiads#catalog">Олимпиады по информатике</a>
+        <a href="/olympiads#catalog">
+          <ChevronRight aria-hidden size={16} />
+          Олимпиады по информатике
+        </a>
+        <span aria-current="page">
+          <ChevronRight aria-hidden size={16} />
+          {item.name}
+        </span>
       </nav>
       <div className={blog.articleHeader}>
         <div className={school.courseBadges}>
@@ -113,7 +127,7 @@ export default async function Page({ params }: Props) {
             </span>
           ))}
         </div>
-        <div className={s.detailTitle}>
+        <div className={s.detailTitle} data-long={item.name.length > 35}>
           <Logo slug={item.slug} />
           <h1>{title.replace(" " + season, "")}</h1>
         </div>
@@ -204,7 +218,8 @@ export default async function Page({ params }: Props) {
             <p>{item.practice}</p>
             <div className={s.links}>
               <a className={blog.primaryLink} href={item.archive}>
-                Материалы для подготовки <ArrowUpRight />
+                {item.archive.endsWith(".pdf") ? "Задания для подготовки (PDF)" : "Материалы для подготовки"}{" "}
+                <ArrowUpRight />
               </a>
               {item.sample && (
                 <a href={item.sample}>
@@ -218,7 +233,13 @@ export default async function Page({ params }: Props) {
 
             <div className={s.links}>
               <a href={item.site}>Организатор</a>
-              {item.calendar && <a href={item.calendar}>Олимпиада.ру</a>}
+              {item.calendar && (
+                <a href={item.calendar}>
+                  {item.calendar.startsWith("https://olimpiada.ru/")
+                    ? "Олимпиада.ру"
+                    : "Расписание организатора"}
+                </a>
+              )}
               {item.extra && <a href={item.extra}>Дополнительные сведения</a>}
               {!!item.level && <a href="https://rsr-olymp.ru/">Таблица РСОШ</a>}
               {!!item.level && <a href={registry}>Приказ № 521</a>}

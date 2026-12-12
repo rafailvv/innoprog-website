@@ -16,6 +16,14 @@ export const topics = {
   development: "Разработка",
   security: "Компьютерная безопасность",
 };
+export const directions = {
+  ...topics,
+  ai: "ИИ и анализ данных",
+  robotics: "Робототехника",
+  engineering: "Инженерия",
+};
+export type Direction = keyof typeof directions;
+export const area = (item: Olympiad): Direction => item.direction || item.topic;
 export const skills = { start: "Для начинающих", basic: "Базовый уровень", advanced: "Продвинутый уровень" };
 export const records = {
   first: "Первый старт",
@@ -24,6 +32,8 @@ export const records = {
 };
 export type Profile = {
   bands?: Record<string, number>;
+  direction?: Direction;
+  team?: boolean;
   grade: number;
   record: keyof typeof records | "unknown";
   experience: keyof typeof experience | "unknown";
@@ -48,6 +58,8 @@ export type Olympiad = {
   number?: number;
   profile?: string;
   topic: keyof typeof topics;
+  direction?: Direction;
+  team?: boolean;
   skill: keyof typeof experience;
   format: string;
   aliases?: string;
@@ -82,7 +94,14 @@ export const normalize = (s: string) =>
     .replace(/[^а-яa-z0-9]/g, "");
 export function match(item: Olympiad, query: string) {
   const haystack = normalize(
-    [item.name, item.organizer, item.aliases, item.profile, topics[item.topic]].join(" "),
+    [
+      item.name,
+      item.organizer,
+      item.aliases,
+      item.profile,
+      directions[area(item)],
+      item.team && "командная",
+    ].join(" "),
   );
   return query
     .toLowerCase()
@@ -144,6 +163,14 @@ export function classify(input: string): Profile {
   const skillsText = t.replace(/не (?:знаю|умею|решаю|изучал[аи]?) [^.,;]+/g, "");
   return {
     grade,
+    direction: /робот|робототех/.test(t)
+      ? "robotics"
+      : /(?:^|[^а-я])ии(?:[^а-я]|$)|искусственн.{0,5}интеллект|машинн.{0,5}обучен|нейросет|анализ данных|\bml\b/.test(
+            t,
+          )
+        ? "ai"
+        : undefined,
+    team: /команд|втроем/.test(t) || undefined,
     record: /не участв|впервые|перв[а-я]+ (раз|старт|олимпиад)/.test(t)
       ? "first"
       : /не прош|не проход/.test(t)
@@ -189,9 +216,21 @@ export function forecast(item: Olympiad, profile: Profile) {
   const gap = levels.indexOf(profile.experience) - levels.indexOf(difficulty(item, profile.grade).skill);
   const past = { first: -1, participant: 0, qualified: 1 }[profile.record];
   const modelBand = profile.bands?.[item.slug];
-  if (modelBand === 0) return null;
+  if (profile.bands && !modelBand) return null;
   const band = modelBand ? modelBand - 1 : Math.max(0, Math.min(4, 2 + gap + past));
   return ["5–25%", "15–40%", "30–60%", "45–75%", "60–85%"][band];
+}
+// Keep a single bounded Gateway request, even as the directory grows.
+export function candidatesFor(profile: Profile, now: string) {
+  const relevant = (i: Olympiad) =>
+    Number(area(i) === (profile.direction || profile.topic)) * 4 +
+    Number(!!profile.team && !!i.team) * 4 +
+    Number(!!entry(i, now, profile.grade)) * 2 +
+    Number(!i.team);
+  return catalog
+    .filter((i) => i.level !== 0 && matchesGrade(i.grades, profile.grade))
+    .sort((a, b) => relevant(b) - relevant(a))
+    .slice(0, 20);
 }
 export function recommend(profile: Profile, now: string) {
   const { grade, experience: exp, goal, topic } = profile;
@@ -203,7 +242,9 @@ export function recommend(profile: Profile, now: string) {
     return (
       (profile.bands?.[i.slug] || 0) +
       (entry(i, now, grade) ? 5 : 0) +
-      (i.topic === topic ? 7 : 0) -
+      (area(i) === (profile.direction || topic) ? 12 : 0) +
+      (profile.team && i.team ? 12 : 0) -
+      (!profile.team && i.team ? 2 : 0) -
       gap * 4 +
       (goal === "practice" && i.level === 0 ? 3 : 0)
     );
@@ -225,7 +266,7 @@ export function recommend(profile: Profile, now: string) {
         chance: forecast(item, profile),
         reason: [
           skill === exp ? "Подходит по опыту" : skills[skill],
-          topics[item.topic].toLowerCase(),
+          area(item) === "ai" ? directions.ai : directions[area(item)].toLowerCase(),
           "сложность — " + difficulty(item, grade).title.toLowerCase(),
           goal === "admission" ? rank(item.level) : null,
         ]

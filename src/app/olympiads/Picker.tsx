@@ -3,7 +3,17 @@ import { Logo } from "./Logo";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useState, useRef } from "react";
 import { X, Sparkles, ArrowUpRight, LoaderCircle, GraduationCap, Code2, Trophy, Target } from "lucide-react";
-import { classify, experience, goals, records, topics, pathFor, recommend, type Profile } from "./catalog";
+import {
+  directions,
+  classify,
+  experience,
+  goals,
+  records,
+  topics,
+  pathFor,
+  recommend,
+  type Profile,
+} from "./catalog";
 import school from "../children/school/school.module.css";
 
 import s from "./olympiads.module.css";
@@ -48,7 +58,7 @@ export default function Picker({
         });
         if (res.ok) {
           const ai: Profile = await res.json();
-          parsed = { ...ai, grade: local.grade || ai.grade };
+          parsed = { ...ai, grade: local.grade || ai.grade, direction: local.direction, team: local.team };
         }
       }
     } catch {
@@ -82,7 +92,7 @@ export default function Picker({
                   experience[profile.experience]?.toLowerCase(),
                   records[profile.record]?.toLowerCase(),
                   goals[profile.goal]?.toLowerCase(),
-                  topics[profile.topic]?.toLowerCase(),
+                  profile.direction ? directions[profile.direction] : topics[profile.topic]?.toLowerCase(),
                 ]
                   .filter(Boolean)
                   .join(", ") || "Расскажите о своём опыте"

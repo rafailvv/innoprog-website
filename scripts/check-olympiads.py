@@ -52,6 +52,17 @@ def extract(html):
     return sorted(set(DATES.findall(text)))
 
 
+# Some interdisciplinary profiles mention IT among many areas of study.
+# Review them separately instead of advertising them as programming contests.
+RELATED_ONLY = {
+    (6, 'инженерные науки'), (12, 'образование и педагогика'),
+    (17, 'финансовая безопасность'), (26, 'предпрофессиональная'),
+    (32, 'академический рисунок, живопись, композиция, история искусства и культуры'),
+    (32, 'технический рисунок и декоративная композиция'),
+    (39, 'инженерное дело'), (39, 'компьютерное моделирование и графика'),
+}
+
+
 def registry_rows(html):
     # The number and title span all rows of an olympiad. The remaining
     # columns are profile, subjects and level, including on continuation rows.
@@ -66,20 +77,29 @@ def registry_rows(html):
         if len(cells) == 5 and cells[0].isdigit():
             number = int(cells[0])
         if len(cells) in (3, 5) and number and cells[-1].isdigit():
-            rows[number, cells[-3]] = int(cells[-1])
+            rows[number, cells[-3]] = int(cells[-1]), cells[-2]
     return rows
+
+
+def relevant(profile, subjects):
+    return bool(re.search('информатик|компьютерные и информационные науки', subjects)
+                or re.search('информатик|программи|компьютер|искусственный интеллект|робототе|'
+                             'большие данные|информационн|разработка', profile))
 
 
 def scan(item):
     url, schedule = item
     time.sleep(0.35)
     result = subprocess.run(['curl', '--proto', '=https', '-fsSL',
-                             '--max-time', '20', '--max-filesize', '12000000', url],
+                             '--retry', '2', '--retry-delay', '1', '--max-time', '25',
+                             '--max-filesize', '45000000', url],
                             capture_output=True)
     if result.returncode or not result.stdout:
         return url, None, result.stderr.decode(errors='replace').strip() or 'empty response'
     if url.endswith('.pdf') and b'%PDF-' not in result.stdout[:512]:
         return url, None, 'expected PDF'
+    if 'Вы не робот?'.encode() in result.stdout[:10000]:
+        return url, None, 'verification page returned instead of content'
     if schedule and not result.stdout.startswith(b'%PDF'):
         raw = result.stdout
         try:
@@ -93,6 +113,7 @@ def scan(item):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snapshot', type=Path, help='Write a candidate for manual review')
+    parser.add_argument('--archives', action='store_true', help='Check historical event links too')
     args = parser.parse_args()
     urls = {REGISTRY: True}
     entries = json.loads(DATA.read_text())
@@ -101,6 +122,16 @@ def main():
             url = entry.get(key)
             if url:
                 urls[url] = urls.get(url, False) or key in ('site', 'calendar', 'extra')
+    # Also monitor the order, reviews, and optionally each archive event link.
+    for source in ('catalog.ts', 'difficulty.ts'):
+        for link in re.findall(r'"(https://[^"]+)"', (DATA.parent / source).read_text()):
+            urls.setdefault(link, False)
+    if args.archives:
+        entries_by_slug = {e['slug']: e for e in entries}
+        for year, rows in json.loads((DATA.parent / 'history.json').read_text()).items():
+            for slug, _, _, _, event in rows:
+                url = entries_by_slug[slug]['calendar'] + f'/events/{event}?year={year}'
+                urls.setdefault(url, False)
     old = json.loads(BASE.read_text()) if BASE.exists() else {}
     new = {}
     errors = changes = 0
@@ -111,16 +142,23 @@ def main():
                 errors += 1
                 continue
             if url == REGISTRY:
-                expected = {(e['number'], e['profile']): e['level'] for e in entries if e['level']}
+                expected = {}
+                for entry in entries:
+                    if not entry['level']:
+                        continue
+                    key = (entry['number'], entry['profile'])
+                    if expected.setdefault(key, entry['level']) != entry['level']:
+                        print('DUPLICATE LEVEL MISMATCH', key)
+                        changes += 1
                 for key, level in expected.items():
-                    if dates.get(key) != level:
+                    if dates.get(key, (None,))[0] != level:
                         print('LEVEL', key, level, '->', dates.get(key))
                         changes += 1
                 for key in dates.keys() - expected.keys():
-                    if key[1] in ('информатика', 'информатика и программирование'):
+                    if key not in RELATED_ONLY and relevant(key[1], dates[key][1]):
                         print('NEW PROFILE', key, dates[key])
                         changes += 1
-                print('Registry profiles checked:', len(expected))
+                print('Registry profiles checked:', len(expected), 'of', len(dates), 'distinct rows')
                 continue
             if not urls[url]:
                 continue

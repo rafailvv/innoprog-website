@@ -1,11 +1,13 @@
 import { createHash, createHmac, randomUUID } from "node:crypto";
 import { difficulty } from "../../../olympiads/difficulty";
 import {
-  catalog,
+  area,
+  candidatesFor,
+  directions,
   classify,
   experience,
   goals,
-  matchesGrade,
+  moscow,
   records,
   topics,
   type Profile,
@@ -66,13 +68,14 @@ export async function POST(request: Request) {
     if (remaining <= 0 || used >= 6) return new Response(null, { status: 429 });
     attempts.set(client, used + 1);
     remaining--;
+    const local = classify(text);
     const grade =
-      classify(text).grade ||
+      local.grade ||
       (Number.isInteger(input.grade) && input.grade > 0 && input.grade <= 11 ? input.grade : 0);
-    const candidates = catalog.filter((i) => i.level !== 0 && matchesGrade(i.grades, grade));
+    const candidates = candidatesFor({ ...local, grade }, moscow(ms));
     if (!candidates.length) return unavailable();
     const contests = candidates.map((i) =>
-      [i.name, i.grades.join("–"), difficulty(i, grade).title, topics[i.topic]].join(", "),
+      [i.name, i.grades.join("–"), difficulty(i, grade).title, directions[area(i)]].join(", "),
     );
     const body = JSON.stringify({ text: grade ? grade + " класс. " + text.slice(0, 387) : text, contests });
     const stamp = String(Math.floor(ms / 1000));

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { createHash, createHmac } from "node:crypto";
 import { it, expect, vi, afterEach } from "vitest";
-import { catalog, matchesGrade } from "../../../olympiads/catalog";
+import { candidatesFor, classify, moscow } from "../../../olympiads/catalog";
 import { POST } from "./route";
 const secret = "test-olympiad-".repeat(4);
 const request = (text: string, origin = "https://innoprog.ru") =>
@@ -28,7 +28,7 @@ it("blocks excessive, private or cross-site submissions and works without creden
 });
 it("signs a single message and allows only the profile through", async () => {
   vi.stubEnv("OLYMPIAD_GATEWAY_SECRET", secret);
-  const candidates = catalog.filter((i) => i.level !== 0 && matchesGrade(i.grades, 8));
+  const candidates = candidatesFor(classify("8 класс"), moscow());
   const profile = {
     bands: candidates.map(() => 2),
     grade: 8,
