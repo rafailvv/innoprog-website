@@ -204,6 +204,11 @@ try {
   }
   const titles = new Set();
   const descriptions = new Set();
+  const olympiads = JSON.parse(await readFile("src/app/olympiads/data.json", "utf8"));
+  for (const { slug } of olympiads) {
+    assert.ok(urls.includes(origin + "/olympiads/" + slug), slug);
+  }
+  assert.ok(urls.includes(origin + "/olympiads"));
   const sitemapPaths = new Set(urls.map(url => new URL(url).pathname));
   const pageLinks = new Map();
   const pageIds = new Map();
@@ -300,7 +305,31 @@ try {
           assert.ok(document.querySelector(`${scope}a[href="${path}"]`), `${route}: missing server navigation link ${path}`);
         }
         const menu = document.querySelector('nav[aria-label="Мобильное меню"]');
-        assert.ok(menu?.hidden, `${route}: menu initially hidden`);
+        if (route.startsWith("/olympiads")) {
+          // The children's header mounts its menu in a Radix portal on demand.
+          assert.ok(document.querySelector('[data-mobile-menu-toggle][aria-expanded="false"]'), route);
+          assert.ok(document.querySelector('main a[href="/children/courses/olympiad-programming"]'), route);
+          if (route === "/olympiads") {
+            const list = structuredData.find(item => item["@type"] === "ItemList");
+            assert.equal(list?.itemListElement.length, olympiads.length);
+            for (const { slug } of olympiads) {
+              assert.ok(document.querySelector('main a[href="/olympiads/' + slug + '"]'), slug);
+            }
+          } else {
+            const item = olympiads.find(i => route === "/olympiads/" + i.slug);
+            for (const section of ["dates", "level", "participation", "tasks", "sources"]) {
+              assert.ok(document.getElementById(section)?.textContent.trim(), route);
+            }
+            assert.ok(bodyText.includes(item.name) && bodyText.includes(item.practice), route);
+            const faq = structuredData.find(node => node["@type"] === "FAQPage");
+            assert.equal(faq?.url, url);
+            for (const q of faq.mainEntity) {
+              assert.ok(bodyText.includes(q.name) && bodyText.includes(q.acceptedAnswer.text), route);
+            }
+          }
+        } else {
+          assert.ok(menu?.hidden, `${route}: menu initially hidden`);
+        }
       }
       const heading = document.querySelector("h1").textContent;
       assert.doesNotMatch(heading, /Выгодныеусловия|мы\?наша|История [^:]+:[^\s]/, `${route}: joined heading words`);

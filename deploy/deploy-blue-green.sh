@@ -28,6 +28,10 @@ WEBSITE_RUNTIME_DOCKER_ARGS=(
   --tmpfs /app/.next/cache:rw,noexec,nosuid,size=256m,uid=1000,gid=1000,mode=0755
 )
 
+if [[ -f /etc/innoprog/olympiad-signing ]]; then
+  WEBSITE_RUNTIME_DOCKER_ARGS+=(--env-file /etc/innoprog/olympiad-signing)
+fi
+
 exec 8>"$MAINTENANCE_LOCK"
 if ! flock -n 8; then
   echo "Production maintenance or another deployment is running" >&2

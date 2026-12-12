@@ -75,7 +75,7 @@ export function SiteFooterContent({
           </a>
         </section>
         <FooterLinks title="Взрослым" links={ADULT_COURSE_LINKS} />
-        <FooterLinks title="Детям" links={childrenCourseLinks} />
+        <FooterLinks title="Детям" links={[...childrenCourseLinks, { label: "Каталог олимпиад", href: "/olympiads" }]} />
         <FooterLinks title="О школе" links={schoolLinks} />
         <FooterLinks title="Памятки" links={guideLinks} />
       </div>

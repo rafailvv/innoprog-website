@@ -1,0 +1,237 @@
+import { difficulty } from "./difficulty";
+import data from "./data.json";
+
+export const checked = "2026-12-12";
+export const season = "2026/27";
+export const registry = "https://sutd.ru/upload/2026/prikaz-31-08-2026-N521.pdf";
+export const experience = { start: "Начинаю", basic: "Знаю основы", advanced: "Решаю сложные задачи" };
+export const goals = {
+  practice: "Попробовать силы",
+  contest: "Участвовать сейчас",
+  admission: "Поступление в вуз",
+};
+export const topics = {
+  logic: "Логика",
+  coding: "Алгоритмы",
+  development: "Разработка",
+  security: "Компьютерная безопасность",
+};
+export const skills = { start: "Для начинающих", basic: "Базовый уровень", advanced: "Продвинутый уровень" };
+export const records = {
+  first: "Первый старт",
+  participant: "Есть опыт участия",
+  qualified: "Уже проходил отбор",
+};
+export type Profile = {
+  bands?: Record<string, number>;
+  grade: number;
+  record: keyof typeof records | "unknown";
+  experience: keyof typeof experience | "unknown";
+  goal: keyof typeof goals | "unknown";
+  topic: keyof typeof topics | "unknown";
+};
+export type Stage = {
+  date: string;
+  label: string;
+  grades?: number[];
+  entry?: boolean;
+  start?: string;
+  end?: string;
+  time?: string;
+};
+export type Olympiad = {
+  slug: string;
+  name: string;
+  organizer: string;
+  grades: number[];
+  level: number | null;
+  number?: number;
+  profile?: string;
+  topic: keyof typeof topics;
+  skill: keyof typeof experience;
+  format: string;
+  aliases?: string;
+  info: string;
+  steps: string;
+  practice: string;
+  note?: string;
+  events: Stage[];
+  site: string;
+  calendar?: string;
+  sample?: string;
+  archive: string;
+  register?: string;
+  extra?: string;
+};
+export const catalog = data as Olympiad[];
+export const pathFor = (item: Olympiad) => "/olympiads/" + item.slug;
+export const gradeLabel = ([a, b]: number[]) => (a === b ? a + " класс" : a + "–" + b + " классы");
+export const category = (level: number | null) =>
+  level === null ? "ВсОШ" : level ? "Перечневая" : "Для практики";
+export const rank = (level: number | null) =>
+  level
+    ? "В перечне, " + ["", "I", "II", "III"][level] + " уровень"
+    : level === null
+      ? "ВсОШ, вне перечня"
+      : "Вне перечня";
+export const matchesGrade = ([a, b]: number[], grade: number) => !grade || (a <= grade && grade <= b);
+export const normalize = (s: string) =>
+  s
+    .toLowerCase()
+    .replaceAll("ё", "е")
+    .replace(/[^а-яa-z0-9]/g, "");
+export function match(item: Olympiad, query: string) {
+  const haystack = normalize(
+    [item.name, item.organizer, item.aliases, item.profile, topics[item.topic]].join(" "),
+  );
+  return query
+    .toLowerCase()
+    .split(/\s+/)
+    .every((word) => haystack.includes(normalize(word)));
+}
+
+// Moscow has a fixed UTC+3 offset throughout the season. ISO strings sort chronologically.
+export const moscow = (now = Date.now()) => new Date(now + 3 * 3600000).toISOString().slice(0, 16);
+export const humanDate = (date: string, year = false) =>
+  new Date(date + "T00:00:00Z").toLocaleDateString("ru-RU", {
+    day: "numeric",
+    month: "long",
+    year: year ? "numeric" : undefined,
+    timeZone: "UTC",
+  });
+export function when(stage: Stage) {
+  return humanDate(stage.date) + (stage.end ? " — " + humanDate(stage.end) : "");
+}
+export function finished(stage: Stage, now: string) {
+  return stage.time ? now >= stage.date + "T" + stage.time : now.slice(0, 10) > (stage.end || stage.date);
+}
+export function stages(item: Olympiad, now: string, grade = 0) {
+  return item.events.filter((e) => !finished(e, now) && matchesGrade(e.grades || item.grades, grade));
+}
+export function entry(item: Olympiad, now: string, grade = 0) {
+  return stages(item, now, grade).find((e) => e.entry && e.start <= now.slice(0, 10));
+}
+export function compare(now: string, grade: number) {
+  const order = (i: Olympiad) => {
+    const open = entry(i, now, grade);
+    return open ? "0" + open.date : "1" + (stages(i, now, grade)[0]?.date || "9999");
+  };
+  return (a: Olympiad, b: Olympiad) => order(a).localeCompare(order(b)) || a.name.localeCompare(b.name, "ru");
+}
+export function classify(input: string): Profile {
+  const t = input.toLowerCase().replaceAll("ё", "е");
+  const written = [
+    "перв",
+    "втор",
+    "треть",
+    "четверт",
+    "пят",
+    "шест",
+    "седьм",
+    "восьм",
+    "девят",
+    "десят",
+    "одиннадцат",
+  ];
+  const word = t.match(/([а-я]+)\s+класс/)?.[1];
+  const grade = Number(
+    t.match(
+      /(?:^|[^0-9])(1[01]|[1-9])(?:[- ]?(?:й|м|ом|го|ый))?\s*кл(?:асс[еау]?|\.|(?=\s|[,!?:;…]|$))/,
+    )?.[1] ||
+      t.match(/класс\s*[:—-]?\s*(1[01]|[1-9])(?!\d)/)?.[1] ||
+      written.findIndex((stem) => word?.startsWith(stem)) + 1,
+  );
+  const skillsText = t.replace(/не (?:знаю|умею|решаю|изучал[аи]?) [^.,;]+/g, "");
+  return {
+    grade,
+    record: /не участв|впервые|перв[а-я]+ (раз|старт|олимпиад)/.test(t)
+      ? "first"
+      : /не прош|не проход/.test(t)
+        ? "participant"
+        : /прош[её]?л[а]? (?:в |на )?(?:(?:школьный|первый) )?(?:отбор|финал|регион|муниц)|прошла отбор|проходил[а]? (?:в |на )?(?:(?:школьный|первый) )?(?:отбор|финал|регион|муниц)|призер|дипломант/.test(
+              t,
+            )
+          ? "qualified"
+          : /участвовал|выступал|писал[а]? (?:всош|олимпиад)/.test(t)
+            ? "participant"
+            : "unknown",
+    experience: /с нуля|начинаю|начинающ|нович|scratch|скретч/.test(t)
+      ? "start"
+      : /граф|динамич|региональн|продвинут|сегмент|деревь/.test(skillsText)
+        ? "advanced"
+        : /цикл|массив|основ|python|питон|c\+\+|пишу/.test(skillsText)
+          ? "basic"
+          : /без опыта|не (умею|знаю)/.test(t)
+            ? "start"
+            : "unknown",
+    goal: /бви|поступ|вуз|льгот|перечнев/.test(t)
+      ? "admission"
+      : /успе|сейчас|запис|ближайш/.test(t)
+        ? "contest"
+        : /попроб|тренир|начать/.test(t)
+          ? "practice"
+          : "unknown",
+    topic: /защит|безопасност|крипт/.test(t)
+      ? "security"
+      : /scratch|скретч|приложен|разработ/.test(t)
+        ? "development"
+        : /логик|без кода/.test(t)
+          ? "logic"
+          : /алгоритм|граф|программ|питон|python/.test(t)
+            ? "coding"
+            : "unknown",
+  };
+}
+// Broad scenario estimates only. No population data or inference from RSOSH level.
+export function forecast(item: Olympiad, profile: Profile) {
+  if (item.level === 0 || profile.experience === "unknown" || profile.record === "unknown") return null;
+  const levels = Object.keys(experience);
+  const gap = levels.indexOf(profile.experience) - levels.indexOf(difficulty(item, profile.grade).skill);
+  const past = { first: -1, participant: 0, qualified: 1 }[profile.record];
+  const modelBand = profile.bands?.[item.slug];
+  if (modelBand === 0) return null;
+  const band = modelBand ? modelBand - 1 : Math.max(0, Math.min(4, 2 + gap + past));
+  return ["5–25%", "15–40%", "30–60%", "45–75%", "60–85%"][band];
+}
+export function recommend(profile: Profile, now: string) {
+  const { grade, experience: exp, goal, topic } = profile;
+  if (!grade) return [];
+  const levels = Object.keys(experience);
+  const score = (i: Olympiad) => {
+    const gap =
+      exp === "unknown" ? 0 : Math.abs(levels.indexOf(exp) - levels.indexOf(difficulty(i, grade).skill));
+    return (
+      (profile.bands?.[i.slug] || 0) +
+      (entry(i, now, grade) ? 5 : 0) +
+      (i.topic === topic ? 7 : 0) -
+      gap * 4 +
+      (goal === "practice" && i.level === 0 ? 3 : 0)
+    );
+  };
+  return catalog
+    .filter(
+      (i) =>
+        matchesGrade(i.grades, grade) &&
+        (goal !== "admission" || i.level !== 0) &&
+        (goal !== "contest" || entry(i, now, grade)),
+    )
+    .sort((a, b) => score(b) - score(a) || compare(now, grade)(a, b))
+    .slice(0, 3)
+    .map((item) => {
+      const open = entry(item, now, grade);
+      const skill = difficulty(item, grade).skill;
+      return {
+        item,
+        chance: forecast(item, profile),
+        reason: [
+          skill === exp ? "Подходит по опыту" : skills[skill],
+          topics[item.topic].toLowerCase(),
+          "сложность — " + difficulty(item, grade).title.toLowerCase(),
+          goal === "admission" ? rank(item.level) : null,
+        ]
+          .filter(Boolean)
+          .join(", "),
+        status: open ? open.label + " — " + when(open) : "Для тренировки по архиву",
+      };
+    });
+}

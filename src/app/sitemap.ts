@@ -1,3 +1,4 @@
+import { catalog, checked, pathFor } from "./olympiads/catalog";
 import { coursePath, courses } from "./free-courses/catalog";
 import type { MetadataRoute } from "next";
 import { ADULT_COURSE_LINKS, FREE_COURSES_LINK, STUDENT_STORIES_LINK } from "./courseNavigation";
@@ -9,6 +10,8 @@ import { courseTariffHref, courseTariffKeys } from "../imports/shared/standardCo
 const SEO_UPDATED_AT = new Date("2026-10-14T00:00:00.000Z");
 // Dates represent substantial published changes, not the time of a request/build.
 const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
+  "/olympiads": checked,
+  ...Object.fromEntries(catalog.map(item => [pathFor(item), checked])),
   ...Object.fromEntries(courseTariffKeys.map((course) => [courseTariffHref(course), "2026-12-12"])),
   "/tariffs": "2026-12-12",
   "/blog": BLOG_ARTICLES.map(articleModifiedAt).sort().at(-1)!,
@@ -51,6 +54,8 @@ const baseRoutes = [
 
 const routes = [
   ...baseRoutes,
+  { path: "/olympiads", changeFrequency: "weekly" as const, priority: 0.85 },
+  ...catalog.map(item => ({ path: pathFor(item), changeFrequency: "weekly" as const, priority: 0.7 })),
   ...courses.map(({ slug }) => ({ path: coursePath(slug), changeFrequency: "monthly" as const, priority: 0.8 })),
   ...courseTariffKeys.map((course) => ({
     path: courseTariffHref(course), changeFrequency: "monthly" as const, priority: 0.75,

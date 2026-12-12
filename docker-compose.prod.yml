@@ -24,6 +24,9 @@ services:
     restart: unless-stopped
     mem_limit: 768m
     cpus: 1.0
+    env_file:
+      - path: /etc/innoprog/olympiad-signing
+        required: false
     environment:
       NODE_ENV: production
       PORT: 3000

@@ -8,15 +8,16 @@ import { ArticleBody } from "./ArticleBody";
 import BlogPage from "./page";
 import ArticlePage from "./[slug]/page";
 import sitemap from "../sitemap";
+import { catalog } from "../olympiads/catalog";
 
 describe("published blog contracts", () => {
-  it("exposes nine distinct articles and 53 canonical sitemap URLs", () => {
+  it("exposes nine distinct articles and all canonical sitemap URLs", () => {
     expect(BLOG_ARTICLES).toHaveLength(9);
     for (const field of ["slug", "seoTitle", "description"] as const) {
       expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(BLOG_ARTICLES.length);
     }
     const routes = sitemap();
-    expect(routes).toHaveLength(53);
+    expect(routes).toHaveLength(53 + 1 + catalog.length);
     expect(new Set(routes.map(route => route.url)).size).toBe(routes.length);
     expect(routes.some(route => route.url.endsWith("/contacts"))).toBe(true);
     for (const article of BLOG_ARTICLES) {

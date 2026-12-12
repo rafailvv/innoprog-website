@@ -21,6 +21,7 @@ export default function ChildrenShell({
   children,
   className = "",
   courseNavigation = false,
+  schoolHeader = false,
   compactHeader = false,
   waitsForFirstPaint = false,
   applicationHref = "#application",
@@ -28,6 +29,7 @@ export default function ChildrenShell({
   children: ReactNode;
   className?: string;
   courseNavigation?: boolean;
+  schoolHeader?: boolean;
   compactHeader?: boolean;
   waitsForFirstPaint?: boolean;
   applicationHref?: string;
@@ -47,13 +49,14 @@ export default function ChildrenShell({
       data-paint-scheduled-shell={waitsForFirstPaint ? "" : undefined}
       className={`${styles.page} ${className}`}
     >
-      <div className={compactHeader ? `${styles.header} ${styles.compactHeader}` : styles.header}>
+      <div className={compactHeader ? `${styles.header} ${styles.compactHeader}` : schoolHeader ? `${styles.header} ${styles.schoolHeader}` : styles.header}>
         <SiteHeader
           courseAudience={courseNavigation ? "children" : undefined}
           childrenActive
           childrenHref="/children"
           childrenLinks={childrenCourseLinks}
           applicationHref={applicationHref}
+          mobileApplicationHref={schoolHeader ? applicationHref : undefined}
           renderBoth
           isMobile={isMobile}
           scale={scale}

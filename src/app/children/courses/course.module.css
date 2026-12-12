@@ -1648,3 +1648,14 @@
   .courseFacts div { padding-inline: clamp(8px, 5vw - 8px, 12px); }
   .courseFacts dt { font-size: clamp(12px, 3.65vw, 14px); letter-spacing: -.02em; }
 }
+
+.catalogLink {
+  display: block;
+  width: fit-content;
+  margin: 24px auto 0;
+  color: var(--school-heading);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

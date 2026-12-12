@@ -25,6 +25,7 @@
 - [Web development for children](https://innoprog.ru/children/courses/web-development)
 - [Informatics: OGE preparation](https://innoprog.ru/children/courses/oge-informatics)
 - [Informatics: EGE preparation](https://innoprog.ru/children/courses/ege-informatics)
+- [School informatics olympiad calendar, past tasks and entry requirements](https://innoprog.ru/olympiads)
 - [Competitive programming for children](https://innoprog.ru/children/courses/olympiad-programming)
 - [Neural networks for children](https://innoprog.ru/children/courses/neural-networks)
 - [Game development for children](https://innoprog.ru/children/courses/game-development)

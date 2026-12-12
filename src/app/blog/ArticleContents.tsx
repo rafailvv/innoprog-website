@@ -5,7 +5,7 @@ import styles from "./blog.module.css";
 
 type Entry = { id: string; title: string };
 
-export function ArticleContents({ entries }: { entries: Entry[] }) {
+export function ArticleContents({ entries, heading = "В этой статье" }: { entries: Entry[]; heading?: string }) {
   const panel = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("");
 
@@ -60,7 +60,7 @@ export function ArticleContents({ entries }: { entries: Entry[] }) {
   return (
     <aside className={styles.toc} aria-labelledby="article-toc-title">
       <div className={styles.tocInner} ref={panel}>
-        <h2 id="article-toc-title">В этой статье</h2>
+        <h2 id="article-toc-title">{heading}</h2>
         <ol>
           {entries.map(({ id, title }) => (
             <li key={id}>

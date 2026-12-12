@@ -227,6 +227,7 @@ export default async function Page({ params }: Props) {
                 })}
               </ul>
               {isOlympiad && (
+                <>
                 <ul className={styles.olympiadLogos} role="list" aria-label="Олимпиады, к которым готовим">
                   {olympiadLogos.map(({ name, file, width, height }) => (
                     <li key={file} data-olympiad={file}>
@@ -234,6 +235,8 @@ export default async function Page({ params }: Props) {
                     </li>
                   ))}
                 </ul>
+                <Link href="/olympiads" prefetch={false} className={styles.catalogLink}>Календарь олимпиад по информатике →</Link>
+                </>
               )}
               <div className={styles.audienceLesson}>
                 <div className={styles.audienceLessonCopy}>
