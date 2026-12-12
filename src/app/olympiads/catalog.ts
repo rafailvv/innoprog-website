@@ -67,6 +67,9 @@ export type Olympiad = {
   steps: string;
   practice: string;
   note?: string;
+  fee?: string;
+  resources?: { label: string; url: string }[];
+  regions?: { name: string; date: string; url: string; note: string; aliases?: string }[];
   events: Stage[];
   site: string;
   calendar?: string;
@@ -93,6 +96,7 @@ export const normalize = (s: string) =>
     .replaceAll("ё", "е")
     .replace(/[^а-яa-z0-9]/g, "");
 export function match(item: Olympiad, query: string) {
+  if (!query.trim()) return true;
   const haystack = normalize(
     [
       item.name,
@@ -103,10 +107,16 @@ export function match(item: Olympiad, query: string) {
       item.team && "командная",
     ].join(" "),
   );
+  const places = item.regions?.flatMap((r) =>
+    (r.name + " " + r.note + " " + (r.aliases || "")).split(/\s+/).map(normalize),
+  );
   return query
     .toLowerCase()
     .split(/\s+/)
-    .every((word) => haystack.includes(normalize(word)));
+    .every((word) => {
+      const term = normalize(word);
+      return haystack.includes(term) || !!places?.some((part) => part.startsWith(term));
+    });
 }
 
 // Moscow has a fixed UTC+3 offset throughout the season. ISO strings sort chronologically.
@@ -245,6 +255,7 @@ export function recommend(profile: Profile, now: string) {
       (area(i) === (profile.direction || topic) ? 12 : 0) +
       (profile.team && i.team ? 12 : 0) -
       (!profile.team && i.team ? 2 : 0) -
+      (i.fee ? 4 : 0) -
       gap * 4 +
       (goal === "practice" && i.level === 0 ? 3 : 0)
     );

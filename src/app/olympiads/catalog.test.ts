@@ -15,6 +15,23 @@ import { difficulty } from "./difficulty";
 const now = "2026-12-12T14:00";
 const item = (slug: string) => catalog.find((i) => i.slug === slug)!;
 describe("Каталог олимпиад", () => {
+  it("keeps local rounds within the team olympiad and searches by location", () => {
+    const team = item("vkoshp");
+    expect(match(team, "Барнаул")).toBe(true);
+    expect(match(team, "Долгопрудный")).toBe(true);
+    expect(catalog.filter(i => match(i, "РУДН"))).toHaveLength(4);
+    expect(team.regions).toHaveLength(23);
+    for (const r of team.regions!) {
+      expect(new URL(r.url).protocol).toBe("https:");
+      if (r.date) expect(Date.parse(r.date)).toBeGreaterThan(0);
+    }
+    expect(new Set(team.regions!.map(r => r.name)).size).toBe(team.regions!.length);
+    expect(catalog.filter(i => i.fee).every(i => i.level === 0)).toBe(true);
+    expect(catalog.every(i => !i.resources || i.resources.every(r => r.url.startsWith("https://") && r.label))).toBe(true);
+    expect(entry(item("future-siberia"), now)).toBeFalsy();
+    expect(entry(item("rudn-code"), now, 8)).toBeTruthy();
+    expect(matchesGrade(item("rudn-security").grades, 8)).toBe(false);
+  });
   it("covers every grade, with distinct slugs, descriptions, sources and dated stages", () => {
     expect(new Set(catalog.map((i) => i.slug)).size).toBe(catalog.length);
     for (let grade = 1; grade <= 11; grade++)
@@ -51,7 +68,8 @@ describe("Каталог олимпиад", () => {
     expect(entry(item("technocup"), now)).toBeFalsy();
     expect(entry(item("belchonok"), moscow(Date.parse("2027-01-12T09:59Z")))).toBeTruthy();
     expect(entry(item("belchonok"), moscow(Date.parse("2027-01-12T10:00Z")))).toBeFalsy();
-    expect(catalog.some((i) => entry(i, "2027-06-01T12:00"))).toBe(false);
+    expect(catalog.filter((i) => entry(i, "2027-06-01T12:00")).map((i) => i.slug)).toEqual(["gorod-robo"]);
+    expect(catalog.some((i) => entry(i, "2027-09-01T12:00"))).toBe(false);
   });
   it("uses grade, prior outcomes and skills rather than the ministry level", () => {
     const p = classify("Я в 8-м классе. Пишу на Python, знаю массивы, раньше не участвовал, хочу успеть.");
@@ -117,4 +135,23 @@ it("keeps all eligible listings in the catalog and bounds each signed model requ
   expect(entry(item("mosh-robo"), "2026-12-14T23:59", 9)).toBeFalsy();
   expect(entry(item("nto-ai"), now, 10)).toBeFalsy();
   expect(forecast(item("nto-ai"), { ...classify("10 класс, Python, прошёл отбор"), bands: {} })).toBeNull();
+});
+
+import sirius from "./sirius.json";
+
+it("matches each school profile and regional group with its own solutions", () => {
+  expect(Object.keys(sirius.profiles).sort()).toEqual(catalog.filter(i => i.level === null).map(i => i.slug).sort());
+  expect(new Set(sirius.groups.flat()).size).toBe(84);
+  const links = new Set<string>();
+  for (const profile of Object.values(sirius.profiles)) {
+    expect(profile.dates).toHaveLength(sirius.groups.length);
+    for (const row of profile.records) {
+      expect(row.pdf).toHaveLength(sirius.groups.length);
+      for (const link of row.pdf) {
+        expect(new URL(link).hostname).toMatch(/^(uts|lab)\.sirius\.online$/);
+        links.add(link);
+      }
+    }
+  }
+  expect(links.size).toBe(52);
 });

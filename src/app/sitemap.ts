@@ -11,7 +11,8 @@ const SEO_UPDATED_AT = new Date("2026-10-14T00:00:00.000Z");
 // Use a fixed timestamp for substantial updates published on the same day.
 // The deployment compares lastmod values, so never use the request or build time.
 const searchRevision = "2026-12-12T13:08:00.000Z";
-const olympiadRevision = checked > searchRevision.slice(0, 10) ? checked : searchRevision;
+const catalogRevision = "2026-12-12T13:50:00.000Z";
+const olympiadRevision = checked > catalogRevision.slice(0, 10) ? checked : catalogRevision;
 const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   "/olympiads": olympiadRevision,
   ...Object.fromEntries(catalog.map(item => [pathFor(item), olympiadRevision])),

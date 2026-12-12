@@ -165,7 +165,7 @@ export default function Picker({
                   <a href={pathFor(item)} key={item.slug}>
                     <b className={s.choiceName}>
                       <Logo slug={item.slug} />
-                      <span>{item.name}</span> <ArrowUpRight size={17} />
+                      <span>{item.name}{item.fee && ", взнос " + item.fee}</span> <ArrowUpRight size={17} />
                     </b>
                     <small>{reason}</small>
                     <small>{status}</small>

@@ -42,10 +42,19 @@ DATES = re.compile(
     r'202[67]-\d\d-\d\d|\d{1,2}:\d{2})\b', re.I)
 
 
-def extract(html):
+def extract(html, url=''):
     parser = VisibleText()
     parser.feed(html)
     text = ' '.join(' '.join(parser.text).lower().split())
+    if url.startswith('https://siriusolymp.ru/school2026/'):
+        # A swap between groups leaves the set of calendar dates unchanged.
+        if url.endswith('/about'):
+            regions = re.search(r'распределение субъектов рф на группы регионов (.*?) график проведения школьного этапа', text)
+            rows = re.findall(r'информатика \([^;)]+\);[^;]+(?:;\d+ [а-я]+){4}', text)
+            return ([regions[1]] if regions else []) + list(dict.fromkeys(rows))
+        limits = re.search(r'максимальное количество баллов ((?:[0-9—–-]+ \d+ \d+ ?)+)', text)
+        materials = re.findall(r'классlink=(https://[^; ]+)', text)
+        return ([limits[1].strip()] if limits else []) + materials
     if 'что когда' in text:
         text = text.split('что когда', 1)[1].split('расписание 2025', 1)[0].split('документы')[0]
         return [text[:850]]
@@ -96,7 +105,7 @@ def scan(item):
                             capture_output=True)
     if result.returncode or not result.stdout:
         return url, None, result.stderr.decode(errors='replace').strip() or 'empty response'
-    if url.endswith('.pdf') and b'%PDF-' not in result.stdout[:512]:
+    if (url.endswith('.pdf') or 'sirius.online/smt-portal/content/_image/' in url) and b'%PDF-' not in result.stdout[:512]:
         return url, None, 'expected PDF'
     if 'Вы не робот?'.encode() in result.stdout[:10000]:
         return url, None, 'verification page returned instead of content'
@@ -106,7 +115,7 @@ def scan(item):
             html = raw.decode()
         except UnicodeDecodeError:
             html = raw.decode('cp1251', errors='replace')
-        return url, registry_rows(html) if url == REGISTRY else extract(html), None
+        return url, registry_rows(html) if url == REGISTRY else extract(html, url), None
     return url, [], None
 
 
@@ -122,6 +131,16 @@ def main():
             url = entry.get(key)
             if url:
                 urls[url] = urls.get(url, False) or key in ('site', 'calendar', 'extra')
+        for key in ('regions', 'resources'):
+            for link in entry.get(key, []):
+                urls.setdefault(link['url'], False)
+    school = json.loads((DATA.parent / 'sirius.json').read_text())
+    urls[school['source']] = True
+    for profile in school['profiles'].values():
+        urls[profile['source']] = True
+        for record in profile['records']:
+            for url in record['pdf']:
+                urls[url] = False
     # Also monitor the order, reviews, and optionally each archive event link.
     for source in ('catalog.ts', 'difficulty.ts'):
         for link in re.findall(r'"(https://[^"]+)"', (DATA.parent / source).read_text()):

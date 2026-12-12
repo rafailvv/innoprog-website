@@ -8,7 +8,7 @@ import s from "./olympiads.module.css";
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <ChildrenShell schoolHeader applicationHref={childrenCoursePaths.olympiad}>
+    <ChildrenShell className={s.shell} schoolHeader applicationHref={childrenCoursePaths.olympiad}>
       <main className={s.main}>
         {children}
         <section className={school.container} id="application">

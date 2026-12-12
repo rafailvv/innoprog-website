@@ -10,6 +10,7 @@ import {
   catalog,
   entry,
   gradeLabel,
+  humanDate,
   moscow,
   pathFor,
   rank,
@@ -19,6 +20,7 @@ import {
   area,
   type Olympiad,
 } from "../catalog";
+import SiriusSchedule from "../SiriusSchedule";
 import { Logo } from "../Logo";
 import { archiveYears, pastEvents, seasonLabel } from "../seasons";
 import { difficulty, reviews } from "../difficulty";
@@ -35,7 +37,10 @@ const titleFor = (item: Olympiad) => {
   const name = item.slug === "ioip" ? "ИОИП — информатика и программирование" : item.name;
   return (
     name +
-    (name.includes(" по ") || name.includes("ИОИП") || item.slug.startsWith("nto-")
+    (name.includes(" по ") ||
+    name.includes(" — ") ||
+    ["telecom-planet", "future-tech", "snail-wedo", "gorod-robo", "ioip"].includes(item.slug) ||
+    item.slug.startsWith("nto-")
       ? ""
       : " по информатике") +
     " " +
@@ -82,9 +87,12 @@ export default async function Page({ params }: Props) {
     { question: "Как принять участие?", answer: item.steps },
     { question: "С каких заданий начать?", answer: item.practice },
   ];
+  const isSchoolRound = item.level === null;
   const entries = [
+    ...(isSchoolRound ? [{ id: "school", title: "Разборы по регионам" }] : []),
     { id: "dates", title: "Сроки и этапы" },
     { id: "participation", title: "Как участвовать" },
+    ...(item.regions ? [{ id: "regions", title: "Региональные отборы" }] : []),
     { id: "level", title: "Уровень и сложность" },
     { id: "tasks", title: "Задания и разборы" },
     { id: "sources", title: "Источники" },
@@ -134,7 +142,7 @@ export default async function Page({ params }: Props) {
       </nav>
       <div className={blog.articleHeader}>
         <div className={school.courseBadges}>
-          {[season, gradeLabel(item.grades), rank(item.level), item.format].map((v) => (
+          {[season, gradeLabel(item.grades), rank(item.level), item.format, item.fee && "Взнос " + item.fee].filter(Boolean).map((v) => (
             <span key={v} className={school.age}>
               {v}
             </span>
@@ -172,6 +180,12 @@ export default async function Page({ params }: Props) {
       <div className={blog.articleLayout}>
         <ArticleContents entries={entries} heading="Об олимпиаде" />
         <div className={blog.prose}>
+          {isSchoolRound && (
+            <section id="school" className={blog.articleSection}>
+              <h2>Школьный этап по регионам</h2>
+              <SiriusSchedule slug={item.slug} />
+            </section>
+          )}
           <section id="dates" className={blog.articleSection}>
             <h2>Когда проходит олимпиада?</h2>
             {item.events.length ? (
@@ -215,6 +229,22 @@ export default async function Page({ params }: Props) {
               </a>
             )}
           </section>
+          {item.regions && (
+            <section id="regions" className={blog.articleSection}>
+              <h2>Региональные отборы ВКОШП</h2>
+              <p>Выберите регион, чтобы открыть условия отбора. Если в вашем регионе нет своего тура, посмотрите правила интернет-отбора в конце списка</p>
+              <details className={s.regions}>
+                <summary>Все отборы сезона {season} ({item.regions.length})</summary>
+                {item.regions.map(({ name, date, note, url }) => (
+                  <div key={name}>
+                    <a href={url}>{name} <ArrowUpRight size={17} /></a>
+                    {date ? <time dateTime={date}>{humanDate(date, true)}</time> : <span>Дата не указана</span>}
+                    <p>{note}</p>
+                  </div>
+                ))}
+              </details>
+            </section>
+          )}
           <section id="level" className={blog.articleSection}>
             <h2>Какой уровень у олимпиады?</h2>
             <p>{eligibility}</p>
@@ -231,9 +261,12 @@ export default async function Page({ params }: Props) {
             <p>{item.practice}</p>
             <div className={s.links}>
               <a className={blog.primaryLink} href={item.archive}>
-                {item.archive.endsWith(".pdf") ? "Задания для подготовки (PDF)" : "Материалы для подготовки"}{" "}
+                {item.archive.endsWith(".pdf") ? "Материалы для подготовки (PDF)" : "Материалы для подготовки"}{" "}
                 <ArrowUpRight />
               </a>
+              {item.resources?.map(({ url, label }) => (
+                <a key={url} href={url}>{label} <ArrowUpRight size={18} /></a>
+              ))}
               {item.sample && (
                 <a href={item.sample}>
                   Пример заданий (PDF) <ArrowUpRight size={18} />

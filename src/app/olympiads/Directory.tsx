@@ -75,7 +75,7 @@ const modes = [
   ["saved", "Избранное", Bookmark],
 ] as const;
 const format = (i: Olympiad) =>
-  i.format === "Онлайн" ? "online" : i.format.includes("→") ? "hybrid" : "offline";
+  i.format.includes("→") ? "hybrid" : i.format.startsWith("Онлайн") ? "online" : "offline";
 function count(n: number) {
   return (
     n +
@@ -133,6 +133,7 @@ function Card({
           <Layers3 />
           {rank(item.level)}
         </span>
+        {item.fee && <span className={s.fee}>Взнос {item.fee}</span>}
       </div>
       <div className={s.meta}>
         <span>
@@ -219,7 +220,7 @@ export default function Directory({ initial, useGateway }: { initial: string; us
         matchesGrade(i.grades, grade) &&
         (!f.direction || (f.direction === "team" ? i.team : area(i) === f.direction)) &&
         (!f.skill || difficulty(i, grade).skill === f.skill) &&
-        (!f.format || format(i) === f.format) &&
+        (!f.format || format(i) === f.format || (f.format === "offline" && i.format === "Онлайн или очно")) &&
         (!f.type || category(i.level) === f.type) &&
         (!f.level || String(i.level) === f.level) &&
         (f.view !== "saved" || marks.includes(i.slug)) &&
@@ -278,7 +279,7 @@ export default function Directory({ initial, useGateway }: { initial: string; us
           <input
             aria-label="Поиск олимпиад"
             type="search"
-            placeholder="Название или вуз"
+            placeholder="Название, вуз или регион"
             value={f.q}
             onChange={(e) => update({ q: e.target.value })}
           />
@@ -426,6 +427,7 @@ export default function Directory({ initial, useGateway }: { initial: string; us
                 {e.label}
                 {e.time && !e.label.includes("мск") && ", до " + e.time + " мск"}
                 {!source && ", " + gradeLabel(e.grades || item.grades)}
+                {!source && item.fee && ", взнос " + item.fee}
               </span>
               <ArrowUpRight />
             </a>

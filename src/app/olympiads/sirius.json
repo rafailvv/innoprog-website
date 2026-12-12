@@ -1,0 +1,286 @@
+{
+  "source": "https://siriusolymp.ru/school2026/about",
+  "groups": [
+    [
+      "Архангельская область",
+      "Волгоградская область",
+      "Вологодская область",
+      "город Севастополь",
+      "Донецкая Народная Республика",
+      "Запорожская область",
+      "Кабардино-Балкарская Республика",
+      "Карачаево-Черкесская Республика",
+      "Краснодарский край",
+      "Мурманская область",
+      "Новгородская область",
+      "Псковская область",
+      "Республика Адыгея",
+      "Республика Дагестан",
+      "Республика Калмыкия",
+      "Республика Карелия",
+      "Республика Коми",
+      "Республика Крым",
+      "Республика Северная Осетия — Алания",
+      "Ростовская область",
+      "Ставропольский край",
+      "Херсонская область",
+      "Чеченская Республика"
+    ],
+    [
+      "Белгородская область",
+      "Брянская область",
+      "Владимирская область",
+      "Воронежская область",
+      "город Санкт-Петербург",
+      "Ивановская область",
+      "Калининградская область",
+      "Калужская область",
+      "Кировская область",
+      "Костромская область",
+      "Курская область",
+      "Ленинградская область",
+      "Липецкая область",
+      "Нижегородская область",
+      "Орловская область",
+      "Республика Марий Эл",
+      "Республика Мордовия",
+      "Республика Татарстан",
+      "Республика Чувашия",
+      "Рязанская область",
+      "Смоленская область",
+      "Тамбовская область",
+      "Тверская область",
+      "Тульская область",
+      "Ярославская область",
+      "город Байконур"
+    ],
+    [
+      "Астраханская область",
+      "Курганская область",
+      "Омская область",
+      "Оренбургская область",
+      "Пермский край",
+      "Республика Башкортостан",
+      "Самарская область",
+      "Саратовская область",
+      "Свердловская область",
+      "Тюменская область",
+      "Удмуртская Республика",
+      "Ульяновская область",
+      "Ханты-Мансийский автономный округ — Югра",
+      "Челябинская область",
+      "Ямало-Ненецкий автономный округ"
+    ],
+    [
+      "Алтайский край",
+      "Амурская область",
+      "Еврейская автономная область",
+      "Забайкальский край",
+      "Иркутская область",
+      "Камчатский край",
+      "Кемеровская область — Кузбасс",
+      "Красноярский край",
+      "Магаданская область",
+      "Новосибирская область",
+      "Приморский край",
+      "Республика Алтай",
+      "Республика Бурятия",
+      "Республика Саха (Якутия)",
+      "Республика Тыва",
+      "Республика Хакасия",
+      "Сахалинская область",
+      "Томская область",
+      "Хабаровский край",
+      "Чукотский автономный округ"
+    ]
+  ],
+  "profiles": {
+    "vsosh": {
+      "source": "https://siriusolymp.ru/school2026/programming",
+      "dates": [
+        "20 октября",
+        "22 октября",
+        "21 октября",
+        "23 октября"
+      ],
+      "records": [
+        {
+          "grade": "5–6",
+          "minutes": 60,
+          "points": 500,
+          "pdf": [
+            "https://uts.sirius.online/smt-portal/content/_image/bb24e3bb9c80f312848b36c697c40051c7618e29",
+            "https://uts.sirius.online/smt-portal/content/_image/988781703d5e13db349717cbc122873d0f5fc4df",
+            "https://uts.sirius.online/smt-portal/content/_image/4689cda4ab0d3dd11c3549052b9fe6793a2df013",
+            "https://uts.sirius.online/smt-portal/content/_image/fc67bc2580907aa519c9dfe1ed6dc809a3145a88"
+          ]
+        },
+        {
+          "grade": "7–8",
+          "minutes": 120,
+          "points": 600,
+          "pdf": [
+            "https://uts.sirius.online/smt-portal/content/_image/e237ae86ee505cc0d6bef8ffbc9b1e9b64f4be4b",
+            "https://uts.sirius.online/smt-portal/content/_image/e0bf654358cab23c646e7bc030d759a97aea3da1",
+            "https://uts.sirius.online/smt-portal/content/_image/5eb36d13bcb48ea4952aaf074cef5edd51b00f06",
+            "https://uts.sirius.online/smt-portal/content/_image/a5af628bdeea9780949268797df46893fe8e5af7"
+          ]
+        },
+        {
+          "grade": "9–11",
+          "minutes": 120,
+          "points": 500,
+          "pdf": [
+            "https://uts.sirius.online/smt-portal/content/_image/e8005e404748448bc39455c341b63edb7adca767",
+            "https://uts.sirius.online/smt-portal/content/_image/2272321df292e389cc398e09b28903a64ae5220f",
+            "https://uts.sirius.online/smt-portal/content/_image/ed4b9a125b0678a8c0d69452bde306a6593a42ee",
+            "https://uts.sirius.online/smt-portal/content/_image/5204f27d4b0b6bf73d5ed885dcf9966ab6bddc2b"
+          ]
+        }
+      ]
+    },
+    "vsosh-ai": {
+      "source": "https://siriusolymp.ru/school2026/ai",
+      "dates": [
+        "22 октября",
+        "23 октября",
+        "19 октября",
+        "20 октября"
+      ],
+      "records": [
+        {
+          "grade": "5–6",
+          "minutes": 90,
+          "points": 72,
+          "pdf": [
+            "https://uts.sirius.online/smt-portal/content/_image/ff77d17b2e09c75f0e3483422243062341f7f733",
+            "https://uts.sirius.online/smt-portal/content/_image/0cfa63b30a86b5a4865c9871d351df10ddef60b7",
+            "https://uts.sirius.online/smt-portal/content/_image/b7d68b20319b29a03acaf447ad3fdbdad26c5cb1",
+            "https://uts.sirius.online/smt-portal/content/_image/e6736c3db16f941745e8371da63b5c3805306180"
+          ]
+        },
+        {
+          "grade": "7–8",
+          "minutes": 120,
+          "points": 72,
+          "pdf": [
+            "https://uts.sirius.online/smt-portal/content/_image/21e5fb8c83951872f420e124ddef74d76cd62cb6",
+            "https://uts.sirius.online/smt-portal/content/_image/ccd7442c4701cc9ca1169229c1862dfbe013ec14",
+            "https://uts.sirius.online/smt-portal/content/_image/f8115691cf9edd07db716e70739f00c29e82718e",
+            "https://uts.sirius.online/smt-portal/content/_image/c140027ff0d6b98375b58880b4e44a66e81fe952"
+          ]
+        },
+        {
+          "grade": "9–11",
+          "minutes": 120,
+          "points": 72,
+          "pdf": [
+            "https://uts.sirius.online/smt-portal/content/_image/16817d707fdd37ecb840ecd45c0cb0587bdc633a",
+            "https://uts.sirius.online/smt-portal/content/_image/22fc5ff6ddbcc706f4a54670ed8271f14c43ac0e",
+            "https://uts.sirius.online/smt-portal/content/_image/95d7e3d39c5bc4e2f57155adacd20cda6fbdda9e",
+            "https://uts.sirius.online/smt-portal/content/_image/bca6c232cbe12832f7622605ffaea9b22e333ecf"
+          ]
+        }
+      ]
+    },
+    "vsosh-robotics": {
+      "source": "https://siriusolymp.ru/school2026/robotics",
+      "dates": [
+        "19 октября",
+        "20 октября",
+        "23 октября",
+        "22 октября"
+      ],
+      "records": [
+        {
+          "grade": "5–6",
+          "minutes": 120,
+          "points": 100,
+          "pdf": [
+            "https://uts.sirius.online/smt-portal/content/_image/9d9d331641c669c2f57af2804d1373f775c1a547",
+            "https://uts.sirius.online/smt-portal/content/_image/6e1d3adfb0208cb52d4769f577e9b10105db4289",
+            "https://uts.sirius.online/smt-portal/content/_image/2468d7241e82c1b1a5c7301a0428a0af6d21d02f",
+            "https://uts.sirius.online/smt-portal/content/_image/4e287581803bbd3246f657f645a99d59b6c8a669"
+          ]
+        },
+        {
+          "grade": "7–8",
+          "minutes": 120,
+          "points": 100,
+          "pdf": [
+            "https://uts.sirius.online/smt-portal/content/_image/0df8285a2fc4d21b2ef40c2d0e6e9c48b4614967",
+            "https://uts.sirius.online/smt-portal/content/_image/feeb327b6af59884e9c3f69ab9302aaf29314506",
+            "https://uts.sirius.online/smt-portal/content/_image/1d194fccd3c4615a680db9ed207e51a2dd676cc8",
+            "https://uts.sirius.online/smt-portal/content/_image/e38efaf506860a2c3cd86ca8ec20cceca2a3d7aa"
+          ]
+        },
+        {
+          "grade": "9–11",
+          "minutes": 120,
+          "points": 100,
+          "pdf": [
+            "https://uts.sirius.online/smt-portal/content/_image/17dd04ed05082743bf6a86a6f8e17dafc025641b",
+            "https://uts.sirius.online/smt-portal/content/_image/0bcf3edfbd2c223c06ae9afe128d83515b4c40b5",
+            "https://uts.sirius.online/smt-portal/content/_image/aea9121574b7c50868757181d776ea3726e1855c",
+            "https://uts.sirius.online/smt-portal/content/_image/d067dd6efa39a186d2d0a82909a782b01f81ad75"
+          ]
+        }
+      ]
+    },
+    "vsosh-security": {
+      "source": "https://siriusolymp.ru/school2026/inf_security",
+      "dates": [
+        "23 октября",
+        "21 октября",
+        "22 октября",
+        "19 октября"
+      ],
+      "records": [
+        {
+          "grade": "5–6",
+          "minutes": 60,
+          "points": 50,
+          "pdf": [
+            "https://lab.sirius.online/smt-portal/content/_image/018a557b61ca61c08d7f0f1a556c3d3a65f33562",
+            "https://lab.sirius.online/smt-portal/content/_image/0c3303597f8f1cb59522f6a88d6bbe2fbb65d524",
+            "https://uts.sirius.online/smt-portal/content/_image/912be968358ee3f4c17e087a01f32f8624875793",
+            "https://uts.sirius.online/smt-portal/content/_image/0240d457adbf0d0aef4e7322f5b9b39ac7d75321"
+          ]
+        },
+        {
+          "grade": "7–8",
+          "minutes": 60,
+          "points": 60,
+          "pdf": [
+            "https://lab.sirius.online/smt-portal/content/_image/6ba49daf313fc40e627a134596433468ee39b6ac",
+            "https://lab.sirius.online/smt-portal/content/_image/4ca26f69ffcd3e19f7e7b920a8943a17217b5424",
+            "https://uts.sirius.online/smt-portal/content/_image/25188f381ad96b45a3727aca9fa3937c25f6c6a1",
+            "https://uts.sirius.online/smt-portal/content/_image/59dd4574e949967008222a0adb31259d2529fc77"
+          ]
+        },
+        {
+          "grade": "9",
+          "minutes": 90,
+          "points": 100,
+          "pdf": [
+            "https://lab.sirius.online/smt-portal/content/_image/48c469c4a2f4f5a6ffc400b60eb99774b3d439cb",
+            "https://lab.sirius.online/smt-portal/content/_image/3ebbe2c0952843b45ec2a3d95c4b4650e26da783",
+            "https://uts.sirius.online/smt-portal/content/_image/6df213ee39c1801cdf16e39790eafd53f30f1360",
+            "https://uts.sirius.online/smt-portal/content/_image/2ac7c992637fa38d4ada394b9c2b396da73039de"
+          ]
+        },
+        {
+          "grade": "10–11",
+          "minutes": 120,
+          "points": 100,
+          "pdf": [
+            "https://lab.sirius.online/smt-portal/content/_image/4a35d7730d3cd50b5234e9cff3518fc31ae279eb",
+            "https://lab.sirius.online/smt-portal/content/_image/1f8897ffa58968f5148548bb859366d1a6954bff",
+            "https://uts.sirius.online/smt-portal/content/_image/625d9b6f73c29e35194793add3c5d8668c88d492",
+            "https://uts.sirius.online/smt-portal/content/_image/9ad8c0c6e18ab920263cbe7af8982e37a642395e"
+          ]
+        }
+      ]
+    }
+  }
+}
