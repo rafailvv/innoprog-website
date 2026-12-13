@@ -236,3 +236,12 @@ it("separates entry, submission and regional deadlines", () => {
     expect(places.filter((p) => localReason(i, p.key) === "Очный финал")).toHaveLength(1);
   }
 });
+
+it("closes registration at the start of January 25 and keeps the earlier Space deadline", () => {
+  const robotics = item("yunyi-konstruktor");
+  expect(entry(robotics, "2027-01-24T23:59")).toBeDefined();
+  expect(entry(robotics, "2027-01-25T00:00")).toBeUndefined();
+  const space = item("space-kaliningrad");
+  expect(entry(space, "2026-12-13T18:59")).toBeDefined();
+  expect(entry(space, "2026-12-13T19:00")).toBeUndefined();
+});
