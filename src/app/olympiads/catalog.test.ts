@@ -245,3 +245,22 @@ it("closes registration at the start of January 25 and keeps the earlier Space d
   expect(entry(space, "2026-12-13T18:59")).toBeDefined();
   expect(entry(space, "2026-12-13T19:00")).toBeUndefined();
 });
+
+it("keeps the Moscow form separate from the first round and respects early closure", () => {
+  expect(entry(item("mosh"), "2026-12-30T12:00", 7)?.date).toBe("2027-01-16");
+  expect(entry(item("mosh"), "2027-01-16T23:59", 7)).toBeUndefined();
+  expect(entry(item("kras-scratch"), "2026-12-14T12:00")).toBeUndefined();
+  expect(stages(item("kras-scratch"), "2026-12-14T12:00")[0].date).toBe("2026-12-18");
+  expect(entry(item("codeforces"), "2026-12-15T17:29")?.date).toBe("2026-12-15");
+  expect(entry(item("codeforces"), "2026-12-15T17:30")).toBeUndefined();
+});
+it("applies the new Perm rules and distinguishes the Star track from practice", () => {
+  const perm = item("yunye-talanty");
+  expect(entry(perm, "2027-03-15T10:00", 4)).toBeUndefined();
+  expect(entry(perm, "2027-03-21T23:59", 5)).toBeDefined();
+  expect(entry(perm, "2027-03-22T00:00", 5)).toBeUndefined();
+  expect(item("zvezda-infosec")).toMatchObject({ number: 25, profile: "техника и технологии", level: 1 });
+  expect(entry(item("luxcode"), "2026-12-14T12:00")).toBeUndefined();
+  expect(findPlaces("Вятские Поляны").map((p) => p.key)).toContain("Кировская");
+  expect(localReason(item("vyatka-scratch"), "Кировская")).toBe("Организатор в регионе");
+});

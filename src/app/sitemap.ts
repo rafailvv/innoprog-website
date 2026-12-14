@@ -1,5 +1,5 @@
 import { collections, collectionPath, members } from "./olympiads/collections";
-import { catalog, checked, pathFor, type Olympiad } from "./olympiads/catalog";
+import { catalog, pathFor, type Olympiad } from "./olympiads/catalog";
 import { coursePath, courses } from "./free-courses/catalog";
 import type { MetadataRoute } from "next";
 import { ADULT_COURSE_LINKS, FREE_COURSES_LINK, STUDENT_STORIES_LINK } from "./courseNavigation";
@@ -12,14 +12,11 @@ const SEO_UPDATED_AT = new Date("2026-10-14T00:00:00.000Z");
 // Use a fixed timestamp for substantial updates published on the same day.
 // The deployment compares lastmod values, so never use the request or build time.
 const searchRevision = "2026-12-12T13:08:00.000Z";
-const catalogRevision = "2026-12-12T21:00:00.000Z";
-const olympiadRevision = checked > catalogRevision.slice(0, 10) ? checked : catalogRevision;
+// Preserve the published baseline for older cards. A daily check alone
+// must not notify IndexNow that every olympiad has changed.
 function latestRevision(items: Olympiad[]) {
-  // The editorial day uses Moscow time. A precise timestamp wins on that day.
   const utc = items.reduce((date, item) => item.updated && item.updated > date ? item.updated : date, "");
-  if (!utc) return olympiadRevision;
-  const day = new Date(Date.parse(utc) + 3 * 3600000).toISOString().slice(0, 10);
-  return day >= checked && utc > catalogRevision ? utc : olympiadRevision;
+  return utc || "2026-12-13";
 }
 const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   "/olympiads": latestRevision(catalog),

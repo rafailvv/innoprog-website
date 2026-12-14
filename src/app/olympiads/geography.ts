@@ -5,9 +5,11 @@ import type { Olympiad } from "./catalog";
 // are deliberately distinct signals. Never infer a final venue from a university.
 const cities: Record<string, string> = {
   Курганская: "Курган",
+  Кировская: "Киров Вятские Поляны",
+  Москва: "Зеленоград",
   Татарстан: "Казань Иннополис Набережные Челны Альметьевск РТ",
   "Санкт-Петербург": "СПб Питер",
-  Московская: "Дубна Долгопрудный Химки Балашиха Подмосковье Мытищи Королёв Раменское Пущино",
+  Московская: "Дубна Долгопрудный Химки Балашиха Подмосковье Мытищи Королёв Раменское Пущино Андреевка",
   Свердловская: "Екатеринбург Нижний Тагил ЕКБ",
   Архангельская: "Архангельск Северодвинск",
   Ленинградская: "Мурино",
@@ -76,7 +78,7 @@ const hosts: Record<string, string> = {
   Новосибирская: "vsesibirskaya pottosin future-siberia",
   Красноярский: "belchonok",
   Саха: "svosh tuymaada",
-  Челябинская: "chel-math-crypto put-k-uspehu",
+  Челябинская: "chel-math-crypto put-k-uspehu zvezda-infosec",
   Пермский: "yunye-talanty",
   Воронежская: "roboart-code digital-world",
   Башкортостан: "cyber102",
@@ -86,12 +88,13 @@ const hosts: Record<string, string> = {
   Ростовская: "sfedu sfedu-ai ya-bakalavr-informatics",
   Ульяновская: "volga-it",
   Томская: "ormo",
-  Ярославская: "demidov",
+  Ярославская: "demidov develobear",
   Оренбургская: "eurasia-osu",
   Самарская: "tlt-codeup tlt-it",
   Ставропольский: "parallel45-informatics",
   Липецкая: "lipetsk-it",
-  Тюменская: "gamejam-tyumen",
+  Тюменская: "gamejam-tyumen mendeleev-digital",
+  Кировская: "vyatka-scratch",
   Кемеровская: "kuzbass-code kuzstu",
   Камчатский: "new-year-it",
   Саратовская: "vavilov-it cube-scratch balashov-marathon balashov-robomaster balashov-logic balashov-quest balashov-games",
@@ -116,7 +119,7 @@ const teamRounds: Record<string, string> = {
 };
 export const cityNames = (value: string) =>
   value
-    .replace(/Новый Уренгой|Нижний Новгород|Великий Новгород|Набережные Челны|Нижний Тагил|[^ ]+/g, "$&,")
+    .replace(/Вятские Поляны|Новый Уренгой|Нижний Новгород|Великий Новгород|Набережные Челны|Нижний Тагил|[^ ]+/g, "$&,")
     .replace(/,$/, "");
 const clean = (s: string) =>
   s
@@ -167,7 +170,7 @@ export function localReason(i: Olympiad, key: string) {
   if (key === "Санкт-Петербург" && i.slug === "vr-metka") return "Очный финал";
   if (key === "Иркутская" && i.slug === "league-engineers-siberia") return "Отбор в Братске";
   if (key === "Свердловская" && i.slug === "rro-sport") return "Очный финал";
-  if (key === "Томская" && i.slug === "ormo") return "Очный финал";
+  if (key === "Томская" && ["ormo", "robocup-junior"].includes(i.slug)) return "Очный финал";
   if (key === "Санкт-Петербург" && i.slug === "bloxels") return "Очный финал";
   if (hosts[key]?.split(" ").includes(i.slug)) return "Организатор в регионе";
   return "";

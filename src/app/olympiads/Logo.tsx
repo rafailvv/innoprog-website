@@ -1,6 +1,14 @@
 import s from "./olympiads.module.css";
 
 export const files = {
+  "luxcode": "luxcode.webp",
+  "vyatka-scratch": "vyatka-scratch.webp",
+  "inginirium-programming": "inginirium-programming.webp",
+  "kursk-art-el": "kursk-art-el.webp",
+  "mendeleev-digital": "mendeleev-digital.webp",
+  "develobear": "develobear.webp",
+  "zvezda-infosec": "zvezda-infosec.webp",
+  "robocup-junior": "robocup-junior.webp",
   "scratch-tree": "scratch-tree.webp",
   "penza-scratch": "penza-scratch.webp",
   "kurgan-scratch": "kurgan-scratch.webp",

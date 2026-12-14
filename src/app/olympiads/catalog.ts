@@ -1,7 +1,7 @@
 import { difficulty } from "./difficulty";
 import data from "./data.json";
 
-export const checked = "2026-12-13";
+export const checked = "2026-12-14";
 export const season = "2026/27";
 export const registry = "https://sutd.ru/upload/2026/prikaz-31-08-2026-N521.pdf";
 export const experience = { start: "Начинаю", basic: "Знаю основы", advanced: "Решаю сложные задачи" };
@@ -286,6 +286,8 @@ export function recommend(profile: Profile, now: string, items = catalog) {
       (goal === "practice" && i.level === 0 ? 3 : 0)
     );
   };
+  // An open form can outlast the first qualifying round.
+  const nextDate = (i: Olympiad) => stages(i, now, grade)[0]?.date || "9999";
   return items
     .filter(
       (i) =>
@@ -294,10 +296,13 @@ export function recommend(profile: Profile, now: string, items = catalog) {
         (goal !== "contest" || !profile.direction || area(i) === profile.direction) &&
         (goal !== "contest" || entry(i, now, grade)),
     )
-    .sort((a, b) => score(b) - score(a) || compare(now, grade)(a, b))
+    .sort((a, b) => score(b) - score(a) ||
+      (goal === "contest" ? nextDate(a).localeCompare(nextDate(b)) : 0) ||
+      compare(now, grade)(a, b))
     .slice(0, 3)
     .map((item) => {
       const open = entry(item, now, grade);
+      const next = stages(item, now, grade)[0];
       const skill = difficulty(item, grade).skill;
       return {
         item,
@@ -310,7 +315,10 @@ export function recommend(profile: Profile, now: string, items = catalog) {
         ]
           .filter(Boolean)
           .join(", "),
-        status: open ? open.label + " — " + when(open) : "Для тренировки по архиву",
+        status: open
+          ? (next && next.date < open.date ? next.label + " — " + when(next) + ". " : "") +
+            open.label + " — " + when(open)
+          : "Для тренировки по архиву",
       };
     });
 }
