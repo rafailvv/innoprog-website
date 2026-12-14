@@ -264,3 +264,12 @@ it("applies the new Perm rules and distinguishes the Star track from practice", 
   expect(findPlaces("Вятские Поляны").map((p) => p.key)).toContain("Кировская");
   expect(localReason(item("vyatka-scratch"), "Кировская")).toBe("Организатор в регионе");
 });
+
+it("keeps invitation-only dates and conflicting deadlines out of open entry", () => {
+  expect(matchesGrade(item("mirea").grades, 8)).toBe(false);
+  expect(matchesGrade(item("mirea").grades, 9)).toBe(true);
+  expect(entry(item("robotemka"), "2026-12-15T12:00", 3)).toBeUndefined();
+  expect(entry(item("balt-programming"), "2026-12-21T12:00", 10)?.date).toBe("2027-01-10");
+  expect(entry(item("ico-icoa"), "2027-07-12T10:00", 10)).toBeUndefined();
+  expect(entry(item("tiim"), "2027-01-17T10:00", 10)).toBeUndefined();
+});
