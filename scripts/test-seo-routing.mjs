@@ -482,6 +482,7 @@ try {
             assert.equal(detail.querySelector("summary").textContent, faq.mainEntity[i].name);
             assert.equal(detail.querySelector("p").textContent, faq.mainEntity[i].acceptedAnswer.text);
           });
+          assert.ok(document.documentElement.getAttribute("prefix")?.includes("article: https://ogp.me/ns/article#"), route);
           assert.equal(article.dateModified, document.querySelector('meta[property="article:modified_time"]')?.content);
           assert.ok([...main.querySelectorAll("article header time")].some(time => time.dateTime === article.dateModified), `${route}: visible update must match BlogPosting`);
           if (main.querySelector("[data-practice]")) {
@@ -557,11 +558,12 @@ try {
         assert.equal(course.offers.price, 0, route);
         const sections = [...document.querySelectorAll("#program .site-course-program-module")];
         assert.equal(sections.length, slug === "sql-start" ? 5 : 6, route);
-        assert.equal(course.syllabusSections.length, sections.length, route);
-        assert.equal(course.syllabusSections.flatMap(section => section.teaches).length, 19, route);
+        assert.equal(course.hasPart.length, sections.length, route);
+        assert.ok(course.hasPart.every((part, i) => part["@type"] === "LearningResource" && part.position === i + 1), route);
+        assert.equal(course.hasPart.flatMap(section => section.teaches).length, 19, route);
         sections.forEach((section, index) => {
           assert.equal(section.querySelector("button")?.getAttribute("aria-expanded"), "false", route);
-          for (const lesson of course.syllabusSections[index].teaches) assert.ok(section.textContent.includes(lesson), lesson);
+          for (const lesson of course.hasPart[index].teaches) assert.ok(section.textContent.includes(lesson), lesson);
         });
         const answers = [...document.querySelectorAll("main details")];
         const faq = structuredData.find(item => item["@type"] === "FAQPage");
