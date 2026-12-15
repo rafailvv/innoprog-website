@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import App from "../../App";
-import { JsonLd, breadcrumbJsonLd, createPageMetadata, webPageJsonLd } from "../../seo";
+import { JsonLd, courseTariffsJsonLd, breadcrumbJsonLd, createPageMetadata, webPageJsonLd } from "../../seo";
 import {
   adultCoursePrices, courseTariffFromSlug, courseTariffHref, courseTariffKeys, courseTariffName,
 } from "../../../imports/shared/standardCoursePricing";
@@ -32,9 +32,11 @@ export default async function CourseTariffsPage({ params }: Props) {
   const course = courseTariffFromSlug((await params).course);
   if (!course) notFound();
   const { path, title, description } = tariffDetails(course);
+  const catalog = courseTariffsJsonLd(course);
   return (
     <>
-      <JsonLd data={webPageJsonLd({ path, name: title, description })} />
+      <JsonLd data={catalog} />
+      <JsonLd data={webPageJsonLd({ path, name: title, description, primaryEntityId: catalog["@id"] })} />
       <JsonLd data={breadcrumbJsonLd([
         { name: "Главная", path: "/" },
         { name: "Стоимость обучения", path: "/tariffs" },

@@ -43,6 +43,7 @@ export default function DataScienceCourseRoute() {
           name: "Курс Data Science с нуля",
           description:
             "Практический онлайн-курс Data Science с Python, SQL, машинным обучением, MLOps и 13 проектными работами",
+          primaryImage: DATA_SCIENCE_COURSE_OG_IMAGE_PATH,
           primaryEntityId: "https://innoprog.ru/data-science-course#course",
         })}
       />

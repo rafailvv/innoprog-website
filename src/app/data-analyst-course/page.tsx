@@ -43,6 +43,7 @@ export default function DataAnalystCourseRoute() {
           name: "Курс Data-аналитик с нуля",
           description:
             "Практический онлайн-курс Data-аналитик с SQL, Python, BI, статистикой, A/B-тестированием. Проектная практика",
+          primaryImage: DATA_ANALYST_COURSE_OG_IMAGE_PATH,
           primaryEntityId: "https://innoprog.ru/data-analyst-course#course",
         })}
       />

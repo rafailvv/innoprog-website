@@ -68,7 +68,7 @@ export default async function Landing({ params }: Props) {
   return (
     <>
       <link rel="preload" as="image" type="image/avif" href="/free-courses/hero.avif" fetchPriority="high" />
-      <JsonLd data={webPageJsonLd({ path, name: title, description: intro, primaryEntityId: `${url}#course` })} />
+      <JsonLd data={webPageJsonLd({ path, name: title, description: intro, primaryImage: "/free-courses/hero.avif", primaryEntityId: `${url}#course` })} />
       <JsonLd data={breadcrumbJsonLd([
         { name: "Главная", path: "/" },
         { name: FREE_COURSES_LINK.label, path: FREE_COURSES_LINK.href },

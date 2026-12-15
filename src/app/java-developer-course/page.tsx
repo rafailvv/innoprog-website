@@ -43,6 +43,7 @@ export default function JavaCourseRoute() {
           name: "Курс Java-разработчик с нуля",
           description:
             "Практический онлайн-курс Java-разработчик с Java Core, ООП, SQL, PostgreSQL, Spring Framework и Spring Boot, REST API, тестированием, Docker, CI/CD. Проектная практика",
+          primaryImage: JAVA_COURSE_OG_IMAGE_PATH,
           primaryEntityId: "https://innoprog.ru/java-developer-course#course",
         })}
       />

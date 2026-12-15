@@ -24,7 +24,20 @@ export default function FreeCoursesPage() {
         name: FREE_COURSES_LINK.label,
         description: catalogDescription,
         pageType: "CollectionPage",
+        primaryImage: "/free-courses-banner-pearl.webp",
+        primaryEntityId: `${absoluteUrl(FREE_COURSES_LINK.href)}#course-catalog`,
       })} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": `${absoluteUrl(FREE_COURSES_LINK.href)}#course-catalog`,
+        name: FREE_COURSES_LINK.label,
+        itemListElement: courses.map(({ slug }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: { "@id": `${absoluteUrl(coursePath(slug))}#course` },
+        })),
+      }} />
       <JsonLd data={breadcrumbJsonLd([
         { name: "Главная", path: "/" },
         { name: FREE_COURSES_LINK.label, path: FREE_COURSES_LINK.href },

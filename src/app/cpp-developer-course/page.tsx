@@ -43,6 +43,7 @@ export default function CppCourseRoute() {
           name: "Курс C++ разработчик с нуля",
           description:
             "Практический онлайн-курс C++ разработчик с C++, алгоритмами, STL, ООП, Git, CMake, SQL, Linux, тестами. Проектная практика",
+          primaryImage: CPP_COURSE_OG_IMAGE_PATH,
           primaryEntityId: "https://innoprog.ru/cpp-developer-course#course",
         })}
       />

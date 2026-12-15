@@ -7,7 +7,7 @@ import schoolData from "../children/school/source-data.json";
 import { storySlugs } from "../children/stories/story-data";
 import { ResponsiveSiteFooter } from "../components/ResponsiveSiteFooter";
 import { STUDENT_STORIES_LINK } from "../courseNavigation";
-import { JsonLd, REVIEW_META, breadcrumbJsonLd, createPageMetadata, webPageJsonLd, type ReviewRoute } from "../seo";
+import { JsonLd, absoluteUrl, REVIEW_META, breadcrumbJsonLd, createPageMetadata, webPageJsonLd, type ReviewRoute } from "../seo";
 import { SvedenHeader } from "../sveden/SvedenHeader";
 import styles from "./student-stories.module.css";
 
@@ -73,7 +73,19 @@ export const metadata = createPageMetadata({ title, description, path });
 export default function StudentStoriesPage() {
   return (
     <>
-      <JsonLd data={webPageJsonLd({ path, name: title, description, pageType: "CollectionPage" })} />
+      <JsonLd data={webPageJsonLd({
+        path, name: title, description, pageType: "CollectionPage",
+        primaryEntityId: `${absoluteUrl(path)}#stories`,
+      })} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "@id": `${absoluteUrl(path)}#stories`,
+        name: title,
+        itemListElement: groups.flatMap(group => group.stories).map((story, index) => ({
+          "@type": "ListItem", position: index + 1, name: story.name, url: absoluteUrl(story.href),
+        })),
+      }} />
       <JsonLd data={breadcrumbJsonLd([{ name: "Главная", path: "/" }, { name: title, path }])} />
       <div className={styles.header}>
         <SvedenHeader />

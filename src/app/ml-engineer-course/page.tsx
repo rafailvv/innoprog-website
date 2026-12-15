@@ -43,6 +43,7 @@ export default function MlEngineerCourseRoute() {
           name: "Курс ML-инженер с нуля",
           description:
             "Практический онлайн-курс ML-инженер с Python, SQL, статистикой, feature engineering, ML, DL, NLP, CV, MLOps, FastAPI, Docker, 13 проектных работ в программе",
+          primaryImage: ML_ENGINEER_COURSE_OG_IMAGE_PATH,
           primaryEntityId: "https://innoprog.ru/ml-engineer-course#course",
         })}
       />

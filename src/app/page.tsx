@@ -4,7 +4,6 @@ import {
   JsonLd,
   HOME_PAGE_KEYWORDS,
   HOME_PAGE_TITLE,
-  breadcrumbJsonLd,
   courseCatalogJsonLd,
   createPageMetadata,
   keyPagesJsonLd,
@@ -36,9 +35,10 @@ export default function HomePage() {
           path: "/",
           name: HOME_PAGE_TITLE,
           description: HOME_DESCRIPTION,
+          primaryImage: HOME_HERO_AVIF,
+          primaryEntityId: courseCatalogJsonLd["@id"],
         })}
       />
-      <JsonLd data={breadcrumbJsonLd([{ name: "Главная", path: "/" }])} />
       <App initialRoute={{ page: "home" }} />
     </>
   );

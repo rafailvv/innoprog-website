@@ -32,7 +32,7 @@ export default function Page() {
       <link rel="preload" as="image" type="image/avif" imageSrcSet={mobileHeroPhoto.avif} imageSizes={mobileHeroPhoto.sizes} media={mobileHeroMedia} fetchPriority="high" />
       <link rel="preload" as="image" type="image/avif" imageSrcSet={heroPhoto.avif} imageSizes={heroPhoto.sizes} media="(min-width: 768px)" fetchPriority="high" />
       <JsonLd data={{
-        ...webPageJsonLd({ path: "/children", name: "Программирование для детей от 9 до 17 лет", description: "Индивидуальные онлайн-занятия программированием для школьников", primaryEntityId: `${absoluteUrl("/children")}#course-catalog` }),
+        ...webPageJsonLd({ path: "/children", primaryImage: "/og/children-school-v2.png", name: "Программирование для детей от 9 до 17 лет", description: "Индивидуальные онлайн-занятия программированием для школьников", primaryEntityId: `${absoluteUrl("/children")}#course-catalog` }),
         mentions: childrenTeachers.map((teacher) => ({
           "@type": "Person", name: teacher.name, image: absoluteUrl(teacher.image), description: teacher.bullets.join(". "),
         })),

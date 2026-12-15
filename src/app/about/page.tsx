@@ -27,6 +27,8 @@ export default function AboutPage() {
           path: "/about",
           name: "О нас",
           description: ABOUT_DESCRIPTION,
+          primaryImage: aboutHeroUrl,
+          primaryEntityId: "https://innoprog.ru/#organization",
           pageType: "AboutPage",
         })}
       />

@@ -2,7 +2,7 @@ import professionalPrograms from "../imports/shared/professionalPrograms.json";
 import type { Metadata } from "next";
 import { childrenCourseLinks } from "./children/courses/course-paths";
 import { teachers, type TeacherRole } from "../imports/shared/teacherData";
-import { coursePlans, courseTariffHref, type CourseTariffKey } from "../imports/shared/standardCoursePricing";
+import { adultCoursePrices, coursePlanKeys, coursePlans, courseTariffHref, courseTariffKeys, type CoursePlanKey, type CourseTariffKey } from "../imports/shared/standardCoursePricing";
 import { FREE_COURSES_LINK } from "./courseNavigation";
 
 export const SITE_URL = "https://innoprog.ru";
@@ -502,38 +502,44 @@ export const tariffsOfferCatalogJsonLd = {
   name: "Стоимость обучения в ИННОПРОГ",
   description: "Стоимость и форматы обучения на онлайн-курсах программирования ИННОПРОГ",
   url: absoluteUrl("/tariffs"),
-  itemListElement: COURSE_SEO_ITEMS.map((course, index) => ({
+  itemListElement: courseTariffKeys.map((course, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    item: {
-      "@type": "Offer",
-      "@id": offerEntityId(course.path),
-      name: `Тариф Junior, ${course.name} — оплата за месяц`,
-      url: absoluteUrl(`/tariffs${course.path}?payment=monthly`),
-      category: "Paid online course",
-      availability: "https://schema.org/InStock",
-      price: String(coursePlans.junior.monthly),
-      priceCurrency: "RUB",
-      seller: { "@id": `${SITE_URL}/#organization` },
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: String(coursePlans.junior.monthly),
-        priceCurrency: "RUB",
-        unitText: "месяц",
-      },
-      itemOffered: {
-        "@type": "Course",
-        "@id": courseEntityId(course.path),
-        name: course.name,
-        description: course.description,
-        url: absoluteUrl(course.path),
-        provider: {
-          "@id": `${SITE_URL}/#organization`,
-        },
-      },
-    },
+    item: tariffOffer(course, "junior"),
   })),
 };
+
+export function courseTariffsJsonLd(course: CourseTariffKey) {
+  const url = absoluteUrl(courseTariffHref(course));
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "@id": `${url}#offers`,
+    url,
+    itemListElement: coursePlanKeys.map((plan, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: tariffOffer(course, plan),
+    })),
+  };
+}
+
+function tariffOffer(course: CourseTariffKey, plan: CoursePlanKey) {
+  const path = adultCoursePrices[course].path;
+  const details = COURSE_SEO_ITEMS.find((entry) => entry.path === path);
+  if (!details) throw new Error(`Missing course metadata for ${path}`);
+  return {
+    ...monthlyOffer(course, plan),
+    itemOffered: {
+      "@type": "Course",
+      "@id": courseEntityId(path),
+      name: details.name,
+      description: details.description,
+      url: absoluteUrl(path),
+      provider: { "@id": organizationJsonLd["@id"] },
+    },
+  };
+}
 
 // Share the same published teacher records with the visible course carousels.
 function courseInstructorsJsonLd(role: TeacherRole) {
@@ -545,11 +551,14 @@ function courseInstructorsJsonLd(role: TeacherRole) {
   }));
 }
 
-function monthlyOffer(course: CourseTariffKey) {
-  const price = String(coursePlans.junior.monthly);
+function monthlyOffer(course: CourseTariffKey, plan: CoursePlanKey = "junior") {
+  const price = String(coursePlans[plan].monthly);
+  const path = adultCoursePrices[course].path;
   return {
     "@type": "Offer",
-    name: "Junior — оплата за месяц",
+    "@id": plan === "junior" ? offerEntityId(path) : `${absoluteUrl(path)}#offer-${plan}`,
+    name: `${coursePlans[plan].name} — оплата за месяц`,
+    seller: { "@id": organizationJsonLd["@id"] },
     category: "Paid online course",
     availability: "https://schema.org/InStock",
     price,
@@ -978,6 +987,7 @@ export function faqPageJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    isPartOf: { "@id": `${absoluteUrl(path)}#webpage` },
     "@id": `${absoluteUrl(path)}#faq`,
     url: absoluteUrl(path),
     inLanguage: "ru-RU",
@@ -1003,6 +1013,7 @@ export function webPageJsonLd({
   primaryEntityId,
   pageType = "WebPage",
   significantLinks,
+  primaryImage,
 }: {
   path: string;
   name: string;
@@ -1010,6 +1021,7 @@ export function webPageJsonLd({
   primaryEntityId?: string;
   pageType?: "WebPage" | "AboutPage" | "CollectionPage";
   significantLinks?: readonly string[];
+  primaryImage?: string;
 }) {
   const linkPaths = significantLinks ?? KEY_SITE_LINKS.map((link) => link.path);
   const significantLinkUrls = Array.from(
@@ -1030,6 +1042,10 @@ export function webPageJsonLd({
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
+    ...(path !== "/" ? { breadcrumb: { "@id": `${absoluteUrl(path)}#breadcrumb` } } : {}),
+    ...(primaryImage ? {
+      primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(primaryImage) },
+    } : {}),
     ...(significantLinkUrls.length > 0 ? { significantLink: significantLinkUrls } : {}),
     ...(primaryEntityId ? { mainEntity: { "@id": primaryEntityId } } : {}),
   };
@@ -1039,6 +1055,7 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${absoluteUrl(items[items.length - 1].path)}#breadcrumb`,
     itemListElement: items.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,

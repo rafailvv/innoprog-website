@@ -117,12 +117,15 @@ export default async function Page({ params }: Props) {
   return (
     <article className={school.container + " " + s.detail}>
       <JsonLd
-        data={webPageJsonLd({
-          path: pathFor(item),
-          name: title,
-          description: descriptionFor(item),
-          significantLinks: ["/olympiads", childrenCoursePaths.olympiad, ...related.map(pathFor)],
-        })}
+        data={{
+          ...webPageJsonLd({
+            path: pathFor(item),
+            name: title,
+            description: descriptionFor(item),
+            significantLinks: ["/olympiads", childrenCoursePaths.olympiad, ...related.map(pathFor)],
+          }),
+          about: { "@type": "Thing", name: item.name, url: item.site },
+        }}
       />
       <JsonLd
         data={breadcrumbJsonLd([

@@ -67,6 +67,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           path,
           name: article.title,
           description: article.description,
+          primaryImage: article.hero.src,
           primaryEntityId: `${absoluteUrl(path)}#article`,
           significantLinks: ["/blog", article.course.href, ...related.map((entry) => `/blog/${entry.slug}`)],
         })}

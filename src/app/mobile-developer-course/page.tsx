@@ -43,6 +43,7 @@ export default function MobileDeveloperCourseRoute() {
           name: "Курс Мобильный разработчик с нуля",
           description:
             "Практический онлайн-курс мобильный разработчик с Dart, Flutter, API, локальным хранением, тестами, публикацией. Проектная практика",
+          primaryImage: MOBILE_DEVELOPER_COURSE_OG_IMAGE_PATH,
           primaryEntityId: "https://innoprog.ru/mobile-developer-course#course",
         })}
       />

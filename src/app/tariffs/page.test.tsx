@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import TariffsPage from "./page";
+import { courseTariffsJsonLd } from "../seo";
 import App from "../App";
 import { CourseTariffCards } from "../../imports/shared/CourseTariffCards";
 import { adultCoursePrices, coursePromoThrough, courseTariffKeys, courseTaxExample, formatRubles } from "../../imports/shared/standardCoursePricing";
@@ -108,6 +109,8 @@ describe("tariffs contact details", () => {
     fireEvent.click(getByRole("radio", { name: "Оплата частями без рассрочки" }));
     expect(cards.map((card) => card.querySelector("del")?.textContent)).toEqual([18734, 23034].map((rate) => `${formatRubles(rate)} / мес.`));
     expect(cards.map((card) => card.querySelector("[data-course-promo]")?.textContent?.split("%")[0])).toEqual(["до −36", "до −41"]);
+    const offers = courseTariffsJsonLd(course).itemListElement.map(entry => entry.item);
+    expect(displayedRates()).toEqual(offers.map(offer => `${formatRubles(Number(offer.price))} / мес.`));
     expect(displayedRates()).toEqual([11990, 13590].map((rate) => `${formatRubles(rate)} / мес.`));
     expect(container.textContent).not.toContain("без рассрочки и кредитов");
     expect(container.textContent).not.toContain("оплата раз в месяц");

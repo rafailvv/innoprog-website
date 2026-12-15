@@ -43,6 +43,7 @@ export default function PythonCourseRoute() {
           name: "Курс Python-разработчик с нуля",
           description:
             "Практический онлайн-курс Python-разработчик с наставником, платформой и проектами в портфолио",
+          primaryImage: PYTHON_COURSE_OG_IMAGE_PATH,
           primaryEntityId: "https://innoprog.ru/python-course#course",
         })}
       />

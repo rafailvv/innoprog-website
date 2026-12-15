@@ -43,6 +43,7 @@ export default function UnrealEngineCourseRoute() {
           name: "Курс Unreal Engine с нуля",
           description:
             "Практический онлайн-курс Unreal Engine с Unreal Engine 5, Blueprint, игровыми механиками, UMG, State Tree, оптимизацией. Проектная практика",
+          primaryImage: UNREAL_ENGINE_COURSE_OG_IMAGE_PATH,
           primaryEntityId: "https://innoprog.ru/unreal-engine-course#course",
         })}
       />

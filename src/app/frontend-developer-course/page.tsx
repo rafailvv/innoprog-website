@@ -43,6 +43,7 @@ export default function FrontendCourseRoute() {
           name: "Курс Frontend-разработчик с нуля",
           description:
             "Практический онлайн-курс Frontend-разработчик с HTML, CSS, JavaScript, TypeScript, React, API, тестами. Проектная практика",
+          primaryImage: FRONTEND_COURSE_OG_IMAGE_PATH,
           primaryEntityId: "https://innoprog.ru/frontend-developer-course#course",
         })}
       />

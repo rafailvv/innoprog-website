@@ -50,6 +50,71 @@ function requestWithHost(route, host) {
   });
 }
 
+async function checkPageGraph(url, nodes, sitemapPaths) {
+  const route = new URL(url).pathname;
+  const byType = type => nodes.find(node => node["@type"] === type);
+  const pages = nodes.filter(node => ["WebPage", "ContactPage", "AboutPage", "CollectionPage"].includes(node["@type"]));
+  assert.equal(pages.length, 1, `${route}: one primary page`);
+  const [page] = pages;
+  const organization = byType("EducationalOrganization");
+  const site = byType("WebSite");
+  assert.equal(organization["@id"], origin + "/#organization", route);
+  assert.equal(site["@id"], origin + "/#website", route);
+  assert.equal(site.publisher["@id"], organization["@id"], route);
+  assert.equal(page["@id"], url + "#webpage", route);
+  assert.equal(page.url, url, route);
+  assert.ok(page.name && page.description && page.inLanguage === "ru-RU", route);
+  assert.equal(page.isPartOf["@id"], site["@id"], route);
+  assert.equal(page.publisher["@id"], organization["@id"], route);
+  if (page.mainEntity) {
+    assert.ok(nodes.some(node => node["@id"] === page.mainEntity["@id"]), `${route}: unresolved mainEntity`);
+  }
+  for (const article of nodes.filter(node => ["BlogPosting", "Article"].includes(node["@type"]))) {
+    assert.equal(article.mainEntityOfPage["@id"], page["@id"], route);
+    assert.equal(page.mainEntity["@id"], article["@id"], route);
+  }
+  const faq = byType("FAQPage");
+  if (faq) assert.equal(faq.isPartOf["@id"], page["@id"], route);
+  const crumbs = nodes.filter(node => node["@type"] === "BreadcrumbList");
+  assert.equal(crumbs.length, route === "/" ? 0 : 1, route);
+  if (route === "/") assert.equal(page.breadcrumb, undefined);
+  else {
+    assert.equal(page.breadcrumb["@id"], url + "#breadcrumb", route);
+    assert.equal(crumbs[0]["@id"], page.breadcrumb["@id"], route);
+    const trail = crumbs[0].itemListElement;
+    assert.ok(trail.length >= 2 && trail.at(-1).item === url, route);
+    trail.forEach(({ position, item, name }, index) => {
+      assert.equal(position, index + 1, route);
+      assert.ok(name && new URL(item).origin === origin && sitemapPaths.has(new URL(item).pathname), item);
+    });
+  }
+  if (byType("Course") || byType("Article") || byType("BlogPosting") || route === "/") {
+    assert.ok(page.primaryImageOfPage, `${route}: missing primary image`);
+  }
+  if (page.primaryImageOfPage) {
+    const image = new URL(page.primaryImageOfPage.url);
+    assert.equal(image.origin, origin, route);
+    const result = await request(image.pathname, { method: "HEAD" });
+    assert.equal(result.status, 200, image.href);
+    assert.match(result.headers.get("content-type") || "", /^image\//, image.href);
+  }
+  if (route.startsWith("/tariffs/")) {
+    const catalog = byType("OfferCatalog");
+    assert.equal(page.mainEntity["@id"], catalog["@id"], route);
+    const offers = catalog.itemListElement.map(entry => entry.item);
+    assert.equal(offers.length, 2, route);
+    assert.equal(new Set(offers.map(offer => offer["@id"])).size, 2, route);
+    for (const offer of offers) {
+      assert.equal(offer.itemOffered["@id"], origin + route.slice("/tariffs".length) + "#course", route);
+      assert.equal(offer.seller["@id"], organization["@id"], route);
+      assert.equal(offer.url, url + "?payment=monthly", route);
+      assert.equal(offer.priceCurrency, "RUB", route);
+      assert.equal(offer.priceSpecification.unitText, "месяц", route);
+      assert.equal(offer.priceSpecification.price, offer.price, route);
+    }
+  }
+}
+
 function readDocument(html) {
   const window = new JSDOM(html).window;
   const document = window.document;
@@ -239,6 +304,8 @@ try {
     assert.equal(document.head.querySelector('link[rel="canonical"]')?.href, origin + "/olympiads");
     window.close();
   }
+  const entities = new Set();
+  const references = new Map();
   for (const url of urls) {
     assert.equal(new URL(url).origin, origin);
     const route = new URL(url).pathname;
@@ -383,6 +450,7 @@ try {
       assert.doesNotMatch(heading, /Выгодныеусловия|мы\?наша|История [^:]+:[^\s]/, `${route}: joined heading words`);
       assert.equal(structuredData.filter((item) => item["@type"] === "EducationalOrganization").length, 1, `${route}: school entity`);
       assert.equal(structuredData.filter((item) => item["@type"] === "WebSite").length, 1, `${route}: website entity`);
+      await checkPageGraph(url, structuredData, sitemapPaths);
       if (route === "/blog" || route.startsWith("/blog/")) {
         const main = document.querySelector("main");
         assert.ok(main, `${route}: missing server-rendered main content`);
@@ -440,17 +508,22 @@ try {
           }
         }
       }
-      const checkListSchema = (node) => {
+      const checkSchema = (node) => {
         if (!node || typeof node !== "object") return;
+        const id = node["@id"];
+        if (id?.startsWith(origin + "/")) {
+          if (node["@type"]) entities.add(id);
+          else references.set(id, route);
+        }
         if (node["@type"] === "ItemList") {
           assert.ok(!Object.hasOwn(node, "inLanguage") && !Object.hasOwn(node, "publisher"), `${route}: ItemList is not a CreativeWork`);
         }
         if (node["@type"] === "OfferCatalog") {
           assert.ok(!Object.hasOwn(node, "provider"), `${route}: seller belongs to the offers, not OfferCatalog`);
         }
-        for (const child of Object.values(node)) checkListSchema(child);
+        for (const child of Object.values(node)) checkSchema(child);
       };
-      structuredData.forEach(checkListSchema);
+      structuredData.forEach(checkSchema);
       if (route === "/free-courses") {
         for (const slug of Object.keys(freeCourseTitles)) {
           assert.ok(document.querySelector(`main a[href="/free-courses/${slug}"]`), slug);
@@ -562,6 +635,10 @@ try {
         assert.ok(!review.reviewRating && !review.aggregateRating, `${route}: no invented ratings`);
       }
     } finally { window.close(); }
+  }
+
+  for (const [id, route] of references) {
+    assert.ok(entities.has(id), `${route}: unresolved JSON-LD reference ${id}`);
   }
 
   // Follow links from the home page in the HTML available before hydration.

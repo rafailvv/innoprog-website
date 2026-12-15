@@ -151,7 +151,7 @@ export default async function Page({ params }: Props) {
             audienceType: `Дети ${course.age}`,
           },
           provider: {
-            "@type": "Organization",
+            "@type": "EducationalOrganization",
             "@id": "https://innoprog.ru/#organization",
             name: "ИННОПРОГ",
             url: "https://innoprog.ru",
@@ -192,6 +192,7 @@ export default async function Page({ params }: Props) {
           path,
           name: course.seoTitle,
           description: course.description,
+          primaryImage: `/og/children-${course.slug}-v2.png`,
           primaryEntityId: `${absoluteUrl(path)}#course`,
         })}
       />

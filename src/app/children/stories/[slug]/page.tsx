@@ -4,6 +4,7 @@ import data from "../../school/source-data.json";
 import StoryPage from "../StoryPage";
 import {
   JsonLd,
+  webPageJsonLd,
   createPageMetadata,
   breadcrumbJsonLd,
   absoluteUrl,
@@ -43,6 +44,13 @@ export default async function Page({
   const path = `/children/stories/${slug}`;
   return (
     <>
+      <JsonLd data={webPageJsonLd({
+        path,
+        name: storyTitles[index],
+        description: storySeo[index].description,
+        primaryImage: item.image,
+        primaryEntityId: `${absoluteUrl(path)}#article`,
+      })} />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Главная", path: "/" },
@@ -54,16 +62,18 @@ export default async function Page({
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
+          "@id": `${absoluteUrl(path)}#article`,
           headline: storyTitles[index],
           description: storySeo[index].description,
           articleBody: item.text,
           inLanguage: "ru-RU",
           url: absoluteUrl(path),
-          mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
+          mainEntityOfPage: { "@type": "WebPage", "@id": `${absoluteUrl(path)}#webpage` },
           publisher: { "@id": "https://innoprog.ru/#organization" },
           image: [item.image, ...item.gallery].map(absoluteUrl),
           author: {
-            "@type": "Organization",
+            "@type": "EducationalOrganization",
+            "@id": "https://innoprog.ru/#organization",
             name: "ИННОПРОГ",
             url: "https://innoprog.ru",
           },
