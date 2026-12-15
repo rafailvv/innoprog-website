@@ -58,6 +58,7 @@ async function checkPageGraph(url, nodes, sitemapPaths) {
   const [page] = pages;
   const organization = byType("EducationalOrganization");
   const site = byType("WebSite");
+  assert.equal(organization.address.postalCode, "420500", route);
   assert.equal(organization["@id"], origin + "/#organization", route);
   assert.equal(site["@id"], origin + "/#website", route);
   assert.equal(site.publisher["@id"], organization["@id"], route);
@@ -516,6 +517,12 @@ try {
           if (node["@type"]) entities.add(id);
           else references.set(id, route);
         }
+        if (node["@type"] === "ListItem" && node.item) {
+          assert.ok(!node.url, `${route}: ListItem must use either item or url`);
+        }
+        if (node["@type"] === "Course") {
+          assert.ok(node.name && node.description, `${route}: incomplete course`);
+        }
         if (node["@type"] === "ItemList") {
           assert.ok(!Object.hasOwn(node, "inLanguage") && !Object.hasOwn(node, "publisher"), `${route}: ItemList is not a CreativeWork`);
         }
@@ -559,7 +566,7 @@ try {
         const sections = [...document.querySelectorAll("#program .site-course-program-module")];
         assert.equal(sections.length, slug === "sql-start" ? 5 : 6, route);
         assert.equal(course.hasPart.length, sections.length, route);
-        assert.ok(course.hasPart.every((part, i) => part["@type"] === "LearningResource" && part.position === i + 1), route);
+        assert.ok(course.hasPart.every((part, i) => part["@type"] === "CreativeWork" && part.position === i + 1), route);
         assert.equal(course.hasPart.flatMap(section => section.teaches).length, 19, route);
         sections.forEach((section, index) => {
           assert.equal(section.querySelector("button")?.getAttribute("aria-expanded"), "false", route);

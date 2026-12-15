@@ -361,6 +361,7 @@ export const organizationJsonLd = {
   address: {
     "@type": "PostalAddress",
     addressCountry: "RU",
+    postalCode: "420500",
     addressRegion: "Республика Татарстан",
     addressLocality: "Иннополис",
     streetAddress: "ул. Университетская, д. 5, пом. 115, м. 15/2",
@@ -452,7 +453,6 @@ export const courseCatalogJsonLd = {
   itemListElement: COURSE_SEO_ITEMS.map((course, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    url: absoluteUrl(course.path),
     item: {
       "@type": "Course",
       "@id": `${absoluteUrl(course.path)}#course`,
@@ -481,7 +481,6 @@ export const keyPagesJsonLd = {
     "@type": "ListItem",
     position: index + 1,
     name: link.name,
-    url: absoluteUrl(link.path),
     item: {
       "@type": "WebPage",
       "@id": `${absoluteUrl(link.path)}#webpage`,
@@ -1083,6 +1082,7 @@ export function reviewStoryJsonLd(story: ReviewRoute) {
       "@type": "Course",
       "@id": courseEntityId(meta.coursePath),
       name: meta.course,
+      description: COURSE_SEO_ITEMS.find(course => course.path === meta.coursePath)?.description,
       url: absoluteUrl(meta.coursePath),
       provider: { "@id": `${SITE_URL}/#organization` },
     },

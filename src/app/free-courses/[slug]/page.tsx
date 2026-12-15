@@ -82,7 +82,7 @@ export default async function Landing({ params }: Props) {
         teaches: modules.map(module => module.outcome),
         hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
         hasPart: modules.map((module, index) => ({
-          "@type": "LearningResource", position: index + 1, name: module.title, description: module.description,
+          "@type": "CreativeWork", position: index + 1, name: module.title, description: module.description,
           teaches: module.topics,
         })),
         offers: { "@type": "Offer", price: 0, priceCurrency: "RUB", url },
