@@ -252,7 +252,11 @@ it("keeps the Moscow form separate from the first round and respects early closu
   expect(entry(item("kras-scratch"), "2026-12-14T12:00")).toBeUndefined();
   expect(stages(item("kras-scratch"), "2026-12-14T12:00")[0].date).toBe("2026-12-18");
   expect(entry(item("codeforces"), "2026-12-15T17:29")?.date).toBe("2026-12-15");
-  expect(entry(item("codeforces"), "2026-12-15T17:30")).toBeUndefined();
+  expect(entry(item("codeforces"), "2026-12-15T17:30")?.date).toBe("2026-12-20");
+  expect(entry(item("codeforces"), "2026-12-20T17:05")?.date).toBe("2026-12-22");
+  expect(entry(item("codeforces"), "2026-12-22T13:59")).toBeUndefined();
+  expect(entry(item("atcoder"), "2026-12-15T13:59")?.date).toBe("2026-12-15");
+  expect(entry(item("atcoder"), "2026-12-15T14:00")?.date).toBe("2026-12-20");
 });
 it("applies the new Perm rules and distinguishes the Star track from practice", () => {
   const perm = item("yunye-talanty");
