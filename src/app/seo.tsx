@@ -978,8 +978,6 @@ export function faqPageJsonLd(
   items: ReadonlyArray<{
     question: string;
     answer: readonly string[];
-    tariffsLink?: boolean;
-    links?: readonly { text: string; href: string }[];
   }>,
   path = "/python-course",
 ) {
@@ -995,11 +993,7 @@ export function faqPageJsonLd(
       name: item.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: [
-          ...item.answer,
-          ...(item.links?.map((link) => link.text) ?? []),
-          ...(item.tariffsLink ? ["Сравнить тарифы и состав услуг"] : []),
-        ].join("\n\n"),
+        text: item.answer.join("\n\n"),
       },
     })),
   };

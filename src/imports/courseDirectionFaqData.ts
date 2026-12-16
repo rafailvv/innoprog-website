@@ -12,9 +12,9 @@ type DirectionAnswer = {
   links: readonly { text: string; href: string }[];
 };
 
-const pythonOrFrontend = { text: "Python или frontend: сравнить первые проекты", href: "/blog/python-ili-frontend" };
-const analystOrDataScientist = { text: "Аналитик данных или дата-сайентист: сравнение задач", href: "/blog/analitik-dannyh-ili-data-scientist" };
-const dataScientistOrMlEngineer = { text: "Как Data Scientist и ML-инженер делают прогноз заказов", href: "/blog/data-scientist-ili-ml-inzhener" };
+const pythonOrFrontend = { text: "первые проекты на Python и во frontend-разработке", href: "/blog/python-ili-frontend" };
+const analystOrDataScientist = { text: "задачи аналитика данных и дата-сайентиста", href: "/blog/analitik-dannyh-ili-data-scientist" };
+const dataScientistOrMlEngineer = { text: "как Data Scientist и ML-инженер прогнозируют число заказов", href: "/blog/data-scientist-ili-ml-inzhener" };
 
 // Program facts come from the corresponding arrays in courseProgramData.ts.
 const questions: Record<CourseFaqDirection, [string, string]> = {
@@ -32,39 +32,39 @@ const questions: Record<CourseFaqDirection, [string, string]> = {
 const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
   python: {
     start: [
-      "Да, курс Python можно начать с нуля: в программе есть основы языка, условия, циклы, функции и работа с данными. Наставник помогает разобраться в темах и ошибках",
+      "Да, вы можете изучать Python с нуля: в программе есть основы языка, условия, циклы, функции и работа с данными. Наставник помогает разобраться в темах и ошибках",
       "Сначала вы напишете небольшую программу, затем подключите базу данных и соберёте веб-приложение на Django. На FastAPI научитесь принимать запросы и возвращать данные",
       "В некоторых группах практика по HTML, CSS и JavaScript, Redis и Celery, Telegram-ботам и углублённому FastAPI вынесена в дополнительные модули. Уточните доступ к ним при выборе тарифа",
     ],
-    startLink: { text: "План обучения Python-разработчика с нуля", href: "/blog/python-razrabotchik-s-nulya" },
+    startLink: { text: "изучать Python с нуля", href: "/blog/python-razrabotchik-s-nulya" },
     comparison: [
-      "На курсе Python индивидуальные занятия связаны с разработкой программ, серверной логикой, базами данных и API. Практика опирается на опубликованные модули программы",
-      "Если интереснее интерфейсы в браузере, сравните направление с frontend: там отдельные модули посвящены HTML, CSS, JavaScript, TypeScript и React",
+      "На курсе Python индивидуальные занятия связаны с разработкой программ, серверной логикой, базами данных и API. Чтобы понять разницу между направлениями, сравните первые проекты на Python и во frontend-разработке",
+      "Если интереснее интерфейсы в браузере, сравните направление с курсом frontend-разработки: там отдельные модули посвящены HTML, CSS, JavaScript, TypeScript и React",
       "Для другой серверной технологии есть курс Java со Spring Boot. Направление стоит выбирать по интересующим задачам и инструментам",
     ],
     links: [
       pythonOrFrontend,
-      { text: "Сравнить с курсом frontend-разработки", href: "/frontend-developer-course" },
-      { text: "Посмотреть программу Java", href: "/java-developer-course" },
+      { text: "курсом frontend-разработки", href: "/frontend-developer-course" },
+      { text: "курс Java", href: "/java-developer-course" },
     ],
   },
   dataScience: {
     start: [
       "Да, программа Data Science начинается с Python для анализа данных. Наставник помогает освоить базовые инструменты и перейти к работе с наборами данных",
       "В программе есть SQL и PostgreSQL, математика и статистика, подготовка данных, машинное обучение, глубокое обучение и MLOps",
-      "В ходе обучения вы переходите от исследования и подготовки данных к обучению и оценке моделей. MLOps связывает модель с её использованием в приложении; содержание этих тем раскрыто в программе",
+      "В статье о первом проекте по Data Science вы увидите, как подготовить данные и сравнить две модели на примере распознавания видов ириса. На курсе вы также изучите, как использовать модель в приложении",
     ],
-    startLink: { text: "Первый проект по Data Science с проверкой модели", href: "/blog/data-science-s-nulya" },
+    startLink: { text: "первом проекте по Data Science", href: "/blog/data-science-s-nulya" },
     comparison: [
-      "В Data Science индивидуальная работа с наставником охватывает анализ данных, статистику и модели машинного обучения",
+      "В Data Science индивидуальная работа с наставником охватывает анализ данных, статистику и модели машинного обучения. Если выбираете между двумя направлениями, сравните задачи аналитика данных и дата-сайентиста",
       "В аналитике данных изучают Excel, Google Таблицы, бизнес-метрики и A/B-тестирование, а в DataLens собирают отчёт для команды поддержки",
-      "В ML-инженерии программа также включает модели, а инженерные модули посвящены структуре ML-проекта, API, деплою и мониторингу. У обоих направлений есть общие темы, поэтому сравнивайте полные программы",
+      "В ML-инженерии программа также включает модели, а инженерные модули посвящены структуре ML-проекта, API, деплою и мониторингу. Посмотрите, как Data Scientist и ML-инженер прогнозируют число заказов",
     ],
     links: [
       analystOrDataScientist,
       dataScientistOrMlEngineer,
-      { text: "Сравнить с аналитикой данных", href: "/data-analyst-course" },
-      { text: "Сравнить с ML-инженерией", href: "/ml-engineer-course" },
+      { text: "аналитике данных", href: "/data-analyst-course" },
+      { text: "ML-инженерии", href: "/ml-engineer-course" },
     ],
   },
   frontend: {
@@ -76,12 +76,12 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     comparison: [
       "На frontend-направлении индивидуальные занятия посвящены интерфейсам, которые работают в браузере: от верстки до React-приложений",
       "Мобильная разработка использует другую связку: Dart и Flutter, мобильные экраны, хранение данных и платформенные возможности",
-      "Если интереснее серверная часть, базы данных и API, сравните программу с Python-разработкой. Эти направления решают разные части задачи приложения",
+      "Если интереснее серверная часть, базы данных и API, сравните программу с Python-разработкой. Сравните первые проекты на Python и во frontend-разработке, чтобы выбрать направление",
     ],
     links: [
       pythonOrFrontend,
-      { text: "Сравнить с мобильной разработкой", href: "/mobile-developer-course" },
-      { text: "Посмотреть программу Python", href: "/python-course" },
+      { text: "Мобильная разработка", href: "/mobile-developer-course" },
+      { text: "Python-разработкой", href: "/python-course" },
     ],
   },
   dataAnalyst: {
@@ -93,11 +93,11 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     comparison: [
       "В аналитике данных индивидуальные занятия связаны с таблицами, запросами SQL, показателями и BI-отчетами",
       "Если интереснее обучение моделей, сравните направление с Data Science: в его программе есть машинное и глубокое обучение, подготовка данных и MLOps",
-      "Python встречается в обеих программах, но выбирайте по задачам: аналитические расчеты и отчеты либо исследование данных и модели",
+      "Python встречается в обеих программах. Сравните задачи аналитика данных и дата-сайентиста на конкретных примерах",
     ],
     links: [
       analystOrDataScientist,
-      { text: "Сравнить с программой Data Science", href: "/data-science-course" },
+      { text: "Data Science", href: "/data-science-course" },
     ],
   },
   cpp: {
@@ -111,7 +111,7 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
       "Если цель связана именно с игровыми прототипами в Unreal Engine 5, сравните отдельный курс движка: там изучаются Blueprint, механики, уровни и UMG",
       "Курс Unreal Engine не следует считать заменой полной программе C++: опубликованные наборы тем различаются",
     ],
-    links: [{ text: "Сравнить с курсом Unreal Engine 5", href: "/unreal-engine-course" }],
+    links: [{ text: "Unreal Engine 5", href: "/unreal-engine-course" }],
   },
   mobile: {
     start: [
@@ -124,7 +124,7 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
       "Во frontend-программе изучаются интерфейсы для браузера с HTML, CSS, JavaScript, TypeScript и React",
       "Обе программы включают работу с API и тестирование, но используют разные инструменты и среду приложения. Сравните модули перед выбором",
     ],
-    links: [{ text: "Сравнить с frontend-разработкой", href: "/frontend-developer-course" }],
+    links: [{ text: "frontend-программе", href: "/frontend-developer-course" }],
   },
   unreal: {
     start: [
@@ -137,7 +137,7 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
       "Если нужен отдельный маршрут по языку C++, сравните программу C++: она включает алгоритмы, стандартную библиотеку, CMake, Linux и тестирование приложений",
       "Это разные программы: курс движка строится вокруг разработки игры, а курс C++ — вокруг языка и инструментов разработки",
     ],
-    links: [{ text: "Посмотреть отдельную программу C++", href: "/cpp-developer-course" }],
+    links: [{ text: "программу C++", href: "/cpp-developer-course" }],
   },
   java: {
     start: [
@@ -150,7 +150,7 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
       "В Python-программе для серверной разработки изучаются Django и FastAPI; также есть отдельная тема Telegram-ботов",
       "Оба курса включают SQL, HTTP, API и тестирование. Выбор между ними зависит от интересующих технологий, поэтому полезно сравнить полные программы",
     ],
-    links: [{ text: "Сравнить с программой Python", href: "/python-course" }],
+    links: [{ text: "Python-программе", href: "/python-course" }],
   },
   mlEngineer: {
     start: [
@@ -160,13 +160,13 @@ const directionAnswers: Record<CourseFaqDirection, DirectionAnswer> = {
     ],
     comparison: [
       "В ML-инженерии индивидуальная работа с наставником связывает данные и модели с инженерными задачами: структурой ML-проекта, API, деплоем и мониторингом",
-      "Data Science также включает машинное обучение и MLOps, поэтому направления не противопоставляются: сравните задачи и состав модулей обеих программ",
+      "Data Science также включает машинное обучение и MLOps, но задачи специалистов различаются. Сравните, как Data Scientist и ML-инженер прогнозируют число заказов",
       "Если интереснее таблицы, бизнес-метрики и отчёты, посмотрите аналитику данных. В программу входят Excel, DataLens и A/B-тестирование",
     ],
     links: [
       dataScientistOrMlEngineer,
-      { text: "Сравнить с Data Science", href: "/data-science-course" },
-      { text: "Посмотреть аналитику данных", href: "/data-analyst-course" },
+      { text: "Data Science", href: "/data-science-course" },
+      { text: "аналитику данных", href: "/data-analyst-course" },
     ],
   },
 };

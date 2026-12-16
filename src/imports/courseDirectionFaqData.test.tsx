@@ -64,13 +64,18 @@ describe("individual course FAQ integration", () => {
     rows.forEach((row, index) => {
       expect(normalize(row.querySelector(".site-course-faq-question")!.textContent!)).toBe(schema.mainEntity[index].name);
       expect(normalize([...row.querySelectorAll(".site-course-faq-answer p")].map((paragraph) => paragraph.textContent!).join(" "))).toBe(normalize(schema.mainEntity[index].acceptedAnswer.text));
-      row.querySelectorAll("a").forEach((anchor) => expect(anchor.tabIndex).toBe(-1));
+      const anchors = [...row.querySelectorAll("a")];
+      expect(anchors.map((a) => a.getAttribute("href")).sort()).toEqual((data[index].links ?? []).map((link) => link.href).sort());
+      anchors.forEach((anchor) => {
+        expect(anchor.tabIndex).toBe(-1);
+        expect(anchor.closest("p")!.textContent).not.toBe(anchor.textContent);
+      });
     });
     const months = { python: 10, dataScience: 12, frontend: 9, dataAnalyst: 8, cpp: 9, mobile: 10, unreal: 10, java: 10, mlEngineer: 11 }[direction];
     expect(rows[1].textContent).toContain(`Обучение длится от ${months} месяцев`);
     expect(container.textContent).toContain(`Обучение от ${months} месяцев`);
     expect(rows[1].textContent).toContain(`Middle длится ${months + 4} месяцев`);
-    expect(data[1].tariffsLink).toBe(true);
+    expect(rows[1].querySelector('a[href="/tariffs"]')).not.toBeNull();
     expect(data[1].answer.slice(1)).toEqual(courseFaqItems[1].answer.slice(1));
     expect(rows[0].textContent!.toLocaleLowerCase()).toContain(marker.toLocaleLowerCase());
     expect(JSON.stringify(modules).toLocaleLowerCase()).toContain(marker.toLocaleLowerCase());

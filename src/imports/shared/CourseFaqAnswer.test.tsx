@@ -27,7 +27,7 @@ describe("published course FAQ conditions", () => {
   });
 
   it("keeps comparison links out of keyboard navigation while an answer is collapsed", () => {
-    const item = courseFaqItems.find(({ tariffsLink }) => tariffsLink)!;
+    const item = courseFaqItems.find(({ links }) => links?.some((link) => link.href === "/tariffs"))!;
     const container = document.createElement("div");
     container.innerHTML = renderToStaticMarkup(<CourseFaqAnswer item={item} isOpen={false} />);
     expect(container.querySelector("a")?.tabIndex).toBe(-1);
@@ -53,18 +53,17 @@ describe("published course FAQ conditions", () => {
       const container = document.createElement("div");
       container.innerHTML = renderToStaticMarkup(<CourseFaqAnswer item={courseFaqItems[index]} isOpen />);
       const answerText = [...container.querySelectorAll("p")]
-        .filter((p) => !p.querySelector("a"))
         .map((p) => p.textContent)
         .join("\n\n");
       expect(question.name).toBe(courseFaqItems[index].question);
-      expect(question.acceptedAnswer.text.startsWith(answerText)).toBe(true);
+      expect(question.acceptedAnswer.text).toBe(answerText);
     });
   });
 
   it("explains session count without inventing a fixed total or adding links to unrelated answers", () => {
     const duration = courseFaqItems.find(({ question }) => question.startsWith("Сколько времени"))!;
     const html = renderToStaticMarkup(<CourseFaqAnswer item={duration} isOpen />);
-    expect(html).toContain("На обоих тарифах предусмотрено 4 индивидуальных занятия в месяц");
+    expect(new DOMParser().parseFromString(html, "text/html").body.textContent).toContain("На обоих тарифах предусмотрено 4 индивидуальных занятия в месяц");
     expect(html).toContain('href="/tariffs"');
     const first = renderToStaticMarkup(<CourseFaqAnswer item={courseFaqItems[0]} isOpen />);
     expect(first).not.toContain("<a");
