@@ -256,7 +256,19 @@ it("keeps the Moscow form separate from the first round and respects early closu
   expect(entry(item("codeforces"), "2026-12-20T17:05")?.date).toBe("2026-12-22");
   expect(entry(item("codeforces"), "2026-12-22T13:59")).toBeUndefined();
   expect(entry(item("atcoder"), "2026-12-15T13:59")?.date).toBe("2026-12-15");
-  expect(entry(item("atcoder"), "2026-12-15T14:00")?.date).toBe("2026-12-20");
+  expect(entry(item("atcoder"), "2026-12-16T13:59")?.date).toBe("2026-12-16");
+  expect(entry(item("atcoder"), "2026-12-16T14:00")?.date).toBe("2026-12-20");
+});
+it("respects the revised finals and midnight registration cutoff", () => {
+  expect(entry(item("primorsky-hack"), "2026-12-22T23:59")).toBeDefined();
+  expect(entry(item("primorsky-hack"), "2026-12-23T00:00")).toBeUndefined();
+  for (const slug of ["spbu", "spbu-ai"]) {
+    expect(stages(item(slug), "2027-02-01T10:00")[0].label).toContain("12:00");
+  }
+  for (const slug of ["vysshaya-proba", "vysshaya-proba-dev"]) {
+    expect(stages(item(slug), "2027-02-01T10:00")[0].label).toContain("проекту");
+    expect(entry(item(slug), "2027-02-01T10:00")).toBeUndefined();
+  }
 });
 it("applies the new Perm rules and distinguishes the Star track from practice", () => {
   const perm = item("yunye-talanty");
