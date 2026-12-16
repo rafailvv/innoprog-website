@@ -1,6 +1,18 @@
 import s from "./olympiads.module.css";
 
 export const files = {
+  "tver-code": "kvantorium69.webp",
+  "tver-r2d2": "kvantorium69.webp",
+  "tver-r2d2-race": "kvantorium69.webp",
+  "winter-robot": "winter-robot.webp",
+  "hse-fest-school": "hse-fest-school.webp",
+  "ikcc-game": "ikcc-game.webp",
+  "rc-code": "rc-code.webp",
+  "rc-creaticode": "rc-code.webp",
+  "zero-robotics": "zero-robotics.webp",
+  "battlecode": "battlecode.webp",
+  "codechef": "codechef.webp",
+  "advent-of-code": "advent-of-code.webp",
   "luxcode": "luxcode.webp",
   "vyatka-scratch": "vyatka-scratch.webp",
   "inginirium-programming": "inginirium-programming.webp",

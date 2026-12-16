@@ -289,3 +289,25 @@ it("keeps invitation-only dates and conflicting deadlines out of open entry", ()
   expect(entry(item("ico-icoa"), "2027-07-12T10:00", 10)).toBeUndefined();
   expect(entry(item("tiim"), "2027-01-17T10:00", 10)).toBeUndefined();
 });
+
+it("keeps the two HSE paths and the two Tver selection procedures distinct", () => {
+  const winter = "2026-12-17T10:00";
+  expect(entry(item("hse-fest-school"), winter)?.date).toBe("2027-01-11");
+  expect(entry(item("hse-fest-school"), "2027-01-12T10:00")?.date).toBe("2027-02-28");
+  expect(entry(item("hse-fest-school"), "2027-03-01T10:00")).toBeUndefined();
+  expect(entry(item("tver-code"), winter, 5)).toBeDefined();
+  expect(entry(item("tver-r2d2"), winter)).toBeUndefined();
+  expect(entry(item("tver-r2d2"), "2027-02-01T10:00", 5)).toBeDefined();
+  expect(entry(item("tver-r2d2-race"), "2027-04-05T10:00")).toBeUndefined();
+});
+
+it("uses Moscow cutoffs for the two RC.CODE deadlines and excludes practice archives", () => {
+  for (const [slug, day] of [["rc-code", "15"], ["rc-creaticode", "20"]]) {
+    expect(entry(item(slug), "2027-02-28T23:59")).toBeUndefined();
+    expect(entry(item(slug), "2027-04-" + day + "T12:59")).toBeDefined();
+    expect(entry(item(slug), "2027-04-" + day + "T13:00")).toBeUndefined();
+  }
+  expect(entry(item("advent-of-code"), "2026-12-17T12:00")).toBeUndefined();
+  expect(entry(item("ikcc-game"), "2027-01-02T12:00")).toBeUndefined();
+  expect(entry(item("ikcc-game"), "2027-01-03T12:00", 5)).toBeDefined();
+});
