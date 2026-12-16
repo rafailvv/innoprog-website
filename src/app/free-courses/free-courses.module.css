@@ -100,7 +100,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -114,38 +114,98 @@
   display: none;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) and (hover: hover) {
+  .programs {
+    padding-block: 24px;
+  }
+
+  .programs h2 {
+    margin-bottom: 28px;
+  }
+
   .desktop > a,
   .desktop :global(.site-desktop-direction-hover) {
-    padding: 20px;
+    border-radius: 32px;
+  }
+
+  .desktop > a {
+    height: 268px;
+  }
+
+  .desktop > a > div:first-child {
+    position: absolute;
+    inset: 24px;
+    width: auto;
+  }
+
+  .desktop > a img {
+    left: auto;
+    right: 0;
+    width: 33%;
+    height: calc(100% - 48px);
+    top: auto;
+    bottom: 0;
+    object-position: center;
+  }
+
+  .desktop > a > div:has(h3) {
+    height: 100%;
+    justify-content: center;
+  }
+
+  .desktop h3 {
+    max-width: calc(100% - 52px);
+    padding-top: 5px;
+  }
+
+  .desktop h3 + p {
+    width: 65%;
+    margin-block: auto;
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 1.32;
+    text-wrap: pretty;
   }
 
   .desktop > a h3,
   .desktop :global(.site-desktop-direction-hover__title) {
-    font-size: clamp(26px, 2.1vw, 30px);
+    font-size: clamp(22px, 2.05vw, 30px);
     line-height: 1.1;
+    text-wrap: balance;
   }
 
-  .desktop > a p:not(:global(.site-desktop-direction-hover__title)) {
-    font-size: 16px;
-    line-height: 1.28;
+  .desktop > a :global(.site-desktop-direction-hover) {
+    padding: 18px;
+  }
+
+  .desktop :global(.site-desktop-direction-hover__description) {
+    font-size: 15px;
+    line-height: 1.32;
   }
 
   .desktop :global(.site-desktop-direction-hover__copy),
   .desktop :global(.site-desktop-direction-hover__bottom) {
-    gap: 14px;
+    gap: 8px;
+  }
+
+  .desktop :global(.site-desktop-direction-hover__tags) {
+    flex-flow: row wrap;
   }
 
   .desktop :global(.site-desktop-direction-hover__tags--compact) span {
     padding: 7px 9px;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.2;
+  }
+
+  .desktop :global(.site-desktop-direction-hover__button) {
+    padding-block: 7px;
+    font-size: 17px;
   }
 }
 
-@media (max-width: 1199px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 1240px) and (hover: hover) {
+  .desktop > a {
+    height: 244px;
   }
 }
 
