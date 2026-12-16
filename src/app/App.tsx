@@ -122,7 +122,7 @@ const COOKIE_CONSENT_STORAGE_KEY = "innoprog-cookie-consent";
 const RETURN_SCROLL_HISTORY_KEY = "innoprogReturnScroll";
 const INTERNAL_NAVIGATION_HISTORY_KEY = "innoprogInternalNavigation";
 let pendingInternalPath: string | null = null;
-const LOADER_EXIT_MS = 400;
+const LOADER_EXIT_MS = 300;
 type LeadDraft = Partial<LeadPayload>;
 
 export type AppInitialRoute =
@@ -3448,6 +3448,8 @@ export default function App({
   // The server-rendered mobile content can paint immediately. Desktop keeps
   // the overlay until hydration replaces the mobile SSR tree.
   const [shouldShowLoader, setShouldShowLoader] = useState(true);
+  const [returning, setReturning] = useState(false);
+  useLayoutEffect(() => { setReturning(hasLoadedInSession()); }, []);
   const [isConsentChecked, setIsConsentChecked] = useState(false);
   const [isConsentError, setIsConsentError] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -5004,15 +5006,38 @@ export default function App({
       onKeyDown={handleSiteKeyDown}
     >
       {!isMetrikaSelectorMode && (shouldShowLoader || isPageTransitionLoading) ? (
-        <div className="site-loader" aria-hidden={isReady && !isPageTransitionLoading}>
-          <img
-            alt="ИННОПРОГ Education" title="ИННОПРОГ Education"
-            className="site-loader__logo"
-            decoding="async"
-            loading="lazy"
-            fetchPriority="low"
-            src="/logo_education.lossless.webp"
-          />
+        <div className={returning || isPageTransitionLoading ? "site-loader" : "site-loader site-loader--welcome"} role="status" aria-label="Загружаем страницу" aria-hidden={isReady && !isPageTransitionLoading}>
+          <img alt="" className="site-loader__logo" src="/logo_education.lossless.webp" decoding="async" loading="lazy" fetchPriority="low" />
+          <div className="site-loader__layout" aria-hidden="true">
+            <div className="site-loader__nav">
+              <span /><span /><span /><span /><span /><span /><span /><span />
+            </div>
+            {isAdultCourseRoute ? (
+              <div className="course-preview">
+                <span className="course-preview__crumbs" />
+                <span className="course-preview__label" />
+                <span className="course-preview__title" />
+                <div className="course-preview__cover">
+                  <div className="course-preview__license"><span /><span /></div>
+                  <div className="course-preview__tags"><span /><span /></div>
+                  <div className="course-preview__facts"><span /><span /><span /><span /></div>
+                  <div className="course-preview__rating"><span /><span /></div>
+                </div>
+              </div>
+            ) : isReviewsRoute || isTariffsRoute ? (
+              <div className="catalog-preview">
+                <span /><span /><span />
+                <div>{Array.from({ length: 3 }, (_, i) => (
+                  <div key={i}><span /><span /><span /><span /></div>
+                ))}</div>
+              </div>
+            ) : (
+              <>
+                <div className="site-loader__intro"><span /><span /><span /><span /></div>
+                <span className="site-loader__visual" />
+              </>
+            )}
+          </div>
           <div className="site-loader__bar">
             <div className="site-loader__bar-fill" />
           </div>

@@ -1,0 +1,16 @@
+@media (scripting: enabled) {
+  .photo { transition: filter 240ms ease-out; }
+  .pending {
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px);
+    clip-path: inset(0);
+    color: transparent;
+  }
+}
+@media (scripting: none) {
+  .photo { background-image: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo { transition: none; }
+}

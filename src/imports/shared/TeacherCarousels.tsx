@@ -1,10 +1,11 @@
+import Photo from "../../app/components/Photo";
 import { teachers, type Teacher, type TeacherRole } from "./teacherData";
 export type { TeacherRole } from "./teacherData";
 
 function TeacherImage({ teacher }: { teacher: Teacher }) {
   return (
     <div className="absolute inset-0 overflow-hidden rounded-[32px]">
-      <img
+      <Photo
         alt={`Преподаватель ${teacher.name}`}
         title={`Преподаватель ${teacher.name}`}
         className="absolute inset-0 max-w-none object-cover object-bottom rounded-[32px] size-full"

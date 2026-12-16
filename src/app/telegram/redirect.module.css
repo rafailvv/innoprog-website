@@ -1,0 +1,21 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100dvh;
+  background: radial-gradient(circle at center, rgba(156, 120, 255, .16), transparent 44%), #fff;
+  text-align: center;
+  color: #242135;
+}
+.page img { width: min(480px, 78vw); height: auto; }
+.page h1 { font-size: clamp(18px, 3vw, 22px); font-weight: 600; }
+.page a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.track {
+  width: min(320px, 58vw);
+  height: 6px;
+  background: rgba(70, 74, 106, .14);
+  overflow: hidden;
+  border-radius: 999px;
+}

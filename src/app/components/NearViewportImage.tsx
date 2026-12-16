@@ -1,5 +1,6 @@
 "use client";
 
+import Photo from "./Photo";
 import { useEffect, useRef, useState, type ComponentPropsWithoutRef } from "react";
 
 import styles from "./DeferredMedia.module.css";
@@ -39,7 +40,8 @@ export default function NearViewportImage({ src, srcSet, avifSrcSet, showWithout
   const [image, nearViewport] = useNearViewport<HTMLImageElement>();
   const deferredAttribute = showWithoutJavaScript ? "" : undefined;
   const imageElement = (
-    <img
+    <Photo
+      previewSrc={src}
       {...props}
       ref={image}
       data-deferred-media={avifSrcSet ? undefined : deferredAttribute}

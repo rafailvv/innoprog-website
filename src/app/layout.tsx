@@ -166,6 +166,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#" className={manrope.variable}>
       <head>
+        {/* The head runs before the mobile SSR tree paints on desktop.
+            Toggle the CSSOM only, so hydration sees unchanged markup. */}
+        <style id="site-welcome">{`.site-loader--welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: radial-gradient(circle at 50% 45%, rgba(156, 120, 255, .24), transparent 34%), #fff;
+}
+.site-loader--welcome .site-loader__logo { display: block; width: min(628px, 78vw); height: auto; aspect-ratio: 1255 / 301; }
+.site-loader--welcome .site-loader__layout { display: none; }
+.site-loader--welcome .site-loader__bar {
+  position: static;
+  width: min(320px, 58vw);
+  height: 6px;
+  background: rgba(70, 74, 106, .14);
+  overflow: hidden;
+  border-radius: 999px;
+}`}</style>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (sessionStorage.getItem("innoprog-site-loaded") === "true") {
+              document.getElementById("site-welcome").sheet.disabled = true;
+            }
+          } catch {}
+        ` }} />
         <noscript><style>{".site-loader{display:none!important}"}</style></noscript>
         <meta name="yandex-verification" content="ca948d488c7e73d2" />
         <meta name="google-site-verification" content="ASsR_pT14eTWgOIz2S4bbEAO5UhRtcHBqv1F1O2a1AE" />

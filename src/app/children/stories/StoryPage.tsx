@@ -1,5 +1,6 @@
 "use client";
 
+import Photo from "../../components/Photo";
 import { getLandingScale } from "../../landingScale";
 import ChildrenMobileMenu from "../ChildrenMobileMenu";
 import { childrenCourseLinks } from "../courses/course-paths";
@@ -75,7 +76,7 @@ export default function StoryPage({ index }: { index: number }) {
                 srcSet={storyPortraitSrcSet(index)}
                 sizes="(max-width: 767px) calc(100vw - 32px), min(47vw, 620px)"
               />
-              <img src={item.image} alt={item.name} width={620} height={430} fetchPriority="high" />
+              <Photo src={item.image} alt={item.name} width={620} height={430} fetchPriority="high" />
             </picture>
           </section>
           <section className={styles.story}>
@@ -184,7 +185,7 @@ export default function StoryPage({ index }: { index: number }) {
             </Dialog.Close>
             {photo !== null ? (
               <>
-                <img
+                <Photo
                   src={item.gallery[photo]}
                   alt={`${item.name}: фотография ${photo + 1}`}
                 />

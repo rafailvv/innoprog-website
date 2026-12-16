@@ -1,3 +1,4 @@
+import Photo from "../components/Photo";
 import type { BlogArticle } from "./types";
 import styles from "./blog.module.css";
 
@@ -52,7 +53,7 @@ export function BlogImage({
         data-course-first-paint={hero ? "" : undefined}
       >
         <source type="image/avif" srcSet={srcSet} sizes={sizes} />
-        <img
+        <Photo
           src={src}
           width={width}
           height={height}
