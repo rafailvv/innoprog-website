@@ -18,6 +18,7 @@ const courseLinks = {
     { href: "#course-section-projects", label: "проекты" },
     { href: "#course-section-price", label: "стоимость" },
     { href: "#course-section-reviews", label: "отзывы" },
+    { href: "#course-section-faq", label: "вопросы" },
   ],
   children: [
     { href: "#course-section-skills", label: "чему научится" },

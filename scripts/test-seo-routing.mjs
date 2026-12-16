@@ -572,7 +572,9 @@ try {
           assert.equal(section.querySelector("button")?.getAttribute("aria-expanded"), "false", route);
           for (const lesson of course.hasPart[index].teaches) assert.ok(section.textContent.includes(lesson), lesson);
         });
-        const answers = [...document.querySelectorAll("main details")];
+        assert.ok(document.querySelector('main > #faq:last-child'), route);
+        assert.ok(document.querySelector('.site-course-section-nav > a[href="#faq"]:last-child'), route);
+        const answers = [...document.querySelectorAll("#faq details.site-course-faq-item")];
         const faq = structuredData.find(item => item["@type"] === "FAQPage");
         assert.ok(answers.length === 5, route);
         assert.equal(faq.mainEntity.length, answers.length, route);
@@ -597,6 +599,10 @@ try {
         const task = isAdultCourse ? next : next?.firstElementChild;
         assert.ok(route.startsWith("/free-courses/") ? task?.querySelector("fieldset") : task?.matches("[data-practice]"),
           `${route}: practice must immediately follow the course program`);
+      }
+      if (isAdultCourse) {
+        assert.ok(document.querySelector('a[href="#course-section-reviews"] + a[href="#course-section-faq"]'), route);
+        assert.ok(document.querySelector('#course-section-faq .site-course-faq-list'), route);
       }
       if (isAdultCourse || route.startsWith("/children/courses/")) {
         const course = structuredData.find((item) => item["@type"] === "Course");

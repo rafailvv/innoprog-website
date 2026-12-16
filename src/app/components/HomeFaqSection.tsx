@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { adultCoursePrices, coursePlans, formatRubles, trainingDuration } from "../../imports/shared/standardCoursePricing";
 import { FREE_COURSES_LINK } from "../courseNavigation";
 import { LEGAL_LINKS } from "../legalLinks";
-import styles from "./HomeFaqSection.module.css";
+import { FaqSection } from "./FaqSection";
 
 const basicPrice = formatRubles(coursePlans.junior.monthly);
 
@@ -46,7 +46,6 @@ const questions = [
 ];
 
 export function HomeFaqSection({ compact = false }: { compact?: boolean }) {
-  const layout = compact ? "mobile" : "desktop";
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -59,34 +58,5 @@ export function HomeFaqSection({ compact = false }: { compact?: boolean }) {
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
-  return (
-    <section
-      aria-labelledby="home-faq-title"
-      className={compact ? `${styles.section} ${styles.compact}` : styles.section}
-      id="faq"
-      ref={sectionRef}
-    >
-      <h2 className={styles.title} id="home-faq-title">
-        <span>Часто задаваемые</span>{" "}
-        <span className={styles.titleAccent}>вопросы</span>
-      </h2>
-      <div className="site-course-faq-list">
-        {questions.map(({ question, answer }) => (
-          <details className="site-course-faq-item" key={question}>
-            <summary className={`site-course-faq-trigger site-course-faq-trigger--${layout} ${styles.trigger}`}>
-              <span className={`site-course-faq-question site-course-faq-question--${layout}`}>{question}</span>
-              <span aria-hidden="true" className="site-course-faq-arrow">
-                <svg className="block size-full" fill="none" viewBox="0 0 29.4591 29.4564">
-                  <path d="M0 14.7318H28M13.125 28.7281L28 14.7318L13.125 0.728109" stroke="currentColor" strokeWidth="2" />
-                </svg>
-              </span>
-            </summary>
-            <div className={`site-course-faq-answer site-course-faq-answer--${layout} ${styles.answer}`}>
-              <p>{answer}</p>
-            </div>
-          </details>
-        ))}
-      </div>
-    </section>
-  );
+  return <FaqSection questions={questions} layout={compact ? "mobile" : "desktop"} sectionRef={sectionRef} />;
 }

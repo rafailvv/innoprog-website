@@ -1,6 +1,8 @@
-import { ArrowDown, ArrowUpRight, BookOpen, Layers, ListChecks, Plus } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, Layers, ListChecks } from "lucide-react";
 import { notFound } from "next/navigation";
 import { FreeCoursePromo } from "../../../imports/shared/FreeCoursePromo";
+import "../../../styles/course-faq.css";
+import { FaqSection } from "../../components/FaqSection";
 import { ResponsiveSiteFooter } from "../../components/ResponsiveSiteFooter";
 import { FREE_COURSES_LINK } from "../../courseNavigation";
 import { JsonLd, SITE_URL, absoluteUrl, breadcrumbJsonLd, createPageMetadata, faqPageJsonLd, webPageJsonLd } from "../../seo";
@@ -41,15 +43,6 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = findCourse((await params).slug);
   const { title, intro } = content[slug];
   return createPageMetadata({ title, description: intro, path: coursePath(slug) });
-}
-
-function Rows({ items }: { items: [string, string][] }) {
-  return items.map(([title, body]) => (
-    <details key={title}>
-      <summary>{title}<Plus aria-hidden="true" /></summary>
-      <p>{body}</p>
-    </details>
-  ));
 }
 
 export default async function Landing({ params }: Props) {
@@ -154,10 +147,6 @@ export default async function Landing({ params }: Props) {
             </div>
           </section>
           <FreeCoursePromo className={styles.closing} slug={slug} closing={{ title: "Начните первый урок", description: start }} />
-          <section id="faq" className={styles.faq}>
-            <h2>Частые вопросы</h2>
-            <Rows items={faq} />
-          </section>
           <section className={styles.next}>
             <h2>Что изучать дальше</h2>
             <a className={styles.article} data-free-article href={`/blog/${article}`}>{articleTitle}<ArrowUpRight aria-hidden="true" /></a>
@@ -174,6 +163,7 @@ export default async function Landing({ params }: Props) {
           </section>
           <a className={shared.heroAction} data-course-free-catalog href={FREE_COURSES_LINK.href}>все бесплатные курсы<span><ArrowUpRight aria-hidden="true" /></span></a>
         </div>
+        <FaqSection layout="responsive" questions={faq.map(([question, answer]) => ({ question, answer }))} />
       </main>
       <ResponsiveSiteFooter />
     </>

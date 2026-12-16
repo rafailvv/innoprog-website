@@ -29,7 +29,7 @@
   text-wrap: balance;
   margin: 0;
 }
-.grid p, .pair p, .faq p {
+.grid p, .pair p {
   font-size: clamp(18px, 1.55vw, 23px);
   line-height: 1.42;
   max-width: 610px;
@@ -158,31 +158,6 @@
 .practice strong { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .correct { color: #79f5ae; }
 .incorrect { color: #ffadad; }
-.body details { border-bottom: 1px solid #464a6a40; }
-.body summary {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 3vw, 48px);
-  cursor: pointer;
-  padding-block: 16px;
-  font-weight: 600;
-  font-size: clamp(18px, 1.65vw, 24px);
-  line-height: 1.24;
-  list-style: none;
-}
-.body summary::-webkit-details-marker { display: none; }
-.body summary svg {
-  margin-left: auto;
-  flex: none;
-  border-radius: 50%;
-  background: #9c78ff;
-  color: #ffffff;
-  width: 36px;
-  height: 36px;
-  padding: 8px;
-}
-.body details[open] svg { transform: rotate(45deg); }
-.body details p { padding-bottom: 20px; font-size: clamp(16px, 1.32vw, 19px); max-width: 900px; }
 @media (min-width: 768px) and (max-width: 1150px) {
   .body .closing h2 { font-size: 4vw; }
   .pair { gap: 3%; }
@@ -205,8 +180,6 @@
   .editor { padding: 16px 12px; border-radius: 18px; }
   .practice { padding-inline: 4px; }
   .sample pre { font-size: clamp(13px, 4vw, 18px); }
-  .body summary { font-size: 18px; padding-block: 16px; gap: 10px; }
-  .body summary svg { width: 32px; height: 32px; padding: 5px; }
 }
 
 .program {
@@ -244,7 +217,6 @@
 .body .closing h2 + p { font-size: clamp(18px, 1.9vw, 28px); }
 .body .closing a { padding: 16px 32px; font-size: clamp(20px, 2vw, 28px); }
 .body .closing img { width: min(80%, 420px); }
-.faq { margin-bottom: clamp(60px, 8vw, 116px); }
 .project {
   scroll-margin-top: 144px;
 }
@@ -346,14 +318,12 @@
   .project h3 { font-size: clamp(24px, 7vw, 32px); }
   .body .project h2, .body .audience h2, .body .challenge h2 { font-size: clamp(26px, 7.7vw, 44px); }
   .skills li { padding: 6px 12px; }
-  .body summary { font-size: 17px; padding-block: 13px; }
   .program::before { background-size: auto 90%; background-position: 44% 15%; }
   .cards { grid-template-columns: 1fr; gap: 12px; }
   .cards a { padding: 20px; border-radius: 24px; }
   .cards img { height: 96px; }
   .cards h3 { margin-bottom: 8px; }
 }
-.faq { scroll-margin-top: 144px; }
 
 .chat { display: grid; grid-template-columns: 1fr 43%; gap: 5%; align-items: center; }
 .chat h3 { font-size: clamp(22px, 2.2vw, 34px); }

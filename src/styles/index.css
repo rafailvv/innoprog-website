@@ -330,6 +330,10 @@ body:has(> .site-shell--course-tariffs-route) {
   font: 400 21px/30px var(--font-manrope), Arial, sans-serif;
 }
 
+.site-course-section-nav[data-audience="adult"] {
+  font-size: 18px;
+}
+
 .site-course-section-nav[data-audience="free"] {
   font-size: 18px;
   gap: 12px;
@@ -378,6 +382,10 @@ body:has(> .site-shell--course-tariffs-route) {
   scroll-margin-top: 150px;
 }
 
+.site-shell--python-course-route #course-section-faq {
+  scroll-margin-top: 174px;
+}
+
 .site-shell--python-course-route #course-section-projects {
   scroll-margin-top: 166px;
 }
@@ -393,6 +401,10 @@ body:has(> .site-shell--course-tariffs-route) {
 
   .site-shell--python-course-route [id^="course-section-"] {
     scroll-margin-top: 19vw;
+  }
+
+  .site-shell--python-course-route #course-section-faq {
+    scroll-margin-top: calc(19vw + 32px);
   }
 
   .site-shell--python-course-route #course-section-projects {

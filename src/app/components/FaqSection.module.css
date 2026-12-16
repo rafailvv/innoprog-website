@@ -1,0 +1,132 @@
+.section {
+  width: 100%;
+  scroll-margin-top: 144px;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 29px;
+  margin: 0 80px 104px;
+  color: #000;
+  font: 700 96px/1 Raleway, sans-serif;
+  text-transform: uppercase;
+}
+
+.titleAccent {
+  align-self: flex-end;
+  color: #9c78ff;
+  font-size: 199px;
+}
+
+.trigger {
+  list-style: none;
+}
+
+.trigger::-webkit-details-marker {
+  display: none;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid #464a6a;
+  outline-offset: -4px;
+}
+
+.section .answer {
+  opacity: 1;
+  transform: none;
+}
+
+.answer a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.section details[open] :global(.site-course-faq-arrow) {
+  transform: rotate(-90deg) scaleY(-1);
+}
+
+.compact {
+  scroll-margin-top: 112px;
+}
+
+.compact .title {
+  gap: 8px;
+  margin: 0 20px 40px;
+  font: 800 32px/32px var(--font-manrope), sans-serif;
+}
+
+.compact .titleAccent {
+  align-self: flex-start;
+  font: 700 40px/43px Raleway, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section :global(.site-course-faq-arrow) {
+    transition: none;
+  }
+}
+
+.responsive {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-bottom: clamp(52px, 7vw, 100px);
+  --inset: min(5.556vw, 80px);
+  --row-padding: min(3.333vw, 48px);
+}
+
+.responsive .title {
+  margin: 0 var(--inset) min(7.22vw, 104px);
+  font-size: min(6.667vw, 96px);
+  gap: min(2vw, 29px);
+}
+
+.responsive .titleAccent {
+  font-size: min(13.82vw, 199px);
+}
+
+.responsive .trigger {
+  gap: 32px;
+  padding: var(--row-padding) var(--inset);
+}
+
+.responsive :global(.site-course-faq-question) {
+  font: 500 min(2.778vw, 40px)/1.325 Raleway, sans-serif;
+}
+
+.responsive .answer {
+  padding: 0 var(--inset) var(--row-padding);
+  font-size: clamp(16px, 1.667vw, 24px);
+  line-height: 1.25;
+}
+
+@media (max-width: 767px) {
+  .responsive {
+    scroll-margin-top: 112px;
+    --inset: 20px;
+    --row-padding: 20px;
+  }
+
+  .responsive .title {
+    gap: 8px;
+    margin-bottom: 40px;
+    font: 800 min(8.2vw, 32px)/1 var(--font-manrope), sans-serif;
+  }
+
+  .responsive .titleAccent {
+    align-self: flex-start;
+    font: 700 40px/43px Raleway, sans-serif;
+  }
+
+  .responsive .trigger {
+    gap: 16px;
+  }
+
+  .responsive :global(.site-course-faq-question) {
+    font: 500 20px/22px var(--font-manrope), sans-serif;
+  }
+
+  .responsive .answer {
+    letter-spacing: 0.48px;
+  }
+}
