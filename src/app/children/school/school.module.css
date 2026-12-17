@@ -206,14 +206,17 @@
   justify-content: space-between;
   gap: 8px;
   align-self: start;
-  width: calc(100% + 14px);
+  width: calc(100% + 22px);
   border-radius: 999px;
   font-weight: 400;
   text-align: left;
   padding: 12px clamp(12px, 1.5vw, 24px);
 }
-.heroCta > span:first-child {
-  font-size: min(26px, calc((100cqi - var(--hero-cta-arrow-size) - 8px) / 17.2));
+.heroInner > .heroCta > span:first-child {
+  /* Leave room for differences in font metrics and rounding. */
+  font-size: clamp(12px, 1.55vw, 26px);
+  font-size: min(26px, calc((100cqi - var(--hero-cta-arrow-size) - 8px) / 18));
+  letter-spacing: -0.02em;
   min-width: 0;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -1564,6 +1567,12 @@
     align-self: center;
     width: 100%;
   }
+  @supports not (font-size: 1cqi) {
+    .heroInner > .heroCta > span:first-child { font-size: min(26px, 4vw); }
+  }
+  .heroInner > .heroCta {
+    width: calc(100% + 8px);
+  }
 
   .future {
     padding: 32px 0;
@@ -1950,6 +1959,7 @@
   }
   .heroTitleSubject { font-size: min(8.55cqi, 53px); }
   .heroCta { width: calc(100% + 26px); }
+  .heroInner > .heroCta { width: calc(100% + 30px); }
 }
 
 /* Use the header's 104px design gutters for the introductory block. */

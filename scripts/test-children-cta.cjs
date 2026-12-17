@@ -12,18 +12,22 @@ async function check() {
     await page.evaluate(() => document.fonts.ready);
     for (const width of [320, 360, 375, 390, 430, 600, 767, 768, 820, 860, 960, 1024, 1101, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 844 });
-      for (const enlarged of [false, true]) {
-        const fits = await button.evaluate((element, enlarge) => {
+      for (const scale of [1, 1.1, 1.25]) {
+        const fits = await button.evaluate((element, factor) => {
           const label = element.firstElementChild;
           label.style.removeProperty('font-size');
-          if (enlarge) label.style.fontSize = parseFloat(getComputedStyle(label).fontSize) * 1.25 + 'px';
+          if (factor > 1) label.style.fontSize = parseFloat(getComputedStyle(label).fontSize) * factor + 'px';
           const box = element.getBoundingClientRect();
           const arrow = element.lastElementChild.getBoundingClientRect();
-          return arrow.width > 0 && arrow.right < box.right && arrow.top >= box.top &&
+          const photo = element.nextElementSibling.getBoundingClientRect();
+          const oneLine = label.clientHeight <= Math.ceil(parseFloat(getComputedStyle(label).lineHeight));
+          return (factor > 1.1 || oneLine) && box.left >= 0 && box.right <= innerWidth &&
+            (box.bottom <= photo.top || box.right <= photo.left) &&
+            arrow.width > 0 && arrow.right < box.right && arrow.top >= box.top &&
             arrow.bottom <= box.bottom && label.getBoundingClientRect().right <= arrow.left &&
             label.scrollWidth <= label.clientWidth + 1;
-        }, enlarged);
-        assert.ok(fits, 'Signup button overflow at width ' + width + ', enlarged=' + enlarged);
+        }, scale);
+        assert.ok(fits, 'Signup button overflow at width ' + width + ', scale=' + scale);
       }
     }
   } finally {
