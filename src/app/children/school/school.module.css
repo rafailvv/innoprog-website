@@ -214,7 +214,10 @@
 }
 .heroCta > span:first-child {
   font-size: min(26px, calc((100cqi - var(--hero-cta-arrow-size) - 8px) / 17.2));
-  white-space: nowrap;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .heroCtaIcon {
   display: grid;
