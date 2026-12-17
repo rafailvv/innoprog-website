@@ -254,10 +254,14 @@ it("keeps the Moscow form separate from the first round and respects early closu
   expect(entry(item("codeforces"), "2026-12-15T17:29")?.date).toBe("2026-12-15");
   expect(entry(item("codeforces"), "2026-12-15T17:30")?.date).toBe("2026-12-20");
   expect(entry(item("codeforces"), "2026-12-20T17:05")?.date).toBe("2026-12-22");
-  expect(entry(item("codeforces"), "2026-12-22T13:59")).toBeUndefined();
+  expect(entry(item("codeforces"), "2026-12-22T13:59")?.time).toBe("17:30");
+  expect(entry(item("codeforces"), "2026-12-22T17:29")?.label).toContain("1142");
+  expect(entry(item("codeforces"), "2026-12-22T17:30")).toBeUndefined();
   expect(entry(item("atcoder"), "2026-12-15T13:59")?.date).toBe("2026-12-15");
   expect(entry(item("atcoder"), "2026-12-16T13:59")?.date).toBe("2026-12-16");
   expect(entry(item("atcoder"), "2026-12-16T14:00")?.date).toBe("2026-12-20");
+  expect(entry(item("atcoder"), "2026-12-17T13:59")?.label).toContain("0224");
+  expect(entry(item("atcoder"), "2026-12-17T14:00")?.date).toBe("2026-12-20");
 });
 it("respects the revised finals and midnight registration cutoff", () => {
   expect(entry(item("primorsky-hack"), "2026-12-22T23:59")).toBeDefined();
@@ -310,4 +314,12 @@ it("uses Moscow cutoffs for the two RC.CODE deadlines and excludes practice arch
   expect(entry(item("advent-of-code"), "2026-12-17T12:00")).toBeUndefined();
   expect(entry(item("ikcc-game"), "2027-01-02T12:00")).toBeUndefined();
   expect(entry(item("ikcc-game"), "2027-01-03T12:00", 5)).toBeDefined();
+});
+
+it("keeps qualified rounds separate from the open January Digital Start call", () => {
+  expect(entry(item("kfu"), "2026-12-26T14:00", 10)).toBeUndefined();
+  expect(stages(item("kfu"), "2027-01-02T14:00", 10)[0].date).toBe("2027-01-30");
+  expect(entry(item("mosh-predprof-it"), "2027-01-09T15:00", 9)).toBeUndefined();
+  expect(entry(item("digital-start"), "2026-12-17T12:00", 1)?.date).toBe("2027-01-10");
+  expect(entry(item("digital-start"), "2027-01-11T00:00")).toBeUndefined();
 });
