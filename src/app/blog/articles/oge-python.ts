@@ -337,8 +337,8 @@ export const ogeArticle: BlogArticle = {
   "faq": [],
   "sources": [],
   "course": {
-    "label": "Программирование для детей",
-    "href": "/children#professions",
-    "description": "Подготовка к ОГЭ по информатике и занятия по Python для школьников."
+    "label": "Подготовка к ОГЭ по информатике",
+    "href": "/children/courses/oge-informatics",
+    "description": "Разберите с преподавателем задания обеих частей экзамена и проверьте себя на пробном ОГЭ"
   }
 };

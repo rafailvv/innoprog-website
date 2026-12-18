@@ -297,8 +297,8 @@ export const olympiadArticle: BlogArticle = {
   "faq": [],
   "sources": [],
   "course": {
-    "label": "Программирование для детей",
-    "href": "/children#professions",
-    "description": "Олимпиадное программирование и занятия по Python для школьников."
+    "label": "Олимпиадное программирование",
+    "href": "/children/courses/olympiad-programming",
+    "description": "Научитесь выбирать алгоритм, проверять решение на граничных случаях и решать задачи на время"
   }
 };

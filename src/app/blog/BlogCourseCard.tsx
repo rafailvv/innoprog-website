@@ -16,13 +16,15 @@ const courses = {
 } as const;
 
 export function BlogCourseCard({ course }: { course: BlogArticle["course"] }) {
-  const key = course.href === "/children#professions" ? null : courses[course.href];
+  const key = course.href === "/children#professions" || course.href === "/children/courses/oge-informatics" || course.href === "/children/courses/olympiad-programming"
+    ? null : courses[course.href];
+  const catalog = course.href === "/children#professions";
   const art = key && adultMobileCourseArtwork[key];
   return (
     <aside className={styles.courseCta} id="article-course" aria-labelledby="course-title">
       <div className={styles.courseTags}>
-        <span>{key ? "Онлайн-курс" : "Для детей"}</span>
-        <span>{key ? minimumCourseDuration(key) : "9–17 лет"}</span>
+        <span>{key || !catalog ? "Онлайн-курс" : "Для детей"}</span>
+        <span>{key ? minimumCourseDuration(key) : catalog ? "9–17 лет" : "Для школьников"}</span>
       </div>
       {art ? (
         <picture className={styles.courseArt}>
@@ -30,10 +32,10 @@ export function BlogCourseCard({ course }: { course: BlogArticle["course"] }) {
           <img alt="" loading="lazy" decoding="async" fetchPriority="low" src={art.fallback} />
         </picture>
       ) : <StudyPortrait person="child" className={`${styles.courseArt} ${styles.childArt}`} />}
-      <h2 id="course-title">{key ? adultCourseOverviewContent[key].name : "Программирование для детей"}</h2>
+      <h2 id="course-title">{key ? adultCourseOverviewContent[key].name : catalog ? "Программирование для детей" : course.label}</h2>
       <p>{course.description}</p>
       <Link prefetch={false} className={styles.primaryLink} href={course.href} aria-labelledby="course-action course-title">
-        <span id="course-action">{key ? "Смотреть курс" : "Выбрать курс"}</span> <BlogArrow />
+        <span id="course-action">{catalog ? "Выбрать курс" : "Смотреть курс"}</span> <BlogArrow />
       </Link>
     </aside>
   );
