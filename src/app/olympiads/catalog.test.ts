@@ -323,3 +323,11 @@ it("keeps qualified rounds separate from the open January Digital Start call", (
   expect(entry(item("digital-start"), "2026-12-17T12:00", 1)?.date).toBe("2027-01-10");
   expect(entry(item("digital-start"), "2027-01-11T00:00")).toBeUndefined();
 });
+
+it("separates finalist preparation and upcoming rounds from open entries", () => {
+  expect(stages(item("vuzakadem"), "2026-12-18T10:00")[0].date).toBe("2026-12-25");
+  expect(entry(item("vuzakadem"), "2026-12-26T10:00")).toBeUndefined();
+  expect(entry(item("atcoder"), "2026-12-18T13:59")?.label).toContain("0225");
+  expect(entry(item("atcoder"), "2026-12-18T14:00")?.date).toBe("2026-12-20");
+  expect(entry(item("codeforces"), "2026-12-31T12:00")).toBeUndefined();
+});
