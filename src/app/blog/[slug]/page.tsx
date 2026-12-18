@@ -13,7 +13,7 @@ import { JsonLd, absoluteUrl, breadcrumbJsonLd, webPageJsonLd } from "../../seo"
 import {
   BLOG_ARTICLES,
   relatedArticles,
-  BLOG_AUTHOR,
+  articleAuthor,
   articleDate,
   articleModifiedAt,
   findArticle,
@@ -51,6 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const article = findArticle((await params).slug);
   if (!article) notFound();
+  const author = articleAuthor(article);
   const path = `/blog/${article.slug}`;
   const modified = articleModifiedAt(article);
   const comparison = article.slug === "python-ili-frontend";
@@ -97,13 +98,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <p className={styles.articleExcerpt}>{article.excerpt}</p>
             <div className={styles.byline} id="article-author">
               <div className={styles.author}>
-                <span className={styles.avatar}>
-                  <img src={BLOG_AUTHOR.portrait} width="480" height="752" alt="" decoding="async" fetchPriority="low" />
+                <span className={styles.avatar} data-author={author.id}>
+                  <img src={author.portrait} width="480" height="752" alt="" decoding="async" fetchPriority="low" />
                 </span>
                 <div>
-                  <strong>{BLOG_AUTHOR.name}</strong>
-                  <div>{BLOG_AUTHOR.role}, {BLOG_AUTHOR.previousRole}</div>
-                  <div>{BLOG_AUTHOR.background}</div>
+                  <strong>{author.name}</strong>
+                  <div>{author.role}, {author.detail}</div>
+                  <div>{author.background}</div>
                 </div>
               </div>
               <div className={styles.dates}>
@@ -118,7 +119,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
             <div className={styles.articleActions}>
-              {(comparison || practice) && (
+              {(comparison || practice || inlinePractice) && (
                 <a href="#practice">
                   {comparison ? "Попробовать оба направления" : "Решить задачу"} <BlogArrow />
                 </a>

@@ -229,6 +229,7 @@
 .author > div { text-wrap:pretty; }
 .author strong { display:block; font-size:17px; color:#191724; margin-bottom:2px; }
 .avatar { flex:none; width:68px; aspect-ratio:1; border-radius:50%; overflow:hidden; background:#e9e1ff; }
+.avatar[data-author="pavel-krotov"] img { width:145%; margin:0 0 0 -22.5%; }
 .avatar img { display:block; width:130%; max-width:none; height:auto; margin:-11% 0 0 -12%; }
 @media (max-width:600px) {
   .author { align-items:flex-start; gap:12px; line-height:1.45; }

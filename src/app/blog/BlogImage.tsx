@@ -30,8 +30,8 @@ export function BlogImage({
   const card = variant === "card" || variant === "featured";
   const priority = hero || variant === "featured";
   const child = src === "/children/school/hero-mobile.webp";
-  const base = child ? "/blog/images/child" : src.replace(/\.webp$/, "");
-  const widths = child ? [420, 598] : imageWidths[variant];
+  const base = image.variants?.base ?? (child ? "/blog/images/child" : src.replace(/\.webp$/, ""));
+  const widths = image.variants?.widths ?? (child ? [420, 598] : imageWidths[variant]);
   const srcSet = widths.map((w) => `${base}-${w}.avif ${w}w`).join(", ");
   const sizes = imageSizes[variant];
 

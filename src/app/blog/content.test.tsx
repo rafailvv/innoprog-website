@@ -11,14 +11,19 @@ import ArticlePage from "./[slug]/page";
 import sitemap from "../sitemap";
 import { catalog } from "../olympiads/catalog";
 
+function expectedAuthor(slug: string) {
+  return ["python-dlya-oge-po-informatike", "pervaya-olimpiada-po-programmirovaniyu"].includes(slug)
+    ? "Павел Кротов" : "Рафаил Венедиктов";
+}
+
 describe("published blog contracts", () => {
-  it("exposes nine distinct articles and all canonical sitemap URLs", () => {
-    expect(BLOG_ARTICLES).toHaveLength(9);
+  it("exposes eleven distinct articles and all canonical sitemap URLs", () => {
+    expect(BLOG_ARTICLES).toHaveLength(11);
     for (const field of ["slug", "seoTitle", "description"] as const) {
       expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(BLOG_ARTICLES.length);
     }
     const routes = sitemap();
-    expect(routes).toHaveLength(53 + 1 + catalog.length + collections.length);
+    expect(routes).toHaveLength(45 + BLOG_ARTICLES.length + catalog.length + collections.length);
     expect(new Set(routes.map(route => route.url)).size).toBe(routes.length);
     expect(routes.some(route => route.url.endsWith("/contacts"))).toBe(true);
     for (const article of BLOG_ARTICLES) {
@@ -31,11 +36,11 @@ describe("published blog contracts", () => {
     expect(schema.dateModified).toBe(articleModifiedAt(article));
     expect(schema.author).toMatchObject({
       "@type": "Person",
-      name: "Рафаил Венедиктов",
+      name: expectedAuthor(article.slug),
       url: `https://innoprog.ru/blog/${article.slug}#article-author`,
     });
     const metadata = articleMetadata(article);
-    expect(metadata.authors).toEqual([{ name: "Рафаил Венедиктов", url: schema.author.url }]);
+    expect(metadata.authors).toEqual([{ name: expectedAuthor(article.slug), url: schema.author.url }]);
     expect(metadata.openGraph).toMatchObject({publishedTime: article.publishedAt, modifiedTime: schema.dateModified});
     const faq = articleFaqJsonLd(article);
     expect(faq.mainEntity.map(item => [item.name, item.acceptedAnswer.text])).toEqual(article.faq.map(item => [item.question, item.answer]));
@@ -122,7 +127,7 @@ describe("published blog contracts", () => {
     expect(articlesIndex).toBeGreaterThan(-1);
     expect(trialIndex).toBeGreaterThan(articlesIndex);
     expect(html.slice(articlesIndex, trialIndex).match(/id="card-title-/g)).toHaveLength(4);
-    expect(html.slice(trialIndex, ctaIndex).match(/id="card-title-/g)).toHaveLength(5);
+    expect(html.slice(trialIndex, ctaIndex).match(/id="card-title-/g)).toHaveLength(7);
     const doc = new DOMParser().parseFromString(html, "text/html");
     for (const item of doc.querySelectorAll("main p, main time")) {
       expect(item.textContent?.trim()).not.toMatch(/\.$/);
@@ -159,7 +164,7 @@ describe("published blog contracts", () => {
     if (article.faq.length) expect(html.indexOf('id="article-faq"')).toBeGreaterThan(coursePos);
     if (article.sources.length) expect(html.indexOf('id="article-sources"')).toBeGreaterThan(coursePos);
     const doc = new DOMParser().parseFromString(html, "text/html");
-    expect(doc.querySelector("#article-author strong")?.textContent).toBe("Рафаил Венедиктов");
+    expect(doc.querySelector("#article-author strong")?.textContent).toBe(expectedAuthor(article.slug));
     expect(doc.querySelector("#article-author img")?.getAttribute("src")).toBeTruthy();
     expect(doc.querySelector("#article-course a")?.getAttribute("href")).toBe(article.course.href);
     expect(doc.querySelector("#article-course img")?.getAttribute("loading")).toBe("lazy");

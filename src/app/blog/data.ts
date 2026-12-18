@@ -1,3 +1,5 @@
+import { ogeArticle } from "./articles/oge-python";
+import { olympiadArticle } from "./articles/first-olympiad";
 import { vibeArticle } from "./articles/vibe-coding";
 import { scheduleArticle } from "./articles/js-schedule";
 import { analystOrDataScientistArticle } from "./articles/analyst-or-data-scientist";
@@ -10,6 +12,8 @@ import { dataScientistOrMlEngineerArticle } from "./articles/data-scientist-or-m
 import type { BlogArticle } from "./types";
 
 export const BLOG_ARTICLES: readonly BlogArticle[] = [
+  ogeArticle,
+  olympiadArticle,
   vibeArticle,
   scheduleArticle,
   pythonOrFrontendArticle,
@@ -23,18 +27,34 @@ export const BLOG_ARTICLES: readonly BlogArticle[] = [
 export const BLOG_TITLE = "Программирование и работа с данными";
 export const BLOG_DESCRIPTION = "Статьи ИННОПРОГ о программировании и данных: Python, frontend, аналитика, Data Science, выбор курса взрослому и ребёнку, планы обучения и проекты.";
 
-export const BLOG_AUTHOR = {
+const BLOG_AUTHOR = {
+  id: "rafail-venediktov",
   name: "Рафаил Венедиктов",
   role: "Основатель INNOPROG",
-  previousRole: "экс-преподаватель Университета Иннополис",
+  detail: "экс-преподаватель Университета Иннополис",
   portrait: "/children/school/rafael-portrait-v1-480.webp",
   background: "M.Sc. Computer Science, Университет Пассау (Германия)",
   attributionUpdatedAt: "2026-12-12",
 } as const;
 
+const pavelKrotov = {
+  id: "pavel-krotov",
+  name: "Павел Кротов",
+  role: "Преподаватель INNOPROG",
+  detail: "Python-разработчик в «Купере»",
+  portrait: "/children/school/pavel.webp",
+  background: "Полуфиналист ICPC в 2024 и 2025 годах",
+  attributionUpdatedAt: "2026-12-16",
+} as const;
+
+export function articleAuthor(article: BlogArticle) {
+  return article.author === "pavel-krotov" ? pavelKrotov : BLOG_AUTHOR;
+}
+
 export function articleModifiedAt(article: BlogArticle) {
+  const { attributionUpdatedAt } = articleAuthor(article);
   const contentDate = article.updatedAt ?? article.publishedAt;
-  return contentDate > BLOG_AUTHOR.attributionUpdatedAt ? contentDate : BLOG_AUTHOR.attributionUpdatedAt;
+  return contentDate > attributionUpdatedAt ? contentDate : attributionUpdatedAt;
 }
 
 export function findArticle(slug: string) {
@@ -69,6 +89,8 @@ export function articleCountLabel(count: number) {
 }
 
 const recommendations = new Map<BlogArticle, BlogArticle[]>([
+  [ogeArticle, [olympiadArticle, chooseProgrammingChildArticle, pythonArticle]],
+  [olympiadArticle, [ogeArticle, pythonArticle, chooseProgrammingChildArticle]],
   [vibeArticle, [scheduleArticle, pythonOrFrontendArticle, dataScienceArticle]],
   [scheduleArticle, [pythonOrFrontendArticle, pythonArticle, chooseProgrammingChildArticle]],
   [dataScientistOrMlEngineerArticle, [dataScienceArticle, analystOrDataScientistArticle, pythonArticle]],
