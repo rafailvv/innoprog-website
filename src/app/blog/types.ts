@@ -24,7 +24,7 @@ export type BlogArticle = {
   publishedAt: string;
   updatedAt?: string;
   ogImage?: string;
-  hero: { variants?: { base: string; widths: number[] }; src: string; alt: string; width: number; height: number };
+  hero: { src: string; alt: string; width: number; height: number };
   introduction: string[];
   demo?: "schedule";
   sections: { id: string; title: string; blocks: ArticleBlock[] }[];

@@ -11,18 +11,10 @@ export const ogeArticle: BlogArticle = {
   "publishedAt": "2026-12-18",
   "ogImage": "/blog/images/oge-informatics-og.webp",
   "hero": {
-    "src": "/children/school/python-hero-laptop-v1.webp",
-    "alt": "Школьник решает задачу за ноутбуком",
-    "width": 1120,
-    "height": 817,
-    "variants": {
-      "base": "/children/school/python-hero-laptop-v2",
-      "widths": [
-        560,
-        824,
-        1120
-      ]
-    }
+    "src": "/blog/images/oge-informatics.webp",
+    "alt": "Девятиклассница за ноутбуком с открытой тетрадью",
+    "width": 1200,
+    "height": 800
   },
   "introduction": [
     "Запишите ответ. Когда будете вводить эти числа в программу, добавьте в конце ноль. Он подскажет программе, что пора остановиться."
