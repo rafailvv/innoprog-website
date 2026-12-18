@@ -225,6 +225,15 @@
 /* Long Russian words must stay inside the existing article heading on narrow screens. */
 .articleHeader h1 { overflow-wrap:anywhere; }
 
+.shortBio { display:none; }
+@media (max-width:560px) {
+  .fullBio { display:none; }
+  .shortBio { display:block; font-size:clamp(12px,3.55vw,14px); }
+}
+.articleHero[data-wide] { aspect-ratio:16/9; }
+@media (min-width:1101px) {
+  .articleHero[data-wide] { aspect-ratio:6/5; }
+}
 .author { display:flex; align-items:center; gap:16px; }
 .author > div { text-wrap:pretty; }
 .author strong { display:block; font-size:17px; color:#191724; margin-bottom:2px; }

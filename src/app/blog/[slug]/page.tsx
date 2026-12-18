@@ -103,8 +103,16 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 </span>
                 <div>
                   <strong>{author.name}</strong>
-                  <div>{author.role}, {author.detail}</div>
-                  <div>{author.background}</div>
+                  <div className={author.id === "pavel-krotov" ? styles.fullBio : undefined}>
+                    <div>{author.role}, {author.detail}</div>
+                    <div>{author.background}</div>
+                  </div>
+                  {author.id === "pavel-krotov" && (
+                    <div className={styles.shortBio}>
+                      <div>Полуфиналист ICPC</div>
+                      <div>ЕГЭ по информатике — 96 баллов</div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className={styles.dates}>
@@ -127,7 +135,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <span>{readingMinutes(article)} мин чтения</span>
             </div>
           </header>
-          <figure className={styles.articleHero}>
+          <figure className={styles.articleHero} data-wide={article.hero.width / article.hero.height > 1.7 || undefined}>
             <BlogImage image={article.hero} variant="hero" />
           </figure>
         </div>

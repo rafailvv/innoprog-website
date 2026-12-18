@@ -43,7 +43,7 @@ const pavelKrotov = {
   role: "Преподаватель INNOPROG",
   detail: "Python-разработчик в «Купере»",
   portrait: "/children/school/pavel.webp",
-  background: "Полуфиналист ICPC в 2024 и 2025 годах",
+  background: "Полуфиналист ICPC, сдал ЕГЭ по информатике на 96 баллов",
   attributionUpdatedAt: "2026-12-16",
 } as const;
 
