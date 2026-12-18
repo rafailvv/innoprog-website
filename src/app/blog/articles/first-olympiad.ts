@@ -9,7 +9,7 @@ export const olympiadArticle: BlogArticle = {
   "excerpt": "У вас 30 минут. На четыре задачи по порядку уйдёт 8, 12, 10 и 2 минуты. Сколько задач вы успеете решить, если пропускать нельзя?",
   "category": "Олимпиады",
   "publishedAt": "2026-12-16",
-  "ogImage": "/og/children-olympiad-programming-v2.png",
+  "ogImage": "/blog/images/olympiad-programming-og.webp",
   "hero": {
     "src": "/children/school/amir-course-hero-v1.webp",
     "alt": "Школьник с тетрадью и ноутбуком",

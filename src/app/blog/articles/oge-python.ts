@@ -9,7 +9,7 @@ export const ogeArticle: BlogArticle = {
   "excerpt": "Сколько чётных чисел среди 7, 4, 9 и 12?",
   "category": "ОГЭ по информатике",
   "publishedAt": "2026-12-18",
-  "ogImage": "/og/children-oge-informatics-v2.png",
+  "ogImage": "/blog/images/oge-informatics-og.webp",
   "hero": {
     "src": "/children/school/python-hero-laptop-v1.webp",
     "alt": "Школьник решает задачу за ноутбуком",
