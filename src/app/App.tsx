@@ -5007,7 +5007,7 @@ export default function App({
     >
       {!isMetrikaSelectorMode && (shouldShowLoader || isPageTransitionLoading) ? (
         <div className={returning || isPageTransitionLoading ? "site-loader" : "site-loader site-loader--welcome"} role="status" aria-label="Загружаем страницу" aria-hidden={isReady && !isPageTransitionLoading}>
-          <img alt="" className="site-loader__logo" src="/logo_education.lossless.webp" decoding="async" loading="lazy" fetchPriority="low" />
+          <img alt="" className="site-loader__logo" src="/logo-innoprog.svg" decoding="async" loading="lazy" fetchPriority="low" />
           <div className="site-loader__layout" aria-hidden="true">
             <div className="site-loader__nav">
               <span /><span /><span /><span /><span /><span /><span /><span />

@@ -41,7 +41,7 @@ export function TelegramRedirectClient() {
 
   return (
     <main className={styles.page}>
-      <img src="/logo_education.lossless.webp" alt="ИННОПРОГ Education" width={1255} height={301} />
+      <img src="/logo-innoprog.svg" alt="ИННОПРОГ Education" width={1255} height={301} />
       <div className={styles.track} aria-hidden="true"><div className="site-loader__bar-fill" /></div>
       <h1>Открываем канал в Telegram…</h1>
       <a href={TELEGRAM_CHANNEL_URL}>Перейти в канал</a>

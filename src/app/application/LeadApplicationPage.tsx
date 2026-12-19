@@ -134,7 +134,7 @@ export default function LeadApplicationPage() {
         </div>
         <div className="site-application-layout">
           <div className="site-application-intro">
-            <img className="site-application-logo" src="/logo_white_and_black.svg" alt="ИННОПРОГ Education" />
+            <img className="site-application-logo" src="/logo-innoprog.svg" alt="ИННОПРОГ Education" />
             <h1 id="application-title">Бесплатное занятие</h1>
             <p className="site-application-lead">Познакомьтесь с форматом обучения и получите ответы на вопросы</p>
             <ul className="site-application-benefits">

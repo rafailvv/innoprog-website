@@ -4469,3 +4469,12 @@ input.site-application-checkbox:focus-visible {
     appearance: auto;
   }
 }
+
+/* Preserve contrast on purple form backgrounds. */
+.site-application-logo,
+.site-lead-modal__logo {
+  box-sizing: border-box;
+  background: #fff;
+  padding: clamp(5px, 0.6vw, 10px) clamp(10px, 1.2vw, 20px);
+  border-radius: 12px;
+}
