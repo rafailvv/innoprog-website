@@ -80,6 +80,7 @@ const modes = [
   ["saved", "Избранное", Bookmark],
 ] as const;
 const format = (i: Olympiad) =>
+  i.format === "Формат уточняется" ? "unknown" :
   i.format.includes("→") ? "hybrid" : i.format.startsWith("Онлайн") ? "online" : "offline";
 function count(n: number) {
   return (
@@ -114,7 +115,7 @@ function Card({
 }) {
   const open = entry(item, now, grade);
   const event = open || stages(item, now, grade)[0];
-  const Mode = format(item) === "offline" ? MapPin : Monitor;
+  const Mode = format(item) === "unknown" ? Clock3 : format(item) === "offline" ? MapPin : Monitor;
   return (
     <article className={s.card}>
       <div className={s.identity}>

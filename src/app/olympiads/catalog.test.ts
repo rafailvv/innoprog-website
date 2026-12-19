@@ -346,3 +346,25 @@ it("selects the Bauman informatics final by grade", () => {
   expect(stages(contest, "2027-03-01T10:00", 11).map(e => e.date)).toEqual(["2027-03-08"]);
   expect(entry(contest, "2027-01-20T10:00", 11)).toBeUndefined();
 });
+
+describe("Дополнительные соревнования сезона 2026/27", () => {
+  it("не открывает прошедшие отборы и неподтверждённые формы", () => {
+    for (const slug of ["cybernsk", "robocity-scratch", "neti-first-it", "nto-urban"]) {
+      expect(entry(item(slug), "2026-12-19T13:00")).toBeUndefined();
+    }
+  });
+
+  it("различает сроки приёма проектов и публикации результатов", () => {
+    for (const [slug, day] of [["interclover-ai", "10"], ["it-project-awards", "15"]]) {
+      expect(item(slug).fee).toContain("400 ₽");
+      expect(entry(item(slug), "2026-12-19T13:00", 9)?.date).toBe("2027-01-" + day);
+      expect(entry(item(slug), "2027-01-16T13:00")).toBeUndefined();
+    }
+  });
+
+  it("связывает разные задания НТО с одной строкой перечня", () => {
+    for (const slug of ["nto-satellite", "nto-aerospace"]) {
+      expect(item(slug)).toMatchObject({ number: 3, level: 3, profile: "спутниковые и аэрокосмические системы" });
+    }
+  });
+});

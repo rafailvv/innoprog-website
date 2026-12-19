@@ -104,6 +104,15 @@ const hosts: Record<string, string> = {
   Чувашия: "chuvgpu",
 };
 const cupFinals: Record<string, string> = {
+  "nto-urban": "Новосибирская",
+  "nto-networks": "Москва",
+  "nto-biomodel": "Приморский",
+  "nto-agro": "Новосибирская",
+  "nto-nuclear": "Москва",
+  "nto-quantum": "Москва",
+  "nto-satellite": "Москва",
+  "nto-aerospace": "Москва",
+  "cybernsk": "Новосибирская",
   "fsp-cup-algorithms": "Оренбургская",
   "fsp-cup-product": "Чеченская",
   "fsp-cup-security": "Санкт-Петербург",

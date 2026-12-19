@@ -1,6 +1,19 @@
 import s from "./olympiads.module.css";
 
 export const files = {
+  "nto-urban": "nto.svg",
+  "nto-networks": "nto.svg",
+  "nto-biomodel": "nto.svg",
+  "nto-agro": "nto.svg",
+  "nto-nuclear": "nto.svg",
+  "nto-quantum": "nto.svg",
+  "nto-satellite": "nto.svg",
+  "nto-aerospace": "nto.svg",
+  "robocity-scratch": "robocity.svg",
+  "neti-first-it": "neti.webp",
+  "cybernsk": "cybernsk.webp",
+  "interclover-ai": "digital-start.jpg",
+  "it-project-awards": "digital-start.jpg",
   "tver-code": "kvantorium69.webp",
   "tver-r2d2": "kvantorium69.webp",
   "tver-r2d2-race": "kvantorium69.webp",
