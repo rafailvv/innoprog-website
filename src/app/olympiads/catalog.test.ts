@@ -331,3 +331,18 @@ it("separates finalist preparation and upcoming rounds from open entries", () =>
   expect(entry(item("atcoder"), "2026-12-18T14:00")?.date).toBe("2026-12-20");
   expect(entry(item("codeforces"), "2026-12-31T12:00")).toBeUndefined();
 });
+
+it("keeps appeals and qualified practice out of open entry", () => {
+  expect(entry(item("put-v-it"), "2026-12-20T11:00", 10)).toBeUndefined();
+  expect(stages(item("put-v-it"), "2026-12-19T11:00", 10)[0].label).toContain("апелляций");
+  expect(entry(item("mosh-predprof-it"), "2026-12-19T11:00", 9)).toBeUndefined();
+  expect(entry(item("atcoder"), "2026-12-21T13:59")?.label).toContain("0226");
+  expect(entry(item("atcoder"), "2026-12-21T14:00")?.date).toBe("2026-12-26");
+});
+
+it("selects the Bauman informatics final by grade", () => {
+  const contest = item("shag-v-budushchee");
+  expect(stages(contest, "2027-03-01T10:00", 10).map(e => e.date)).toEqual(["2027-03-07"]);
+  expect(stages(contest, "2027-03-01T10:00", 11).map(e => e.date)).toEqual(["2027-03-08"]);
+  expect(entry(contest, "2027-01-20T10:00", 11)).toBeUndefined();
+});
