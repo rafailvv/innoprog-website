@@ -66,3 +66,37 @@ describe("PDF proxy", () => {
     );
   });
 });
+
+describe("privacy document availability", () => {
+  it("recovers from a storage connection timeout without losing range headers", async () => {
+    const { GET } = await import("./privacy/route");
+    const fetchMock = vi.spyOn(globalThis, "fetch")
+      .mockRejectedValueOnce(new TypeError("fetch failed", { cause: { code: "ETIMEDOUT" } }))
+      .mockResolvedValueOnce(new Response("%PDF-", { status: 206 }));
+    const response = await GET(new Request("https://innoprog.ru/privacy", {
+      headers: { Range: "bytes=0-4", "If-Range": '"version"' },
+    }));
+    expect(response.status).toBe(206);
+    expect(await response.text()).toBe("%PDF-");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[1]).toEqual(fetchMock.mock.calls[0]);
+  });
+
+  it("stops after two failed requests and does not cache the error", async () => {
+    const { HEAD } = await import("./privacy/route");
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("fetch failed"));
+    const response = await HEAD(new Request("https://innoprog.ru/privacy", { method: "HEAD" }));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(response.status).toBe(503);
+    expect(response.body).toBeNull();
+    expect(response.headers.get("cache-control")).toContain("no-store");
+  });
+
+  it("does not retry or cache a missing document", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(null, { status: 404 }));
+    const response = await proxyPdf(new Request("https://innoprog.ru/privacy"), PDF_STORAGE_KEYS.privacy);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toContain("no-store");
+  });
+});

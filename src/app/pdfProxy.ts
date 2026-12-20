@@ -32,11 +32,32 @@ export async function proxyPdf(request: Request, storageKey: string) {
   if (range) upstreamHeaders.Range = range;
   if (ifRange) upstreamHeaders["If-Range"] = ifRange;
 
-  const upstream = await fetch(storageUrl(storageKey), {
+  const fetchDocument = () => fetch(storageUrl(storageKey), {
     method: request.method === "HEAD" ? "HEAD" : "GET",
     headers: upstreamHeaders,
     cache: "no-store",
   });
+
+  // Retry only before streaming starts. A failed connection may recover immediately.
+  let upstream: Response;
+  try {
+    upstream = await fetchDocument();
+  } catch (error) {
+    if (!(error instanceof TypeError) || request.signal?.aborted) throw error;
+    try {
+      upstream = await fetchDocument();
+    } catch (retryError) {
+      if (!(retryError instanceof TypeError)) throw retryError;
+      return new Response(null, {
+        status: 503,
+        headers: {
+          "Cache-Control": "no-store",
+          "Retry-After": "5",
+          "X-Robots-Tag": "noindex, noarchive",
+        },
+      });
+    }
+  }
 
   const responseHeaders = new Headers();
   for (const name of ["accept-ranges", "content-length", "content-range", "etag", "last-modified"]) {
@@ -45,7 +66,7 @@ export async function proxyPdf(request: Request, storageKey: string) {
   }
   responseHeaders.set(
     "Cache-Control",
-    storageKey === PDF_STORAGE_KEYS.offer
+    !upstream.ok || storageKey === PDF_STORAGE_KEYS.offer
       ? "no-store, max-age=0, must-revalidate"
       : "public, max-age=3600, stale-while-revalidate=86400",
   );
