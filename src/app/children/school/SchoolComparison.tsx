@@ -37,7 +37,7 @@ export default function SchoolComparison({ className }: { className: string }) {
       <div className={styles.hero}>
         <div className={styles.heroText}>
           <h2 id="school-comparison-title">Как ребёнку учиться программированию?</h2>
-          <p>Посмотрите, как проходят индивидуальные и групповые занятия, чтобы выбрать подходящий формат для ребёнка</p>
+          <p>Сравните форматы обучения программированию. Кто задаёт темп работы в группе и как преподаватель подбирает задания для ребёнка на индивидуальном уроке?</p>
         </div>
         <div className={styles.portrait}>
           <img
