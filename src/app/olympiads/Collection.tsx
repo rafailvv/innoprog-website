@@ -111,6 +111,18 @@ export default function Collection({ group }: { group: Group }) {
         </nav>
         <h1>{group.title}</h1>
         <p className={s.intro}>{group.intro}</p>
+        {group.slug === "2027" && (
+          <details className={s.intro}>
+            <summary style={{ cursor: "pointer" }}>Иркутская компьютериада — 5 конкурсов в январе 2027 года</summary>
+            <p>Выберите конкурс в <a href="https://forms.yandex.ru/cloud/6b093a336f1ca404d06330df">форме фестиваля</a>. Перед подачей проверьте <a href="https://kompyuteriada.eduirk.ru/index.php?Itemid=189&catid=30&id=265%3Anerealnyj-test&option=com_content&view=article">объявления организаторов</a> и положение своего конкурса</p>
+            <ul>
+              <li><a href="https://disk.yandex.ru/d/YxIl1xzoq_S3BA">«Естественно, Python»</a> — в анонсе указаны 8–11 классы. До 10 января зарегистрируйтесь и отправьте заявку из приложения 2 по электронной почте. Индивидуальный тур пройдёт 27 января в ИРКПО</li>
+              <li><a href="https://disk.yandex.ru/i/A7eDh05Zo5I-rA">Спортивное программирование</a> — для учеников школ Иркутска, отдельно для 7–8 и 9–11 классов. Регистрация по 11 января, очный тур в ИРНИТУ 26 января. Задачи решают индивидуально на Python, Java или C++</li>
+              <li><a href="https://disk.yandex.ru/i/Gnx4NmPL1fp5tQ">Программирование на платформе «1С»</a> и <a href="https://disk.yandex.ru/i/akcs4jylfsbW2A">«Сам себе web-мастер»</a> — два конкурса БГУ для 9–11 классов. Заявки по 12 января, пробное тестирование 15 января, интернет-отбор 16 января. На очный тур 18 января пригласят прошедших отбор</li>
+              <li><a href="https://disk.yandex.ru/i/GuKFNsEQLxWFMA">Мини-хакатон проектировщиков</a> — команды по три человека из 9–11 классов Иркутска, Ангарска и Шелехова. Заявки по 18 января, лимит — десять команд. Защита проектов пройдёт 28 января в ИГУ</li>
+            </ul>
+          </details>
+        )}
         <CollectionGrid
           initial={now}
           slugs={items.map((i) => i.slug)}
