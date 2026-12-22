@@ -16,8 +16,7 @@ const courses = {
 } as const;
 
 export function BlogCourseCard({ course }: { course: BlogArticle["course"] }) {
-  const key = course.href === "/children#professions" || course.href === "/children/courses/oge-informatics" || course.href === "/children/courses/olympiad-programming"
-    ? null : courses[course.href];
+  const key = course.href in courses ? courses[course.href as keyof typeof courses] : null;
   const catalog = course.href === "/children#professions";
   const art = key && adultMobileCourseArtwork[key];
   return (

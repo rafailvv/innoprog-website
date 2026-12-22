@@ -12,13 +12,14 @@ import sitemap from "../sitemap";
 import { catalog } from "../olympiads/catalog";
 
 function expectedAuthor(slug: string) {
+  if (["kak-ustanovit-python", "proekty-na-python-dlya-shkolnikov"].includes(slug)) return "Артемий Королев";
   return ["python-dlya-oge-po-informatike", "pervaya-olimpiada-po-programmirovaniyu"].includes(slug)
     ? "Павел Кротов" : "Рафаил Венедиктов";
 }
 
 describe("published blog contracts", () => {
-  it("exposes eleven distinct articles and all canonical sitemap URLs", () => {
-    expect(BLOG_ARTICLES).toHaveLength(11);
+  it("exposes thirteen distinct articles and all canonical sitemap URLs", () => {
+    expect(BLOG_ARTICLES).toHaveLength(13);
     for (const field of ["slug", "seoTitle", "description"] as const) {
       expect(new Set(BLOG_ARTICLES.map(article => article[field])).size).toBe(BLOG_ARTICLES.length);
     }
@@ -102,6 +103,17 @@ describe("published blog contracts", () => {
       expect(doc.querySelector(`.token.${token}`)).not.toBeNull();
     }
   });
+  it.each([
+    ["kak-ustanovit-python", "proekty-na-python-dlya-shkolnikov#telegram", "Запуск калькулятора", 6],
+    ["proekty-na-python-dlya-shkolnikov", "kak-ustanovit-python", "Как проверить свой проект", 0],
+  ] as const)("connects the Python lessons, practice and children's course on %s", async (slug, other, task, examples) => {
+    const html = renderToStaticMarkup(await ArticlePage({ params: Promise.resolve({ slug }) }));
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    expect(doc.querySelector("main article p a[href='/blog/" + other + "']")).toBeTruthy();
+    expect(doc.querySelector("#practice")?.textContent).toContain(task);
+    expect(doc.querySelector("#article-course a")?.getAttribute("href")).toBe("/children/courses/python");
+    expect(doc.querySelectorAll("main article pre code")).toHaveLength(examples);
+  });
   it("renders contextual links as crawlable anchors", () => {
     const html = renderToStaticMarkup(<ArticleBody block={{type:"links",items:[{text:"Сравнить направления",href:"/blog/python-ili-frontend"}]}} />);
     expect(html).toContain('href="/blog/python-ili-frontend"');
@@ -127,7 +139,7 @@ describe("published blog contracts", () => {
     expect(articlesIndex).toBeGreaterThan(-1);
     expect(trialIndex).toBeGreaterThan(articlesIndex);
     expect(html.slice(articlesIndex, trialIndex).match(/id="card-title-/g)).toHaveLength(4);
-    expect(html.slice(trialIndex, ctaIndex).match(/id="card-title-/g)).toHaveLength(7);
+    expect(html.slice(trialIndex, ctaIndex).match(/id="card-title-/g)).toHaveLength(BLOG_ARTICLES.length - 4);
     const doc = new DOMParser().parseFromString(html, "text/html");
     for (const item of doc.querySelectorAll("main p, main time")) {
       expect(item.textContent?.trim()).not.toMatch(/\.$/);

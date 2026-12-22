@@ -1,3 +1,5 @@
+import { installPythonArticle } from "./articles/kak-ustanovit-python";
+import { pythonProjectsArticle } from "./articles/proekty-na-python-dlya-shkolnikov";
 import { ogeArticle } from "./articles/oge-python";
 import { olympiadArticle } from "./articles/first-olympiad";
 import { vibeArticle } from "./articles/vibe-coding";
@@ -12,6 +14,8 @@ import { dataScientistOrMlEngineerArticle } from "./articles/data-scientist-or-m
 import type { BlogArticle } from "./types";
 
 export const BLOG_ARTICLES: readonly BlogArticle[] = [
+  installPythonArticle,
+  pythonProjectsArticle,
   ogeArticle,
   olympiadArticle,
   vibeArticle,
@@ -47,7 +51,18 @@ const pavelKrotov = {
   attributionUpdatedAt: "2026-12-16",
 } as const;
 
+const artemyKorolev = {
+  id: "artemy-korolev",
+  name: "Артемий Королев",
+  role: "Преподаватель INNOPROG",
+  detail: "Python-разработчик",
+  portrait: "/blog/images/artemy-korolev.webp",
+  background: "Руководитель преподавательского состава",
+  attributionUpdatedAt: "2026-12-22",
+} as const;
+
 export function articleAuthor(article: BlogArticle) {
+  if (article.author === "artemy-korolev") return artemyKorolev;
   return article.author === "pavel-krotov" ? pavelKrotov : BLOG_AUTHOR;
 }
 
@@ -89,17 +104,19 @@ export function articleCountLabel(count: number) {
 }
 
 const recommendations = new Map<BlogArticle, BlogArticle[]>([
+  [installPythonArticle, [pythonProjectsArticle, pythonArticle, ogeArticle]],
+  [pythonProjectsArticle, [installPythonArticle, chooseProgrammingChildArticle, scheduleArticle]],
   [ogeArticle, [olympiadArticle, chooseProgrammingChildArticle, pythonArticle]],
   [olympiadArticle, [ogeArticle, pythonArticle, chooseProgrammingChildArticle]],
-  [vibeArticle, [scheduleArticle, pythonOrFrontendArticle, dataScienceArticle]],
+  [vibeArticle, [scheduleArticle, installPythonArticle, pythonProjectsArticle]],
   [scheduleArticle, [pythonOrFrontendArticle, pythonArticle, chooseProgrammingChildArticle]],
   [dataScientistOrMlEngineerArticle, [dataScienceArticle, analystOrDataScientistArticle, pythonArticle]],
-  [pythonArticle, [vibeArticle, pythonOrFrontendArticle, dataScienceArticle]],
+  [pythonArticle, [installPythonArticle, vibeArticle, pythonOrFrontendArticle]],
   [dataScienceArticle, [analystOrDataScientistArticle, dataScientistOrMlEngineerArticle, pythonArticle]],
   [productAnalyticsArticle, [analystOrDataScientistArticle, dataScienceArticle, pythonArticle]],
   [analystOrDataScientistArticle, [productAnalyticsArticle, dataScienceArticle, dataScientistOrMlEngineerArticle]],
-  [pythonOrFrontendArticle, [pythonArticle, analystOrDataScientistArticle, chooseProgrammingChildArticle]],
-  [chooseProgrammingChildArticle, [pythonOrFrontendArticle, pythonArticle, dataScienceArticle]],
+  [pythonOrFrontendArticle, [pythonArticle, scheduleArticle, chooseProgrammingChildArticle]],
+  [chooseProgrammingChildArticle, [pythonProjectsArticle, olympiadArticle, pythonOrFrontendArticle]],
 ]);
 
 export function relatedArticles(article: BlogArticle) {

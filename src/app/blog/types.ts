@@ -15,7 +15,7 @@ export type ArticleBlock =
 
 export type BlogArticle = {
   slug: string;
-  author?: "pavel-krotov";
+  author?: "pavel-krotov" | "artemy-korolev";
   title: string;
   seoTitle: string;
   description: string;
@@ -30,5 +30,5 @@ export type BlogArticle = {
   sections: { id: string; title: string; blocks: ArticleBlock[] }[];
   faq: { question: string; answer: string }[];
   sources: { title: string; url: string }[];
-  course: { label: string; href: "/frontend-developer-course" | "/python-course" | "/data-science-course" | "/data-analyst-course" | "/ml-engineer-course" | "/children#professions" | "/children/courses/oge-informatics" | "/children/courses/olympiad-programming"; description: string };
+  course: { label: string; href: "/frontend-developer-course" | "/python-course" | "/data-science-course" | "/data-analyst-course" | "/ml-engineer-course" | "/children#professions" | "/children/courses/python" | "/children/courses/oge-informatics" | "/children/courses/olympiad-programming"; description: string };
 };

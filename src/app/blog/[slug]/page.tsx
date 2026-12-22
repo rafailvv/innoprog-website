@@ -27,6 +27,8 @@ import { BlogTrialBanner } from "../BlogTrialBanner";
 import styles from "../blog.module.css";
 
 const articlePractice: Record<string, keyof typeof articleTasks> = {
+  "kak-ustanovit-python": "installPython",
+  "proekty-na-python-dlya-shkolnikov": "pythonProjects",
   "chto-takoe-vaibkoding": "vibeCoding",
   "filtr-raspisaniya-javascript": "schedule",
   "data-scientist-ili-ml-inzhener": "mlEngineer",
