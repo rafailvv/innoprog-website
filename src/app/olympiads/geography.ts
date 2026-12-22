@@ -104,6 +104,7 @@ const hosts: Record<string, string> = {
   Чувашия: "chuvgpu",
 };
 const cupFinals: Record<string, string> = {
+  "varwin-hack": "Санкт-Петербург",
   "nto-urban": "Новосибирская",
   "nto-networks": "Москва",
   "nto-biomodel": "Приморский",
