@@ -97,7 +97,7 @@ export async function generateMetadata({ params }: Props) {
     keywords: [
       course.title,
       "программирование для детей",
-      "онлайн-курс для школьников",
+      slug === "python" ? "онлайн-курс Python для детей" : "онлайн-курс для школьников",
       "индивидуальные занятия",
     ],
   });
@@ -328,7 +328,7 @@ export default async function Page({ params }: Props) {
         <section className={styles.program} id="program">
           <div className={school.container}>
             <div className={styles.sectionHeading}>
-              <h2 className={styles.sectionTitle}>{isPython ? "Программа курса Python для школьников" : "Программа обучения"}</h2>
+              <h2 className={styles.sectionTitle}>{isPython ? "Программа курса Python для детей" : "Программа обучения"}</h2>
             </div>
             <p className={styles.programIntro}>
               <span className={styles.fullIntro}>{course.programIntro}</span>

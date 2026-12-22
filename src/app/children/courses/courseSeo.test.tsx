@@ -37,7 +37,7 @@ describe("children course search content", () => {
       expect(heading.querySelector("br")).not.toBeNull();
     } else if (course.asset === "python") {
       expect(heading.textContent).toBe("Обучение детей программированию на Python");
-      expect(document.querySelector("#program h2")?.textContent).toBe("Программа курса Python для школьников");
+      expect(document.querySelector("#program h2")?.textContent).toBe("Программа курса Python для детей");
     } else {
       expect(heading.textContent).toBe(course.title);
     }
