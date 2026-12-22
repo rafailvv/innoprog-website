@@ -477,13 +477,6 @@
   outline-color: #fff;
 }
 .realSkills strong, .catalogHeader strong { white-space: nowrap; }
-.courseGuide {
-  max-width: 840px;
-  margin: 48px auto 0;
-  font-size: clamp(17px, 2vw, 20px);
-  line-height: 1.5;
-}
-.courseGuide p { margin: 1em 0 0; }
 .realSkills {
   max-width: 840px;
   margin: 28px auto 0 !important;
