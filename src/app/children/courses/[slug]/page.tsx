@@ -331,9 +331,7 @@ export default async function Page({ params }: Props) {
               <h2 className={styles.sectionTitle}>{isPython ? "Программа курса Python для школьников" : "Программа обучения"}</h2>
             </div>
             <p className={styles.programIntro}>
-              {isPython
-                ? "На занятиях ребёнок учится программировать на Python. Он разбирает команды и циклы, пишет функции и использует готовые модули, чтобы создать свой проект. После вводного занятия преподаватель подбирает порядок тем, глубину их изучения и темп работы с учётом уровня ребёнка"
-                : "Основные темы направления. Глубину, порядок и темп прохождения подбираем после вводного занятия под уровень ребёнка"}
+              {course.programIntro}
             </p>
             <ProgramAccordion modules={course.modules} chevron={<CourseArrow className="site-course-program-chevron" />} />
           </div>
