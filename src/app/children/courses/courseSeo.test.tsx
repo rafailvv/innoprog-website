@@ -35,6 +35,9 @@ describe("children course search content", () => {
     if (course.asset === "ai") {
       expect(heading.textContent).toBe("Нейросети Искусственный интеллект");
       expect(heading.querySelector("br")).not.toBeNull();
+    } else if (course.asset === "python") {
+      expect(heading.textContent).toBe("Обучение детей программированию на Python");
+      expect(document.querySelector("#program h2")?.textContent).toBe("Программа обучения");
     } else {
       expect(heading.textContent).toBe(course.title);
     }
