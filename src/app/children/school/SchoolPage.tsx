@@ -37,7 +37,7 @@ function CtaArrow() {
 const a = data.assets;
 const faqItems = data.faq.map(([question, answer]) => ({ question, answer }));
 const interests = [
-  ["python", "Написать викторину", Bot],
+  ["python", "Написать бота", Bot],
   ["web", "Сделать сайт", PanelsTopLeft],
   ["games", "Создать игру", Gamepad2],
   ["ai", "Обучить нейросеть", BrainCircuit],
@@ -52,9 +52,9 @@ const courses = [
     age: "9–17 лет",
     level: "beginner",
     bullets: [
-      "Напишет игру-викторину на Python",
-      "Научит программу проверять ответы",
-      "Добавит подсчёт очков за верные ответы",
+      "Напишет первую программу на Python",
+      "Научится работать с текстом и числами",
+      "Создаст своего бота",
     ],
   },
   {
