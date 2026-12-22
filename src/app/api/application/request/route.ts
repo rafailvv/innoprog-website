@@ -1,3 +1,4 @@
+import { REFERRAL_COOKIE, referralCode } from "../../../referrals";
 import { COURSE_PRICING_FORM_ID, coursePricingApplicationNote } from "../../../../imports/shared/standardCoursePricing";
 import { FREE_MODULE_FORM_ID, complimentaryCourseLeadLabel, parseComplimentaryCourseLead } from "../../../complimentaryCourseLead";
 import { applicationOffer } from "../../../applicationSuccess";
@@ -125,7 +126,9 @@ export async function POST(req: NextRequest) {
       ? applicationOffer(storyEnrollment ? "story-enrollment" : courseEnrollment ? "course-enrollment" : "enrollment")
       : null;
     const clickId = procpaClickId(req.cookies.get(PROCPA_COOKIE)?.value);
+    const ref = referralCode(req.cookies.get(REFERRAL_COOKIE)?.value);
     const payload = {
+      ...(ref ? { referral_code: ref } : {}),
       ...(clickId ? { cpa: PROCPA_SOURCE, click_id: clickId } : {}),
       name: String(body.name || "").trim(),
       phone: leadPhoneNumber(nationalLeadPhoneDigits(String(body.phone || ""))),
@@ -177,7 +180,7 @@ export async function POST(req: NextRequest) {
     }
     if (userAgent) headers["User-Agent"] = userAgent;
     const normalizedToken = BOT_APPLICATION_TOKEN.replace(/^Bearer\s+/i, "").trim();
-    if (clickId && !normalizedToken) {
+    if ((clickId || ref) && !normalizedToken) {
       return NextResponse.json({ ok: false, error: "attribution_auth_not_configured" }, { status: 503 });
     }
     if (normalizedToken) {

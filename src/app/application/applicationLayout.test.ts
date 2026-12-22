@@ -19,3 +19,10 @@ describe("standalone application layout", () => {
     expect(pageRule).toContain("flex-direction: column");
   });
 });
+
+it("uses the white and black logo directly on both purple application surfaces", () => {
+  for (const component of ["application/LeadApplicationPage.tsx", "components/LeadModal.tsx"]) {
+    const source = readFileSync(resolve(process.cwd(), "src/app", component), "utf8");
+    expect(source).toContain('src="/logo_white_and_black.svg"');
+  }
+});

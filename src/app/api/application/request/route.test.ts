@@ -359,3 +359,19 @@ describe("ProCPA site attribution", () => {
     expect(source_page).toBe("https://innoprog.ru/children?utm_source=example");
   });
 });
+
+it("retains the latest invitation for 90 days and forwards it after navigation", async () => {
+  vi.stubEnv("SMARTCAPTCHA_SERVER_KEY", "test");
+  vi.stubEnv("APPLICATION_REQUEST_PROXY_TOKEN", "test");
+  const fetcher = vi.spyOn(globalThis,"fetch").mockImplementation(async () => Response.json({status:"ok",ok:true}));
+  const {middleware} = await import("../../../../middleware");
+  const landing = middleware(new NextRequest("https://innoprog.ru/children?ref=a7km29",{
+    headers:{cookie:"innoprog_invite=PREV12"}
+  }), {waitUntil:vi.fn()} as unknown as import("next/server").NextFetchEvent);
+  expect(landing.headers.get("set-cookie")).toMatch(/innoprog_invite=A7KM29;.*Max-Age=7776000; Secure; HttpOnly/i);
+  expect(JSON.parse(String(fetcher.mock.calls[0][1]?.body))).toEqual({referral_visit:"A7KM29"});
+  expect(middleware(new NextRequest("https://innoprog.ru/?ref=oops")).headers.get("set-cookie")).toBeNull();
+  const {POST}=await import("./route");
+  expect((await POST(request({...validPayload,referral_code:"FAKE12"},"innoprog_invite=A7KM29"))).ok).toBe(true);
+  expect(JSON.parse(String(fetcher.mock.calls.at(-1)?.[1]?.body)).referral_code).toBe("A7KM29");
+});
