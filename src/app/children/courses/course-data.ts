@@ -53,6 +53,7 @@ export type ChildrenCourse = {
   };
   formatDescription?: string;
   skills: string[];
+  programTitle: string;
   modules: ChildrenProgramModule[];
   result: string;
   examples: CourseExample[];
@@ -98,6 +99,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Работать с данными и находить ошибки в коде",
       "Создавать небольшие приложения и развивать свои идеи",
     ],
+    programTitle: "Программа курса Python для детей",
     modules: pythonProgram,
 
     result:
@@ -166,6 +168,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Добавлять анимации и простую интерактивность",
       "Адаптировать сайты для компьютера и телефона",
     ],
+    programTitle: "Программа курса по\u00a0созданию сайтов",
     modules: webProgram,
 
     result:
@@ -219,6 +222,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Писать и проверять код для заданий ОГЭ",
       "Распределять время и проверять ответы",
     ],
+    programTitle: "Программа курса подготовки к ОГЭ по информатике",
     modules: ogeProgram,
     result:
       "Школьник познакомится с форматом ОГЭ, отработает сложные темы и научится проверять решения на пробных вариантах.",
@@ -271,6 +275,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Обрабатывать последовательности, данные из таблиц и файлов",
       "Проверять решения и распределять время на экзамене",
     ],
+    programTitle: "Программа курса подготовки к ЕГЭ по информатике",
     modules: egeProgram,
     result:
       "Школьник освоит подходы к сложным задачам ЕГЭ, потренируется на полных вариантах и поймёт, какие темы ещё нужно повторить.",
@@ -332,6 +337,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Использовать структуры данных",
       "Тестировать код и разбирать неудачные попытки",
     ],
+    programTitle: "Программа курса по олимпиадному программированию",
     modules: olympiadProgram,
 
     result:
@@ -394,6 +400,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Обучать и проверять простые модели",
       "Создавать ИИ-проект и объяснять результат",
     ],
+    programTitle: "Программа курса по нейросетям и\u00a0искусственному интеллекту",
     modules: aiProgram,
 
     result:
@@ -455,6 +462,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Разбираться в логике взаимодействий",
       "Тестировать и улучшать собственный проект",
     ],
+    programTitle: "Программа курса по\u00a0созданию 3D‑игр в\u00a0Unreal\u00a0Engine",
     modules: gamesProgram,
 
     result:

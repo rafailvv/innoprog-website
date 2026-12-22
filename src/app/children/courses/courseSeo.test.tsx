@@ -41,7 +41,11 @@ describe("children course search content", () => {
       exam: `информатике для ${course.exam}`,
     }[course.asset];
     expect(heading.textContent).toBe(`Обучение детей ${subject}`);
-    expect(document.querySelector("#program h2")?.textContent).toBe("Программа обучения");
+    const programTitle = document.querySelector("#program h2")?.textContent;
+    expect(programTitle).toBe(course.programTitle);
+    expect(programTitle).toMatch(/^Программа курса /);
+    if (course.asset === "python") expect(programTitle).toBe("Программа курса Python для детей");
+    if (course.exam) expect(programTitle).toContain(course.exam);
     expect(document.querySelector('a[href="#application"]')).not.toBeNull();
     const related = document.querySelector('section[aria-labelledby="related-directions"]')!;
     expect(related.querySelector(`a[href="/children/courses/informatics-exams"]`)).toBeNull();

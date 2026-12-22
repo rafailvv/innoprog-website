@@ -883,6 +883,10 @@
   text-underline-offset: 3px;
 }
 
+.main .program .sectionTitle {
+  text-wrap: balance;
+}
+
 .courseShell .hero .courseTitle,
 .courseShell .hero .longTitle {
   max-width: none;
@@ -1027,7 +1031,7 @@
   }
 
   .main .program .sectionTitle {
-    font-size: min(30px, 7vw);
+    font-size: min(30px, 5.8vw);
   }
 
   .courseShell .breadcrumb {

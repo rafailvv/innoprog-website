@@ -326,7 +326,7 @@ export default async function Page({ params }: Props) {
         <section className={styles.program} id="program">
           <div className={school.container}>
             <div className={styles.sectionHeading}>
-              <h2 className={styles.sectionTitle}>Программа обучения</h2>
+              <h2 className={styles.sectionTitle}>{course.programTitle}</h2>
             </div>
             <p className={styles.programIntro}>
               Основные темы направления. Глубину, порядок и темп прохождения
