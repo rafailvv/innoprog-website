@@ -883,6 +883,14 @@
   text-underline-offset: 3px;
 }
 
+.courseShell .hero .pythonTitle {
+  max-width: none;
+  font-size: min(5.15vw, 66px);
+}
+.pythonTitleSubject {
+  display: block;
+}
+
 .courseShell .hero h1 {
   font-size: clamp(29px, 5vw, 66px);
   letter-spacing: -.045em;
@@ -1036,11 +1044,6 @@
 
   .main .program .sectionTitle {
     font-size: min(30px, 7vw);
-  }
-
-  .pythonTitleSubject {
-    display: block;
-    white-space: nowrap;
   }
 
   .courseShell .breadcrumb {
