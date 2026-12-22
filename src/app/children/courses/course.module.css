@@ -353,7 +353,6 @@
   color: #fff;
   padding: 48px 0;
 }
-.shortIntro { display: none; }
 .programIntro {
   font-size: 20px;
   max-width: 800px;
@@ -675,10 +674,8 @@
   .program {
     padding: 38px 0;
   }
-  .fullIntro { display: none; }
-  .shortIntro { display: inline; }
   .programIntro {
-    font-size: clamp(15px, 4.5vw, 17px);
+    font-size: 17px;
     margin: 22px 0 25px !important;
   }
   .note {

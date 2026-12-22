@@ -97,7 +97,7 @@ export async function generateMetadata({ params }: Props) {
     keywords: [
       course.title,
       "программирование для детей",
-      slug === "python" ? "онлайн-курс Python для детей" : "онлайн-курс для школьников",
+      "онлайн-курс для школьников",
       "индивидуальные занятия",
     ],
   });
@@ -287,9 +287,7 @@ export default async function Page({ params }: Props) {
               </div>
             </div>
             <p className={styles.note}>
-              {isPython
-                ? "Преподаватель может подобрать учебный проект с учётом интересов ребёнка"
-                : course.practiceTitle
+              {course.practiceTitle
                 ? "Преподаватель подбирает задания под уровень ученика и помогает разобрать ошибки"
                 : "Преподаватель может подбирать проекты с учётом интересов ученика"}
             </p>
@@ -328,13 +326,11 @@ export default async function Page({ params }: Props) {
         <section className={styles.program} id="program">
           <div className={school.container}>
             <div className={styles.sectionHeading}>
-              <h2 className={styles.sectionTitle}>{isPython ? "Программа курса Python для детей" : "Программа обучения"}</h2>
+              <h2 className={styles.sectionTitle}>Программа обучения</h2>
             </div>
             <p className={styles.programIntro}>
-              <span className={styles.fullIntro}>{course.programIntro}</span>
-              <span className={styles.shortIntro}>
-                {course.mobileProgramIntro[0]}<br />{course.mobileProgramIntro[1]}
-              </span>
+              Основные темы направления. Глубину, порядок и темп прохождения
+              подбираем после вводного занятия под уровень ребёнка
             </p>
             <ProgramAccordion modules={course.modules} chevron={<CourseArrow className="site-course-program-chevron" />} />
           </div>

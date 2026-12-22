@@ -312,12 +312,12 @@ export const ogeArticle: BlogArticle = {
         },
         {
           "type": "paragraph",
-          "text": "Если сложнее всего записать сам цикл или условие, потренируйтесь на курсе Python для детей.",
+          "text": "Если сложнее всего записать сам цикл или условие, потренируйтесь на курсе Python для школьников.",
           "inline": [
             "Если сложнее всего записать сам цикл или условие, потренируйтесь на курсе ",
             {
               "type": "link",
-              "text": "Python для детей",
+              "text": "Python для школьников",
               "href": "https://innoprog.ru/children/courses/python"
             },
             "."
