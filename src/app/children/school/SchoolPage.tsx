@@ -356,8 +356,8 @@ export default function SchoolPage() {
         <section className={styles.catalog} aria-labelledby="catalog-heading">
           <div className={styles.container}>
             <header className={styles.catalogHeader}>
-              <h2 id="catalog-heading">Курсы программирования для школьников</h2>
-              <p>Сравните, что ребёнок сделает на онлайн-занятиях. На карточках указаны возраст и уровень подготовки</p>
+              <h2 id="catalog-heading">Курсы программирования для детей</h2>
+              <p>Обучение программированию для детей и подростков проходит онлайн. Выберите курс по возрасту и интересам ребёнка</p>
             </header>
             <div className={styles.courseGrid}>
               {courses.map(({ id, titleLines, age, level, bullets }) => (
