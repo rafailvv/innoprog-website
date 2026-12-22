@@ -53,7 +53,7 @@ const subjects = {
   python: <>программированию на <span className={styles.titleHighlight}>Python</span></>,
   web: <>созданию <span className={styles.titleHighlight}>сайтов</span> с нуля</>,
   olympiad: <><span className={styles.titleHighlight}>олимпиадному</span> программированию</>,
-  ai: <>работе с <span className={styles.titleHighlight}>нейросетями</span></>,
+  ai: <><span className={styles.titleHighlight}>нейросетям</span>{" "}<span className={styles.titleSubject}>и искусственному интеллекту</span></>,
   games: <>созданию <span className={styles.titleHighlight}>3D-игр</span></>,
 } satisfies Record<Exclude<ChildrenCourse["asset"], "exam">, React.ReactNode>;
 
@@ -93,9 +93,9 @@ export default function ChildrenCourseHero({
           <span aria-current="page">{course.exam ? `Информатика для ${course.exam}` : course.title}</span>
         </nav>
         <span className={school.age}>курс для детей {course.age}</span>
-        <h1 className={course.asset === "olympiad" ? styles.olympiadTitle : styles.courseTitle}>
+        <h1 className={course.asset === "olympiad" || course.asset === "ai" ? styles.longTitle : styles.courseTitle}>
           Обучение детей{" "}
-          <span className={styles.titleSubject}>
+          <span className={course.asset === "ai" ? undefined : styles.titleSubject}>
             {course.asset === "exam"
               ? <>информатике для <span className={styles.titleHighlight}>{course.exam}</span></>
               : subjects[course.asset]}

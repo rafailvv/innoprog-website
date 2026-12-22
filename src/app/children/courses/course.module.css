@@ -884,7 +884,7 @@
 }
 
 .courseShell .hero .courseTitle,
-.courseShell .hero .olympiadTitle {
+.courseShell .hero .longTitle {
   max-width: none;
   font-size: min(5.15vw, 66px);
 }
@@ -898,7 +898,7 @@
   margin: 13px 0 24px !important;
 }
 
-.courseShell .hero .olympiadTitle {
+.courseShell .hero .longTitle {
   font-size: min(4.4vw, 61px);
 }
 

@@ -37,7 +37,7 @@ describe("children course search content", () => {
       web: "созданию сайтов с нуля",
       olympiad: "олимпиадному программированию",
       games: "созданию 3D-игр",
-      ai: "работе с нейросетями",
+      ai: "нейросетям и искусственному интеллекту",
       exam: `информатике для ${course.exam}`,
     }[course.asset];
     expect(heading.textContent).toBe(`Обучение детей ${subject}`);
