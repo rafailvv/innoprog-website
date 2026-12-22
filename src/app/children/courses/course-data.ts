@@ -54,6 +54,7 @@ export type ChildrenCourse = {
   formatDescription?: string;
   skills: string[];
   programIntro: string;
+  mobileProgramIntro: [string, string];
   modules: ChildrenProgramModule[];
   result: string;
   examples: CourseExample[];
@@ -100,6 +101,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Создавать небольшие приложения и развивать свои идеи",
     ],
     programIntro: "На занятиях ребёнок учится программировать на Python. Он разбирает команды и циклы, пишет функции и использует готовые модули, чтобы создать свой проект",
+    mobileProgramIntro: ["Пишем функции на Python", "и собираем свой проект"],
     modules: pythonProgram,
 
     result:
@@ -169,6 +171,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Адаптировать сайты для компьютера и телефона",
     ],
     programIntro: "Ребёнок создаёт страницы на HTML и CSS, адаптирует их для телефона и добавляет интерактивные элементы на JavaScript. К концу курса у него будет три сайта для портфолио",
+    mobileProgramIntro: ["Создаём три сайта и адаптируем", "их для телефонов"],
     modules: webProgram,
 
     result:
@@ -223,6 +226,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Распределять время и проверять ответы",
     ],
     programIntro: "Школьник решает задания обеих частей ОГЭ по информатике. Он составляет алгоритмы, обрабатывает данные в электронных таблицах и учится проверять файлы перед сдачей",
+    mobileProgramIntro: ["Решаем обе части ОГЭ", "и учимся проверять файлы"],
     modules: ogeProgram,
     result:
       "Школьник познакомится с форматом ОГЭ, отработает сложные темы и научится проверять решения на пробных вариантах.",
@@ -276,6 +280,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Проверять решения и распределять время на экзамене",
     ],
     programIntro: "Ученик разбирает задания ЕГЭ по информатике от поиска маршрутов на графах до выбора выигрышной стратегии в игре. Затем решает пробный вариант и разбирает ошибки",
+    mobileProgramIntro: ["Решаем пробный вариант ЕГЭ", "и разбираем ошибки"],
     modules: egeProgram,
     result:
       "Школьник освоит подходы к сложным задачам ЕГЭ, потренируется на полных вариантах и поймёт, какие темы ещё нужно повторить.",
@@ -338,6 +343,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Тестировать код и разбирать неудачные попытки",
     ],
     programIntro: "Школьник учится выбирать алгоритм с учётом ограничений задачи. На тренировочных соревнованиях он применяет двоичный поиск, находит пути в графах и проверяет решения на тестах",
+    mobileProgramIntro: ["Учимся выбирать алгоритмы", "и решаем задачи на время"],
     modules: olympiadProgram,
 
     result:
@@ -401,6 +407,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Создавать ИИ-проект и объяснять результат",
     ],
     programIntro: "Ребёнок готовит данные на Python и обучает нейросеть. Затем проверяет её на новых примерах и разбирается, почему модель ошибается",
+    mobileProgramIntro: ["Обучаем нейросеть и проверяем", "её на новых примерах"],
     modules: aiProgram,
 
     result:
@@ -463,6 +470,7 @@ export const childrenCourses: ChildrenCourse[] = [
       "Тестировать и улучшать собственный проект",
     ],
     programIntro: "Ребёнок создаёт игровой уровень в Unreal Engine и настраивает управление персонажем. В редакторе Blueprint он задаёт правила игры, например когда откроется дверь и как игрок сможет победить",
+    mobileProgramIntro: ["Собираем уровень в Unreal Engine", "и задаём правила игры"],
     modules: gamesProgram,
 
     result:
