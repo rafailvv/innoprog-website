@@ -32,15 +32,16 @@ describe("children course search content", () => {
     expect(link.href).not.toBe(childrenCoursePath(course.slug));
     expect(document.querySelectorAll("h1")).toHaveLength(1);
     const heading = document.querySelector("h1")!;
-    if (course.asset === "ai") {
-      expect(heading.textContent).toBe("Нейросети Искусственный интеллект");
-      expect(heading.querySelector("br")).not.toBeNull();
-    } else if (course.asset === "python") {
-      expect(heading.textContent).toBe("Обучение детей программированию на Python");
-      expect(document.querySelector("#program h2")?.textContent).toBe("Программа обучения");
-    } else {
-      expect(heading.textContent).toBe(course.title);
-    }
+    const subject = {
+      python: "программированию на Python",
+      web: "созданию сайтов с нуля",
+      olympiad: "олимпиадному программированию",
+      games: "созданию 3D-игр",
+      ai: "работе с нейросетями",
+      exam: `информатике для ${course.exam}`,
+    }[course.asset];
+    expect(heading.textContent).toBe(`Обучение детей ${subject}`);
+    expect(document.querySelector("#program h2")?.textContent).toBe("Программа обучения");
     expect(document.querySelector('a[href="#application"]')).not.toBeNull();
     const related = document.querySelector('section[aria-labelledby="related-directions"]')!;
     expect(related.querySelector(`a[href="/children/courses/informatics-exams"]`)).toBeNull();

@@ -883,11 +883,12 @@
   text-underline-offset: 3px;
 }
 
-.courseShell .hero .pythonTitle {
+.courseShell .hero .courseTitle,
+.courseShell .hero .olympiadTitle {
   max-width: none;
   font-size: min(5.15vw, 66px);
 }
-.pythonTitleSubject {
+.titleSubject {
   display: block;
 }
 
@@ -897,11 +898,8 @@
   margin: 13px 0 24px !important;
 }
 
-@media (min-width: 768px) {
-  .courseShell .hero .olympiadTitle {
-    max-width: none;
-    font-size: min(4.6vw, 66px);
-  }
+.courseShell .hero .olympiadTitle {
+  font-size: min(4.4vw, 61px);
 }
 
 .courseShell .heroCard {
@@ -1018,24 +1016,10 @@
   margin-block: 18px;
 }
 
-@media (min-width: 768px) {
-  .examTitle > span {
-    display: block;
-  }
-}
-
 @media (max-width: 767px) {
   .courseShell .hero h1 {
     font-size: clamp(24px, 7vw, 43px);
     margin-bottom: 17px !important;
-  }
-
-  .courseShell .hero .aiTitle {
-    font-size: clamp(18px, 5.8vw, 43px);
-  }
-
-  .courseShell .hero .examTitle {
-    word-spacing: .14em;
   }
 
   .main .skillsSection .sectionTitle {
