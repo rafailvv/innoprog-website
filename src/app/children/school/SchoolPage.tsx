@@ -36,6 +36,21 @@ function CtaArrow() {
 
 const a = data.assets;
 const faqItems = data.faq.map(([question, answer]) => ({ question, answer }));
+const programDescription = "Индивидуальная программа под уровень и цели ученика";
+const quickLinks = [
+  ["#benefits", "Выгодные условия", "Есть налоговый вычет 13% и оплата материнским капиталом"],
+  ["#license", "Образовательная лицензия", "Лицензия школы № Л035-01272-16/01064358"],
+  ["#courses", "Наши курсы; программы обучения для детей", "Python, нейросети, олимпиады, ОГЭ/ЕГЭ, сайты, 3D-игры"],
+  ["#training", "Как проходит обучение; как проходят занятия", "Живые онлайн-уроки один на один в удобном для ребёнка темпе"],
+  ["#stories", "Истории учеников", "Отзывы наших учеников о занятиях и первых проектах"],
+  ["#tariff", `Стоимость от ${childrenLessonPrice.starting} руб.`, `От ${childrenLessonPrice.startingLabel.replace("\u202f", " ")} руб. за занятие. Помесячная оплата без рассрочек`],
+  ["#teachers", "Наши преподаватели", "Подберём репетитора под ваши цели и уровень знаний"],
+  [`${childrenCoursePaths.python}#program`, "Программа обучения по Python", programDescription],
+  [`${childrenCoursePaths.olympiad}#program`, "Олимпиадная программа", programDescription],
+  [`${childrenCoursePaths.ai}#program`, "Программа обучения по ИИ", programDescription],
+  [`${childrenCoursePaths.web}#program`, "Курс создание сайтов для детей", programDescription],
+];
+
 const interests = [
   ["python", "Написать бота", Bot],
   ["web", "Сделать сайт", PanelsTopLeft],
@@ -353,7 +368,7 @@ export default function SchoolPage() {
             </div>
           </div>
         </section>
-        <section className={styles.catalog} aria-labelledby="catalog-heading">
+        <section id="courses" className={styles.catalog} aria-labelledby="catalog-heading">
           <div className={styles.container}>
             <header className={styles.catalogHeader}>
               <h2 id="catalog-heading">Курсы программирования для детей</h2>
@@ -580,7 +595,7 @@ export default function SchoolPage() {
           id="reviews"
         >
           <ChildrenTrialIntro />
-          <div className={styles.reviews} ref={carousel}>
+          <div id="stories" className={styles.reviews} ref={carousel}>
             {data.reviews.map((item, i) => (
               <article key={item.name}>
                 <div className={styles.reviewPhoto}>
@@ -696,6 +711,14 @@ export default function SchoolPage() {
             </div>
           </div>
         </section>
+        <nav className={`${styles.container} ${styles.quickLinks}`} aria-label="Быстрые ссылки">
+          {quickLinks.map(([href, label, description]) => (
+            <div key={href}>
+              <a href={href}>{label}</a>
+              <p>{description}</p>
+            </div>
+          ))}
+        </nav>
       </main>
       <div className={styles.footerJoin}>
         <ResponsiveSiteFooter applicationHref="#application" />

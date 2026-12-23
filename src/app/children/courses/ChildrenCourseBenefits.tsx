@@ -5,6 +5,7 @@ import styles from "./course.module.css";
 
 const benefits = [
   {
+    id: "license",
     Icon: BadgeCheck,
     title: "Образовательная лицензия",
     description: "Вы выбираете не кружок, а даёте детям качественное образование. Наша программы прошли аккредитацию в РФ и соответствуют отечественным стандартам",
@@ -15,6 +16,7 @@ const benefits = [
     description: "Оплачивайте занятия один раз в месяц напрямую школе, без банковского кредита и оформления рассрочки. Условия оплаты обсудим перед началом занятий",
   },
   {
+    id: "benefits",
     Icon: Percent,
     title: "Обучение с выгодой для семьи",
     description: "Можно оплатить обучение материнским капиталом, а по окончании курса получить налоговый вычет 13%. Обсудим с вами возможные варианты оплаты",
@@ -31,8 +33,8 @@ export default function ChildrenCourseBenefits({ className, opensDialog = false 
     <section className={className ? `${styles.courseBenefits} ${className}` : styles.courseBenefits} id="course-section-benefits" aria-labelledby="course-benefits-title">
       <h2 className={styles.sectionTitle} id="course-benefits-title">Почему выбирают ИННОПРОГ</h2>
       <ul className={styles.courseBenefitCards} role="list">
-        {benefits.map(({ Icon, title, description }) => (
-          <li key={title}>
+        {benefits.map(({ id, Icon, title, description }) => (
+          <li id={id} key={title}>
             <span className={styles.courseBenefitIcon}><Icon size={24} aria-hidden="true" /></span>
             <h3>{title}</h3>
             <p>{description}</p>
