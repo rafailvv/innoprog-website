@@ -1,7 +1,7 @@
 import { difficulty } from "./difficulty";
 import data from "./data.json";
 
-export const checked = "2026-12-23";
+export const checked = "2026-12-24";
 export const season = "2026/27";
 export const registry = "https://sutd.ru/upload/2026/prikaz-31-08-2026-N521.pdf";
 export const experience = { start: "Начинаю", basic: "Знаю основы", advanced: "Решаю сложные задачи" };
@@ -143,11 +143,12 @@ export function when(stage: Stage) {
 }
 // Some contests close at local time east of Moscow, and at Moscow time elsewhere.
 export function finished(stage: Stage, now: string, offsetMinutes = stage.offsetMinutes ?? 180) {
+  const lastDay = stage.end || stage.date;
   if (stage.localEast && stage.time) {
     const instant = Date.parse(now + "+03:00");
-    return moscow(instant + Math.max(0, offsetMinutes - 180) * 60000) >= stage.date + "T" + stage.time;
+    return moscow(instant + Math.max(0, offsetMinutes - 180) * 60000) >= lastDay + "T" + stage.time;
   }
-  return stage.time ? now >= stage.date + "T" + stage.time : now.slice(0, 10) > (stage.end || stage.date);
+  return stage.time ? now >= lastDay + "T" + stage.time : now.slice(0, 10) > lastDay;
 }
 export function stages(item: Olympiad, now: string, grade = 0) {
   return item.events.filter((e) => !finished(e, now) && matchesGrade(e.grades || item.grades, grade));
