@@ -297,6 +297,8 @@ it("applies the new Perm rules and distinguishes the Star track from practice", 
 it("keeps invitation-only dates and conflicting deadlines out of open entry", () => {
   expect(matchesGrade(item("mirea").grades, 8)).toBe(false);
   expect(matchesGrade(item("mirea").grades, 9)).toBe(true);
+  expect(entry(item("mirea"), "2027-01-31T23:59", 9)).toBeDefined();
+  expect(entry(item("mirea"), "2027-02-01T00:00", 9)).toBeUndefined();
   expect(entry(item("robotemka"), "2026-12-15T12:00", 3)).toBeUndefined();
   expect(entry(item("balt-programming"), "2026-12-21T12:00", 10)?.date).toBe("2027-01-10");
   expect(entry(item("ico-icoa"), "2027-07-12T10:00", 10)).toBeUndefined();
@@ -343,6 +345,11 @@ it("separates finalist preparation and upcoming rounds from open entries", () =>
 
 it("keeps appeals and qualified practice out of open entry", () => {
   expect(entry(item("put-v-it"), "2026-12-20T11:00", 10)).toBeUndefined();
+  expect(entry(item("put-v-it"), "2026-12-24T15:00", 6)).toBeUndefined();
+  expect(stages(item("put-v-it"), "2026-12-24T18:59", 6)[0].date).toBe("2026-12-24");
+  expect(stages(item("put-v-it"), "2026-12-24T19:00", 10)[0].date).toBe("2026-12-25");
+  expect(stages(item("biocode-data"), "2026-12-29T23:58", 8)[0].end).toBe("2026-12-29");
+  expect(stages(item("biocode-data"), "2026-12-29T23:59", 8)).toHaveLength(0);
   expect(stages(item("put-v-it"), "2026-12-19T11:00", 10)[0].label).toContain("апелляций");
   expect(entry(item("mosh-predprof-it"), "2026-12-19T11:00", 9)).toBeUndefined();
   expect(entry(item("atcoder"), "2026-12-21T13:59")?.label).toContain("0226");
@@ -351,6 +358,8 @@ it("keeps appeals and qualified practice out of open entry", () => {
   expect(entry(item("atcoder"), "2026-12-22T14:00")?.date).toBe("2026-12-26");
   expect(entry(item("atcoder"), "2026-12-23T13:59")?.label).toContain("0228");
   expect(entry(item("atcoder"), "2026-12-23T14:00")?.date).toBe("2026-12-26");
+  expect(entry(item("atcoder"), "2026-12-24T13:59")?.label).toContain("0229");
+  expect(entry(item("atcoder"), "2026-12-24T14:00")?.date).toBe("2026-12-26");
   expect(entry(item("atcoder"), "2027-01-11T06:59")?.label).toContain("AAL Contest 002");
   expect(entry(item("atcoder"), "2027-01-11T07:00")).toBeUndefined();
 });
