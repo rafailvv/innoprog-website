@@ -32,15 +32,20 @@ describe("children course search content", () => {
     expect(link.href).not.toBe(childrenCoursePath(course.slug));
     expect(document.querySelectorAll("h1")).toHaveLength(1);
     const heading = document.querySelector("h1")!;
-    if (course.asset === "ai") {
-      expect(heading.textContent).toBe("Нейросети Искусственный интеллект");
-      expect(heading.querySelector("br")).not.toBeNull();
-    } else if (course.asset === "python") {
-      expect(heading.textContent).toBe("Обучение детей программированию на Python");
-      expect(document.querySelector("#program h2")?.textContent).toBe("Программа курса Python для школьников");
-    } else {
-      expect(heading.textContent).toBe(course.title);
-    }
+    const subject = {
+      python: "программированию на Python",
+      web: "созданию сайтов с нуля",
+      olympiad: "олимпиадному программированию",
+      games: "созданию 3D-игр",
+      ai: "нейросетям и искусственному интеллекту",
+      exam: `информатике для ${course.exam}`,
+    }[course.asset];
+    expect(heading.textContent).toBe(`Обучение детей ${subject}`);
+    const programTitle = document.querySelector("#program h2")?.textContent;
+    expect(programTitle).toBe(course.programTitle);
+    expect(programTitle).toMatch(/^Программа курса /);
+    if (course.asset === "python") expect(programTitle).toBe("Программа курса Python для детей");
+    if (course.exam) expect(programTitle).toContain(course.exam);
     expect(document.querySelector('a[href="#application"]')).not.toBeNull();
     const related = document.querySelector('section[aria-labelledby="related-directions"]')!;
     expect(related.querySelector(`a[href="/children/courses/informatics-exams"]`)).toBeNull();

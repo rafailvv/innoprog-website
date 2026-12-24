@@ -49,18 +49,13 @@ const coursePhotos: Partial<Record<string, {
   [childrenExamSlugs.ege]: { source: "dima-course-hero-v1", height: 632, alt: "Дима за ноутбуком", caption: "Дима, 17 лет" },
 };
 
-const titleKeywords = {
-  web: "сайтов",
-  exam: "ОГЭ/ЕГЭ",
-  olympiad: "Олимпиадное",
-  games: "3D игр",
-} as const;
-
-function HighlightedTitle({ title, keyword }: { title: string; keyword: string }) {
-  const index = title.indexOf(keyword);
-  if (index < 0) return title;
-  return <>{title.slice(0, index)}<span className={styles.titleHighlight}>{keyword}</span>{title.slice(index + keyword.length)}</>;
-}
+const subjects = {
+  python: <>программированию на <span className={styles.titleHighlight}>Python</span></>,
+  web: <>созданию <span className={styles.titleHighlight}>сайтов</span> с нуля</>,
+  olympiad: <><span className={styles.titleHighlight}>олимпиадному</span> программированию</>,
+  ai: <><span className={styles.titleHighlight}>нейросетям</span>{" "}<span className={styles.titleSubject}>и искусственному интеллекту</span></>,
+  games: <>созданию <span className={styles.titleHighlight}>3D-игр</span></>,
+} satisfies Record<Exclude<ChildrenCourse["asset"], "exam">, React.ReactNode>;
 
 const studentByDirection: Partial<Record<ChildrenCourse["asset"], keyof typeof photos>> = {
   games: "eldar",
@@ -98,13 +93,14 @@ export default function ChildrenCourseHero({
           <span aria-current="page">{course.exam ? `Информатика для ${course.exam}` : course.title}</span>
         </nav>
         <span className={school.age}>курс для детей {course.age}</span>
-        {course.asset === "ai" ? (
-          <h1 className={styles.aiTitle}><span className={styles.titleHighlight}>Нейросети</span> <br />Искусственный интеллект</h1>
-        ) : course.exam ? (
-          <h1 className={styles.examTitle}>Индивидуальные занятия <span>по информатике для <span className={styles.titleHighlight}>{course.exam}</span></span></h1>
-        ) : (
-          <h1 className={course.asset === "olympiad" ? styles.olympiadTitle : undefined}>{course.asset === "python" ? <>Обучение детей программированию <span className={styles.pythonTitleSubject}>на <span className={styles.titleHighlight}>Python</span></span></> : <HighlightedTitle title={course.title} keyword={titleKeywords[course.asset]} />}</h1>
-        )}
+        <h1 className={course.asset === "olympiad" || course.asset === "ai" ? styles.longTitle : styles.courseTitle}>
+          Обучение детей{" "}
+          <span className={course.asset === "ai" ? undefined : styles.titleSubject}>
+            {course.asset === "exam"
+              ? <>информатике для <span className={styles.titleHighlight}>{course.exam}</span></>
+              : subjects[course.asset]}
+          </span>
+        </h1>
         <div className={styles.heroCard}>
           <div>
             <ul className={styles.heroFacts} aria-label="Формат курса">

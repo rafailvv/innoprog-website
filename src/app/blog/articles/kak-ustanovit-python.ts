@@ -8,7 +8,7 @@ export const installPythonArticle: BlogArticle = {
   "description": "Установка Python 3 на Windows 11, macOS и Linux. Как проверить версию, запустить hello.py и написать калькулятор расходов на транспорт.",
   "excerpt": "Проверим версию Python, запустим первый файл и посчитаем расходы на проезд за месяц",
   "category": "Python",
-  "publishedAt": "2026-12-22",
+  "publishedAt": "2026-12-24",
   "ogImage": "/blog/images/first-python-program-og.webp",
   "hero": {
     "src": "/blog/images/first-python-program.webp",

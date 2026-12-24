@@ -477,13 +477,6 @@
   outline-color: #fff;
 }
 .realSkills strong, .catalogHeader strong { white-space: nowrap; }
-.courseGuide {
-  max-width: 840px;
-  margin: 48px auto 0;
-  font-size: clamp(17px, 2vw, 20px);
-  line-height: 1.5;
-}
-.courseGuide p { margin: 1em 0 0; }
 .realSkills {
   max-width: 840px;
   margin: 28px auto 0 !important;
@@ -1176,6 +1169,28 @@
 }
 .applicationCard > form > p:first-child {
   margin-top: 0;
+}
+.quickLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 24px 32px;
+  padding-block: 36px 56px;
+  border-top: 1px solid var(--school-line);
+}
+.quickLinks a {
+  color: var(--school-heading);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--purple);
+  text-underline-offset: 4px;
+}
+.quickLinks a:hover {
+  text-decoration-thickness: 2px;
+}
+.quickLinks p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
 }
 .footerJoin > footer {
   margin-top: 0;
@@ -1940,11 +1955,11 @@
   transform: none;
 }
 
-.page :is(section, article)[id] {
+.page :is(section, article, li, .reviews)[id] {
   scroll-margin-top: 150px;
 }
 @media (max-width: 767px) {
-  .page :is(section, article)[id] {
+  .page :is(section, article, li, .reviews)[id] {
     scroll-margin-top: max(115px, 29vw);
   }
 }

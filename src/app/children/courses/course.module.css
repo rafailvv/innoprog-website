@@ -883,17 +883,27 @@
   text-underline-offset: 3px;
 }
 
+.main .program .sectionTitle {
+  text-wrap: balance;
+}
+
+.courseShell .hero .courseTitle,
+.courseShell .hero .longTitle {
+  max-width: none;
+  font-size: min(5.15vw, 66px);
+}
+.titleSubject {
+  display: block;
+}
+
 .courseShell .hero h1 {
   font-size: clamp(29px, 5vw, 66px);
   letter-spacing: -.045em;
   margin: 13px 0 24px !important;
 }
 
-@media (min-width: 768px) {
-  .courseShell .hero .olympiadTitle {
-    max-width: none;
-    font-size: min(4.6vw, 66px);
-  }
+.courseShell .hero .longTitle {
+  font-size: min(4.4vw, 61px);
 }
 
 .courseShell .heroCard {
@@ -1010,24 +1020,10 @@
   margin-block: 18px;
 }
 
-@media (min-width: 768px) {
-  .examTitle > span {
-    display: block;
-  }
-}
-
 @media (max-width: 767px) {
   .courseShell .hero h1 {
     font-size: clamp(24px, 7vw, 43px);
     margin-bottom: 17px !important;
-  }
-
-  .courseShell .hero .aiTitle {
-    font-size: clamp(18px, 5.8vw, 43px);
-  }
-
-  .courseShell .hero .examTitle {
-    word-spacing: .14em;
   }
 
   .main .skillsSection .sectionTitle {
@@ -1035,12 +1031,7 @@
   }
 
   .main .program .sectionTitle {
-    font-size: min(30px, 7vw);
-  }
-
-  .pythonTitleSubject {
-    display: block;
-    white-space: nowrap;
+    font-size: min(30px, 5.8vw);
   }
 
   .courseShell .breadcrumb {

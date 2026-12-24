@@ -58,7 +58,7 @@ const artemyKorolev = {
   detail: "Python-разработчик",
   portrait: "/blog/images/artemy-korolev.webp",
   background: "Руководитель преподавательского состава",
-  attributionUpdatedAt: "2026-12-22",
+  attributionUpdatedAt: "2026-12-24",
 } as const;
 
 export function articleAuthor(article: BlogArticle) {

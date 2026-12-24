@@ -36,6 +36,21 @@ function CtaArrow() {
 
 const a = data.assets;
 const faqItems = data.faq.map(([question, answer]) => ({ question, answer }));
+const programDescription = "Индивидуальная программа под уровень и цели ученика";
+const quickLinks = [
+  ["#benefits", "Выгодные условия", "Есть налоговый вычет 13% и оплата материнским капиталом"],
+  ["#license", "Образовательная лицензия", "Лицензия школы № Л035-01272-16/01064358"],
+  ["#courses", "Наши курсы; программы обучения для детей", "Python, нейросети, олимпиады, ОГЭ/ЕГЭ, сайты, 3D-игры"],
+  ["#training", "Как проходит обучение; как проходят занятия", "Живые онлайн-уроки один на один в удобном для ребёнка темпе"],
+  ["#stories", "Истории учеников", "Отзывы наших учеников о занятиях и первых проектах"],
+  ["#tariff", `Стоимость от ${childrenLessonPrice.starting} руб.`, `От ${childrenLessonPrice.startingLabel.replace("\u202f", " ")} руб. за занятие. Помесячная оплата без рассрочек`],
+  ["#teachers", "Наши преподаватели", "Подберём репетитора под ваши цели и уровень знаний"],
+  [`${childrenCoursePaths.python}#program`, "Программа обучения по Python", programDescription],
+  [`${childrenCoursePaths.olympiad}#program`, "Олимпиадная программа", programDescription],
+  [`${childrenCoursePaths.ai}#program`, "Программа обучения по ИИ", programDescription],
+  [`${childrenCoursePaths.web}#program`, "Курс создание сайтов для детей", programDescription],
+];
+
 const interests = [
   ["python", "Написать бота", Bot],
   ["web", "Сделать сайт", PanelsTopLeft],
@@ -121,15 +136,15 @@ const courseLevelLabels = {
 const steps = [
   [
     "Индивидуальные занятия",
-    "Ребёнок занимается с преподавателем один на один и пишет код в своём темпе. На уроке они разбирают сложные задачи и ищут ошибки в решении",
+    "Ребёнок занимается один на один с преподавателем в своём темпе. Вместе они разбирают сложные темы, пишут код и обсуждают, как улучшить решение",
   ],
   [
     "Пошаговое обучение",
-    "Ребёнок шаг за шагом осваивает основы программирования и применяет знания в первом проекте. Например, создаёт сайт или 3D-игру",
+    "Ваш ребёнок изучит все необходимые навыки начиная от основ программирования и заканчивая разработкой сложных ИТ-проектов",
   ],
   [
     "Регулярные домашние задания",
-    "На уроке ребёнок разбирает новую тему с преподавателем, а дома закрепляет знания на практике. Задания он выполняет на образовательной платформе",
+    "Ваш ребёнок будет выполнять домашние задания на удобной образовательной платформе. Это сделает обучение более глубоким",
   ],
   [
     "Онлайн-формат занятий",
@@ -305,13 +320,13 @@ export default function SchoolPage() {
                 ],
                 [
                   "ИТ-специальность",
-                  "Ребёнок попробует себя в роли разработчика и напишет код для своего проекта",
+                  "Вырастим из вашего ребёнка будущего ИТ-специалиста",
                   a["future-3"],
                   CodeXml,
                 ],
                 [
                   "Участие в олимпиадах",
-                  "При подготовке к олимпиадам по информатике научим сравнивать разные алгоритмы решения задач",
+                  "Прокачаем навыки для участия в олимпиадах по информатике",
                   a["future-1"],
                   Trophy,
                 ],
@@ -353,11 +368,11 @@ export default function SchoolPage() {
             </div>
           </div>
         </section>
-        <section className={styles.catalog} aria-labelledby="catalog-heading">
+        <section id="courses" className={styles.catalog} aria-labelledby="catalog-heading">
           <div className={styles.container}>
             <header className={styles.catalogHeader}>
-              <h2 id="catalog-heading">Курсы программирования для школьников</h2>
-              <p>Обучение программированию для детей и подростков проходит онлайн. Выберите курс по возрасту и интересам ребёнка</p>
+              <h2 id="catalog-heading">Курсы программирования для детей</h2>
+              <p>Ваш ребёнок изучит необходимые навыки для <strong>будущей ИТ-профессии</strong></p>
             </header>
             <div className={styles.courseGrid}>
               {courses.map(({ id, titleLines, age, level, bullets }) => (
@@ -420,7 +435,7 @@ export default function SchoolPage() {
               <article className={`${styles.course} ${styles.courseAdvice}`}>
                 <div className={styles.courseAdviceCopy}>
                   <h3>Не знаете, что выбрать?</h3>
-                  <p>Запишитесь на бесплатный пробный урок. Подберём курс по уровню ребёнка</p>
+                  <p>Запишитесь на бесплатное занятие, подберём курс</p>
                 </div>
                 <button
                   type="button"
@@ -434,15 +449,6 @@ export default function SchoolPage() {
                 </button>
               </article>
             </div>
-            <section className={styles.courseGuide}>
-              <h2>Как выбрать курс для ребёнка</h2>
-              <p>С 9 лет можно изучать Python или создавать сайты с нуля. На занятиях по созданию сайтов школьники делают страницы, добавляют анимацию и собирают три работы для портфолио</p>
-              <p>Если ребёнку интересно, как работают игры со словами, можно начать с викторины на Python. Сначала школьник пишет код, который выводит вопрос на экран и принимает ответ игрока. Затем добавляет команды для сравнения ответов и подсчёта очков. На примере одной игры он разбирается в логике программы и учится работать с текстовыми данными</p>
-              <p>С 10 лет можно создавать 3D-игры в Unreal Engine. На занятиях дети знакомятся с основами геймдизайна и осваивают редактор. С 12 лет можно изучать нейросети и тренировать модели на данных</p>
-              <p>Школьникам от 12 лет, которые уже владеют основами программирования, подойдёт олимпиадный курс. На нём дети разбирают алгоритмы и решают задачи для подготовки к ВсОШ и перечневым олимпиадам</p>
-              <p>Если ребёнок планирует сдавать информатику, в 9 классе ему подойдёт курс по ОГЭ, а в 11 классе можно записаться на курс по ЕГЭ. На занятиях школьники разбирают задания на логику и алгоритмы, решают пробный вариант и находят ошибки</p>
-              <p>Если ребёнок пока не определился, начните с бесплатного вводного урока. Вместе с преподавателем школьник создаст свой первый мини-проект. По результатам урока преподаватель поможет подобрать направление и программу обучения с учётом возраста, опыта и интересов ребёнка</p>
-            </section>
             <p className={styles.realSkills}>
               Мы не обучаем Scratch, Roblox и Minecraft, так как наш курс
               сосредоточен на обучении детей{" "}
@@ -539,11 +545,7 @@ export default function SchoolPage() {
           </section>
           <ChildrenTeachers className={styles.container} />
         </div>
-        <ChildrenCourseBenefits
-          className={styles.container}
-          opensDialog
-          teacherDescription="Дети работают над проектами с действующими ИТ-специалистами. Например, на курсе создания игр ребёнок собирает игровой уровень и проверяет, как начисляются очки"
-        />
+        <ChildrenCourseBenefits className={styles.container} opensDialog />
         <section
           className={`${styles.container} ${styles.section} ${styles.innopolis}`}
           id="innopolis"
@@ -593,7 +595,7 @@ export default function SchoolPage() {
           id="reviews"
         >
           <ChildrenTrialIntro />
-          <div className={styles.reviews} ref={carousel}>
+          <div id="stories" className={styles.reviews} ref={carousel}>
             {data.reviews.map((item, i) => (
               <article key={item.name}>
                 <div className={styles.reviewPhoto}>
@@ -704,11 +706,19 @@ export default function SchoolPage() {
             </aside>
             <div className={styles.applicationCard} id="application">
               <h2>Заявка на обучение</h2>
-              <p>Для записи на курс программирования оставьте заявку. Мы свяжемся с вами в удобное время и поможем выбрать направление по возрасту, интересам и опыту ребёнка</p>
+              <p>Оставьте заявку, и мы свяжемся с вами в удобное время. Поможем подобрать курс с учётом интересов и опыта ребёнка</p>
               <LeadForm />
             </div>
           </div>
         </section>
+        <nav className={`${styles.container} ${styles.quickLinks}`} aria-label="Быстрые ссылки">
+          {quickLinks.map(([href, label, description]) => (
+            <div key={href}>
+              <a href={href}>{label}</a>
+              <p>{description}</p>
+            </div>
+          ))}
+        </nav>
       </main>
       <div className={styles.footerJoin}>
         <ResponsiveSiteFooter applicationHref="#application" />

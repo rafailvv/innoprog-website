@@ -33,7 +33,6 @@ const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   ...Object.fromEntries(ADULT_COURSE_LINKS.map(({ href }) => [href, "2026-12-12"])),
   "/children": "2026-12-12",
   ...Object.fromEntries(Object.values(childrenCoursePaths).map((path) => [path, "2026-12-12"])),
-  [childrenCoursePaths.python]: "2026-12-22",
 };
 
 const baseRoutes = [

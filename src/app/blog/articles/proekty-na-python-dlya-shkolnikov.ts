@@ -8,7 +8,7 @@ export const pythonProjectsArticle: BlogArticle = {
   "description": "Викторина с тремя жизнями, аркада на Pygame, сортировщик файлов, игровой Telegram-бот и приложение для запоминания английских слов. С чего начать новичку?",
   "excerpt": "От викторины с тремя жизнями до приложения, в котором можно учить английские слова",
   "category": "Python",
-  "publishedAt": "2026-12-22",
+  "publishedAt": "2026-12-24",
   "ogImage": "/blog/images/five-python-projects-og.webp",
   "hero": {
     "src": "/blog/images/five-python-projects.webp",

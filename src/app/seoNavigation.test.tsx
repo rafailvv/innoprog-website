@@ -58,8 +58,7 @@ describe("server-rendered navigation", () => {
       expect(dates.get(href)).toBe("2026-12-12T00:00:00.000Z");
     }
     for (const path of ["/children", ...Object.values(childrenCoursePaths)]) {
-      const date = path === childrenCoursePaths.python ? "2026-12-22" : "2026-12-12";
-      expect(dates.get(path)).toBe(`${date}T00:00:00.000Z`);
+      expect(dates.get(path)).toBe("2026-12-12T00:00:00.000Z");
     }
     expect(entries.some(({ url }) => new URL(url).pathname.startsWith("/sveden/"))).toBe(false);
     expect(new Date(entries.find(x => x.url.endsWith("/children/stories/amir"))!.lastModified!).toISOString()).toBe("2026-10-14T00:00:00.000Z");

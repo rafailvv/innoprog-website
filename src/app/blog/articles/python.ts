@@ -8,7 +8,7 @@ export const pythonArticle: BlogArticle = {
   excerpt: "В файле три покупки, а в отчёте две категории. Напишем программу, которая сама сложит расходы и покажет итог",
   category: 'Python',
   publishedAt: '2026-10-16',
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-24",
   hero: {
     src: '/blog/images/python-developer.webp',
     alt: "Калькулятор, карандаш и блокнот для подсчёта расходов",

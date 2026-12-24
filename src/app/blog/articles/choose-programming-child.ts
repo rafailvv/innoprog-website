@@ -8,7 +8,7 @@ export const chooseProgrammingChildArticle: BlogArticle = {
   excerpt: "С 9 лет в ИННОПРОГ можно начать с Python или создания сайтов. Предложите ребёнку выбрать, что он хочет сделать сам — викторину или страницу о своём увлечении",
   category: "Родителям",
   publishedAt: "2026-10-19",
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-24",
   ogImage: "/og/children-school-v1.png",
   hero: { src: "/children/school/hero-mobile.webp", alt: "Школьник работает за ноутбуком на занятии по программированию", width: 598, height: 381 },
   introduction: [
