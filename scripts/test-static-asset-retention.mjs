@@ -54,6 +54,7 @@ const asset = (path, old = true) => {
 try {
   mkdirSync(releaseRoot, { recursive: true });
   asset("css/current.css");
+  asset("css/legacy.css");
   asset("chunks/previous.js");
   asset("chunks/expired.js");
   asset("chunks/recent.js", false);
@@ -83,6 +84,7 @@ try {
   assert.equal(existsSync(join(staticRoot, "chunks/previous.js")), true);
   assert.equal(existsSync(join(staticRoot, "chunks/recent.js")), true);
   assert.equal(existsSync(join(staticRoot, "chunks/expired.js")), false);
+  assert.equal(existsSync(join(staticRoot, "css/legacy.css")), true);
   assert.equal(existsSync(join(releaseRoot, `${current}.assets`)), true);
   assert.equal(existsSync(join(releaseRoot, `${previous}.html`)), true);
   assert.equal(existsSync(join(releaseRoot, `${expired}.assets`)), false);

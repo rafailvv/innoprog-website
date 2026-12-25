@@ -29,9 +29,16 @@ class CompressionTests(unittest.TestCase):
         self.assertEqual(module.patch_configuration(patched, DIRECTIVES), patched)
         self.assertIn('gzip_types text/css application/javascript', patched)
         self.assertEqual(patched.split('    location / ')[1:], SOURCE.split('    location / ')[1:])
-        self.assertIn('add_header Cache-Control "public, max-age=31536000, immutable" always;', patched)
+        self.assertIn('add_header Cache-Control "public, max-age=31536000, immutable";', patched)
         tracked = (ROOT / "deploy/nginx/website-release-routing.conf").read_text()
         self.assertEqual(module.patch_configuration(tracked, DIRECTIVES), tracked)
+
+    def test_inline_storage_uses_ipv4_without_changing_other_hosts(self):
+        tracked = (ROOT / "deploy/nginx/website-release-routing.conf").read_text()
+        legacy = tracked.replace("https://${website_storage_host}.;", "https://$website_storage_host;")
+        self.assertEqual(module.patch_configuration(legacy, DIRECTIVES), tracked)
+        with self.assertRaises(ValueError):
+            module.patch_configuration(legacy.replace("ipv6=off", "ipv6=on"), DIRECTIVES)
 
     def test_ambiguous_or_unknown_configuration_fails_closed(self):
         for source in [SOURCE + SOURCE, SOURCE.replace('website-static/', 'other-static/'), SOURCE.replace('        alias', '        gzip on;\n        alias')]:

@@ -64,7 +64,10 @@ LC_ALL=C sort -u -o "$keep_file" "$keep_file"
 while IFS= read -r -d '' file; do
   relative="${file#${STATIC_ROOT}/}"
   grep -Fqx -- "$relative" "$keep_file" && continue
-  if [[ -n "$(find "$file" -prune -mtime "+${STATIC_TTL_DAYS}" -print -quit)" ]]; then
+  # Small content-addressed stylesheets can still be requested by old HTML.
+  ttl="$STATIC_TTL_DAYS"
+  if [[ "$relative" == css/*.css ]] && (( ttl < 365 )); then ttl=365; fi
+  if [[ -n "$(find "$file" -prune -mtime "+${ttl}" -print -quit)" ]]; then
     rm -f -- "$file"
   fi
 done < <(find "$STATIC_ROOT" -type f -print0)

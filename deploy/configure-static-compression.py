@@ -1,4 +1,4 @@
-"""Enable text compression only in the discovered website static location.
+"""Update website static headers, compression and Object Storage routing.
 
 The legacy edge config inlines the tracked routing snippet. Preserve its other
 hosts and security rules; validate and restore the original on any failure.
@@ -37,7 +37,22 @@ def patch_configuration(source: str, directives: str) -> str:
         raise ValueError("Existing location compression settings require explicit reconciliation")
     else:
         text = text[:alias.end()] + managed + text[alias.end():]
-    return source[:block.start()] + text + source[block.end():]
+    # Missing hashes must never be cached as immutable for a year.
+    text = text.replace('Cache-Control "public, max-age=31536000, immutable" always;',
+                        'Cache-Control "public, max-age=31536000, immutable";')
+    source = source[:block.start()] + text + source[block.end():]
+    if "set $website_storage_host " in source:
+        storage = [m for m in re.finditer(r"location\s+\^~\s+/files/\s*\{.*?^\s*\}", source, re.M | re.S)
+                   if "set $website_storage_host storage.yandexcloud.net;" in m.group()]
+        if len(storage) != 1 or "ipv6=off" not in storage[0].group():
+            raise ValueError("Unexpected website storage configuration")
+        match = storage[0]
+        updated = match.group().replace("proxy_pass https://$website_storage_host;",
+                                        "proxy_pass https://${website_storage_host}.;")
+        if updated.count("proxy_pass https://${website_storage_host}.;") != 1:
+            raise ValueError("Unexpected website storage upstream")
+        source = source[:match.start()] + updated + source[match.end():]
+    return source
 
 
 def atomic_write(path: Path, data: bytes, stat):

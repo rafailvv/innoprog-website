@@ -5,6 +5,16 @@ import { spawnSync } from "node:child_process";
 
 const read = (path) => readFileSync(resolve(path), "utf8");
 
+const { default: config } = await import("../next.config.mjs");
+const redirects = await config.redirects();
+for (const [source, destination] of [["/kontakty", "/contacts"], ["/policy", "/privacy"]]) {
+  assert.deepEqual(redirects.find(rule => rule.source === source), { source, destination, permanent: true });
+}
+const rewrites = await config.rewrites();
+for (const source of ["/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"]) {
+  assert.equal(rewrites.find(rule => rule.source === source)?.destination, "/app-icon-192.png");
+}
+
 const nextConfig = read("next.config.mjs");
 assert.match(nextConfig, /NEXT_DEPLOYMENT_ID/);
 assert.match(nextConfig, /generateBuildId:\s*async \(\) => deploymentId/);
@@ -34,6 +44,10 @@ assert.match(nginx, /location \^~ \/_next\/static\//);
 assert.doesNotMatch(nginx, /try_files \$uri/);
 assert.match(nginx, /max-age=31536000, immutable/);
 assert.match(nginx, /resolver 127\.0\.0\.53 valid=300s ipv6=off/);
+const files = nginx.split("location ^~ /files/ {")[1].split("\n}")[0];
+assert.ok(files.includes("proxy_pass https://${website_storage_host}.;"));
+assert.ok(files.includes("proxy_set_header Host $website_storage_host;"));
+assert.ok(files.includes("proxy_ssl_name $website_storage_host;"));
 assert.match(nginx, /proxy_next_upstream_tries 2/);
 assert.match(nginx, /\$http_next_action != ""/);
 assert.match(nginx, /website-http\.conf/);

@@ -237,6 +237,12 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      { source: "/apple-touch-icon.png", destination: "/app-icon-192.png" },
+      { source: "/apple-touch-icon-precomposed.png", destination: "/app-icon-192.png" },
+    ];
+  },
   async redirects() {
     return [
       {
@@ -253,6 +259,16 @@ const nextConfig = {
       {
         source: "/children/courses/informatics-exams",
         destination: "/children#exam",
+        permanent: true,
+      },
+      {
+        source: "/kontakty",
+        destination: "/contacts",
+        permanent: true,
+      },
+      {
+        source: "/policy",
+        destination: "/privacy",
         permanent: true,
       },
       {
