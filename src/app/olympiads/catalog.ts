@@ -1,7 +1,7 @@
 import { difficulty } from "./difficulty";
 import data from "./data.json";
 
-export const checked = "2026-12-24";
+export const checked = "2026-12-25";
 export const season = "2026/27";
 export const registry = "https://sutd.ru/upload/2026/prikaz-31-08-2026-N521.pdf";
 export const experience = { start: "Начинаю", basic: "Знаю основы", advanced: "Решаю сложные задачи" };
@@ -46,6 +46,7 @@ export type Stage = {
   grades?: number[];
   entry?: boolean;
   start?: string;
+  startTime?: string; // Moscow time on the opening day
   /** Registration observed open, but the organizer gives no opening date. */
   confirmedOpen?: string;
   end?: string;
@@ -154,7 +155,10 @@ export function stages(item: Olympiad, now: string, grade = 0) {
   return item.events.filter((e) => !finished(e, now) && matchesGrade(e.grades || item.grades, grade));
 }
 export function entry(item: Olympiad, now: string, grade = 0) {
-  return stages(item, now, grade).find((e) => e.entry && (e.start ?? e.confirmedOpen ?? "9999") <= now.slice(0, 10));
+  return stages(item, now, grade).find((e) => {
+    const day = e.start ?? e.confirmedOpen ?? "9999";
+    return e.entry && now >= (e.startTime ? day + "T" + e.startTime : day);
+  });
 }
 export function compare(now: string, grade: number) {
   const order = (i: Olympiad) => {

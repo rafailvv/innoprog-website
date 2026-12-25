@@ -266,6 +266,11 @@ it("keeps the Moscow form separate from the first round and respects early closu
   expect(entry(item("biocode-data"), "2026-12-29T23:59")).toBeUndefined();
   expect(entry(item("baikal"), "2027-01-20T12:00")).toBeUndefined();
   expect(entry(item("varwin-hack"), "2026-12-25T09:59")).toBeUndefined();
+  expect(entry(item("varwin-hack"), "2026-12-25T10:00")?.date).toBe("2027-02-24");
+  expect(entry(item("varwin-hack"), "2027-02-24T18:00")).toBeUndefined();
+  expect(stages(item("varwin-hack"), "2027-02-24T18:00")[0].time).toBe("23:59");
+  expect(entry(item("mosh-security"), "2026-12-25T09:59", 8)).toBeUndefined();
+  expect(stages(item("mosh-security"), "2026-12-25T10:00", 8)[0].date).toBe("2027-02-26");
   expect(entry(item("atcoder"), "2026-12-15T13:59")?.date).toBe("2026-12-15");
   expect(entry(item("atcoder"), "2026-12-16T13:59")?.date).toBe("2026-12-16");
   expect(entry(item("atcoder"), "2026-12-16T14:00")?.date).toBe("2026-12-20");
@@ -360,6 +365,8 @@ it("keeps appeals and qualified practice out of open entry", () => {
   expect(entry(item("atcoder"), "2026-12-23T14:00")?.date).toBe("2026-12-26");
   expect(entry(item("atcoder"), "2026-12-24T13:59")?.label).toContain("0229");
   expect(entry(item("atcoder"), "2026-12-24T14:00")?.date).toBe("2026-12-26");
+  expect(entry(item("atcoder"), "2026-12-25T13:59")?.label).toContain("0230");
+  expect(entry(item("atcoder"), "2026-12-25T14:00")?.date).toBe("2026-12-26");
   expect(entry(item("atcoder"), "2027-01-11T06:59")?.label).toContain("AAL Contest 002");
   expect(entry(item("atcoder"), "2027-01-11T07:00")).toBeUndefined();
 });
