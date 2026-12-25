@@ -193,7 +193,8 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify(payload),
     });
 
-    if (!botResponse.ok) {
+    const acceptance = botResponse.ok ? await botResponse.json().catch(() => null) : null;
+    if (acceptance?.ok !== true) {
       return NextResponse.json({ ok: false, error: "bot_request_failed" }, { status: 502 });
     }
 

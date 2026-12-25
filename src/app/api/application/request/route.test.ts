@@ -375,3 +375,20 @@ it("retains the latest invitation for 90 days and forwards it after navigation",
   expect((await POST(request({...validPayload,referral_code:"FAKE12"},"innoprog_invite=A7KM29"))).ok).toBe(true);
   expect(JSON.parse(String(fetcher.mock.calls.at(-1)?.[1]?.body)).referral_code).toBe("A7KM29");
 });
+
+it.each(["<html>Unavailable</html>", '{"ok":false}', '{}'])(
+  "does not confirm a lead when the bot returns HTTP 200 without acceptance (%s)",
+  async (body) => {
+    process.env.SMARTCAPTCHA_SERVER_KEY = "server-secret";
+    const fetchMock = vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ status: "ok" }))
+      .mockResolvedValueOnce(new Response(body));
+    const { POST } = await import("./route");
+
+    const response = await POST(request(validPayload));
+
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ ok: false, error: "bot_request_failed" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  },
+);
