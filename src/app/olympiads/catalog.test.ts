@@ -399,3 +399,12 @@ describe("Дополнительные соревнования сезона 202
     }
   });
 });
+
+it("keeps the IIOT invitation-only final out of open registration", () => {
+  const contest = item("iiot");
+  expect(contest.team).toBe(true);
+  expect(stages(contest, "2026-12-26T12:00", 9)[0].date).toBe("2027-05-28");
+  expect(entry(contest, "2027-05-28T12:00", 9)).toBeUndefined();
+  expect(stages(item("codechef"), "2026-12-28T16:30")[0].label).toContain("035");
+  expect(stages(item("codechef"), "2026-12-28T19:30")[0].date).toBe("2026-12-30");
+});
