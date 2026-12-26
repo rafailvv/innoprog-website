@@ -1,7 +1,7 @@
 import { difficulty } from "./difficulty";
 import data from "./data.json";
 
-export const checked = "2026-12-25";
+export const checked = "2026-12-26";
 export const season = "2026/27";
 export const registry = "https://sutd.ru/upload/2026/prikaz-31-08-2026-N521.pdf";
 export const experience = { start: "Начинаю", basic: "Знаю основы", advanced: "Решаю сложные задачи" };
