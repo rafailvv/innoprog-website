@@ -101,7 +101,11 @@ const focusModalityBootstrap = `
 (() => {
   const root = document.documentElement;
   document.addEventListener("pointerdown", () => root.setAttribute("data-pointer-focus", ""), { capture: true, passive: true });
-  document.addEventListener("keydown", () => root.removeAttribute("data-pointer-focus"), true);
+  document.addEventListener("keydown", event => {
+    if (["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+      root.removeAttribute("data-pointer-focus");
+    }
+  }, true);
 })();
 `;
 

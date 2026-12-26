@@ -4469,3 +4469,14 @@ input.site-application-checkbox:focus-visible {
     appearance: auto;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.site-lead-modal__submit, .site-lead-modal__close, .site-mobile-menu__cta) {
+    transition: scale 160ms cubic-bezier(.23, 1, .32, 1), background-color 150ms ease,
+      border-color 150ms ease, color 150ms ease, opacity 150ms ease, transform 160ms ease;
+  }
+  :is(.site-lead-modal__submit, .site-lead-modal__close, .site-mobile-menu__cta):active:not(:disabled, :focus-visible, [aria-disabled="true"], [aria-busy="true"]) {
+    scale: .97;
+    transition-duration: 100ms;
+  }
+}
