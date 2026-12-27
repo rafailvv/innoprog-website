@@ -408,3 +408,23 @@ it("keeps the IIOT invitation-only final out of open registration", () => {
   expect(stages(item("codechef"), "2026-12-28T16:30")[0].label).toContain("035");
   expect(stages(item("codechef"), "2026-12-28T19:30")[0].date).toBe("2026-12-30");
 });
+
+it("keeps Mission finalist registration out of open entry", () => {
+  const contest = item("mission");
+  for (const date of ["2026-12-23", "2026-12-27", "2027-01-25"]) {
+    expect(entry(contest, date + "T09:00", 10)).toBeUndefined();
+  }
+  expect(stages(contest, "2026-12-27T09:00", 10)[0].date).toBe("2027-01-25");
+});
+
+it("shows the extended local Inginirium deadline and keeps NTO finalist forms private", () => {
+  const local = item("inginirium-programming");
+  expect(entry(local, "2026-12-27T09:00", 5)?.date).toBe("2026-12-29");
+  expect(entry(local, "2026-12-30T09:00", 5)).toBeUndefined();
+  expect(entry(local, "2026-12-27T09:00", 9)).toBeUndefined();
+  for (const profile of catalog.filter(i => i.slug.startsWith("nto-") && i.slug !== "nto-junior")) {
+    expect(profile.steps).toContain("до 10 января");
+    expect(entry(profile, "2026-12-27T09:00")).toBeUndefined();
+  }
+  expect(item("nto-junior").steps).not.toContain("анкету финалиста");
+});
