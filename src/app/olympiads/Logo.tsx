@@ -173,6 +173,7 @@ export const files = {
   kuzstu: "kuzstu-small.webp",
   chuvgpu: "chuvgpu.svg",
   "mosu-it": "mosu-it-small.webp",
+  "ritm-miet": "miet.svg",
   iiot: "iiot.svg",
   coci: "coci.png",
   usaco: "usaco-small.webp",
@@ -275,6 +276,7 @@ export function Logo({ slug }: { slug: string }) {
       className={s.logo}
       data-wide={[
         "izho-small.webp",
+        "miet.svg",
         "iiot.svg",
         "usaco-small.webp",
         "baikal-small.webp",
