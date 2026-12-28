@@ -428,3 +428,18 @@ it("shows the extended local Inginirium deadline and keeps NTO finalist forms pr
   }
   expect(item("nto-junior").steps).not.toContain("анкету финалиста");
 });
+
+it("keeps RITM registration separate from its disputed first round and restricted final", () => {
+  const ritm = item("ritm-miet");
+  expect(entry(ritm, "2026-12-28T12:00", 10)).toBeUndefined();
+  expect(entry(ritm, "2027-01-19T12:00", 9)).toBeUndefined();
+  expect(entry(ritm, "2027-01-19T12:00", 11)?.date).toBe("2027-03-28");
+  expect(entry(ritm, "2027-04-12T12:00", 10)).toBeUndefined();
+  expect(ritm.note).toMatch(/24 января.*25 января/);
+});
+
+it("switches between both AtCoder rounds on January 9 in Moscow time", () => {
+  const contest = item("atcoder");
+  expect(entry(contest, "2027-01-09T08:59")?.label).toContain("Heuristic Contest 077");
+  expect(entry(contest, "2027-01-09T09:01")?.label).toContain("Beginner Contest 492");
+});
