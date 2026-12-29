@@ -32,6 +32,8 @@ if [[ -f /etc/innoprog/olympiad-signing ]]; then
   WEBSITE_RUNTIME_DOCKER_ARGS+=(--env-file /etc/innoprog/olympiad-signing)
 fi
 
+source "$(dirname "$0")/release-image.sh"
+validate_image_request
 exec 8>"$MAINTENANCE_LOCK"
 if ! flock -n 8; then
   echo "Production maintenance or another deployment is running" >&2
@@ -41,13 +43,6 @@ DEPLOYMENT_ID="${INNOPROG_DEPLOYMENT_ID:-website-$(date -u +%Y%m%dT%H%M%SZ)-$$}"
 export INNOPROG_DEPLOYMENT_ID="$DEPLOYMENT_ID"
 echo "deployment_id=$DEPLOYMENT_ID service=website stage=started"
 
-if [[ -z "$RELEASE" ]]; then
-  RELEASE="$(git -C "$APP_DIR" rev-parse HEAD)"
-fi
-if [[ ! "$RELEASE" =~ ^[0-9a-f]{12,64}$ ]]; then
-  echo "release must be a 12-64 character hexadecimal Git revision" >&2
-  exit 2
-fi
 if [[ ! -f "$ENV_FILE" ]]; then
   echo "environment file not found: $ENV_FILE" >&2
   exit 2
@@ -59,7 +54,8 @@ if [[ -z "$resolved_release" || "$resolved_release" != "$head_release" ]]; then
   echo "release must resolve to the checked-out Git commit ${head_release}" >&2
   exit 2
 fi
-if [[ -n "$(git -C "$APP_DIR" status --porcelain --untracked-files=normal)" ]]; then
+checkout_status=$(git -C "$APP_DIR" status --porcelain --untracked-files=normal)
+if [[ -n "$checkout_status" ]]; then
   echo "working tree changes must be committed before deployment" >&2
   exit 2
 fi
@@ -331,10 +327,14 @@ cd "$APP_DIR"
 # the exact commit into an isolated context so concurrent edits or pulls cannot
 # change bytes published under this immutable release ID.
 build_context="$(mktemp -d)"
-git archive --format=tar "$RELEASE" | tar -xf - -C "$build_context"
+if [[ ${INNOPROG_PREBUILT_DIGEST+x} ]]; then
+  git archive --format=tar "$RELEASE" -- deploy | tar -xf - -C "$build_context"
+else
+  git archive --format=tar "$RELEASE" | tar -xf - -C "$build_context"
+fi
+prepare_image
 
-# Pin rollback to the exact image ID before the new build can move a mutable
-# release tag. The unique local tag is intentionally retained for rollback.
+# Retain a unique rollback tag for the exact current stable image.
 if [[ "$previous_release" =~ ^[0-9a-f]{12,64}$ && "$previous_image_id" =~ ^sha256:[0-9a-f]{64}$ ]]; then
   previous_digest="${previous_image_id#sha256:}"
   previous_rollback_image="${IMAGE_REPOSITORY}:rollback-${previous_release:0:12}-${previous_digest:0:12}"
@@ -361,32 +361,6 @@ if [[ "$previous_release" =~ ^[0-9a-f]{12,64}$ && -n "${previous_rollback_image:
   fi
 else
   previous_release=""
-fi
-
-if [[ -n "${INNOPROG_PREBUILT_DIGEST+x}" ]]; then
-  digest="$INNOPROG_PREBUILT_DIGEST"
-  if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || [[ -n "${WEBSITE_BUILD_SSH_CONFIG:-}" ]]; then
-    echo "Invalid external image digest or conflicting release inputs" >&2
-    exit 2
-  fi
-  actual="$(docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}}' "$digest")"
-  if [[ "$actual" != "$digest linux/amd64 $RELEASE" ]]; then
-    echo "External image does not match the requested release" >&2
-    exit 1
-  fi
-  existing="$(docker image ls --no-trunc --quiet "$IMAGE")"
-  if [[ -n "$existing" && "$existing" != "$digest" ]]; then
-    echo "Refusing to overwrite an existing release tag" >&2
-    exit 1
-  fi
-  docker image tag "$digest" "$IMAGE"
-elif [[ -n "${WEBSITE_BUILD_SSH_CONFIG:-}" ]]; then
-  bash "$build_context/deploy/build-on-worker.sh" "$RELEASE" "$IMAGE" "$WEBSITE_BUILD_SSH_CONFIG"
-else
-  docker build \
-    --build-arg "NEXT_DEPLOYMENT_ID=${RELEASE}" \
-    --label "org.opencontainers.image.revision=${RELEASE}" \
-    -t "$IMAGE" "$build_context"
 fi
 
 # The edge rejects Next-Action because this website currently has no Server
@@ -420,9 +394,7 @@ docker run -d \
   --cpus 1.0 \
   -p "127.0.0.1:${CANDIDATE_PORT}:3000" \
   "$IMAGE" >/dev/null
-if [[ -n "${INNOPROG_PREBUILT_DIGEST:-}" ]]; then
-  [[ "$(docker inspect --format '{{.Image}}' "$CANDIDATE_CONTAINER")" == "$INNOPROG_PREBUILT_DIGEST" ]]
-fi
+[[ "$(docker inspect --format '{{.Image}}' "$CANDIDATE_CONTAINER")" == "$INNOPROG_PREBUILT_DIGEST" ]]
 assert_runtime_hardening "$CANDIDATE_CONTAINER"
 wait_healthy "$CANDIDATE_CONTAINER" "$CANDIDATE_PORT"
 smoke_sveden_routes "$CANDIDATE_CONTAINER"
@@ -444,9 +416,7 @@ curl -fsS --max-time 10 -H 'Host: innoprog.ru' "http://127.0.0.1:${CANDIDATE_POR
 stable_replaced=1
 IMAGE_TAG="$RELEASE" IMAGE_REVISION="$RELEASE" CONTAINER_NAME="$STABLE_CONTAINER" HOST_PORT="$STABLE_PORT" \
   docker compose -f docker-compose.prod.yml up -d --no-build --force-recreate website
-if [[ -n "${INNOPROG_PREBUILT_DIGEST:-}" ]]; then
-  [[ "$(docker inspect --format '{{.Image}}' "$STABLE_CONTAINER")" == "$INNOPROG_PREBUILT_DIGEST" ]]
-fi
+[[ "$(docker inspect --format '{{.Image}}' "$STABLE_CONTAINER")" == "$INNOPROG_PREBUILT_DIGEST" ]]
 assert_runtime_hardening "$STABLE_CONTAINER"
 wait_healthy "$STABLE_CONTAINER" "$STABLE_PORT"
 smoke_sveden_routes "$STABLE_CONTAINER"

@@ -3,7 +3,12 @@ set -euo pipefail
 
 DOMAIN="${DOMAIN:-innoprog.ru}"
 EMAIL="${EMAIL:-education@innoprog.ru}"
-REPO_URL="${REPO_URL:-git@github.com:rafailvv/innoprog-website.git}"
+# First installation on a standalone host only. Edge uses deploy-blue-green.sh.
+RELEASE=${1:?full pushed SHA}
+IMAGE=innoprog-website:$RELEASE
+source "$(dirname "$0")/release-image.sh"
+validate_image_request
+[[ ${INNOPROG_PREBUILT_DIGEST+x} ]] || { echo 'Stage the first image before installation' >&2; exit 2; }
 APP_DIR="${APP_DIR:-/root/website}"
 APP_PORT="${APP_PORT:-8082}"
 
@@ -12,40 +17,22 @@ if [[ "$(id -u)" != "0" ]]; then
   exit 1
 fi
 
-if ! command -v docker >/dev/null 2>&1; then
-  apt-get update
-  apt-get install -y ca-certificates curl gnupg
-  install -m 0755 -d /etc/apt/keyrings
-  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-  chmod a+r /etc/apt/keyrings/docker.gpg
-  . /etc/os-release
-  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu ${VERSION_CODENAME} stable" > /etc/apt/sources.list.d/docker.list
-  apt-get update
-  apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-fi
-
-if ! command -v git >/dev/null 2>&1; then
-  apt-get update
-  apt-get install -y git
-fi
+cd "$APP_DIR"
+checkout_status=$(git status --porcelain)
+[[ $(git rev-parse HEAD) == "$RELEASE" && -z $checkout_status ]] || exit 1
+[[ ! -e /etc/nginx/sites-enabled/${DOMAIN} && ! -e /etc/nginx/sites-available/${DOMAIN} ]] || { echo 'Existing site detected' >&2; exit 1; }
+containers=$(docker ps -aq --filter name=^/innoprog-website$)
+[[ -z $containers ]] || { echo 'Existing website container detected' >&2; exit 1; }
+prepare_image
 
 if ! command -v certbot >/dev/null 2>&1; then
   apt-get update
   apt-get install -y certbot python3-certbot-nginx
 fi
 
-mkdir -p "$APP_DIR"
-
-if [[ -d "$APP_DIR/.git" ]]; then
-  git -C "$APP_DIR" fetch origin main
-  git -C "$APP_DIR" reset --hard origin/main
-else
-  rm -rf "$APP_DIR"
-  git clone "$REPO_URL" "$APP_DIR"
-fi
-
-cd "$APP_DIR"
-docker compose -f docker-compose.prod.yml up -d --build
+IMAGE_TAG="$RELEASE" IMAGE_REVISION="$RELEASE" HOST_PORT="$APP_PORT" \
+  docker compose -f docker-compose.prod.yml up -d --wait --no-build website
+[[ $(docker inspect --format '{{.Image}}' innoprog-website) == "$INNOPROG_PREBUILT_DIGEST" ]] || exit 1
 
 cat > /etc/nginx/sites-available/${DOMAIN} <<NGINX
 server {
@@ -72,8 +59,7 @@ domain_ip="$(getent ahostsv4 "$DOMAIN" | awk '{print $1; exit}')"
 
 if [[ -z "$domain_ip" || "$domain_ip" != "$server_ip" ]]; then
   echo "DNS for ${DOMAIN} points to '${domain_ip:-empty}', but this server is '${server_ip}'."
-  echo "Update the A record first, then rerun:"
-  echo "  DOMAIN=${DOMAIN} EMAIL=${EMAIL} bash ${APP_DIR}/deploy/install-prod.sh"
+  echo "Update the A record and complete TLS with certbot --nginx"
   exit 2
 fi
 

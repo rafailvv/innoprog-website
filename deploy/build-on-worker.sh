@@ -32,5 +32,11 @@ if [[ "$local_id" != "$id" ]]; then
 fi
 actual=$(docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}}' "$local_id")
 [[ "$actual" == "$local_id linux/amd64 $revision" ]] || exit 1
-docker image tag "$local_id" "$image"
+existing=$(docker image ls --no-trunc --quiet "$image")
+if [[ -z $existing ]]; then
+  docker image tag "$local_id" "$image"
+elif [[ $existing != "$local_id" ]]; then
+  echo 'Refusing to overwrite an existing release tag' >&2
+  exit 1
+fi
 printf 'Verified worker image %s %s (source %s)\n' "$image" "$local_id" "$id"

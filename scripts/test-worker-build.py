@@ -35,6 +35,7 @@ class TestWorkerBuild(unittest.TestCase):
             case "$2" in
             load) read -r archive; test "$archive" = archive; echo "Loaded image ID: $LOCAL_ID";;
             inspect) echo "$LOCAL_ID linux/amd64 $ACTUAL";;
+            ls) if [ "$MODE" = collision ]; then echo "$CONFIG_ID"; fi;;
             tag) :;;
             *) exit 98;; esac""",
         }.items():
@@ -43,7 +44,7 @@ class TestWorkerBuild(unittest.TestCase):
             cmd.chmod(0o700)
 
     def test_only_complete_verified_image_can_be_tagged(self):
-        for mode in ("preempted", "interrupted", "invalid", "wrong", "private", "mismatch", "manifest", "ok"):
+        for mode in ("collision", "preempted", "interrupted", "invalid", "wrong", "private", "mismatch", "manifest", "ok"):
             with self.subTest(mode=mode):
                 self.log.write_text("")
                 config = "sha256:" + "f" * 64
@@ -51,7 +52,7 @@ class TestWorkerBuild(unittest.TestCase):
                 env = dict(os.environ, PATH=f"{self.root}:/usr/bin:/bin", MODE=mode,
                            REV=self.rev, ID=config,
                            LOCAL_ID=manifest if mode in ("manifest", "mismatch") else config,
-                           CONFIG_ID=manifest if mode == "mismatch" else config, LOG=str(self.log),
+                           CONFIG_ID=manifest if mode in ("collision", "mismatch") else config, LOG=str(self.log),
                            FILE="sub/.env.prod" if mode == "private" else "Dockerfile",
                            ACTUAL="b" * 40 if mode == "wrong" else self.rev)
                 proc = subprocess.run(["bash", SCRIPT, self.rev, self.image, self.config],

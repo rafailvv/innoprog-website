@@ -29,7 +29,8 @@ assert.match(dockerfile, /COPY --from=build --chown=0:0 \/app\/\.next\/standalon
 assert.match(dockerfile, /USER node/);
 
 const compose = read("docker-compose.prod.yml");
-assert.match(compose, /NEXT_DEPLOYMENT_ID: \$\{IMAGE_REVISION:-local\}/);
+assert.doesNotMatch(compose, /^ +build:/m);
+assert.match(compose, /pull_policy: never/);
 assert.match(compose, /HOST_PORT:-8082/);
 assert.match(compose, /user: "1000:1000"/);
 assert.match(compose, /read_only: true/);
@@ -105,7 +106,14 @@ assert.match(deploy, /resolved_release.*head_release/s);
 assert.match(deploy, /status --porcelain --untracked-files=normal/);
 assert.match(deploy, /working tree changes must be committed/);
 assert.match(deploy, /git archive --format=tar "\$RELEASE" \| tar -xf - -C "\$build_context"/);
-assert.match(deploy, /-t "\$IMAGE" "\$build_context"/);
+assert.match(deploy, /git archive --format=tar "\$RELEASE" -- deploy/);
+assert.match(deploy, /validate_image_request\nexec 8>/);
+assert.match(deploy, /\nprepare_image\n/);
+assert.doesNotMatch(deploy, /docker build|build-on-worker/);
+const installer = read("deploy/install-prod.sh");
+assert.match(installer, /validate_image_request/);
+assert.match(installer, /\nprepare_image\n/);
+assert.doesNotMatch(installer, /--build|docker build/);
 assert.doesNotMatch(deploy, /-t "\$IMAGE" \./);
 assert.match(deploy, /docker image tag "\$previous_image_id" "\$previous_rollback_image"/);
 assert.match(deploy, /wait_healthy "\$CANDIDATE_CONTAINER" "\$CANDIDATE_PORT" && switch_upstream "\$CANDIDATE_PORT"/);
@@ -131,9 +139,6 @@ assert.match(prune, /unsafe asset path/);
 console.log("innoprog-website deployment contracts ok");
 
 const workerBuild = read("deploy/build-on-worker.sh");
-assert.match(deploy, /WEBSITE_BUILD_SSH_CONFIG/);
-assert.ok(deploy.indexOf('bash "$build_context/deploy/build-on-worker.sh"') > deploy.indexOf('trap cleanup EXIT'));
-assert.ok(deploy.indexOf('bash "$build_context/deploy/build-on-worker.sh"') < deploy.indexOf('\nswitch_upstream "$CANDIDATE_PORT"'));
 assert.match(workerBuild, /StrictHostKeyChecking=yes/);
 assert.match(workerBuild, /ForwardAgent=no/);
 assert.match(workerBuild, /git archive --format=tar "\$revision"/);

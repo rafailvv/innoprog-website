@@ -1,68 +1,33 @@
-# Production deploy
+# Выпуск Website на Edge
 
-Текущий сервер `app.innoprog.ru` уже использует системный nginx на портах `80/443`.
-Поэтому production-схема не поднимает второй nginx в Docker, а запускает сайт на
-`127.0.0.1:8082` и подключает его через существующий nginx.
+Сверьте пути и текущие контейнеры с регламентом `innoprog-infrastructure/docs/production-delivery.md`
+Соберите опубликованный коммит вне Edge по `innoprog-infrastructure/docs/external-images.md`, передайте `NEXT_DEPLOYMENT_ID` и метку `org.opencontainers.image.revision` с полным Git SHA
+После проверки архива и загрузки образа Linux/amd64 без тегов в Docker на Edge используйте его проверенный Image ID вида `sha256:` и 64 строчные шестнадцатеричные цифры
+Контрольная сумма файла OCI для этой переменной не подходит
 
-## DNS
-
-Перед выпуском SSL домен должен указывать на сервер:
-
-```txt
-innoprog.ru A 94.103.86.177
-```
-
-Сейчас, если A-запись указывает в другое место, `certbot` не сможет выпустить
-сертификат Let's Encrypt для этого сервера.
-
-## First deploy
+В чистом checkout соответствующего коммита на Edge выполните
 
 ```bash
-ssh root@app.innoprog.ru
-DOMAIN=innoprog.ru EMAIL=education@innoprog.ru bash /root/website/deploy/install-prod.sh
+INNOPROG_PREBUILT_DIGEST="$IMAGE_ID" bash deploy/deploy-blue-green.sh "$SHA"
 ```
 
-Если папки `/root/website` ещё нет, можно сначала выполнить:
+Скрипт требует 40 знаков SHA, сверяет версию, платформу, идентификатор образа и существующий тег, затем проверяет фактические ID обоих контейнеров
+Без digest, при ошибке проверки или заданном пути `WEBSITE_BUILD_SSH_CONFIG` выпуск останавливается
+Старый `deploy/build-on-worker.sh` отделён от переключения трафика, штатный путь подготовки и доставки OCI описан в общем регламенте
+Только для аварийной сборки после проверки места на диске уберите обе переменные из окружения и выполните `INNOPROG_ALLOW_LOCAL_BUILD=1 bash deploy/deploy-blue-green.sh "$SHA"` один раз
+Не сохраняйте аварийный флаг в конфигурации сервера
 
-```bash
-git clone git@github.com:rafailvv/innoprog-website.git /root/website
-DOMAIN=innoprog.ru EMAIL=education@innoprog.ru bash /root/website/deploy/install-prod.sh
-```
+Старый установщик `deploy/install-prod.sh` предназначен только для первой установки на отдельном пустом хосте с Git, Docker Compose, nginx, настроенным DNS и готовым чистым checkout в APP_DIR
+Запускайте его от root с тем же digest и полным SHA первым аргументом
+Для обновления Edge используйте только blue-green
 
-Скрипт:
+## Переключение и откат
 
-- обновляет `/root/website` из `origin/main`;
-- запускает `docker compose -f docker-compose.prod.yml up -d --build`;
-- создаёт nginx server block для `innoprog.ru`;
-- проверяет, что DNS домена указывает на текущий сервер;
-- выпускает SSL через `certbot --nginx` с почтой `education@innoprog.ru`;
-- включает HTTPS redirect.
-
-## App only
-
-Если nginx уже настроен вручную:
-
-```bash
-docker compose -f docker-compose.prod.yml up -d --build
-```
-
-Приложение будет доступно локально на сервере:
-
-```txt
-http://127.0.0.1:8082
-```
-
-## Atomic production updates
-
-Production updates use `deploy/deploy-blue-green.sh <git-sha>` rather than a
-direct `docker compose up --build`. The script builds an immutable release,
-starts it on port `18082`, waits for health, switches nginx to that candidate,
-recreates the stable container on `8082`, verifies it, and switches nginx back.
-After each switch the script waits for nginx workers with the previous
-configuration to finish before it stops the backend those workers were using.
-If draining times out, the release fails safely and retains a candidate that
-nginx workers could still need.
-Any failure restores the stable upstream and removes the candidate container.
+Сначала скрипт запускает кандидата на порту 18082 и проверяет его доступность
+После переключения nginx и завершения старых рабочих процессов он обновляет основной контейнер на 8082 и возвращает ему трафик после проверки
+При сбое скрипт использует локальный тег предыдущего образа и сохранённые параметры контейнера, сборщик и реестр для отката не требуются
+Если восстановить основной контейнер или завершить старые процессы nginx не удалось, не удаляйте кандидата до проверки маршрутизации и состояния обоих контейнеров
+Для проверки сценариев без Docker выполните `npm run test:deployment`
 
 Nginx must include `deploy/nginx/website-release-routing.conf` inside the
 `innoprog.ru` HTTPS server. The active `proxy_pass` lives in
@@ -88,7 +53,7 @@ leave nginx referring to a removed source file. Image/video/font bytes remain
 unchanged, and immutable cache policy is preserved with `Vary: Accept-Encoding`.
 The documented routing-include layout is also supported; its source must match
 the frozen release template. The helper and gzip policy execute from the Git
-archive used to build the image, so checkout changes during build cannot change
+archive of the same commit, so concurrent checkout changes cannot change
 the requested release's policy. Included routing drift aborts before switching
 traffic and preserves the existing configuration.
 
@@ -109,9 +74,3 @@ short connect timeout and a retry on another IPv4 endpoint.
 отправка пропускается. Для релиза без уведомлений установите `INDEXNOW_ENABLED=0`.
 Для проверки выборки без отправки используйте
 `python3 deploy/notify-indexnow.py previous.xml current.xml --dry-run`.
-
-## Сборка на временной ВМ
-
-Для сборки вне Edge передайте в окружении штатного deploy-blue-green.sh переменную WEBSITE_BUILD_SSH_CONFIG с абсолютным путём к доверенному файлу ssh_config. По умолчанию остаётся локальная сборка. Сборщик одноразовый, отдельный для каждого релиза. Доступ к Docker на нём через sudo без пароля. Нужна машина linux/amd64 с Docker, tar и timeout. Используйте отдельный ключ и Host builder с закреплённым ключом хоста в UserKnownHostsFile, IdentitiesOnly yes и StrictHostKeyChecking yes. Проверяйте отпечаток через консоль провайдера.
-
-На сборщик уходит архив коммита без рабочего каталога, переменных окружения сервера и доступа к Git. Используйте только доверенную ВМ, поскольку на Edge импортируется исполняемый образ. При остановке сборщика до загрузки образа релиз прерывается до переключения. Для повтора с локальной сборкой уберите переменную. После завершения удалите временную ВМ, её загрузочный диск, выделенную группу безопасности и ключ. Скрипт сборки сам не создаёт облачные ресурсы.

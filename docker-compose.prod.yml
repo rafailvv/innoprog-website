@@ -11,13 +11,7 @@ services:
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=64m,uid=1000,gid=1000,mode=1777
       - /app/.next/cache:rw,noexec,nosuid,size=256m,uid=1000,gid=1000,mode=0755
-    build:
-      context: .
-      dockerfile: Dockerfile
-      labels:
-        org.opencontainers.image.revision: ${IMAGE_REVISION:-local}
-      args:
-        NEXT_DEPLOYMENT_ID: ${IMAGE_REVISION:-local}
+    pull_policy: never
     container_name: ${CONTAINER_NAME:-innoprog-website}
     labels:
       org.opencontainers.image.revision: ${IMAGE_REVISION:-local}
