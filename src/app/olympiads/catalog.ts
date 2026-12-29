@@ -1,7 +1,7 @@
 import { difficulty } from "./difficulty";
 import data from "./data.json";
 
-export const checked = "2026-12-28";
+export const checked = "2026-12-29";
 export const season = "2026/27";
 export const registry = "https://sutd.ru/upload/2026/prikaz-31-08-2026-N521.pdf";
 export const experience = { start: "Начинаю", basic: "Знаю основы", advanced: "Решаю сложные задачи" };
@@ -74,6 +74,7 @@ export type Olympiad = {
   note?: string;
   fee?: string;
   eligibility?: string;
+  unavailableInRussia?: boolean;
   updated?: string;
   region?: string;
   hackathon?: boolean;
@@ -155,6 +156,7 @@ export function stages(item: Olympiad, now: string, grade = 0) {
   return item.events.filter((e) => !finished(e, now) && matchesGrade(e.grades || item.grades, grade));
 }
 export function entry(item: Olympiad, now: string, grade = 0) {
+  if (item.unavailableInRussia) return undefined;
   return stages(item, now, grade).find((e) => {
     const day = e.start ?? e.confirmedOpen ?? "9999";
     return e.entry && now >= (e.startTime ? day + "T" + e.startTime : day);
@@ -269,7 +271,7 @@ export function candidatesFor(profile: Profile, now: string) {
     Number(!!entry(i, now, profile.grade)) * 2 +
     Number(!i.team);
   return catalog
-    .filter((i) => i.level !== 0 && matchesGrade(i.grades, profile.grade))
+    .filter((i) => !i.unavailableInRussia && i.level !== 0 && matchesGrade(i.grades, profile.grade))
     .sort((a, b) => relevant(b) - relevant(a))
     .slice(0, 20);
 }
@@ -296,7 +298,7 @@ export function recommend(profile: Profile, now: string, items = catalog) {
   return items
     .filter(
       (i) =>
-        !i.region && matchesGrade(i.grades, grade) &&
+        !i.unavailableInRussia && !i.region && matchesGrade(i.grades, grade) &&
         (goal !== "admission" || i.level !== 0) &&
         (goal !== "contest" || !profile.direction || area(i) === profile.direction) &&
         (goal !== "contest" || entry(i, now, grade)),

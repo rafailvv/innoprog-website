@@ -257,7 +257,7 @@ it("keeps the Moscow form separate from the first round and respects early closu
   expect(entry(item("codeforces"), "2026-12-22T13:59")?.time).toBe("17:30");
   expect(entry(item("codeforces"), "2026-12-22T17:29")?.label).toContain("1142");
   expect(entry(item("codeforces"), "2026-12-22T17:30")?.label).toContain("1143");
-  expect(entry(item("codeforces"), "2026-12-24T20:05")?.label).toContain("1144");
+  expect(entry(item("codeforces"), "2026-12-24T20:15")?.label).toContain("1144");
   expect(entry(item("codeforces"), "2026-12-26T17:30")?.label).toContain("Good Bye");
   expect(entry(item("codeforces"), "2026-12-29T17:30")).toBeUndefined();
   expect(entry(item("axiom-sort"), "2026-12-23T15:59")).toBeDefined();
@@ -284,7 +284,9 @@ it("respects the revised finals and midnight registration cutoff", () => {
     expect(stages(item(slug), "2027-02-01T10:00")[0].label).toContain("12:00");
   }
   for (const slug of ["vysshaya-proba", "vysshaya-proba-dev"]) {
-    expect(stages(item(slug), "2027-02-01T10:00")[0].label).toContain("проекту");
+    expect(stages(item(slug), "2027-01-11T23:58")[0].time).toBe("23:59");
+    expect(entry(item(slug), "2027-01-11T12:00")).toBeUndefined();
+    expect(stages(item(slug), "2027-01-11T23:59")[0].date).toBe(slug === "vysshaya-proba-dev" ? "2027-02-07" : "2027-02-15");
     expect(entry(item(slug), "2027-02-01T10:00")).toBeUndefined();
   }
 });
@@ -411,10 +413,11 @@ it("keeps the IIOT invitation-only final out of open registration", () => {
 
 it("keeps Mission finalist registration out of open entry", () => {
   const contest = item("mission");
-  for (const date of ["2026-12-23", "2026-12-27", "2027-01-25"]) {
+  for (const date of ["2026-12-23", "2026-12-27", "2027-01-11", "2027-01-25"]) {
     expect(entry(contest, date + "T09:00", 10)).toBeUndefined();
   }
-  expect(stages(contest, "2026-12-27T09:00", 10)[0].date).toBe("2027-01-25");
+  expect(stages(contest, "2027-01-11T23:59", 10)[0].end).toBe("2027-01-11");
+  expect(stages(contest, "2027-01-12T00:00", 10)[0].date).toBe("2027-01-25");
 });
 
 it("shows the extended local Inginirium deadline and keeps NTO finalist forms private", () => {
@@ -442,4 +445,31 @@ it("switches between both AtCoder rounds on January 9 in Moscow time", () => {
   const contest = item("atcoder");
   expect(entry(contest, "2027-01-09T08:59")?.label).toContain("Heuristic Contest 077");
   expect(entry(contest, "2027-01-09T09:01")?.label).toContain("Beginner Contest 492");
+});
+
+it("keeps January discounts separate from February registrations and the Bloxels final", () => {
+  for (const [slug, fee, deadline] of [["compedu", "40 ₽", "2027-02-23"], ["intolimp", "60 ₽", "2027-02-24"]]) {
+    const contest = item(slug);
+    expect(contest.fee).toContain(fee + " до 25 января");
+    expect(stages(contest, "2026-12-29T10:00")[0].date).toBe("2027-01-25");
+    expect(entry(contest, "2027-01-26T10:00")?.date).toBe(deadline);
+  }
+  expect(stages(item("bloxels"), "2026-12-29T10:00")[0].date).toBe("2027-01-29");
+  expect(entry(item("bloxels"), "2026-12-29T10:00")).toBeUndefined();
+});
+
+it("opens Rosatom's second online round without opening its final", () => {
+  const contest = item("rosatom");
+  expect(entry(contest, "2026-12-27T23:59", 10)).toBeUndefined();
+  expect(entry(contest, "2026-12-29T10:00", 10)?.date).toBe("2027-01-13");
+  expect(entry(contest, "2027-01-13T23:58", 9)).toBeDefined();
+  expect(entry(contest, "2027-01-13T23:59", 9)).toBeUndefined();
+});
+
+it("keeps the Zero Robotics archive available without recommending it to Russian teams", () => {
+  const contest = item("zero-robotics");
+  const now = "2026-12-29T12:00";
+  expect(entry(contest, now, 10)).toBeUndefined();
+  expect(recommend(classify("10 класс, хочу попробовать робототехнику"), now, [contest])).toEqual([]);
+  expect(contest.archive).toContain("zerorobotics.mit.edu");
 });
