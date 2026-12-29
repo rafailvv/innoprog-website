@@ -363,7 +363,24 @@ else
   previous_release=""
 fi
 
-if [[ -n "${WEBSITE_BUILD_SSH_CONFIG:-}" ]]; then
+if [[ -n "${INNOPROG_PREBUILT_DIGEST+x}" ]]; then
+  digest="$INNOPROG_PREBUILT_DIGEST"
+  if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || [[ -n "${WEBSITE_BUILD_SSH_CONFIG:-}" ]]; then
+    echo "Invalid external image digest or conflicting release inputs" >&2
+    exit 2
+  fi
+  actual="$(docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{index .Config.Labels "org.opencontainers.image.revision"}}' "$digest")"
+  if [[ "$actual" != "$digest linux/amd64 $RELEASE" ]]; then
+    echo "External image does not match the requested release" >&2
+    exit 1
+  fi
+  existing="$(docker image ls --no-trunc --quiet "$IMAGE")"
+  if [[ -n "$existing" && "$existing" != "$digest" ]]; then
+    echo "Refusing to overwrite an existing release tag" >&2
+    exit 1
+  fi
+  docker image tag "$digest" "$IMAGE"
+elif [[ -n "${WEBSITE_BUILD_SSH_CONFIG:-}" ]]; then
   bash "$build_context/deploy/build-on-worker.sh" "$RELEASE" "$IMAGE" "$WEBSITE_BUILD_SSH_CONFIG"
 else
   docker build \
@@ -403,6 +420,9 @@ docker run -d \
   --cpus 1.0 \
   -p "127.0.0.1:${CANDIDATE_PORT}:3000" \
   "$IMAGE" >/dev/null
+if [[ -n "${INNOPROG_PREBUILT_DIGEST:-}" ]]; then
+  [[ "$(docker inspect --format '{{.Image}}' "$CANDIDATE_CONTAINER")" == "$INNOPROG_PREBUILT_DIGEST" ]]
+fi
 assert_runtime_hardening "$CANDIDATE_CONTAINER"
 wait_healthy "$CANDIDATE_CONTAINER" "$CANDIDATE_PORT"
 smoke_sveden_routes "$CANDIDATE_CONTAINER"
@@ -424,6 +444,9 @@ curl -fsS --max-time 10 -H 'Host: innoprog.ru' "http://127.0.0.1:${CANDIDATE_POR
 stable_replaced=1
 IMAGE_TAG="$RELEASE" IMAGE_REVISION="$RELEASE" CONTAINER_NAME="$STABLE_CONTAINER" HOST_PORT="$STABLE_PORT" \
   docker compose -f docker-compose.prod.yml up -d --no-build --force-recreate website
+if [[ -n "${INNOPROG_PREBUILT_DIGEST:-}" ]]; then
+  [[ "$(docker inspect --format '{{.Image}}' "$STABLE_CONTAINER")" == "$INNOPROG_PREBUILT_DIGEST" ]]
+fi
 assert_runtime_hardening "$STABLE_CONTAINER"
 wait_healthy "$STABLE_CONTAINER" "$STABLE_PORT"
 smoke_sveden_routes "$STABLE_CONTAINER"

@@ -143,3 +143,5 @@ assert.match(dockerfile, /FROM deps AS build/);
 assert.doesNotMatch(dockerfile, /COPY --from=deps .*node_modules/);
 const workerChecks = spawnSync("python3", ["scripts/test-worker-build.py"], { encoding: "utf8" });
 assert.equal(workerChecks.status, 0, workerChecks.stderr);
+const externalChecks = spawnSync("python3", ["scripts/test-external-image.py"], { encoding: "utf8" });
+assert.equal(externalChecks.status, 0, externalChecks.stderr);
