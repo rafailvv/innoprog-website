@@ -101,6 +101,16 @@ const nextConfig = {
         headers: securityHeaders,
       },
       {
+        source: "/ded-moroz([.]html)?",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+          },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
+      {
         source: "/preview/children-a7d6a7cea310ea91/:path*",
         headers: [
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
@@ -239,6 +249,7 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      { source: "/ded-moroz", destination: "/ded-moroz.html" },
       { source: "/apple-touch-icon.png", destination: "/app-icon-192.png" },
       { source: "/apple-touch-icon-precomposed.png", destination: "/app-icon-192.png" },
     ];
