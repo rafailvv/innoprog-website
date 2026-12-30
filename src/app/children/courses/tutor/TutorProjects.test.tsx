@@ -3,11 +3,12 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Page, { generateMetadata, generateStaticParams } from "../[slug]/page";
+import { previewPrefix } from "../../../preview";
 import { childrenCourses } from "../course-data";
 import { tutorCourse, tutorFaq, tutorTask } from "./content";
 import TutorProjects from "./TutorProjects";
 
-vi.mock("../../../preview", () => ({ localPreview: true, previewPrefix: "" }));
+vi.mock("../../../preview", () => ({ localPreview: true, previewPrefix: "/children/courses/repetitor-po-informatike/assets" }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => null }));
 afterEach(cleanup);
 
@@ -27,12 +28,15 @@ it("keeps the preview out of the catalogue and uses the Python teachers in their
   expect(new Set(Array.from(page.querySelectorAll("#course-section-skills article"), el => el.getAttribute("data-tone"))).size).toBe(4);
   expect(page.querySelectorAll("#course-section-faq button")).toHaveLength(tutorFaq.length);
   const meta = await generateMetadata({ params: Promise.resolve({ slug: tutorCourse.slug }) });
-  expect(meta.robots).toMatchObject({ index: false });
+  expect(meta.robots).toMatchObject({ index: false, follow: false });
+  expect(meta.alternates?.canonical).toBe("https://innoprog.ru/children/courses/repetitor-po-informatike");
+  expect(meta.openGraph?.url).toBe(meta.alternates?.canonical);
+  expect(page.querySelector("img[src*='tutor/hero']")?.getAttribute("src")).toContain(`${previewPrefix}/children/school/tutor/`);
   expect(childrenCourses).not.toContain(tutorCourse);
   expect(generateStaticParams()).toContainEqual({ slug: tutorCourse.slug });
   expect(page.querySelector("button[type=submit]")?.hasAttribute("disabled")).toBe(true);
   for (const { image, studentPhoto } of tutorCourse.examples) {
-    for (const asset of [image, studentPhoto]) expect(existsSync(`public${asset.src}`)).toBe(true);
+    for (const asset of [image, studentPhoto]) expect(existsSync(`public${asset.src.slice(previewPrefix.length)}`)).toBe(true);
   }
   for (const { icon } of tutorTask.questions) expect(existsSync(`public/practice/${icon}.webp`)).toBe(true);
 });

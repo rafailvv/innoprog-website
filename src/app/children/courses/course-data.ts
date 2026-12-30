@@ -1,4 +1,4 @@
-import { localPreview, previewPrefix } from "../../preview";
+import { localPreview } from "../../preview";
 import { tutorCourse } from "./tutor/content";
 import type { ChildrenProgramModule } from "./program-types";
 import { pythonProgram } from "./programs/python";
@@ -503,5 +503,5 @@ export function getChildrenCourse(slug: string) {
   return childrenCourses.find((course) => course.slug === slug);
 }
 export function childrenCoursePath(slug: string) {
-  return `${slug === tutorCourse.slug ? previewPrefix : ""}/children/courses/${slug}`;
+  return `/children/courses/${slug}`;
 }

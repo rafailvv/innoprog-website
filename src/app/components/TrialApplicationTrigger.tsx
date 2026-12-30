@@ -1,6 +1,5 @@
 "use client";
 
-import { previewPathname } from "../preview";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,7 +9,7 @@ const TrialApplicationDialog = dynamic(() => import("./TrialApplicationDialog"),
 const ChildrenApplicationDialog = dynamic(() => import("../children/school/ChildrenApplicationDialog"), { ssr: false });
 
 export function TrialApplicationTrigger() {
-  const pathname = previewPathname(usePathname());
+  const pathname = usePathname();
   return <TrialApplicationForPage key={pathname} pathname={pathname} />;
 }
 
