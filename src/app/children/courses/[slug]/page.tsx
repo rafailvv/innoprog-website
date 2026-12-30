@@ -100,7 +100,6 @@ export async function generateMetadata({ params }: Props) {
     title: course.seoTitle,
     description: course.description,
     path: childrenCoursePath(slug),
-    noIndex: isTutor,
     ogImage: courseImage(slug),
     ogImageAlt: isTutor ? "Школьник показывает маме решение задачи по информатике" : `${course.title} — курс для детей ${course.age}`,
     ogImageSize: isTutor ? { width: 960, height: 640 } : { width: 1200, height: 630 },

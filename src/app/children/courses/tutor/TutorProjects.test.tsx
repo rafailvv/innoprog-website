@@ -17,7 +17,7 @@ async function coursePage(slug: string) {
   return new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
 }
 
-it("keeps the preview out of the catalogue and uses the Python teachers in their original order", async () => {
+it("allows indexing outside the catalogue and preserves the Python teacher order", async () => {
   const [page, python] = await Promise.all([coursePage(tutorCourse.slug), coursePage("python")]);
   const names = (doc: Document) => Array.from(doc.querySelectorAll("#course-section-teachers h3"), node => node.textContent);
   expect(names(page).length).toBeGreaterThan(1);
@@ -28,7 +28,11 @@ it("keeps the preview out of the catalogue and uses the Python teachers in their
   expect(new Set(Array.from(page.querySelectorAll("#course-section-skills article"), el => el.getAttribute("data-tone"))).size).toBe(4);
   expect(page.querySelectorAll("#course-section-faq button")).toHaveLength(tutorFaq.length);
   const meta = await generateMetadata({ params: Promise.resolve({ slug: tutorCourse.slug }) });
-  expect(meta.robots).toMatchObject({ index: false, follow: false });
+  expect(meta.robots).toMatchObject({
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true },
+  });
   expect(meta.alternates?.canonical).toBe("https://innoprog.ru/children/courses/repetitor-po-informatike");
   expect(meta.openGraph?.url).toBe(meta.alternates?.canonical);
   expect(page.querySelector("img[src*='tutor/hero']")?.getAttribute("src")).toContain(`${previewPrefix}/children/school/tutor/`);
