@@ -160,7 +160,10 @@ function schedulePage(html, route) {
   ).replace("</head>", `${screenLinks(html, route)}<script>${schedule}</script></head>`);
 }
 
-for (const route of scheduledCourseRoutes) {
+// An isolated preview publishes one page with prefixed assets. The scheduling
+// rules below target the live site's root-relative scripts and styles.
+const isolatedPreview = process.env.NEXT_PUBLIC_LOCAL_PREVIEW === "true" && process.env.NEXT_PUBLIC_PREVIEW_PREFIX;
+for (const route of isolatedPreview ? [] : scheduledCourseRoutes) {
   const file = `${route || "index"}.html`;
   const prerender = new URL(`../.next/server/app/${file}`, import.meta.url);
   const standalone = new URL(`../.next/standalone/.next/server/app/${file}`, import.meta.url);

@@ -47,6 +47,9 @@ const deploymentId = process.env.NEXT_DEPLOYMENT_ID?.trim() || null;
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
+  ...(process.env.NEXT_PUBLIC_LOCAL_PREVIEW === "true" && process.env.NEXT_PUBLIC_PREVIEW_PREFIX
+    ? { assetPrefix: process.env.NEXT_PUBLIC_PREVIEW_PREFIX }
+    : {}),
   ...(deploymentId
     ? {
         deploymentId,

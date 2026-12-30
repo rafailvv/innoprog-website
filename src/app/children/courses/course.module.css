@@ -1650,3 +1650,79 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+.tutorShell .heroStickers .stickerTopRight {
+  right: 0;
+  top: 3%;
+}
+.tutorShell .heroStickers .stickerBottomRight {
+  top: 41%;
+  right: -2%;
+}
+.tutorShell .result img {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 20px;
+}
+.tutorShell .heroCard p,
+.tutorShell .main .sectionTitle {
+  text-wrap: balance;
+}
+.tutorShell .hero {
+  padding-bottom: 0;
+}
+.tutorShell .heroActions .cta {
+  width: min(100%, 352px);
+}
+.tutorShell .application .sectionTitle em {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: #9c78ff;
+  text-decoration-thickness: .09em;
+  text-underline-offset: .1em;
+}
+.tutorShell .story .label {
+  color: var(--school-heading);
+}
+@media (max-width: 767px) {
+  .tutorShell .hero .courseTitle {
+    font-size: min(9.4vw, 52px);
+    line-height: 1.18 !important;
+  }
+  .tutorShell .heroFacts li {
+    flex-grow: 1;
+    font-size: clamp(11px, 3.7cqi, 15px);
+  }
+  .tutorShell .heroActions .cta {
+    width: 100%;
+  }
+  .tutorShell .license {
+    margin-top: 15px;
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1120px) {
+  .tutorShell .application > div {
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .tutorShell .applicationSummary {
+    position: static;
+  }
+  .tutorShell .application .sectionTitle {
+    font-size: 37px;
+  }
+  .tutorShell .application .applicationSummary p {
+    max-width: none;
+  }
+}
+@media (max-width: 380px) {
+  .tutorShell .price b {
+    font-size: 8.6vw;
+  }
+  .tutorShell .price {
+    --discount-size: 56px;
+  }
+}

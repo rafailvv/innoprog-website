@@ -1,5 +1,6 @@
 "use client";
 
+import { previewPrefix } from "../preview";
 import { useRef, useState } from "react";
 import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
 import type { Task } from "./practiceData";
@@ -32,7 +33,7 @@ export function Practice({ task, variant, compact = false }: {
       <div className={styles.scene}>
         <span>Задача на минуту</span>
         <h2>{task.title}</h2>
-        <NearViewportImage showWithoutJavaScript decoding="async" alt="" src={`/practice/${question.icon}.webp`} />
+        <NearViewportImage showWithoutJavaScript decoding="async" alt="" src={`${previewPrefix}/practice/${question.icon}.webp`} />
       </div>
       <div className={styles.exercise}>
         <div className={styles.progress}>

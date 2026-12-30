@@ -1,3 +1,4 @@
+import { localPreview, previewPrefix } from "../../../preview";
 import { childTasks } from "../../../components/practiceData";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -12,6 +13,8 @@ import ProgramAccordion from "../ProgramAccordion";
 import ChildrenCourseHero from "../ChildrenCourseHero";
 import ChildrenCourseBenefits from "../ChildrenCourseBenefits";
 import CoursePracticeCarousel from "../CoursePracticeCarousel";
+import { tutorCourse, tutorTask } from "../tutor/content";
+import TutorProjects from "../tutor/TutorProjects";
 import CourseArrow from "../CourseArrow";
 import { childrenCourseLinks, childrenCoursePaths, childrenExamSlugs } from "../course-paths";
 import { getChildrenCourseFaq, type ChildrenCourseFaq } from "../course-faq";
@@ -49,6 +52,7 @@ const currencyAmount = new Intl.NumberFormat("ru-RU");
 type SkillStyle = readonly [icon: LucideIcon, tone: "blue" | "mint" | "amber" | "lavender"];
 
 const skillStyles: Partial<Record<string, readonly SkillStyle[]>> = {
+  [tutorCourse.slug]: [[Braces, "blue"], [GitBranch, "mint"], [Table2, "amber"], [Code2, "lavender"]],
   python: [[Braces, "blue"], [GitBranch, "mint"], [ListChecks, "amber"], [PanelsTopLeft, "lavender"]],
   "web-development": [[Code2, "lavender"], [Image, "amber"], [Play, "blue"], [MonitorSmartphone, "mint"]],
   [childrenExamSlugs.oge]: [[GitBranch, "amber"], [Table2, "mint"], [Code2, "lavender"], [Timer, "blue"]],
@@ -81,20 +85,26 @@ function storyExcerpt(text: string) {
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
-  return childrenCourses.map(({ slug }) => ({ slug }));
+  return (localPreview ? [...childrenCourses, tutorCourse] : childrenCourses).map(({ slug }) => ({ slug }));
 }
+function courseImage(slug: string) {
+  return slug === tutorCourse.slug ? `${previewPrefix}/children/school/tutor/progress.webp` : `/og/children-${slug}-v2.png`;
+}
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const course = getChildrenCourse(slug);
   if (!course) return {};
+  const isTutor = course.asset === "tutor";
   return createPageMetadata({
     title: course.seoTitle,
     description: course.description,
     path: childrenCoursePath(slug),
-    ogImage: `/og/children-${course.slug}-v2.png`,
-    ogImageAlt: `${course.title} — курс для детей ${course.age}`,
-    ogImageSize: { width: 1200, height: 630 },
-    keywords: [
+    noIndex: isTutor,
+    ogImage: courseImage(slug),
+    ogImageAlt: isTutor ? "Школьник показывает маме решение задачи по информатике" : `${course.title} — курс для детей ${course.age}`,
+    ogImageSize: isTutor ? { width: 960, height: 640 } : { width: 1200, height: 630 },
+    keywords: isTutor ? [course.title, "информатика для школьников", "подготовка к ОГЭ и ЕГЭ по информатике"] : [
       course.title,
       "программирование для детей",
       "онлайн-курс для школьников",
@@ -107,6 +117,7 @@ export default async function Page({ params }: Props) {
   const course = getChildrenCourse(slug);
   if (!course) notFound();
   const path = childrenCoursePath(slug);
+  const isTutor = course.asset === "tutor";
   const isPython = slug === "python";
   const isWeb = path === childrenCoursePaths.web;
   const isExam = path === childrenCoursePaths.oge || path === childrenCoursePaths.ege;
@@ -128,13 +139,13 @@ export default async function Page({ params }: Props) {
   const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;
-  const applicationCourse = `Запись на курс «${course.title}»`;
+  const applicationCourse = isTutor ? course.title : `Запись на курс «${course.title}»`;
   const faq = getChildrenCourseFaq(course);
   const story = course.story
     ? source.reviews[["amir", "eldar", "almaz"].indexOf(course.story)]
     : null;
   return (
-    <ChildrenShell className={`${styles.shell} ${styles.courseShell}${isPython ? ` ${styles.pythonShell}` : ""}`} compactHeader courseNavigation waitsForFirstPaint>
+    <ChildrenShell className={`${styles.shell} ${styles.courseShell}${isTutor ? ` ${styles.tutorShell}` : ""}${isPython ? ` ${styles.pythonShell}` : ""}`} compactHeader courseNavigation waitsForFirstPaint>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -192,7 +203,7 @@ export default async function Page({ params }: Props) {
           path,
           name: course.seoTitle,
           description: course.description,
-          primaryImage: `/og/children-${course.slug}-v2.png`,
+          primaryImage: courseImage(slug),
           primaryEntityId: `${absoluteUrl(path)}#course`,
         })}
       />
@@ -214,7 +225,7 @@ export default async function Page({ params }: Props) {
             </dl>
             <section className={isOlympiad ? `${styles.audienceSection} ${styles.olympiadAudience}` : styles.audienceSection} id="course-section-audience" aria-labelledby="course-audience-title">
               <h2 className={styles.sectionTitle} id="course-audience-title">
-                {isPython ? "Кому подойдет обучение" : "Кому подойдёт это обучение"}
+                {isTutor ? "С чем поможет репетитор" : isPython ? "Кому подойдет обучение" : "Кому подойдёт это обучение"}
               </h2>
               <ul className={styles.audienceCards} role="list">
                 {course.audience.cards.map(({ title, description }, index) => {
@@ -244,11 +255,11 @@ export default async function Page({ params }: Props) {
                   <h3>{course.audience.lesson.title}</h3>
                   <p>{course.audience.lesson.description.replace(/\.$/, "")}</p>
                   <a className={styles.audienceLessonLink} href="#application">
-                    записаться на бесплатное занятие <CourseArrow />
+                    {isTutor ? "записаться бесплатно" : "записаться на бесплатное занятие"} <CourseArrow />
                   </a>
                 </div>
                 <div className={styles.audiencePortrait}>
-                  <NearViewportImage showWithoutJavaScript src="/children/school/audience-lesson-boy.webp" alt="" width={640} height={800} loading="lazy" decoding="async" />
+                  <NearViewportImage showWithoutJavaScript src={isTutor ? `${previewPrefix}/children/school/tutor/trial.webp` : "/children/school/audience-lesson-boy.webp"} alt="" width={640} height={800} loading="lazy" decoding="async" />
                 </div>
               </div>
             </section>
@@ -275,25 +286,29 @@ export default async function Page({ params }: Props) {
             <div className={styles.sectionHeading}>
               <h2 className={styles.sectionTitle}>{practiceTitle}</h2>
             </div>
-            <div className={styles.practiceGrid}>
-              <CoursePracticeCarousel key={slug} examples={course.examples} label={isPython ? "Примеры проектов на Python" : practiceTitle} />
-              <div className={styles.examples}>
-                {course.examples.map((example) => example.description && (
-                  <article key={example.title}>
-                    <h3>{example.title}</h3>
-                    <p>{example.description}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-            <p className={styles.note}>
-              {course.practiceTitle
-                ? "Преподаватель подбирает задания под уровень ученика и помогает разобрать ошибки"
-                : "Преподаватель может подбирать проекты с учётом интересов ученика"}
-            </p>
+            {isTutor ? <TutorProjects examples={course.examples} /> : (
+              <>
+                <div className={styles.practiceGrid}>
+                  <CoursePracticeCarousel key={slug} examples={course.examples} label={isPython ? "Примеры проектов на Python" : practiceTitle} />
+                  <div className={styles.examples}>
+                    {course.examples.map((example) => example.description && (
+                      <article key={example.title}>
+                        <h3>{example.title}</h3>
+                        <p>{example.description}</p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+                <p className={styles.note}>
+                  {course.practiceTitle
+                    ? "Преподаватель подбирает задания под уровень ученика и помогает разобрать ошибки"
+                    : "Преподаватель может подбирать проекты с учётом интересов ученика"}
+                </p>
+              </>
+            )}
           </section>
           <section className={styles.format} id="course-section-format">
-            <h2 className={`${styles.sectionTitle} ${styles.teacherSectionTitle}`}>Учиться легче с опытными преподавателями</h2>
+            <h2 className={`${styles.sectionTitle} ${styles.teacherSectionTitle}`}>{isTutor ? "Как проходит занятие с репетитором" : "Учиться легче с опытными преподавателями"}</h2>
             <div>
               <p>
                 {course.formatDescription ?? (
@@ -305,9 +320,19 @@ export default async function Page({ params }: Props) {
                 )}
               </p>
               <ul>
-                <li>Расписание занятий подстраиваем под школу и другие кружки</li>
-                <li>Закрепляем темы на практике и домашними заданиями</li>
-                <li>Делимся с родителями результатами и прогрессом ребенка</li>
+                {isTutor ? (
+                  <>
+                    <li>Сначала ученик объясняет, какой ответ ожидает от программы</li>
+                    <li>Вместе с репетитором проверяет код по шагам и находит причину ошибки</li>
+                    <li>Меняет исходные данные и проверяет исправленное решение сам</li>
+                  </>
+                ) : (
+                  <>
+                    <li>Расписание занятий подстраиваем под школу и другие кружки</li>
+                    <li>Закрепляем темы на практике и домашними заданиями</li>
+                    <li>Делимся с родителями результатами и прогрессом ребенка</li>
+                  </>
+                )}
               </ul>
             </div>
             <LazyAutoplayVideo
@@ -329,34 +354,35 @@ export default async function Page({ params }: Props) {
               <h2 className={styles.sectionTitle}>{course.programTitle}</h2>
             </div>
             <p className={styles.programIntro}>
-              Основные темы направления. Глубину, порядок и темп прохождения
-              подбираем после вводного занятия под уровень ребёнка
+              {isTutor
+                ? "Выберите интересующую тему, чтобы посмотреть примеры заданий — на первом занятии преподаватель поможет определить, с чего начать"
+                : "Основные темы направления. Глубину, порядок и темп прохождения подбираем после вводного занятия под уровень ребёнка"}
             </p>
             <ProgramAccordion modules={course.modules} chevron={<CourseArrow className="site-course-program-chevron" />} />
           </div>
         </section>
         <div className={school.container}>
-          <Practice variant="child" task={childTasks[slug]} key={slug} />
+          <Practice variant="child" task={isTutor ? tutorTask : childTasks[slug]} key={slug} />
           <section className={styles.result}>
             <div>
               <h2 className={styles.sectionTitle}>
-                Знания, которые
-                <br />
-                останутся с ребёнком
+                {isTutor ? "Как заметить прогресс" : <>Знания, которые<br />останутся с ребёнком</>}
               </h2>
               <p>{course.result.replace(/\.$/, "")}</p>
-              <p>После успешного окончания ИТ-курса — диплом ИННОПРОГ</p>
+              {isTutor ? (
+                <p>Если ребёнок сам складывает 8 + 2 + 1, получает 1011 и может объяснить, зачем нужен ноль на месте четвёрки, значит, он понял принцип</p>
+              ) : <p>После успешного окончания ИТ-курса — диплом ИННОПРОГ</p>}
             </div>
             <img
-              src={`/children/school/diplomas/${course.slug}.webp`}
-              alt={`Образец диплома ИННОПРОГ по направлению «${diplomaTitle}»`}
+              src={isTutor ? courseImage(slug) : `/children/school/diplomas/${course.slug}.webp`}
+              alt={isTutor ? "Школьник объясняет маме решение на экране ноутбука" : `Образец диплома ИННОПРОГ по направлению «${diplomaTitle}»`}
               width={420}
               height={360}
               loading="lazy"
               decoding="async"
             />
           </section>
-          <ChildrenCourseBenefits />
+          <ChildrenCourseBenefits tutor={isTutor} />
           {story && course.story ? (
             <section className={styles.story}>
               <img
@@ -385,7 +411,7 @@ export default async function Page({ params }: Props) {
               answer: <FaqAnswer item={item} />,
             }))}
           />
-          <ChildrenTrialIntro />
+          {!isTutor && <ChildrenTrialIntro />}
         </div>
         <section className={styles.application} id="application">
           <span id="course-section-price" className={styles.applicationAnchor} aria-hidden="true" />
@@ -393,8 +419,9 @@ export default async function Page({ params }: Props) {
             <div className={styles.applicationSummary}>
               <h2 className={styles.sectionTitle}>Приходите на <em>бесплатное занятие!</em></h2>
               <p>
-                Вы можете выбрать направление сразу или определиться с решением после урока.
-                За час мы познакомимся, подберем курс под интересы ребенка и попробуем сферу на практике
+                {isTutor
+                  ? "В пожеланиях укажите класс ребёнка и тему, с которой нужна помощь — так преподаватель сможет подобрать задачу к первой встрече"
+                  : "Вы можете выбрать направление сразу или определиться с решением после урока. За час мы познакомимся, подберем курс под интересы ребенка и попробуем сферу на практике"}
               </p>
               <div className={styles.price}>
                 <span>Стоимость обучения</span>

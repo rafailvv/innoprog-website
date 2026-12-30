@@ -1,3 +1,5 @@
+import { localPreview, previewPrefix } from "../../preview";
+import { tutorCourse } from "./tutor/content";
 import type { ChildrenProgramModule } from "./program-types";
 import { pythonProgram } from "./programs/python";
 import { webProgram } from "./programs/web-development";
@@ -37,7 +39,7 @@ const practiceStudent = (file: string, alt: string) => ({
 
 export type ChildrenCourse = {
   slug: string;
-  asset: "python" | "web" | "exam" | "olympiad" | "ai" | "games";
+  asset: "tutor" | "python" | "web" | "exam" | "olympiad" | "ai" | "games";
   title: string;
   seoTitle: string;
   description: string;
@@ -496,8 +498,10 @@ export const childrenCourses: ChildrenCourse[] = [
   },
 ];
 export function getChildrenCourse(slug: string) {
+  // Only the opt-in preview build has this route. Never add it to the catalogue.
+  if (localPreview && slug === tutorCourse.slug) return tutorCourse;
   return childrenCourses.find((course) => course.slug === slug);
 }
 export function childrenCoursePath(slug: string) {
-  return `/children/courses/${slug}`;
+  return `${slug === tutorCourse.slug ? previewPrefix : ""}/children/courses/${slug}`;
 }

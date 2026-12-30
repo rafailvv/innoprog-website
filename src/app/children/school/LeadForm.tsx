@@ -1,4 +1,5 @@
 "use client";
+import { localPreview } from "../../preview";
 import type { CourseLeadEntry } from "../../courseLeadEntries";
 import { clearInlineLeadEntry, inlineLeadEntry } from "../../leadEntrySelection";
 import { applicationSuccessHref } from "../../applicationSuccess";
@@ -42,7 +43,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (inFlight.current) return;
+    if (localPreview || inFlight.current) return;
     const form = event.currentTarget;
     const values = new FormData(form);
     const name = String(values.get("name") || "").trim();
@@ -120,7 +121,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
   }
   return (
     <form data-child-course-form={isInline ? "" : undefined} className={formStyles.form} onSubmit={submit} aria-busy={pending} aria-label={context || "Заявка на бесплатное занятие"}>
-      <YandexSmartCaptcha ref={captcha} onChallengeVisibilityChange={onChallengeVisibilityChange} />
+      {!localPreview && <YandexSmartCaptcha ref={captcha} onChallengeVisibilityChange={onChallengeVisibilityChange} />}
       <div className={formStyles.fields}>
         <label className={formStyles.field}>
           <span>Ваше имя <span aria-hidden="true">*</span></span>
@@ -152,7 +153,7 @@ export default function LeadForm({ course, formId, context, presentation = "inli
             </label>
             <label className={`${formStyles.field} ${formStyles.fullWidth}`}>
               <span>Пожелания или вопрос</span>
-              <textarea name="message" rows={3} maxLength={1500} placeholder="Что интересно ребёнку? Есть ли опыт? Когда удобно заниматься?" disabled={pending} />
+              <textarea name="message" rows={3} maxLength={1500} placeholder={formId === "children-repetitor-po-informatike" ? "Например, 8 класс, нужна помощь с системами счисления" : "Что интересно ребёнку? Есть ли опыт? Когда удобно заниматься?"} disabled={pending} />
             </label>
           </>
         )}
@@ -163,8 +164,8 @@ export default function LeadForm({ course, formId, context, presentation = "inli
       </label>
       <AdvertisingConsent className={formStyles.consent} disabled={pending} />
       {error ? <p id={`${id}-error`} role="alert" className={formStyles.error}>{error}{" "}<a href="https://t.me/innoprog_admin" target="_blank" rel="noreferrer">Написать в Telegram</a></p> : null}
-      <button className={`${styles.button} ${formStyles.submit}`} type="submit" aria-busy={pending} disabled={pending || !personalConsent} aria-describedby={error ? `${id}-error` : undefined}><LeadSubmitLabel label="Отправить" pending={pending} /></button>
-      <CaptchaNotice dark />
+      <button className={`${styles.button} ${formStyles.submit}`} type="submit" aria-busy={pending} disabled={localPreview || pending || !personalConsent} aria-describedby={error ? `${id}-error` : undefined}><LeadSubmitLabel label="Отправить" pending={pending} /></button>
+      {localPreview ? <small className={formStyles.preview}>В режиме предпросмотра отправка отключена</small> : <CaptchaNotice dark />}
     </form>
   );
 }

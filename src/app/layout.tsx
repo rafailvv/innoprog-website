@@ -1,3 +1,4 @@
+import { localPreview } from "./preview";
 import { TrialApplicationTrigger } from "./components/TrialApplicationTrigger";
 import { ConversionTracking } from "./components/ConversionTracking";
 import { childrenCourseDirections } from "./courseApplications";
@@ -166,6 +167,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" prefix="og: https://ogp.me/ns# article: https://ogp.me/ns/article#" className={manrope.variable}>
       <head>
+        {localPreview && <meta httpEquiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'; object-src 'none'" />}
+        {localPreview && <meta name="referrer" content="no-referrer" />}
         {/* The head runs before the mobile SSR tree paints on desktop.
             Toggle the CSSOM only, so hydration sees unchanged markup. */}
         <style id="site-welcome">{`.site-loader--welcome {
@@ -197,24 +200,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="yandex-verification" content="ca948d488c7e73d2" />
         <meta name="google-site-verification" content="ASsR_pT14eTWgOIz2S4bbEAO5UhRtcHBqv1F1O2a1AE" />
         <script dangerouslySetInnerHTML={{ __html: focusModalityBootstrap }} />
-        <script dangerouslySetInnerHTML={{ __html: analyticsBootstrap }} />
+        {!localPreview && <script dangerouslySetInnerHTML={{ __html: analyticsBootstrap }} />}
       </head>
       <body className={manrope.className}>
-        <noscript
+        {!localPreview && <noscript
           dangerouslySetInnerHTML={{
             __html: '<div><img src="https://mc.yandex.ru/watch/110454081" style="position:absolute; left:-9999px;" alt="" /></div>',
           }}
-        />
-        <noscript
+        />}
+        {!localPreview && <noscript
           dangerouslySetInnerHTML={{
             __html: '<div><img src="https://www.avito.st/static/ims/235e1f90-308c-4bf5-91a3-07239fde0f2f_ai_icon_common_12x16.png" style="position:absolute;left:-9999px;" alt="Avito Pixel" /></div>',
           }}
-        />
+        />}
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />
         {children}
         <TrialApplicationTrigger />
-        <ConversionTracking />
+        {!localPreview && <ConversionTracking />}
         <Script id="site-resize-bottom-anchor" strategy="afterInteractive">
           {`
             (function() {

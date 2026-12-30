@@ -1,3 +1,4 @@
+import { tutorFaq } from "./tutor/content";
 import { PARENT_GUIDE } from "../../firstLessonLinks";
 import { childrenExamSlugs } from "./course-paths";
 import { type ChildrenCourse, childrenCoursePath } from "./course-data";
@@ -66,6 +67,7 @@ const startingQuestions: Record<string, string> = {
 };
 
 export function getChildrenCourseFaq(course: ChildrenCourse): ChildrenCourseFaq[] {
+  if (course.asset === "tutor") return tutorFaq;
   const direction = directionAnswers[course.slug];
   return [
     { question: startingQuestions[course.slug], answer: [direction.start + " " + direction.related.explanation + " Если ещё выбираете направление, прочитайте руководство для родителей."], link: { label: direction.related.label, href: childrenCoursePath(direction.related.slug) }, links: [{ label: "руководство для родителей", href: PARENT_GUIDE }] },

@@ -1,4 +1,4 @@
-import { BadgeCheck, BriefcaseBusiness, Percent, Wallet } from "lucide-react";
+import { BadgeCheck, ClipboardCheck, MessageCircle, BriefcaseBusiness, Percent, Wallet } from "lucide-react";
 import CourseArrow from "./CourseArrow";
 import school from "../school/school.module.css";
 import styles from "./course.module.css";
@@ -28,12 +28,19 @@ const benefits = [
   },
 ];
 
-export default function ChildrenCourseBenefits({ className, opensDialog = false }: { className?: string; opensDialog?: boolean }) {
+const tutorBenefits = [
+  { id: "license", Icon: BadgeCheck, title: "Лицензия на обучение", description: "У школы есть образовательная лицензия, её можно посмотреть на сайте до записи" },
+  { Icon: Wallet, title: "Оплата по месяцам", description: "Платите за занятия напрямую школе без оформления кредита или рассрочки" },
+  { id: "benefits", Icon: ClipboardCheck, title: "План под вашу задачу", description: "Перед контрольной повторим нужные темы, даже если на прошлой неделе решали пробник" },
+  { Icon: MessageCircle, title: "Обратная связь", description: "Расскажем, с чем школьник справляется сам и где ему пока нужна подсказка преподавателя" },
+];
+
+export default function ChildrenCourseBenefits({ className, opensDialog = false, tutor = false }: { className?: string; opensDialog?: boolean; tutor?: boolean }) {
   return (
     <section className={className ? `${styles.courseBenefits} ${className}` : styles.courseBenefits} id="course-section-benefits" aria-labelledby="course-benefits-title">
       <h2 className={styles.sectionTitle} id="course-benefits-title">Почему выбирают ИННОПРОГ</h2>
       <ul className={styles.courseBenefitCards} role="list">
-        {benefits.map(({ id, Icon, title, description }) => (
+        {(tutor ? tutorBenefits : benefits).map(({ id, Icon, title, description }) => (
           <li id={id} key={title}>
             <span className={styles.courseBenefitIcon}><Icon size={24} aria-hidden="true" /></span>
             <h3>{title}</h3>
@@ -42,7 +49,7 @@ export default function ChildrenCourseBenefits({ className, opensDialog = false 
         ))}
       </ul>
       <a className={`${school.button} ${styles.cta}`} href="#application" data-site-trial={opensDialog ? "" : undefined} aria-haspopup={opensDialog ? "dialog" : undefined}>
-        записаться на бесплатное занятие <CourseArrow />
+        {tutor ? "записаться бесплатно" : "записаться на бесплатное занятие"} <CourseArrow />
       </a>
     </section>
   );
