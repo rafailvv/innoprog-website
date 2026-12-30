@@ -239,7 +239,8 @@ it("separates entry, submission and regional deadlines", () => {
 
 it("closes registration at the start of January 25 and keeps the earlier Space deadline", () => {
   const robotics = item("yunyi-konstruktor");
-  expect(entry(robotics, "2027-01-24T23:59")).toBeDefined();
+  expect(entry(robotics, "2026-12-29T23:59")).toBeDefined();
+  expect(entry(robotics, "2026-12-30T00:00")).toBeUndefined();
   expect(entry(robotics, "2027-01-25T00:00")).toBeUndefined();
   const space = item("space-kaliningrad");
   expect(entry(space, "2026-12-13T18:59")).toBeDefined();
@@ -314,6 +315,7 @@ it("keeps invitation-only dates and conflicting deadlines out of open entry", ()
 
 it("keeps the two HSE paths and the two Tver selection procedures distinct", () => {
   const winter = "2026-12-17T10:00";
+  expect(stages(item("hse-fest-school"), "2027-01-12T10:00")[0].date).toBe("2027-01-25");
   expect(entry(item("hse-fest-school"), winter)?.date).toBe("2027-01-11");
   expect(entry(item("hse-fest-school"), "2027-01-12T10:00")?.date).toBe("2027-02-28");
   expect(entry(item("hse-fest-school"), "2027-03-01T10:00")).toBeUndefined();
@@ -347,7 +349,9 @@ it("separates finalist preparation and upcoming rounds from open entries", () =>
   expect(entry(item("vuzakadem"), "2026-12-26T10:00")).toBeUndefined();
   expect(entry(item("atcoder"), "2026-12-18T13:59")?.label).toContain("0225");
   expect(entry(item("atcoder"), "2026-12-18T14:00")?.date).toBe("2026-12-20");
-  expect(entry(item("codeforces"), "2026-12-31T12:00")).toBeUndefined();
+  expect(entry(item("codeforces"), "2026-12-31T12:00")?.date).toBe("2027-01-05");
+  expect(entry(item("codeforces"), "2027-01-05T17:30")).toBeUndefined();
+  expect(stages(item("codeforces"), "2027-01-08T12:00")[0].date).toBe("2027-01-12");
 });
 
 it("keeps appeals and qualified practice out of open entry", () => {
@@ -472,4 +476,16 @@ it("keeps the Zero Robotics archive available without recommending it to Russian
   expect(entry(contest, now, 10)).toBeUndefined();
   expect(recommend(classify("10 класс, хочу попробовать робототехнику"), now, [contest])).toEqual([]);
   expect(contest.archive).toContain("zerorobotics.mit.edu");
+});
+
+it("keeps portal deadlines visible during downtime without offering unavailable forms", () => {
+  for (const slug of ["technomix", "fml30-polygon", "yunyi-konstruktor"]) {
+    expect(entry(item(slug), "2026-12-29T12:00")).toBeDefined();
+    expect(entry(item(slug), "2026-12-30T12:00")).toBeUndefined();
+    expect(stages(item(slug), "2026-12-30T12:00").length).toBeGreaterThan(0);
+  }
+  for (const slug of ["spbu", "spbu-ai"]) {
+    expect(entry(item(slug), "2026-12-30T12:00")).toBeUndefined();
+    expect(item(slug).steps).toContain("пять рабочих дней");
+  }
 });

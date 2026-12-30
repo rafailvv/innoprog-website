@@ -27,6 +27,7 @@ import {
   category,
   compare,
   entry,
+  portalPaused,
   gradeLabel,
   match,
   matchesGrade,
@@ -174,6 +175,7 @@ function Card({
               {event.time && !event.label.includes("мск") && ", до " + event.time + " мск"}
             </b>
             {" — " + event.label.toLowerCase()}
+            {portalPaused(item, now) && " · Портал временно недоступен"}
             {event.grades && " (" + gradeLabel(event.grades) + ")"}
           </span>
         ) : item.events.length ? (

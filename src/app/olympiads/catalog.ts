@@ -1,7 +1,7 @@
 import { difficulty } from "./difficulty";
 import data from "./data.json";
 
-export const checked = "2026-12-29";
+export const checked = "2026-12-30";
 export const season = "2026/27";
 export const registry = "https://sutd.ru/upload/2026/prikaz-31-08-2026-N521.pdf";
 export const experience = { start: "Начинаю", basic: "Знаю основы", advanced: "Решаю сложные задачи" };
@@ -75,6 +75,7 @@ export type Olympiad = {
   fee?: string;
   eligibility?: string;
   unavailableInRussia?: boolean;
+  portal?: "robofinist";
   updated?: string;
   region?: string;
   hackathon?: boolean;
@@ -155,8 +156,19 @@ export function finished(stage: Stage, now: string, offsetMinutes = stage.offset
 export function stages(item: Olympiad, now: string, grade = 0) {
   return item.events.filter((e) => !finished(e, now) && matchesGrade(e.grades || item.grades, grade));
 }
+// Remove this pause once the organizer restores event pages and forms.
+// The organizer has not announced a reopening date. Keep the original URLs for monitoring.
+const roboFinistPause = "2026-12-30";
+export function portalPaused(item: Olympiad, now: string) {
+  return item.portal === "robofinist" && now >= roboFinistPause;
+}
+
+export function linkPaused(url: string, now: string) {
+  return now >= roboFinistPause && (url.startsWith("https://robofinist.ru/") || url.startsWith("https://cdn.robofinist.ru/"));
+}
+
 export function entry(item: Olympiad, now: string, grade = 0) {
-  if (item.unavailableInRussia) return undefined;
+  if (item.unavailableInRussia || portalPaused(item, now)) return undefined;
   return stages(item, now, grade).find((e) => {
     const day = e.start ?? e.confirmedOpen ?? "9999";
     return e.entry && now >= (e.startTime ? day + "T" + e.startTime : day);
