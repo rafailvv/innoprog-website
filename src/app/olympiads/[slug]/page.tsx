@@ -11,6 +11,8 @@ import { createPageMetadata, JsonLd, breadcrumbJsonLd, webPageJsonLd, faqPageJso
 import {
   catalog,
   entry,
+  portalPaused,
+  linkPaused,
   gradeLabel,
   humanDate,
   moscow,
@@ -73,7 +75,13 @@ export default async function Page({ params }: Props) {
   const group = collections.find(c => c.slug === slug);
   if (group) return <Collection group={group}/>;
   const item = find(slug);
-  const event = entry(item, moscow());
+  const now = moscow();
+  const event = entry(item, now);
+  const paused = portalPaused(item, now);
+  const organizer = paused ? "https://robofinist.ru/" : item.site;
+  const steps = paused
+    ? "«РобоФинист» объявил новогодний перерыв. Страницы соревнований и формы недоступны. Уточните сроки у организатора, если планируете участвовать"
+    : item.steps;
   const title = titleFor(item);
   const scale =
     difficulty(item, item.grades[0]).skill !== difficulty(item, 11).skill
@@ -92,7 +100,7 @@ export default async function Page({ params }: Props) {
           " уровень. Условия приёма без вступительных испытаний или зачёта 100 баллов определяет вуз. Проверьте профиль, класс получения диплома и требования к результату ЕГЭ";
   const questions = [
     { question: "Какой уровень у олимпиады?", answer: eligibility },
-    { question: "Как принять участие?", answer: item.steps },
+    { question: "Как принять участие?", answer: steps },
     { question: "С каких заданий начать?", answer: item.practice },
   ];
   const isSchoolRound = item.level === null;
@@ -124,7 +132,7 @@ export default async function Page({ params }: Props) {
             description: descriptionFor(item),
             significantLinks: ["/olympiads", childrenCoursePaths.olympiad, ...related.map(pathFor)],
           }),
-          about: { "@type": "Thing", name: item.name, url: item.site },
+          about: { "@type": "Thing", name: item.name, url: organizer },
         }}
       />
       <JsonLd
@@ -176,12 +184,12 @@ export default async function Page({ params }: Props) {
           </p>
         )}
         <div className={s.links}>
-          <a className={blog.primaryLink} href={(event && item.register) || item.site}>
+          <a className={blog.primaryLink} href={(event && item.register) || organizer}>
             {event?.grades
               ? "Участвовать (" + gradeLabel(event.grades) + ")"
               : event
                 ? "Перейти к участию"
-                : "Сайт организатора"}{" "}
+                : paused ? "Сообщение портала" : "Сайт организатора"}{" "}
             <ArrowUpRight />
           </a>
           <a href="#tasks">Задания для подготовки</a>
@@ -233,7 +241,8 @@ export default async function Page({ params }: Props) {
           </section>
           <section id="participation" className={blog.articleSection}>
             <h2>Как принять участие?</h2>
-            <p>{item.steps}</p>
+            <p>{steps}</p>
+            {paused && <p>{item.steps}</p>}
             {event && (
               <a className={blog.primaryLink} href={item.register || item.site}>
                 К организатору <ArrowUpRight />
@@ -271,14 +280,14 @@ export default async function Page({ params }: Props) {
             <h2>С каких заданий начать?</h2>
             <p>{item.practice}</p>
             <div className={s.links}>
-              <a className={blog.primaryLink} href={item.archive}>
+              {!paused && <a className={blog.primaryLink} href={item.archive}>
                 {item.archive.endsWith(".pdf") ? "Материалы для подготовки (PDF)" : "Материалы для подготовки"}{" "}
                 <ArrowUpRight />
-              </a>
+              </a>}
               {item.resources?.map(({ url, label }) => (
                 <a key={url} href={url}>{label} <ArrowUpRight size={18} /></a>
               ))}
-              {item.sample && (
+              {item.sample && !linkPaused(item.sample, now) && (
                 <a href={item.sample}>
                   Пример заданий{item.sample.endsWith(".pdf") ? " (PDF)" : item.sample.endsWith(".docx") ? " (DOCX)" : ""} <ArrowUpRight size={18} />
                 </a>
@@ -289,7 +298,7 @@ export default async function Page({ params }: Props) {
             <h2>Источники</h2>
 
             <div className={s.links}>
-              <a href={item.site}>Организатор</a>
+              <a href={organizer}>{paused ? "Сообщение «РобоФиниста»" : "Организатор"}</a>
               {item.calendar && (
                 <a href={item.calendar}>
                   {item.calendar.startsWith("https://olimpiada.ru/")
@@ -297,7 +306,7 @@ export default async function Page({ params }: Props) {
                     : "Расписание организатора"}
                 </a>
               )}
-              {item.extra && <a href={item.extra}>Дополнительные сведения</a>}
+              {item.extra && !linkPaused(item.extra, now) && <a href={item.extra}>Дополнительные сведения</a>}
               {!!item.level && <a href="https://rsr-olymp.ru/">Таблица РСОШ</a>}
               {!!item.level && <a href={registry}>Приказ № 521</a>}
             </div>
