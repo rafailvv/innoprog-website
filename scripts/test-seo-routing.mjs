@@ -590,7 +590,10 @@ try {
       if (route === "/" || isAdultCourse) {
         assert.ok(document.querySelector('a[href="/tariffs"]'), `${route}: tariffs must be linked in server HTML`);
       }
-      if (isAdultCourse || route.startsWith("/children/courses/") || route.startsWith("/free-courses/")) {
+      if (route.startsWith("/children/courses/")) {
+        assert.ok(document.querySelector("#program"), route);
+        assert.equal(document.querySelector("[data-practice]"), null, `${route}: minute quiz should be hidden`);
+      } else if (isAdultCourse || route.startsWith("/free-courses/")) {
         const selector = isAdultCourse
           ? "#course-section-program:last-child"
           : "#program";
