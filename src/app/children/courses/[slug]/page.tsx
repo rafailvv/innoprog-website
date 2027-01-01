@@ -41,6 +41,7 @@ import {
 import school from "../../school/school.module.css";
 import styles from "../course.module.css";
 
+const showChildMinuteTask = false;
 const monthlyDiscount = 27;
 const olympiadMonthlyPrice = 9990;
 const regularOlympiadMonthlyPrice = Math.round(olympiadMonthlyPrice / (1 - monthlyDiscount / 100));
@@ -336,7 +337,9 @@ export default async function Page({ params }: Props) {
           </div>
         </section>
         <div className={school.container}>
-          <Practice variant="child" task={childTasks[slug]} key={slug} />
+          {showChildMinuteTask && (
+            <Practice variant="child" task={childTasks[slug]} key={slug} />
+          )}
           <section className={styles.result}>
             <div>
               <h2 className={styles.sectionTitle}>

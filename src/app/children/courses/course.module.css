@@ -1471,8 +1471,8 @@
 
 @media (min-width: 768px) {
   .courseShell > div:first-child {
-    /* The fixed header uses a 1440px canvas and ends at 24px + 84px. */
-    height: calc(100vw * 108 / 1440 + 13px);
+    /* Match getLandingScale on desktop: 24px gutters and a maximum scale of 1. */
+    height: calc(min(100vw - 48px, 1440px) * 108 / 1440 + 13px);
   }
 
   .courseShell :global(.site-main-header--desktop) {
