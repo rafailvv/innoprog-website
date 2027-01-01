@@ -20,7 +20,7 @@ describe("conversion tracking", () => {
     const accepted = { page_path: sourcePath, audience: "children", form_id: "children-python" };
     expect(ym.mock.calls).toEqual([
       [110454081, "hit", confirmation, hit],
-      [114864343, "init", { defer: true, accurateTrackBounce: true }],
+      [114864343, "init", { defer: true, ssr: true, accurateTrackBounce: true }],
       [114864343, "hit", confirmation, hit],
       [110454081, "reachGoal", "application_success", accepted],
       [114864343, "reachGoal", "application_success", accepted],
@@ -74,7 +74,7 @@ describe("conversion tracking", () => {
     trackApplicationConfirmation();
     trackApplicationConfirmation();
     expect(ym.mock.calls.filter(call => call[0] !== 110454081)).toEqual([
-      [id, "init", { defer: true, accurateTrackBounce: true }],
+      [id, "init", { defer: true, ssr: true, accurateTrackBounce: true }],
       [id, "hit", origin + path + "?utm_source=ads", { referer: origin + "/" }],
       [id, "reachGoal", "contact_telegram", { page_path: path, audience: path === "/children" ? "children" : "adults" }],
       [id, "hit", origin + "/application/success", { referer: origin + path }],
@@ -114,35 +114,43 @@ describe("conversion tracking", () => {
     expect(ym.mock.calls.map(call => call[0])).not.toContain(114864136);
   });
 
-  it("counts tariff and free-catalog page views for the originating course", () => {
+  it("switches from tariffs to the catalog, a starter and home without leaking counters", () => {
     const ym = vi.fn();
     vi.stubGlobal("ym", ym);
-    const origin = window.location.origin;
-    const course = "/data-science-course";
-    const tariffs = "/tariffs/data-science-course";
-    window.history.replaceState({}, "", tariffs + "?payment=monthly");
-    trackScopedPageView(tariffs, course);
-    window.history.replaceState({}, "", "/free-courses");
-    trackScopedPageView("/free-courses", tariffs);
-    expect(ym.mock.calls).toEqual([
-      [100414749, "init", { defer: true, accurateTrackBounce: true }],
-      [100414749, "hit", origin + tariffs + "?payment=monthly", { referer: origin + course }],
-      [100414749, "hit", origin + "/free-courses", { referer: origin + tariffs }],
+    const paths = ["/tariffs/data-science-course", "/free-courses", "/free-courses/python-start", "/"];
+    paths.forEach((path, i) => {
+      history.replaceState({}, "", path);
+      trackScopedPageView(path, paths[i - 1]);
+    });
+    expect(ym.mock.calls.map(([id, method]) => [id, method])).toEqual([
+      [100414749, "init"], [100414749, "hit"], [100414749, "destruct"],
+      [110454081, "hit"], [116718889, "init"], [116718889, "hit"], [116718889, "destruct"],
+      [110454081, "hit"], [115030278, "init"], [115030278, "hit"], [115030278, "destruct"],
+      [110454081, "hit"],
     ]);
   });
 
-  it("attributes a full-document catalog visit to a same-site course referrer only", () => {
+  it.each(["", "https://external.test/python-course", location.origin + "/python-course"])(
+    "counts catalog visits independently of the referrer %s", referer => {
+      const ym = vi.fn();
+      vi.stubGlobal("ym", ym);
+      vi.spyOn(document, "referrer", "get").mockReturnValue(referer);
+      history.replaceState({}, "", "/free-courses/?utm_source=test");
+      trackScopedPageView("/free-courses/");
+      expect(ym.mock.calls).toEqual([
+        [116718889, "init", { defer: true, ssr: true, accurateTrackBounce: true }],
+        [116718889, "hit", location.origin + "/free-courses", { referer }],
+      ]);
+    },
+  );
+
+  it.each([["oge", 114864350], ["ege", 114864352]] as const)("isolates %s", (exam, id) => {
     const ym = vi.fn();
     vi.stubGlobal("ym", ym);
-    const origin = window.location.origin;
-    window.history.replaceState({}, "", "/free-courses");
-    const referrer = vi.spyOn(document, "referrer", "get");
-    referrer.mockReturnValue("https://external.test/python-course");
-    trackScopedPageView("/free-courses");
-    expect(ym).not.toHaveBeenCalled();
-    referrer.mockReturnValue(origin + "/python-course");
-    trackScopedPageView("/free-courses");
-    expect(ym).toHaveBeenCalledWith(97763313, "hit", origin + "/free-courses", { referer: origin + "/python-course" });
+    const path = "/children/courses/" + exam + "-informatics";
+    history.replaceState({}, "", path);
+    trackScopedPageView(path);
+    expect(ym.mock.calls.map(call => call[0])).toEqual([id, id]);
   });
 
 });

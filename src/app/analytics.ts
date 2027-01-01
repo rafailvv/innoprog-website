@@ -4,10 +4,12 @@ import type { CourseApplicationClick } from "./courseApplicationClicks";
 import { courseMetrikaCounters } from "./courseMetrikaCounters";
 import { FREE_COURSES_LINK } from "./courseNavigation";
 
+const FREE_CATALOG_COUNTER_ID = 116718889;
 const METRIKA_COUNTER_ID = 110454081;
 type Goal = "free_practice_answer" | "application_success" | "contact_telegram" | "contact_whatsapp" | "contact_phone" | "contact_max" | "contact_email" | CourseApplicationClick;
 type Metrika = {
-  (id: number, method: "init", options: { defer: true; accurateTrackBounce: true }): void;
+  (id: number, method: "init", options: { defer: true; ssr: true; accurateTrackBounce: true }): void;
+  (id: number, method: "destruct"): void;
   (id: number, method: "reachGoal" | "hit", value: string, parameters: Record<string, string>): void;
 };
 type MetrikaWindow = Window & { ym?: Metrika; innoprogPageCounters?: Set<number> };
@@ -23,7 +25,8 @@ function initPageCounter(id: number, ym: Metrika) {
   const metrika = window as MetrikaWindow;
   const initialized = metrika.innoprogPageCounters ??= new Set<number>();
   if (!initialized.has(id)) {
-    ym(id, "init", { defer: true, accurateTrackBounce: true });
+    // Only the site-wide counter records Webvisor. Scoped views are explicit.
+    ym(id, "init", { defer: true, ssr: true, accurateTrackBounce: true });
     initialized.add(id);
   }
 }
@@ -35,17 +38,26 @@ export function trackScopedPageView(pathname: string, previousPath?: string) {
   try {
     const { origin, href } = window.location;
     const referer = previousPath ? origin + previousPath : document.referrer;
-    const freeCatalog = pathname === FREE_COURSES_LINK.href;
-    let id = pageCounter(pathname);
-    if (freeCatalog && referer) {
-      const source = new URL(referer);
-      const direction = source.origin === origin && courseDirectionForPath(source.pathname);
-      id = direction ? courseMetrikaCounters[direction] : undefined;
+    const path = pathname.replace(/\/$/, "");
+    const freeCatalog = path === FREE_COURSES_LINK.href;
+    const id = freeCatalog ? FREE_CATALOG_COUNTER_ID : pageCounter(path);
+    // Confirmation views are sent separately with the accepted application.
+    if (path !== "/application/success" && path !== "/thanks/children") {
+      const active = (window as MetrikaWindow).innoprogPageCounters;
+      active?.forEach(counter => {
+        if (counter !== id) {
+          ym(counter, "destruct");
+          active.delete(counter);
+        }
+      });
+      if (previousPath && !courseDirectionForThanks(path)) {
+        ym(METRIKA_COUNTER_ID, "hit", freeCatalog ? origin + path : href, { referer });
+      }
     }
     if (!id) return;
 
     initPageCounter(id, ym);
-    const url = freeCatalog || courseDirectionForThanks(pathname) ? origin + pathname : href;
+    const url = freeCatalog || courseDirectionForThanks(path) ? origin + path : href;
     ym(id, "hit", url, { referer });
   } catch { /* Analytics must not interrupt page navigation. */ }
 }
