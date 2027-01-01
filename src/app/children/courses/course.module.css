@@ -1471,8 +1471,8 @@
 
 @media (min-width: 768px) {
   .courseShell > div:first-child {
-    /* The fixed header uses a 1440px canvas and ends at 24px + 84px. */
-    height: calc(100vw * 108 / 1440 + 13px);
+    /* Match getLandingScale on desktop: 24px gutters and a maximum scale of 1. */
+    height: calc(min(100vw - 48px, 1440px) * 108 / 1440 + 13px);
   }
 
   .courseShell :global(.site-main-header--desktop) {
@@ -1671,15 +1671,55 @@
 .tutorShell .hero {
   padding-bottom: 0;
 }
+.tutorShell .heroActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 440px);
+  align-items: stretch;
+  gap: 10px;
+  container-type: inline-size;
+}
 .tutorShell .heroActions .cta {
-  width: min(100%, 352px);
+  min-width: 0;
+  gap: 6px;
+  padding: 8px 8px 8px 14px;
+  font-size: clamp(13px, 4.48cqi, 18px);
+}
+.tutorShell .heroActions .cta:first-child {
+  grid-column: 1 / -1;
+}
+.tutorShell .heroActions .cta:not(:first-child) {
+  font-size: clamp(13px, 3.8cqi, 17px);
+}
+@container (max-width: 419px) {
+  .tutorShell .heroActions .cta:not(:first-child) {
+    justify-content: center;
+    padding-inline: 5px;
+    min-height: 44px;
+    font-size: clamp(14px, 4.45cqi, 16px);
+    text-align: center;
+  }
+  .examName {
+    display: block;
+    white-space: nowrap;
+  }
+  .tutorShell .heroActions .cta:not(:first-child) .courseArrow {
+    display: none;
+  }
+}
+@container (max-width: 319px) {
+  .tutorShell .heroActions .cta:first-child {
+    justify-content: center;
+    padding-inline: 6px;
+    min-height: 44px;
+    text-align: center;
+  }
+  .tutorShell .heroActions .cta:first-child .courseArrow {
+    display: none;
+  }
 }
 .tutorShell .application .sectionTitle em {
   color: #fff;
-  text-decoration: underline;
-  text-decoration-color: #9c78ff;
-  text-decoration-thickness: .09em;
-  text-underline-offset: .1em;
 }
 .tutorShell .story .label {
   color: var(--school-heading);
@@ -1692,9 +1732,6 @@
   .tutorShell .heroFacts li {
     flex-grow: 1;
     font-size: clamp(11px, 3.7cqi, 15px);
-  }
-  .tutorShell .heroActions .cta {
-    width: 100%;
   }
   .tutorShell .license {
     margin-top: 15px;

@@ -26,7 +26,7 @@ import { LazyAutoplayVideo } from "../../../components/LazyAutoplayVideo";
 import { Practice } from "../../../components/Practice";
 import { childrenPaymentNote } from "../../lesson-price";
 import ChildrenTeachers from "../../school/ChildrenTeachers";
-import { gameDevelopmentTeachers, neuralNetworksTeachers, examAndOlympiadTeachers, webDevelopmentTeachers } from "../../school/teacher-data";
+import { gameDevelopmentTeachers, neuralNetworksTeachers, examAndOlympiadTeachers, tutorTeachers, webDevelopmentTeachers } from "../../school/teacher-data";
 import source from "../../school/source-data.json";
 import {
   childrenCourses,
@@ -44,6 +44,7 @@ import {
 import school from "../../school/school.module.css";
 import styles from "../course.module.css";
 
+const showChildMinuteTask = false;
 const monthlyDiscount = 27;
 const olympiadMonthlyPrice = 9990;
 const regularOlympiadMonthlyPrice = Math.round(olympiadMonthlyPrice / (1 - monthlyDiscount / 100));
@@ -134,7 +135,8 @@ export default async function Page({ params }: Props) {
     ? neuralNetworksTeachers
     : isExam || isOlympiad ? examAndOlympiadTeachers
     : isGames ? gameDevelopmentTeachers
-    : isWeb ? webDevelopmentTeachers : undefined;
+    : isWeb ? webDevelopmentTeachers
+    : isTutor ? tutorTeachers : undefined;
   const practiceTitle = course.practiceTitle ?? "Что создают наши ученики";
   const monthlyPrice = isOlympiad ? olympiadMonthlyPrice : 7290;
   const regularMonthlyPrice = isOlympiad ? regularOlympiadMonthlyPrice : 9990;
@@ -254,7 +256,7 @@ export default async function Page({ params }: Props) {
                   <h3>{course.audience.lesson.title}</h3>
                   <p>{course.audience.lesson.description.replace(/\.$/, "")}</p>
                   <a className={styles.audienceLessonLink} href="#application">
-                    {isTutor ? "записаться бесплатно" : "записаться на бесплатное занятие"} <CourseArrow />
+                    записаться на бесплатное занятие <CourseArrow />
                   </a>
                 </div>
                 <div className={styles.audiencePortrait}>
@@ -361,15 +363,17 @@ export default async function Page({ params }: Props) {
           </div>
         </section>
         <div className={school.container}>
-          <Practice variant="child" task={isTutor ? tutorTask : childTasks[slug]} key={slug} />
+          {showChildMinuteTask && (
+            <Practice variant="child" task={isTutor ? tutorTask : childTasks[slug]} key={slug} />
+          )}
           <section className={styles.result}>
             <div>
               <h2 className={styles.sectionTitle}>
-                {isTutor ? "Как заметить прогресс" : <>Знания, которые<br />останутся с ребёнком</>}
+                {isTutor ? "Отслеживайте прогресс ребёнка" : <>Знания, которые<br />останутся с ребёнком</>}
               </h2>
               <p>{course.result.replace(/\.$/, "")}</p>
               {isTutor ? (
-                <p>Если ребёнок сам складывает 8 + 2 + 1, получает 1011 и может объяснить, зачем нужен ноль на месте четвёрки, значит, он понял принцип</p>
+                <p>Вы сможете следить за успехами ребёнка и видеть, как меняются его оценки в школе. Если возникнут вопросы, мы всегда на связи</p>
               ) : <p>После успешного окончания ИТ-курса — диплом ИННОПРОГ</p>}
             </div>
             <img

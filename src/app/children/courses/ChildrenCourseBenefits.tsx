@@ -49,7 +49,7 @@ export default function ChildrenCourseBenefits({ className, opensDialog = false,
         ))}
       </ul>
       <a className={`${school.button} ${styles.cta}`} href="#application" data-site-trial={opensDialog ? "" : undefined} aria-haspopup={opensDialog ? "dialog" : undefined}>
-        {tutor ? "записаться бесплатно" : "записаться на бесплатное занятие"} <CourseArrow />
+        записаться на бесплатное занятие <CourseArrow />
       </a>
     </section>
   );

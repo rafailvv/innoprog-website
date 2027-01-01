@@ -9,7 +9,7 @@ import schoolData from "../school/source-data.json";
 import school from "../school/school.module.css";
 import { storySlugs } from "../stories/story-data";
 import type { ChildrenCourse } from "./course-data";
-import { childrenExamSlugs } from "./course-paths";
+import { childrenCoursePaths, childrenExamSlugs } from "./course-paths";
 import CourseArrow from "./CourseArrow";
 import styles from "./course.module.css";
 
@@ -116,8 +116,18 @@ export default function ChildrenCourseHero({
             <p>{course.lead.replace(/\.$/, "")}</p>
             <div className={styles.heroActions}>
               <a className={`${school.button} ${styles.cta}`} href="#application" data-site-trial data-child-course-trial data-application-course={applicationCourse} aria-haspopup="dialog">
-                {isTutor ? "записаться бесплатно" : "записаться на бесплатное занятие"} <CourseArrow />
+                записаться на бесплатное занятие <CourseArrow />
               </a>
+              {isTutor && (
+                <>
+                  <a className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.oge}>
+                    <span>подготовка <span className={styles.examName}>к ОГЭ</span></span> <CourseArrow />
+                  </a>
+                  <a className={`${school.button} ${styles.cta}`} href={childrenCoursePaths.ege}>
+                    <span>подготовка <span className={styles.examName}>к ЕГЭ</span></span> <CourseArrow />
+                  </a>
+                </>
+              )}
             </div>
             <a className={styles.license} href="/license">
               Образовательная лицензия № Л035-01272-16/01064358

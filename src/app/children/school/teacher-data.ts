@@ -201,6 +201,11 @@ export const childrenTeachers = [...existingTeachers, ...gameTeachers, ...aiTeac
 export const gameDevelopmentTeachers = [...gameTeachers, ...existingTeachers, ...aiTeachers, ivanMurzin];
 export const neuralNetworksTeachers = [...aiTeachers, ...existingTeachers, ...gameTeachers, ivanMurzin];
 export const examAndOlympiadTeachers = [pavelKrotov, ...childrenTeachers.filter((teacher) => teacher !== pavelKrotov)];
+export const tutorTeachers = [
+  pavelKrotov,
+  grigoryChepel,
+  ...childrenTeachers.filter((teacher) => teacher !== pavelKrotov && teacher !== grigoryChepel),
+];
 export const webDevelopmentTeachers = [
   ivanMurzin,
   grigoryChepel,

@@ -17,11 +17,11 @@ async function coursePage(slug: string) {
   return new DOMParser().parseFromString(renderToStaticMarkup(page), "text/html");
 }
 
-it("allows indexing outside the catalogue and preserves the Python teacher order", async () => {
+it("allows indexing outside the catalogue and shows Pavel Krotov and Grigory Chepel first", async () => {
   const [page, python] = await Promise.all([coursePage(tutorCourse.slug), coursePage("python")]);
   const names = (doc: Document) => Array.from(doc.querySelectorAll("#course-section-teachers h3"), node => node.textContent);
-  expect(names(page).length).toBeGreaterThan(1);
-  expect(names(page)).toEqual(names(python));
+  const first = ["Кротов Павел", "Чепель Григорий"];
+  expect(names(page)).toEqual([...first, ...names(python).filter(name => !first.includes(name ?? ""))]);
   expect(page.querySelector("h1")?.textContent).toBe(tutorCourse.title);
   expect(page.querySelector("[data-child-course-trial]")?.getAttribute("data-application-course")).toBe(tutorCourse.title);
   expect(page.querySelector("input[name=direction]")?.getAttribute("value")).toBe(tutorCourse.title);
