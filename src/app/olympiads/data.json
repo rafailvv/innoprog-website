@@ -10307,11 +10307,43 @@
         "time": "18:00"
       },
       {
+        "date": "2026-12-28",
+        "label": "Weekday Contest 0231 Beta с 14:00 до 15:00 мск, без изменения рейтинга",
+        "time": "14:00"
+      },
+      {
+        "date": "2026-12-29",
+        "label": "Weekday Contest 0232 Beta с 14:00 до 15:00 мск, без изменения рейтинга",
+        "time": "14:00"
+      },
+      {
+        "date": "2026-12-30",
+        "label": "Weekday Contest 0233 Beta с 14:00 до 15:00 мск, без изменения рейтинга",
+        "time": "14:00"
+      },
+      {
+        "date": "2026-12-31",
+        "label": "Weekday Contest 0234 Beta с 14:00 до 15:00 мск, без изменения рейтинга",
+        "time": "14:00"
+      },
+      {
+        "date": "2027-01-01",
+        "label": "Weekday Contest 0235 Beta с 14:00 до 15:00 мск, без изменения рейтинга",
+        "time": "14:00"
+      },
+      {
         "date": "2027-01-02",
         "label": "Beginner Contest 491 с 15:00 до 16:40 мск",
         "entry": true,
         "confirmedOpen": "2026-12-13",
         "time": "15:00"
+      },
+      {
+        "date": "2027-01-04",
+        "label": "Weekday Contest 0236 Beta с 14:00 до 15:00 мск, без изменения рейтинга",
+        "time": "14:00",
+        "entry": true,
+        "confirmedOpen": "2027-01-02"
       },
       {
         "date": "2027-01-09",
@@ -10436,10 +10468,34 @@
       {
         "label": "Heuristic Contest 077 — правила тура",
         "url": "https://atcoder.jp/contests/ahc077?lang=en"
+      },
+      {
+        "label": "Weekday Contest 0231 Beta",
+        "url": "https://atcoder.jp/contests/awc0231?lang=en"
+      },
+      {
+        "label": "Weekday Contest 0232 Beta",
+        "url": "https://atcoder.jp/contests/awc0232?lang=en"
+      },
+      {
+        "label": "Weekday Contest 0233 Beta",
+        "url": "https://atcoder.jp/contests/awc0233?lang=en"
+      },
+      {
+        "label": "Weekday Contest 0234 Beta",
+        "url": "https://atcoder.jp/contests/awc0234?lang=en"
+      },
+      {
+        "label": "Weekday Contest 0235 Beta",
+        "url": "https://atcoder.jp/contests/awc0235?lang=en"
+      },
+      {
+        "label": "Weekday Contest 0236 Beta",
+        "url": "https://atcoder.jp/contests/awc0236?lang=en"
       }
     ],
     "eligibility": "Любой класс",
-    "updated": "2026-12-28T07:20:00.000Z"
+    "updated": "2027-01-02T06:16:44.010Z"
   },
   {
     "slug": "codeforces",
