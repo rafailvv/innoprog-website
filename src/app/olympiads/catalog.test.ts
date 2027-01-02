@@ -373,6 +373,9 @@ it("keeps appeals and qualified practice out of open entry", () => {
   expect(entry(item("atcoder"), "2026-12-24T14:00")?.date).toBe("2026-12-26");
   expect(entry(item("atcoder"), "2026-12-25T13:59")?.label).toContain("0230");
   expect(entry(item("atcoder"), "2026-12-25T14:00")?.date).toBe("2026-12-26");
+  expect(entry(item("atcoder"), "2027-01-02T15:00")?.label).toContain("0236");
+  expect(entry(item("atcoder"), "2027-01-04T13:59")?.label).toContain("0236");
+  expect(entry(item("atcoder"), "2027-01-04T14:00")?.date).toBe("2027-01-09");
   expect(entry(item("atcoder"), "2027-01-11T06:59")?.label).toContain("AAL Contest 002");
   expect(entry(item("atcoder"), "2027-01-11T07:00")).toBeUndefined();
 });
